@@ -1,0 +1,62 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Sổ tay của Alice</title><style>
+:root{--bg:#fbfaf7;--fg:#24211d;--mute:#7a7268;--line:#e7e2d9;--acc:#b5532c;--card:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#1b1a18;--fg:#ece7df;--mute:#9d958a;--line:#34312c;--acc:#e08a5e;--card:#24221f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.7 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line);padding:18px 0}
+header .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
+.brand{font-weight:700;font-size:20px;color:var(--fg);margin-right:auto}
+nav a{color:var(--mute);font-size:15px;margin-left:14px}nav a.on{color:var(--acc);font-weight:600}
+main{padding:28px 0 60px}h1{font-size:30px;line-height:1.3;margin:.2em 0 .3em}h2{margin-top:1.8em}
+.meta{color:var(--mute);font-size:14px;margin-bottom:24px}
+.tag{display:inline-block;font-size:13px;padding:1px 9px;border:1px solid var(--line);border-radius:99px;margin:2px 4px 2px 0;color:var(--mute)}
+ul.list{list-style:none;padding:0}ul.list li{padding:12px 0;border-bottom:1px solid var(--line)}
+ul.list .d{color:var(--mute);font-size:14px;display:inline-block;min-width:96px}
+ul.list .s{font-size:13px;color:var(--mute)}ul.list p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.year{color:var(--mute);margin:28px 0 0;font-size:15px;letter-spacing:.05em}
+img{max-width:100%;height:auto;border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+blockquote{margin:1em 0;padding:4px 18px;border-left:3px solid var(--acc);color:var(--mute)}
+code{background:var(--line);padding:1px 5px;border-radius:4px;font-size:.9em}pre code{display:block;padding:12px;overflow:auto}
+.admonition{border:1px solid var(--line);border-left:4px solid var(--acc);background:var(--card);padding:6px 16px;border-radius:6px;margin:1em 0}
+.admonition-title{font-weight:600;margin:6px 0}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding:18px 0}
+#lock{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+#lock form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;width:100%;max-width:360px;text-align:center}
+#lock input{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);margin:12px 0}
+#lock button{width:100%;font:inherit;padding:10px;border:0;border-radius:8px;background:var(--acc);color:#fff;cursor:pointer}
+#lock .err{color:#c0392b;font-size:14px;min-height:20px;margin-top:8px}
+</style></head><body><div id="lock"><form id="lockform" hidden><div style="font-size:34px">🔒</div>
+<b>Sổ tay của Alice</b><input name="pw" type="password" placeholder="Nhập mật khẩu" autocomplete="current-password">
+<button>Mở</button><div class="err" id="err"></div></form>
+<noscript>Cần bật JavaScript để xem trang này.</noscript></div>
+<script id="enc" type="application/json">{"s": "887197089eb8479ceb6f03a63419ddf0", "n": 600000, "r": 30, "iv": "w7RH3dcMpU/QJ9Sz", "c": "5twJm1Wv7rtdNJu5TL7Ypo6v1rAVBIaLzecD9fsoXHcgCvd9Ds8XWZ2/v2/rXorOng4tnQi/K6wY1Y+CSvyxBZqqEYN7k7EdRiL+7lGrmdmOPGioYxAyM6CSB4fQFjDJdEyLqf3kHvNEnR8DMXeHjcTk3Kz+II0eFK6W+LvOTyl7hV4cxkaH4KkMQEmt4OHl1Hr6m+18a0TNaEfenUTz6XJIJ1+sbdLz6Ibzoa4iQP3yDntYTtwg2sZ1RaxkxwO3U3AjyjInXaIL6NDDzwSJKRh59eqNzPBsM4JOLWvziGbn9RVukJCF25mBGsSn0btIt9cjx/H1cyy7ni8jWEMPEpNIWqiXQV7i17dRitMB+TihTVufg3UFUXiWuaufWmocP4+QK36bVQIFgNQVcKOAq3U9mALNdWIP/QSqVAah2IANDgYw2xn3cpEosy1To9f32gOSEy5jWCLZw6uKwNsTZzYOz2fSb3RpFoeNHGe4g12eDcqQOwxf2iWxLE2I2bhJJ8UgxZmGIqrda44GgSCeT4qMU6Ssw/IlqcNyPLhEAaaCaCneTxH37FaSXPDNlt3fyiavT/O0nj5pSvFnz+U6obqk/x1vmSZADebmthr3VUsoo0ukWKZIiQQNdU/Jka7p8dOGx8VBC9MAOkTlreVNqJshPzFCvUPQO9AWvWfIOh2e5DcWrlUA+TcU7XGFoKPJhoz5dXSIiY5puKJqJ69OhaQcONM4FcBEXOLygb81AL9lxxx6YKEuhsUARjjlZwMnT3/qbPu2Sj+hDnbQ1j7QZHQBsyVfgeju3wI8t86TZkEdCE8QKRHCsMK+JiOYKlNTCI5h8Ouo9cSVfrizVB1iRmahoQ4K+bEeLH416bhJX2yAj9Enw1m+Ai62zGzxNGy83R2D4zrY/OXOIXtZfavtjhHX8jbAYy9O98BSMX+VWqVO5AIxWDfmgCfUzGNgcT9B2ydkPKWJrD0wPM8dcsFIMddZeYYq4985Dh0naBA84l1QHTrRxqP5uSJBmH4u1lP3CDk0TCymrO6tT/UNA9dVwSyQCZLaDEG1FsFPuoTAQLmQEP90YBEbb4oWC06on68C0c0TwJ7vEDb2rZ9En+1770ONdGfTsvdKkaXrJouPzQoIrH0PuhUKTciv2SrS8/pznZkIl3qXS26k08+GNtVzX5ZC9zbSwp1DPM4vX5trSiA7QAxZfbtCjl9luqfmrR5KCG1mIC24qYEp5mlBk4nqqc1tKlx01ByvtZfO7YTVQYTxV9PbbzjERcT1yW9cFUqfyuA8PAsJ8kD19d/DV5HbkOxyRfhnVMz65it+Y1C5ZlaHdLTO6z0iFpcfmnfvttbqf2CacmahpOYefNPg12a++KuwKm3E8gE0QhCnz6l/bOHX6OhfLq6kK3v6VxDPwFqma3k6np4mNZ0jdNMxaIv31EH4UGsUUoWJgKb8m+mNUN/rf/jdeqM6sJhyvd+n3ImG7aXYtwM13hPdcVJrRcdcGsn2DQObKr/QhU9e7HNWtt/mwQoPxboyyfm77Tmu+GffBDH5KQm6EQGQ1a86loQj+fNFwXFHb+oq4JVUlH5aC0FJxTUv993pk+u+N4C6k7jG02nUzrtyyy3pGFROpwCgtacnk6m+tyfIw1kaOaq5vTKekNozI6k0T8sy/mkfmtsC9JFJ2D5FwHkxHRs5a/WMD51g3/CJo1P5QV2LHdpbJTMBW+Og9OoB"}</script><script>
+(async()=>{
+const P=JSON.parse(document.getElementById('enc').textContent);
+const K='hoso-key:'+P.s, hex=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)), tob64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
+const ls={get(){try{return JSON.parse(localStorage.getItem(K))}catch(e){return null}},
+ set(v){try{localStorage.setItem(K,JSON.stringify(v))}catch(e){}}, del(){try{localStorage.removeItem(K)}catch(e){}}};
+async function open(raw){
+ const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+ const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(P.iv)},key,b64(P.c));
+ const d=JSON.parse(new TextDecoder().decode(pt));
+ document.title=d.t; document.body.innerHTML=d.b;
+ const lo=document.getElementById('logout'); if(lo) lo.onclick=ev=>{ev.preventDefault();ls.del();location.reload()};
+ if(location.hash){const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView()}
+}
+const st=ls.get();
+if(st&&st.e>Date.now()){try{await open(b64(st.k));return}catch(e){ls.del()}}
+const f=document.getElementById('lockform'), err=document.getElementById('err');
+f.hidden=false; f.pw.focus();
+f.onsubmit=async ev=>{ev.preventDefault(); err.textContent='Đang mở…';
+ try{
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(f.pw.value.normalize('NFC')),'PBKDF2',false,['deriveBits']);
+  const raw=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:hex(P.s),iterations:P.n},base,256);
+  await open(raw); ls.set({k:tob64(raw),e:Date.now()+P.r*864e5});
+ }catch(e){err.textContent='Sai mật khẩu, thử lại nhé.'; f.pw.select()}};
+})();
+</script></body></html>
