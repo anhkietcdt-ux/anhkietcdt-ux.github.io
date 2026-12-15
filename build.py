@@ -18,13 +18,16 @@ MD_EXT = ["extra", "toc", "sane_lists", "admonition"]
 
 
 # ---------- đọc nội dung ----------
-def read_md(path: Path):
+def read_md(path: Path, with_toc=False):
     text = path.read_text(encoding="utf-8")
     meta = {}
     if text.startswith("---"):
         _, fm, text = text.split("---", 2)
         meta = yaml.safe_load(fm) or {}
-    return meta, markdown.markdown(text, extensions=MD_EXT)
+    md = markdown.Markdown(extensions=MD_EXT)
+    body = md.convert(text)
+    body = body.replace("<table>", '<div class="tbl"><table>').replace("</table>", "</table></div>")
+    return (meta, body, md.toc_tokens) if with_toc else (meta, body)
 
 
 def fold(s: str) -> str:
@@ -70,7 +73,7 @@ def load_posts():
                 continue
             bundle = f.name == "index.md"
             slug = f.parent.name if bundle else f.stem
-            meta, body = read_md(f)
+            meta, body, toc = read_md(f, with_toc=True)
             if meta.get("draft"):
                 continue
             posts.append({
@@ -83,6 +86,7 @@ def load_posts():
                 "url": f"{BASE}{sec['dir']}/{slug}/",
                 "out": OUT / sec["dir"] / slug / "index.html",
                 "body": body if bundle else fix_relative(body),
+                "toc": toc,
             })
     return posts
 
@@ -137,12 +141,52 @@ def tag_links(tags):
     return "".join(f'<a class="tag" href="{BASE}tags/#{slugify(t)}">#{e(t)}</a>' for t in tags)
 
 
+def toc_html(tokens):
+    items = []
+    for t in tokens:
+        if t["level"] != 2:
+            continue
+        sub = "".join(f'<li><a href="#{c["id"]}">{c["name"]}</a></li>' for c in t.get("children", []) if c["level"] == 3)
+        items.append(f'<li><a href="#{t["id"]}">{t["name"]}</a>' + (f"<ul>{sub}</ul>" if sub else "") + "</li>")
+    return f'<nav class="toc"><b>Nội dung</b><ul>{"".join(items)}</ul></nav>' if items else ""
+
+
+def process_map(published_urls):
+    f = ROOT / "process.yaml"
+    if not f.exists():
+        return ""
+    P = yaml.safe_load(f.read_text(encoding="utf-8"))
+    out = [f'<section class="pmap" id="ban-do"><h2>{e(P.get("title", "Bản đồ quy trình"))}</h2>',
+           markdown.markdown(P.get("intro", ""))]
+    for m in P["modules"]:
+        cards = []
+        for i, st in enumerate(m["stations"], 1):
+            url = f'{BASE}{st["post"].strip("/")}/' if st.get("post") else None
+            live = url in published_urls
+            tag = f'<span class="grp">{e(st["group"])}</span>' if st.get("group") else ""
+            badge = '<span class="badge on">Đọc bài →</span>' if live else '<span class="badge">Sắp có</span>'
+            inner = (f'<span class="no">{i:02d}</span>{tag}<span class="ico"><svg viewBox="0 0 64 64">'
+                     f'<use href="{BASE}assets/icons.svg#i-{e(st.get("icon", "conveyor"))}"/></svg></span>'
+                     f'<span class="nm">{e(st["name"])}</span>{badge}')
+            cards.append(f'<a class="st live" href="{url}">{inner}</a>' if live else f'<div class="st">{inner}</div>')
+        out.append(f'<div class="mod"><div class="mh"><span class="code">{e(m["code"])}</span>'
+                   f'<b>{e(m["name"])}</b><span class="md">{e(m.get("desc", ""))}</span></div>'
+                   f'<div class="grid">{"".join(cards)}</div></div>')
+    out.append("</section>")
+    return "".join(out)
+
+
 # ---------- dựng ----------
 def build():
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir()
     shutil.copytree(ASSETS, OUT / "assets")
+    ico = OUT / "assets" / "icons.svg"  # <use> từ file ngoài không nhận class CSS → đổi sang thuộc tính
+    if ico.exists():
+        ico.write_text(ico.read_text(encoding="utf-8")
+                       .replace('class="s"', 'fill="none" stroke="#e8731a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"')
+                       .replace('class="f"', 'fill="#fde6d3"').replace('class="o"', 'fill="#e8731a"'), encoding="utf-8")
     for f in CONTENT.rglob("*"):  # ảnh / tệp đính kèm
         if f.is_file() and f.suffix.lower() != ".md" and not f.name.startswith("."):
             dst = OUT / f.relative_to(CONTENT)
@@ -152,17 +196,23 @@ def build():
     posts = load_posts()
     by_sec = {s["dir"]: sorted([p for p in posts if p["section"] is s], key=sort_key) for s in CFG["sections"]}
 
+    published = {p["url"] for p in posts}
+    pmap_sec = (yaml.safe_load((ROOT / "process.yaml").read_text(encoding="utf-8")) or {}).get("section", "back-end") \
+        if (ROOT / "process.yaml").exists() else None
+    pmap = process_map(published)
+
     for sec in CFG["sections"]:
         ps = by_sec[sec["dir"]]
         for i, p in enumerate(ps):
             prev_ = f'<a href="{ps[i-1]["url"]}">← {e(ps[i-1]["title"])}</a>' if i > 0 else "<span></span>"
             next_ = f'<a href="{ps[i+1]["url"]}">{e(ps[i+1]["title"])} →</a>' if i < len(ps) - 1 else "<span></span>"
             meta = f'<a href="{BASE}{sec["dir"]}/">{e(sec["name"])}</a>' + (f' · {fmt(p["date"])}' if p["date"] else "")
-            body = (f'<article><h1>{e(p["title"])}</h1><div class="meta">{meta}<br>{tag_links(p["tags"])}</div>'
-                    f'{p["body"]}</article><div class="pager">{prev_}{next_}</div>')
+            body = (f'<div class="post"><div><article><h1>{e(p["title"])}</h1><div class="meta">{meta}<br>{tag_links(p["tags"])}</div>'
+                    f'{p["body"]}</article><div class="pager">{prev_}{next_}</div></div>{toc_html(p["toc"])}</div>')
             write(p["out"], p["title"], body, sec["dir"], p["summary"] or None)
+        extra = pmap + "<h2>Tất cả bài viết</h2>" if sec["dir"] == pmap_sec and pmap else ""
         write(OUT / sec["dir"] / "index.html", sec["name"],
-              f'<h1>{e(sec["name"])}</h1><p class="lead">{e(sec.get("desc", ""))}</p>{post_list(ps)}', sec["dir"], sec.get("desc"))
+              f'<h1>{e(sec["name"])}</h1><p class="lead">{e(sec.get("desc", ""))}</p>{extra}{post_list(ps)}', sec["dir"], sec.get("desc"))
 
     for f in CONTENT.glob("*.md"):  # trang lẻ, vd gioi-thieu.md
         if f.name.startswith("_"):
@@ -183,7 +233,9 @@ def build():
     intro = read_md(CONTENT / "_index.md")[1] if (CONTENT / "_index.md").exists() else ""
     blocks = "".join(
         f'<section class="group"><h2><a href="{BASE}{s["dir"]}/">{e(s["name"])}</a></h2>'
-        f'<p class="lead">{e(s.get("desc", ""))}</p>{post_list(by_sec[s["dir"]])}</section>'
+        f'<p class="lead">{e(s.get("desc", ""))}</p>'
+        + (f'<p><a class="btn" href="{BASE}{s["dir"]}/#ban-do">Xem bản đồ quy trình →</a></p>' if s["dir"] == pmap_sec and pmap else "")
+        + f'{post_list(by_sec[s["dir"]])}</section>'
         for s in CFG["sections"])
     write(OUT / "index.html", CFG["title"], f'<div class="intro">{intro}</div>{blocks}', "home")
     write(OUT / "404.html", "Không tìm thấy", f'<h1>Không tìm thấy trang</h1><p><a href="{BASE}">Về trang chủ</a></p>', "")
