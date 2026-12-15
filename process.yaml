@@ -30,10 +30,10 @@ modules:
     stations:
       - {name: "Loader 2", icon: loader, group: G2}
       - {name: "Conveyor 6", icon: conveyor, group: G2}
-      - {name: "Deflux", icon: deflux, group: G2}
+      - {name: "Deflux", icon: deflux, group: G2, post: back-end/deflux}
       - {name: "Conveyor 7", icon: conveyor, group: G2}
       - {name: "Buffer 3", icon: buffer, group: G2}
-      - {name: "Epoxy Dispenser", icon: dispenser, group: G2}
+      - {name: "Epoxy Dispenser", icon: dispenser, group: G2, post: back-end/underfill-dispenser}
       - {name: "Unloader 2", icon: unloader, group: G2}
       - {name: "Epoxy Cure Oven", icon: cure, group: G2}
       - {name: "CSAM", icon: csam, group: G2}

@@ -3,7 +3,7 @@ title: "Deflux – rửa flux dưới die trước khi bơm underfill"
 date: 2026-12-16
 tags: [deflux, rửa flux, flip chip, underfill, DI water, recipe, độ sạch]
 summary: Máy deflux làm gì sau lò reflow, cấu tạo máy rửa inline dạng phun, vì sao rửa dưới die khó, recipe chi tiết từng vùng, cách kiểm tra độ sạch và các lỗi hay gặp.
-draft: true
+draft: false
 ---
 Sau lò reflow, mối hàn đã hình thành nhưng **flux vẫn còn lại**: quanh bump, trên pad và nhất là trong khe hẹp giữa die và substrate. Máy **deflux** rửa sạch phần cặn này trước khi strip sang máy bơm underfill.
 

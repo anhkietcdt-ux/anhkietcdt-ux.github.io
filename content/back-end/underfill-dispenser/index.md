@@ -3,7 +3,7 @@ title: "Underfill Dispenser – bơm keo lấp khe dưới die flip chip"
 date: 2026-12-16
 tags: [underfill, dispenser, epoxy, flip chip, mao dẫn, jetting, recipe, CSAM]
 summary: Máy bơm underfill làm gì, cấu tạo, nguyên lý chảy mao dẫn, các kiểu van bơm, đường bơm và wet-out, recipe chi tiết, quản lý vật liệu và các lỗi rỗ, thiếu keo, tràn keo.
-draft: true
+draft: false
 ---
 Sau khi rửa flux, die đã được hàn lên substrate nhưng mối hàn còn "trần". Die silicon và substrate hữu cơ giãn nở nhiệt rất khác nhau, nên mỗi lần nóng lên nguội đi, các bump phải gánh toàn bộ ứng suất. **Underfill** là lớp epoxy có hạt độn lấp kín khe giữa die và substrate, chia ứng suất đó ra cả diện tích die. Máy **Epoxy Dispenser** bơm lớp keo này.
 
