@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" font-family="Segoe UI,Roboto,Arial,sans-serif">
+<rect width="760" height="360" rx="14" fill="#f2f7fa"/>
+<text x="380" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2530">Cấu tạo cơ bản của một máy SPI 3D</text>
+<rect x="60" y="48" width="440" height="14" rx="4" fill="#9aa7b2"/><text x="280" y="59" text-anchor="middle" font-size="11" fill="#fff">trục X/Y (ball screw + thanh dẫn)</text>
+<g transform="translate(180,62)">
+<rect x="40" y="0" width="80" height="58" rx="6" fill="#1c2530"/><text x="80" y="34" text-anchor="middle" font-size="12" fill="#fff">Camera</text>
+<rect x="62" y="58" width="36" height="22" fill="#33414f"/>
+<rect x="-50" y="44" width="60" height="34" rx="5" fill="#0b6e99" transform="rotate(-25 -20 61)"/><text x="-22" y="66" text-anchor="middle" font-size="10" fill="#fff">Máy chiếu</text>
+<rect x="150" y="44" width="60" height="34" rx="5" fill="#0b6e99" transform="rotate(25 180 61)"/><text x="182" y="66" text-anchor="middle" font-size="10" fill="#fff">Máy chiếu</text>
+<path d="M-10 84 L60 168 M190 84 L100 168" stroke="#4fb3e0" stroke-width="2" stroke-dasharray="5 3"/>
+<ellipse cx="80" cy="102" rx="62" ry="10" fill="none" stroke="#d9822b" stroke-width="4"/>
+<path d="M80 80 V168" stroke="#1c2530" stroke-width="1.5" stroke-dasharray="3 3"/>
+</g>
+<rect x="40" y="232" width="480" height="14" rx="3" fill="#2f7d4f"/>
+<g fill="#c98a3b"><rect x="140" y="226" width="22" height="6"/><rect x="200" y="226" width="22" height="6"/><rect x="250" y="226" width="22" height="6"/><rect x="300" y="226" width="22" height="6"/><rect x="360" y="226" width="22" height="6"/></g>
+<g fill="#8a99a6"><path d="M250 226 V218 Q261 214 272 218 V226Z"/><path d="M300 226 V218 Q311 214 322 218 V226Z"/></g>
+<rect x="30" y="246" width="500" height="10" fill="#66727f"/><circle cx="60" cy="262" r="7" fill="#33414f"/><circle cx="500" cy="262" r="7" fill="#33414f"/>
+<text x="280" y="284" text-anchor="middle" font-size="12" fill="#66727f">băng tải + kẹp cạnh (có máy thêm pin/đỡ đáy để board không võng)</text>
+<g font-size="12.5" fill="#1c2530">
+<rect x="548" y="52" width="196" height="286" rx="10" fill="#fff" stroke="#c9d6df"/>
+<text x="560" y="76" font-weight="700">Các cụm chính</text>
+<circle cx="566" cy="98" r="6" fill="#1c2530"/><text x="580" y="102">Camera nhìn thẳng từ trên</text>
+<circle cx="566" cy="126" r="6" fill="#0b6e99"/><text x="580" y="122">Máy chiếu vân (1–4 hướng)</text><text x="580" y="138" fill="#66727f" font-size="11">chiếu nghiêng, có vân dịch pha</text>
+<circle cx="566" cy="162" r="6" fill="#d9822b"/><text x="580" y="158">Đèn vòng 2D (RGB)</text><text x="580" y="174" fill="#66727f" font-size="11">đọc fiducial, barcode, ảnh màu</text>
+<circle cx="566" cy="198" r="6" fill="#9aa7b2"/><text x="580" y="202">Gantry X/Y + encoder</text>
+<circle cx="566" cy="226" r="6" fill="#66727f"/><text x="580" y="230">Băng tải, kẹp, cảm biến</text>
+<circle cx="566" cy="254" r="6" fill="#2f7d4f"/><text x="580" y="258">PC xử lý ảnh + phần mềm</text>
+<circle cx="566" cy="282" r="6" fill="#c0392b"/><text x="580" y="286">Trạm review (NG/OK)</text>
+<text x="560" y="318" fill="#66727f" font-size="11">Đầu đo đứng yên khi chụp,</text><text x="560" y="332" fill="#66727f" font-size="11">di chuyển giữa các vùng FOV.</text>
+</g>
+</svg>
