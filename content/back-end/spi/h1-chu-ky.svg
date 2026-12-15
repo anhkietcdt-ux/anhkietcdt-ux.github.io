@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" font-family="Segoe UI,Roboto,Arial,sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#0b6e99"/></marker></defs>
+<rect width="760" height="220" rx="14" fill="#f2f7fa"/>
+<text x="380" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2530">Một chu kỳ kiểm tra của SPI 3D</text>
+<g font-size="13" text-anchor="middle" fill="#1c2530">
+<g transform="translate(14,48)"><rect width="110" height="120" rx="12" fill="#fff" stroke="#c9d6df"/><circle cx="14" cy="12" r="11" fill="#0b6e99"/><text x="14" y="17" fill="#fff" font-weight="700">1</text>
+<rect x="20" y="52" width="70" height="10" rx="2" fill="#2f7d4f"/><path d="M30 40 H80" stroke="#0b6e99" stroke-width="2" marker-end="url(#a)"/><text x="55" y="96">Nạp, kẹp board</text></g>
+<g transform="translate(138,48)"><rect width="110" height="120" rx="12" fill="#fff" stroke="#c9d6df"/><circle cx="14" cy="12" r="11" fill="#0b6e99"/><text x="14" y="17" fill="#fff" font-weight="700">2</text>
+<rect x="34" y="30" width="42" height="26" rx="4" fill="#1c2530"/><circle cx="55" cy="66" r="6" fill="none" stroke="#c98a3b" stroke-width="2"/><path d="M49 66h12M55 60v12" stroke="#c98a3b"/><text x="55" y="96">Đọc barcode,</text><text x="55" y="112">fiducial</text></g>
+<g transform="translate(262,48)"><rect width="110" height="120" rx="12" fill="#fff" stroke="#c9d6df"/><circle cx="14" cy="12" r="11" fill="#0b6e99"/><text x="14" y="17" fill="#fff" font-weight="700">3</text>
+<path d="M18 62 Q55 38 92 62" fill="none" stroke="#2f7d4f" stroke-width="5"/><path d="M18 50 H92" stroke="#d9822b" stroke-dasharray="4 3"/><text x="55" y="96">Đo nền,</text><text x="55" y="112">bù cong vênh</text></g>
+<g transform="translate(386,48)"><rect width="110" height="120" rx="12" fill="#fff" stroke="#c9d6df"/><circle cx="14" cy="12" r="11" fill="#0b6e99"/><text x="14" y="17" fill="#fff" font-weight="700">4</text>
+<g fill="#4fb3e0" opacity=".85"><rect x="24" y="30" width="6" height="36"/><rect x="38" y="30" width="6" height="36"/><rect x="52" y="30" width="6" height="36"/><rect x="66" y="30" width="6" height="36"/><rect x="80" y="30" width="6" height="36"/></g><text x="55" y="96">Chiếu vân, chụp</text><text x="55" y="112">từng vùng (FOV)</text></g>
+<g transform="translate(510,48)"><rect width="110" height="120" rx="12" fill="#fff" stroke="#c9d6df"/><circle cx="14" cy="12" r="11" fill="#0b6e99"/><text x="14" y="17" fill="#fff" font-weight="700">5</text>
+<path d="M24 66 V40 H40 V30 H62 V46 H78 V66Z" fill="#9aa7b2"/><path d="M20 66 H90" stroke="#c98a3b" stroke-width="3"/><text x="55" y="96">Tính H, A, V,</text><text x="55" y="112">offset từng pad</text></g>
+<g transform="translate(634,48)"><rect width="112" height="120" rx="12" fill="#fff" stroke="#c9d6df"/><circle cx="14" cy="12" r="11" fill="#0b6e99"/><text x="14" y="17" fill="#fff" font-weight="700">6</text>
+<rect x="18" y="32" width="34" height="24" rx="5" fill="#2f7d4f"/><text x="35" y="49" fill="#fff" font-weight="700">OK</text><rect x="60" y="32" width="34" height="24" rx="5" fill="#c0392b"/><text x="77" y="49" fill="#fff" font-weight="700">NG</text><text x="56" y="96">Phán định,</text><text x="56" y="112">lưu dữ liệu</text></g>
+</g>
+<g stroke="#0b6e99" stroke-width="2.5" marker-end="url(#a)"><path d="M124 108 H134"/><path d="M248 108 H258"/><path d="M372 108 H382"/><path d="M496 108 H506"/><path d="M620 108 H630"/></g>
+<text x="380" y="198" text-anchor="middle" font-size="12.5" fill="#66727f">Board NG được dừng lại để xác nhận: lỗi thật thì rửa sạch và in lại; báo nhầm (false call) thì cho qua và ghi nhận.</text>
+</svg>
