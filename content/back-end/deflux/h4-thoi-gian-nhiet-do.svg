@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" font-family="Segoe UI,Roboto,Arial,sans-serif">
+<rect width="760" height="350" rx="14" fill="#f2f7fa"/>
+<text x="380" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2530">Độ sạch dưới linh kiện theo tốc độ băng tải và nhiệt độ rửa</text>
+<text x="380" y="48" text-anchor="middle" font-size="12" fill="#66727f">Số liệu từ một nghiên cứu đã công bố trên linh kiện chip khe thấp (bo SMT), không phải flip chip</text>
+<g font-size="13" font-weight="700" fill="#1c2530" text-anchor="middle"><text x="210" y="76">Tốc độ băng tải</text><text x="570" y="76">Nhiệt độ dung dịch</text></g>
+<g font-size="11" fill="#66727f" text-anchor="end"><text x="54" y="274">0%</text><text x="54" y="184">50%</text><text x="54" y="94">100%</text></g>
+<g stroke="#d5dee5"><path d="M60 90 H360 M60 180 H360 M60 270 H360 M420 90 H720 M420 180 H720 M420 270 H720"/></g>
+<rect x="110" y="98.8" width="70" height="171.2" fill="#0b6e99"/><rect x="240" y="140.4" width="70" height="129.6" fill="#8a99a6"/>
+<rect x="470" y="136.8" width="70" height="133.2" fill="#8a99a6"/><rect x="600" y="103.3" width="70" height="166.7" fill="#d9822b"/>
+<g font-size="13" font-weight="700" text-anchor="middle" fill="#fff"><text x="145" y="124">95%</text><text x="275" y="166">72%</text><text x="505" y="162">74%</text><text x="635" y="128">93%</text></g>
+<g font-size="12" text-anchor="middle" fill="#1c2530"><text x="145" y="290">0,15 m/phút</text><text x="275" y="290">0,46 m/phút</text><text x="505" y="290">62 °C</text><text x="635" y="290">82 °C</text>
+<text x="145" y="305" fill="#66727f" font-size="11">(0,5 fpm)</text><text x="275" y="305" fill="#66727f" font-size="11">(1,5 fpm)</text><text x="505" y="305" fill="#66727f" font-size="11">(144 °F)</text><text x="635" y="305" fill="#66727f" font-size="11">(180 °F)</text></g>
+<text x="380" y="333" text-anchor="middle" font-size="12.5" fill="#66727f">Băng tải chậm hơn: dung dịch có thêm thời gian ngấm. Nhiệt độ cao hơn: cặn mềm nhanh hơn.</text>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 284" font-family="Segoe UI,Roboto,Arial,sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#66727f"/></marker></defs>
+<rect width="760" height="284" rx="14" fill="#f2f7fa"/>
+<text x="380" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2530">Kiểm tra độ sạch: từ nhanh, thấy ít đến chậm, thấy nhiều</text>
+<g font-size="12" text-anchor="middle" fill="#1c2530">
+<g transform="translate(20,50)"><rect width="134" height="150" rx="10" fill="#fff" stroke="#c9d6df"/>
+<circle cx="67" cy="46" r="24" fill="none" stroke="#0b6e99" stroke-width="3"/><path d="M84 63 L100 79" stroke="#0b6e99" stroke-width="5"/><rect x="55" y="38" width="24" height="16" fill="#9aa7b2"/>
+<text x="67" y="108" font-weight="700">Kính hiển vi</text><text x="67" y="124" fill="#66727f" font-size="11">bề mặt, mép die</text><text x="67" y="138" fill="#66727f" font-size="11">không thấy dưới die</text></g>
+<g transform="translate(166,50)"><rect width="134" height="150" rx="10" fill="#fff" stroke="#c9d6df"/>
+<rect x="37" y="20" width="60" height="14" fill="#9aa7b2" transform="rotate(-12 67 27)"/><rect x="30" y="66" width="74" height="10" fill="#2f7d4f"/><g fill="#c98a3b"><rect x="38" y="60" width="8" height="6"/><rect x="58" y="60" width="8" height="6"/><rect x="78" y="60" width="8" height="6"/></g><rect x="50" y="56" width="14" height="4" fill="#e3c48f"/>
+<text x="67" y="108" font-weight="700">Nhấc die</text><text x="67" y="124" fill="#66727f" font-size="11">soi mặt dưới</text><text x="67" y="138" fill="#66727f" font-size="11">phá hủy mẫu</text></g>
+<g transform="translate(312,50)"><rect width="134" height="150" rx="10" fill="#fff" stroke="#c9d6df"/>
+<path d="M22 70 L40 70 L48 40 L56 62 L64 30 L72 66 L80 50 L88 70 L112 70" fill="none" stroke="#d9822b" stroke-width="2.5"/><path d="M22 74 H112" stroke="#8a99a6"/>
+<text x="67" y="108" font-weight="700">SEM/EDS, FTIR</text><text x="67" y="124" fill="#66727f" font-size="11">cặn hữu cơ trên</text><text x="67" y="138" fill="#66727f" font-size="11">bump và pad</text></g>
+<g transform="translate(458,50)"><rect width="134" height="150" rx="10" fill="#fff" stroke="#c9d6df"/>
+<g fill="#0b6e99"><rect x="30" y="50" width="12" height="24"/><rect x="50" y="34" width="12" height="40"/><rect x="70" y="58" width="12" height="16"/><rect x="90" y="44" width="12" height="30"/></g><path d="M24 74 H110" stroke="#8a99a6"/>
+<text x="67" y="108" font-weight="700">Sắc ký ion</text><text x="67" y="124" fill="#66727f" font-size="11">từng loại ion</text><text x="67" y="138" fill="#66727f" font-size="11">IPC-TM-650 2.3.28</text></g>
+<g transform="translate(604,50)"><rect width="134" height="150" rx="10" fill="#fff" stroke="#c9d6df"/>
+<rect x="32" y="22" width="70" height="52" fill="#1c2530"/><rect x="42" y="30" width="50" height="36" fill="#4b5a68"/><circle cx="58" cy="44" r="5" fill="#fff"/><circle cx="76" cy="54" r="3" fill="#fff"/>
+<text x="67" y="108" font-weight="700">CSAM</text><text x="67" y="124" fill="#66727f" font-size="11">rỗ, tách lớp</text><text x="67" y="138" fill="#66727f" font-size="11">underfill (muộn)</text></g>
+</g>
+<path d="M40 222 H720" stroke="#66727f" stroke-width="2" marker-end="url(#a)"/>
+<text x="40" y="244" font-size="12" fill="#66727f">nhanh, tại line</text><text x="720" y="244" font-size="12" fill="#66727f" text-anchor="end">chậm, cần lab, nói được nhiều hơn</text>
+<text x="380" y="270" text-anchor="middle" font-size="11.5" fill="#66727f">ROSE (IPC-TM-650 2.3.25) cho tổng ion quy đổi NaCl, nhanh nhưng không phân biệt loại ion.</text>
+</svg>

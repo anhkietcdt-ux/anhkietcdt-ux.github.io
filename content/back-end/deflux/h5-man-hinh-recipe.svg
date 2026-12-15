@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" font-family="Segoe UI,Roboto,Arial,sans-serif">
+<rect width="760" height="340" rx="14" fill="#f2f7fa"/>
+<rect x="20" y="16" width="720" height="308" rx="10" fill="#fff" stroke="#c9d6df"/>
+<rect x="20" y="16" width="720" height="30" rx="10" fill="#1c2530"/><rect x="20" y="36" width="720" height="10" fill="#1c2530"/>
+<text x="36" y="36" font-size="13" fill="#fff" font-weight="700">Cleaner Recipe — ví dụ minh họa cách tổ chức (không phải màn hình thật, không phải số cài thật)</text>
+<g font-size="12.5" fill="#1c2530">
+<text x="40" y="74" font-weight="700">Thông số theo vùng</text>
+<rect x="40" y="84" width="680" height="26" fill="#eef3f6"/>
+<g font-weight="700"><text x="50" y="102">Vùng</text></g>
+<g text-anchor="middle"><text x="200" y="102" font-weight="700">Pre-wash</text><text x="300" y="102" font-weight="700">Wash</text><text x="400" y="102" font-weight="700">Cách ly</text><text x="500" y="102" font-weight="700">Rinse</text><text x="600" y="102" font-weight="700">Final</text><text x="680" y="102" font-weight="700">Sấy</text>
+<text x="200" y="130">…</text><text x="300" y="130">…</text><text x="400" y="130">—</text><text x="500" y="130">…</text><text x="600" y="130">…</text><text x="680" y="130">…</text>
+<text x="200" y="156">… / …</text><text x="300" y="156">… / …</text><text x="400" y="156">… / …</text><text x="500" y="156">… / …</text><text x="600" y="156">… / …</text><text x="680" y="156">… / …</text></g>
+<text x="50" y="130">Nhiệt độ (°C)</text><text x="50" y="156">Áp trên / dưới</text>
+<path d="M40 114 H720 M40 140 H720 M40 166 H720" stroke="#e1e8ee"/>
+<text x="40" y="198" font-weight="700">Thông số chung</text>
+<text x="40" y="222">Tốc độ băng tải: … m/phút</text><text x="370" y="222">Nồng độ dung dịch: … % (cửa sổ … – …)</text>
+<text x="40" y="246">Điện trở suất final rinse: ≥ … MΩ·cm</text><text x="370" y="246">Cơ cấu giữ strip: bật / tắt</text>
+<text x="40" y="270">Báo động lệch nhiệt độ, áp: ± …</text><text x="370" y="270">Thời gian chờ tối đa sau reflow: … giờ</text>
+<text x="40" y="296" font-size="11.5" fill="#66727f">Tốc độ băng tải, nhiệt độ, nồng độ và áp phun là một bộ: giá trị thật lấy từ lần xác nhận độ sạch dưới die</text><text x="40" y="312" font-size="11.5" fill="#66727f">và khuyến cáo của nhà sản xuất dung dịch rửa, không lấy từ máy khác hay sản phẩm khác.</text>
+</g>
+</svg>
