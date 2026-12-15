@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" font-family="Segoe UI,Roboto,Arial,sans-serif">
+<rect width="760" height="250" rx="14" fill="#f2f7fa"/>
+<text x="380" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2530">Các kiểu lỗi SPI bắt được (mặt cắt)</text>
+<g font-size="12" text-anchor="middle" fill="#1c2530">
+<g transform="translate(20,50)"><rect width="112" height="150" rx="10" fill="#fff" stroke="#c9d6df"/><rect x="16" y="96" width="80" height="6" fill="#c98a3b"/><path d="M22 96 V58 Q56 52 90 58 V96Z" fill="#8a99a6"/><text x="56" y="128" fill="#2f7d4f" font-weight="700">Đạt</text></g>
+<g transform="translate(142,50)"><rect width="112" height="150" rx="10" fill="#fff" stroke="#c9d6df"/><rect x="16" y="96" width="80" height="6" fill="#c98a3b"/><path d="M22 96 V80 Q56 76 90 80 V96Z" fill="#8a99a6"/><text x="56" y="128">Thiếu kem</text><text x="56" y="144" fill="#66727f" font-size="11">Insufficient</text></g>
+<g transform="translate(264,50)"><rect width="112" height="150" rx="10" fill="#fff" stroke="#c9d6df"/><rect x="16" y="96" width="80" height="6" fill="#c98a3b"/><path d="M14 96 V46 Q56 36 98 46 V96Z" fill="#8a99a6"/><text x="56" y="128">Dư kem</text><text x="56" y="144" fill="#66727f" font-size="11">Excessive</text></g>
+<g transform="translate(386,50)"><rect width="112" height="150" rx="10" fill="#fff" stroke="#c9d6df"/><rect x="10" y="96" width="36" height="6" fill="#c98a3b"/><rect x="66" y="96" width="36" height="6" fill="#c98a3b"/><path d="M14 96 V64 Q56 56 98 64 V96 H70 V84 H42 V96Z" fill="#8a99a6"/><text x="56" y="128">Bắc cầu</text><text x="56" y="144" fill="#66727f" font-size="11">Bridge</text></g>
+<g transform="translate(508,50)"><rect width="112" height="150" rx="10" fill="#fff" stroke="#c9d6df"/><rect x="16" y="96" width="80" height="6" fill="#c98a3b"/><path d="M40 96 V58 Q74 52 108 58 V96Z" fill="#8a99a6"/><text x="56" y="128">Lệch</text><text x="56" y="144" fill="#66727f" font-size="11">Offset</text></g>
+<g transform="translate(630,50)"><rect width="112" height="150" rx="10" fill="#fff" stroke="#c9d6df"/><rect x="16" y="96" width="80" height="6" fill="#c98a3b"/><path d="M22 96 V62 L40 40 L52 62 Q70 58 90 62 V96Z" fill="#8a99a6"/><text x="56" y="128">Đỉnh nhọn,</text><text x="56" y="144" fill="#66727f" font-size="11">tai chó, lõm giữa</text></g>
+</g>
+<text x="380" y="230" text-anchor="middle" font-size="12.5" fill="#66727f">Mất hẳn kem (missing) là trường hợp cực đoan của thiếu kem: volume gần 0.</text>
+</svg>
