@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Segoe UI,Roboto,Arial,sans-serif">
+<defs><pattern id="p" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#7d8790"/><circle cx="2" cy="2" r="1.4" fill="#b9c1c8"/></pattern></defs>
+<rect width="760" height="330" rx="14" fill="#f2f7fa"/>
+<text x="380" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2530">Nhìn từ trên xuống: 6 kiểu khối kem thường gặp</text>
+<g font-size="13" text-anchor="middle" fill="#1c2530">
+<!-- cell template: pads at (x+40,y+30) and (x+120,y+30) size 50x60 -->
+<g transform="translate(20,48)"><rect width="230" height="130" rx="10" fill="#fff" stroke="#2f7d4f" stroke-width="2"/>
+<rect x="40" y="22" width="50" height="62" fill="#c98a3b"/><rect x="140" y="22" width="50" height="62" fill="#c98a3b"/>
+<rect x="43" y="25" width="44" height="56" rx="3" fill="url(#p)"/><rect x="143" y="25" width="44" height="56" rx="3" fill="url(#p)"/>
+<text x="115" y="112" font-weight="700" fill="#2f7d4f">Tốt: đủ, đúng vị trí</text></g>
+<g transform="translate(265,48)"><rect width="230" height="130" rx="10" fill="#fff" stroke="#c0392b" stroke-width="2"/>
+<rect x="40" y="22" width="50" height="62" fill="#c98a3b"/><rect x="140" y="22" width="50" height="62" fill="#c98a3b"/>
+<rect x="50" y="40" width="30" height="20" rx="3" fill="url(#p)"/><rect x="150" y="30" width="26" height="40" rx="3" fill="url(#p)" opacity=".7"/>
+<text x="115" y="112" font-weight="700" fill="#c0392b">Thiếu kem / sót lỗ</text></g>
+<g transform="translate(510,48)"><rect width="230" height="130" rx="10" fill="#fff" stroke="#c0392b" stroke-width="2"/>
+<rect x="40" y="22" width="50" height="62" fill="#c98a3b"/><rect x="140" y="22" width="50" height="62" fill="#c98a3b"/>
+<rect x="43" y="25" width="44" height="56" rx="3" fill="url(#p)"/><rect x="143" y="25" width="44" height="56" rx="3" fill="url(#p)"/><rect x="85" y="44" width="62" height="16" rx="6" fill="url(#p)"/>
+<text x="115" y="112" font-weight="700" fill="#c0392b">Bắc cầu (bridging)</text></g>
+<g transform="translate(20,190)"><rect width="230" height="130" rx="10" fill="#fff" stroke="#c0392b" stroke-width="2"/>
+<rect x="40" y="22" width="50" height="62" fill="#c98a3b"/><rect x="140" y="22" width="50" height="62" fill="#c98a3b"/>
+<rect x="58" y="16" width="44" height="56" rx="3" fill="url(#p)" opacity=".9"/><rect x="158" y="16" width="44" height="56" rx="3" fill="url(#p)" opacity=".9"/>
+<text x="115" y="112" font-weight="700" fill="#c0392b">Lệch (misalignment)</text></g>
+<g transform="translate(265,190)"><rect width="230" height="130" rx="10" fill="#fff" stroke="#c0392b" stroke-width="2"/>
+<rect x="40" y="22" width="50" height="62" fill="#c98a3b"/><rect x="140" y="22" width="50" height="62" fill="#c98a3b"/>
+<rect x="43" y="25" width="44" height="56" rx="3" fill="url(#p)"/><rect x="143" y="25" width="44" height="56" rx="3" fill="url(#p)"/>
+<path d="M87 30 q10 6 4 14 q-6 8 6 14 M187 36 q10 6 2 12 q-6 6 8 12 M30 70 q6 -8 13 -2" stroke="#7d8790" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>
+<text x="115" y="112" font-weight="700" fill="#c0392b">Lem (smear) ngoài pad</text></g>
+<g transform="translate(510,190)"><rect width="230" height="130" rx="10" fill="#fff" stroke="#c0392b" stroke-width="2"/>
+<rect x="40" y="22" width="50" height="62" fill="#c98a3b"/><rect x="140" y="22" width="50" height="62" fill="#c98a3b"/>
+<path d="M43 81 V40 L55 28 L66 38 L76 25 L87 36 V81Z" fill="url(#p)"/><path d="M143 81 V35 L152 26 L162 40 L176 24 L187 34 V81Z" fill="url(#p)"/>
+<text x="115" y="104" font-weight="700" fill="#c0392b">Đuôi nhọn / mép xơ</text><text x="115" y="120" font-size="12" fill="#66727f">(nhìn rõ hơn trên ảnh 3D của SPI)</text></g>
+</g>
+</svg>
