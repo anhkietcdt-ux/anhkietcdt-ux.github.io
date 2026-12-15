@@ -1,0 +1,67 @@
+# Bản đồ quy trình back-end — hiện ở trang "Back-end Process"
+# Mỗi máy (station): name, icon (tên icon trong assets/icons.svg), group (tùy chọn),
+# post (tùy chọn): đường dẫn bài viết, vd back-end/printer → thẻ bấm được
+title: "Bản đồ quy trình back-end (flip chip)"
+intro: "Mỗi thẻ là một máy trong line. Thẻ có nhãn **Đọc bài** là đã có bài viết chi tiết; các thẻ khác sẽ được bổ sung dần."
+modules:
+  - code: "1-CAM"
+    name: "Gắn chip"
+    desc: "In kem, gắn flip chip lên substrate, reflow và kiểm tra AOI trước/sau lò."
+    stations:
+      - {name: "Loader 1", icon: loader, group: G1}
+      - {name: "Solder Paste Printer", icon: printer, group: G1, post: back-end/printer}
+      - {name: "Conveyor 1", icon: conveyor, group: G1}
+      - {name: "Solder Printing Inspection (SPI)", icon: spi, group: G1}
+      - {name: "Conveyor 2", icon: conveyor, group: G1}
+      - {name: "Flip Chip Mounter", icon: flipchip, group: G1}
+      - {name: "Wafer Feeder", icon: wafer, group: G1}
+      - {name: "Conveyor 3", icon: conveyor, group: G1}
+      - {name: "Pre-AOI", icon: aoi, group: G1}
+      - {name: "Conveyor 4", icon: conveyor, group: G1}
+      - {name: "Oven", icon: oven, group: G1}
+      - {name: "Conveyor 5", icon: conveyor, group: G1}
+      - {name: "Buffer 1", icon: buffer, group: G1}
+      - {name: "Post-AOI", icon: aoi, group: G1}
+      - {name: "Buffer 2", icon: buffer, group: G1}
+      - {name: "Unloader", icon: unloader, group: G1}
+  - code: "2-CUF"
+    name: "Underfill & molding"
+    desc: "Rửa flux, bơm underfill, sấy, kiểm tra CSAM, đúc và sấy khuôn."
+    stations:
+      - {name: "Loader 2", icon: loader, group: G2}
+      - {name: "Conveyor 6", icon: conveyor, group: G2}
+      - {name: "Deflux", icon: deflux, group: G2}
+      - {name: "Conveyor 7", icon: conveyor, group: G2}
+      - {name: "Buffer 3", icon: buffer, group: G2}
+      - {name: "Epoxy Dispenser", icon: dispenser, group: G2}
+      - {name: "Unloader 2", icon: unloader, group: G2}
+      - {name: "Epoxy Cure Oven", icon: cure, group: G2}
+      - {name: "CSAM", icon: csam, group: G2}
+      - {name: "Molding", icon: molding, group: G4}
+      - {name: "Mold Cure Oven", icon: cure, group: G4}
+  - code: "3-BAM"
+    name: "Gắn bi"
+    desc: "Gắn bi hàn lên substrate rồi reflow."
+    stations:
+      - {name: "Loader 3", icon: loader, group: G3}
+      - {name: "Ball Mounter", icon: ball, group: G3}
+      - {name: "Conveyor 8", icon: conveyor, group: G3}
+      - {name: "Oven", icon: oven, group: G3}
+      - {name: "Conveyor 9", icon: conveyor, group: G3}
+      - {name: "Unloader 4", icon: unloader, group: G3}
+  - code: "4-FIN"
+    name: "Hoàn thiện"
+    desc: "Khắc laser, dán package lên khung, cắt tách và các hệ thống phụ trợ."
+    stations:
+      - {name: "Laser Mark Machine", icon: laser, group: G4}
+      - {name: "Package Mount", icon: mount, group: G4}
+      - {name: "Dicing Machine", icon: dicing, group: G4}
+      - {name: "Water Recycling System", icon: water, group: G4}
+      - {name: "CO2 Injector", icon: co2, group: G4}
+  - code: "5-INS"
+    name: "Kiểm tra"
+    desc: "Kiểm tra ngoại quan và kiểm tra không phá hủy."
+    stations:
+      - {name: "Microscope", icon: microscope}
+      - {name: "TTT Inspection", icon: ttt}
+      - {name: "X-ray", icon: xray}
