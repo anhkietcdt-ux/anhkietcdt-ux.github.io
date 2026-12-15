@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 210" font-family="Segoe UI,Roboto,Arial,sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#66727f"/></marker>
+<pattern id="p" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#7d8790"/><circle cx="2" cy="2" r="1.6" fill="#b9c1c8"/></pattern></defs>
+<rect width="760" height="210" rx="14" fill="#f2f7fa"/>
+<text x="380" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2530">Vòng đời một hũ kem hàn</text>
+<g font-size="13" text-anchor="middle" fill="#1c2530">
+<!-- fridge -->
+<rect x="20" y="46" width="160" height="140" rx="10" fill="#fff" stroke="#4fb3e0" stroke-width="2"/>
+<rect x="74" y="62" width="52" height="66" rx="6" fill="#dbeef7" stroke="#4fb3e0"/><rect x="86" y="96" width="28" height="22" rx="3" fill="url(#p)"/><text x="100" y="86" font-size="18">❄</text>
+<text x="100" y="150" font-weight="700">Tủ lạnh</text><text x="100" y="168" font-size="12" fill="#66727f">khoảng 3–10 °C</text>
+<!-- warm -->
+<rect x="205" y="46" width="160" height="140" rx="10" fill="#fff" stroke="#d9822b" stroke-width="2"/>
+<circle cx="285" cy="96" r="30" fill="none" stroke="#d9822b" stroke-width="3"/><path d="M285 96 V76 M285 96 L300 104" stroke="#d9822b" stroke-width="3" stroke-linecap="round"/>
+<text x="285" y="150" font-weight="700">Rã đông, chưa mở nắp</text><text x="285" y="168" font-size="12" fill="#66727f">≥ 2–4 giờ ở nhiệt độ phòng</text>
+<!-- stir -->
+<rect x="390" y="46" width="160" height="140" rx="10" fill="#fff" stroke="#0b6e99" stroke-width="2"/>
+<rect x="446" y="82" width="48" height="42" rx="5" fill="url(#p)"/><path d="M470 60 V104" stroke="#1c2530" stroke-width="4"/><path d="M452 70 a20 8 0 1 0 36 0" fill="none" stroke="#0b6e99" stroke-width="2" marker-end="url(#a)"/>
+<text x="470" y="150" font-weight="700">Khuấy đều</text><text x="470" y="168" font-size="12" fill="#66727f">ghi giờ mở nắp lên nhãn</text>
+<!-- stencil -->
+<rect x="575" y="46" width="165" height="140" rx="10" fill="#fff" stroke="#2f7d4f" stroke-width="2"/>
+<rect x="595" y="108" width="125" height="8" fill="#9aa7b2"/><ellipse cx="657" cy="100" rx="40" ry="9" fill="url(#p)"/>
+<text x="657" y="80" font-size="12" fill="#66727f">⌀ cuộn 1–1,5 cm</text>
+<text x="657" y="150" font-weight="700">Trên stencil</text><text x="657" y="168" font-size="12" fill="#66727f">vài giờ, ẩm cao thì ngắn</text>
+</g>
+<g stroke="#66727f" stroke-width="2" marker-end="url(#a)"><path d="M180 116 H201"/><path d="M365 116 H386"/><path d="M550 116 H571"/></g>
+</svg>
