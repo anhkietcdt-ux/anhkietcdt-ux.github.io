@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Segoe UI,Roboto,Arial,sans-serif">
+<rect width="760" height="300" rx="14" fill="#f2f7fa"/>
+<text x="380" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2530">Đặt giới hạn: hẹp quá thì báo nhầm, rộng quá thì lọt lỗi</text>
+<g transform="translate(60,50)">
+<path d="M0 180 H640" stroke="#1c2530"/>
+<path d="M190 180 C300 180 320 30 410 30 C500 30 520 180 630 180" fill="#4fb3e0" opacity=".35" stroke="#0b6e99" stroke-width="2"/>
+<path d="M30 180 C70 180 85 140 110 140 C135 140 150 180 190 180" fill="#c0392b" opacity=".35" stroke="#c0392b" stroke-width="2"/>
+<text x="110" y="128" text-anchor="middle" font-size="12" fill="#c0392b">board thiếu kem thật</text>
+<text x="430" y="70" text-anchor="middle" font-size="12" fill="#0b6e99">phân bố volume bình thường</text>
+<path d="M205 10 V190" stroke="#2f7d4f" stroke-width="2.5" stroke-dasharray="6 4"/><text x="205" y="206" text-anchor="middle" font-size="12" fill="#2f7d4f" font-weight="700">giới hạn hợp lý</text>
+<path d="M300 10 V190" stroke="#d9822b" stroke-width="2.5" stroke-dasharray="6 4"/><text x="330" y="222" text-anchor="middle" font-size="12" fill="#d9822b" font-weight="700">quá chặt → false call</text>
+<path d="M90 10 V190" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="6 4"/><text x="80" y="222" text-anchor="middle" font-size="12" fill="#c0392b" font-weight="700">quá lỏng → escape</text>
+<text x="640" y="200" text-anchor="end" font-size="12" fill="#66727f">Volume % →</text>
+</g>
+</svg>
