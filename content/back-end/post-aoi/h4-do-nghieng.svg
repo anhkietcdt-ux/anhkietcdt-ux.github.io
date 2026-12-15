@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" font-family="Segoe UI,Roboto,Arial,sans-serif">
+<rect width="760" height="280" rx="14" fill="#f2f7fa"/>
+<text x="380" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2530">Đo độ cao bốn góc die: dấu hiệu gián tiếp của bump hở</text>
+<g transform="translate(40,60)">
+<rect x="0" y="130" width="300" height="12" fill="#2f7d4f"/>
+<path d="M40 84 L260 64 L260 76 L40 96Z" fill="#9aa7b2"/>
+<g fill="#8a99a6"><path d="M60 130 Q56 112 62 96 H76 Q82 112 78 130Z"/><path d="M140 130 Q134 106 142 88 H158 Q164 106 158 130Z"/><path d="M226 112 Q222 94 228 80 H242 Q248 94 244 112Z"/></g>
+<g fill="#c98a3b"><rect x="54" y="124" width="30" height="6"/><rect x="135" y="124" width="30" height="6"/><rect x="220" y="124" width="30" height="6"/></g>
+<path d="M235 112 V124" stroke="#c0392b" stroke-width="2" stroke-dasharray="3 2"/><text x="270" y="122" font-size="12" fill="#c0392b">hở</text>
+<g stroke="#0b6e99" stroke-width="1.5" stroke-dasharray="4 3"><path d="M40 40 V84"/><path d="M260 20 V64"/></g>
+<g fill="#0b6e99"><circle cx="40" cy="84" r="4"/><circle cx="260" cy="64" r="4"/></g>
+<text x="40" y="34" text-anchor="middle" font-size="11.5" fill="#0b6e99">góc A</text><text x="260" y="14" text-anchor="middle" font-size="11.5" fill="#0b6e99">góc B</text>
+</g>
+<g font-size="12.5" fill="#1c2530">
+<rect x="400" y="56" width="320" height="196" rx="10" fill="#fff" stroke="#c9d6df"/>
+<text x="416" y="82" font-weight="700">Máy 3D đo được</text>
+<text x="416" y="106">• độ cao mặt die so với substrate</text>
+<text x="416" y="130">• chênh cao giữa các góc (độ nghiêng)</text>
+<text x="416" y="154">• so với giá trị trước lò cùng die</text>
+<text x="416" y="186" fill="#d9822b">Một góc cao bất thường gợi ý bump ở vùng đó</text>
+<text x="416" y="204" fill="#d9822b">không hàn được. Đây chỉ là dấu hiệu gián tiếp:</text>
+<text x="416" y="222" fill="#d9822b">cần X-ray để xác nhận.</text>
+</g>
+</svg>

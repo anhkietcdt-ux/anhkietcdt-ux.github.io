@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 200" font-family="Segoe UI,Roboto,Arial,sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#66727f"/></marker>
+<marker id="b" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#d9822b"/></marker></defs>
+<rect width="760" height="200" rx="14" fill="#f2f7fa"/>
+<text x="380" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2530">Post-AOI: kiểm tra kết quả của cả máy gắn lẫn lò reflow</text>
+<g font-size="13" text-anchor="middle" fill="#1c2530">
+<rect x="16" y="58" width="104" height="62" rx="10" fill="#fff" stroke="#c9d6df"/><text x="68" y="88">Pre-AOI</text><text x="68" y="104" fill="#66727f" font-size="12">trước lò</text>
+<rect x="142" y="58" width="104" height="62" rx="10" fill="#fff" stroke="#c9d6df"/><text x="194" y="88">Oven</text><text x="194" y="104" fill="#66727f" font-size="12">reflow</text>
+<rect x="268" y="58" width="104" height="62" rx="10" fill="#fff" stroke="#c9d6df"/><text x="320" y="88">Buffer</text><text x="320" y="104" fill="#66727f" font-size="12">nguội, chờ</text>
+<rect x="394" y="48" width="130" height="82" rx="10" fill="#0b6e99"/><text x="459" y="84" fill="#fff" font-weight="700">Post-AOI</text><text x="459" y="102" fill="#cfe7f3" font-size="12">kiểm die sau lò</text>
+<rect x="546" y="58" width="96" height="62" rx="10" fill="#fff" stroke="#c9d6df"/><text x="594" y="88">Unloader</text>
+<rect x="664" y="58" width="80" height="62" rx="10" fill="#fff" stroke="#c9d6df"/><text x="704" y="88">2-CUF</text><text x="704" y="104" fill="#66727f" font-size="12">deflux</text>
+</g>
+<g stroke="#66727f" stroke-width="2" marker-end="url(#a)"><path d="M120 89 H138"/><path d="M246 89 H264"/><path d="M372 89 H390"/><path d="M524 89 H542"/><path d="M642 89 H660"/></g>
+<path d="M459 130 V160 H68 V124" fill="none" stroke="#d9822b" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#b)"/>
+<text x="264" y="180" text-anchor="middle" font-size="12" fill="#d9822b">so dữ liệu cùng một die trước và sau lò</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Segoe UI,Roboto,Arial,sans-serif">
+<defs><marker id="a" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7z" fill="#0b6e99"/></marker>
+<marker id="r" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7z" fill="#c0392b"/></marker></defs>
+<rect width="760" height="300" rx="14" fill="#f2f7fa"/>
+<text x="380" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2530">Nối dữ liệu trước và sau lò của cùng một die</text>
+<g transform="translate(60,52)">
+<rect x="0" y="0" width="300" height="200" fill="#fff" stroke="#c9d6df"/><path d="M150 0 V200 M0 100 H300" stroke="#c9d6df"/>
+<circle cx="150" cy="100" r="40" fill="none" stroke="#2f7d4f" stroke-dasharray="4 3"/>
+<g stroke="#0b6e99" stroke-width="1.8" marker-end="url(#a)"><path d="M220 60 L170 90"/><path d="M90 150 L135 112"/><path d="M230 140 L172 110"/><path d="M80 50 L128 88"/><path d="M200 170 L160 120"/></g>
+<path d="M232 48 L270 20" stroke="#c0392b" stroke-width="2" marker-end="url(#r)"/><circle cx="232" cy="48" r="3" fill="#c0392b"/>
+<text x="150" y="220" text-anchor="middle" font-size="11.5" fill="#66727f">gốc mũi tên: lệch trước lò; đầu mũi tên: lệch sau lò</text>
+</g>
+<g font-size="12.5" fill="#1c2530">
+<rect x="400" y="52" width="320" height="200" rx="10" fill="#fff" stroke="#c9d6df"/>
+<text x="416" y="78" font-weight="700">Đọc biểu đồ</text>
+<text x="416" y="104" fill="#0b6e99">Mũi tên xanh hướng về tâm:</text><text x="428" y="122">die tự căn chỉnh bình thường.</text>
+<text x="416" y="150" fill="#c0392b">Mũi tên đỏ đi ra xa:</text><text x="428" y="168">die bị đẩy khi qua lò (đối lưu, rung,</text><text x="428" y="186">cong vênh) hoặc bump không hàn được.</text>
+<text x="416" y="214" fill="#66727f" font-size="11.5">Điều kiện: hai máy dùng cùng fiducial</text><text x="416" y="230" fill="#66727f" font-size="11.5">và cùng mã strip / vị trí unit.</text>
+</g>
+</svg>

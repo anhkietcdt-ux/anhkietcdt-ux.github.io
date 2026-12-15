@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" font-family="Segoe UI,Roboto,Arial,sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#0b6e99"/></marker></defs>
+<rect width="760" height="230" rx="14" fill="#f2f7fa"/>
+<text x="380" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2530">Một chu kỳ kiểm tra của Post-AOI</text>
+<g font-size="12.5" text-anchor="middle" fill="#1c2530">
+<g transform="translate(14,46)"><rect width="112" height="130" rx="12" fill="#fff" stroke="#c9d6df"/><circle cx="14" cy="12" r="11" fill="#0b6e99"/><text x="14" y="17" fill="#fff" font-weight="700">1</text>
+<rect x="20" y="52" width="72" height="10" rx="2" fill="#2f7d4f"/><text x="56" y="96">Nạp strip</text><text x="56" y="111">đã nguội</text></g>
+<g transform="translate(138,46)"><rect width="112" height="130" rx="12" fill="#fff" stroke="#c9d6df"/><circle cx="14" cy="12" r="11" fill="#0b6e99"/><text x="14" y="17" fill="#fff" font-weight="700">2</text>
+<circle cx="56" cy="50" r="10" fill="none" stroke="#c98a3b" stroke-width="2"/><path d="M46 50h20M56 40v20" stroke="#c98a3b"/><text x="56" y="96">Đọc mã strip,</text><text x="56" y="111">fiducial</text></g>
+<g transform="translate(262,46)"><rect width="112" height="130" rx="12" fill="#fff" stroke="#c9d6df"/><circle cx="14" cy="12" r="11" fill="#0b6e99"/><text x="14" y="17" fill="#fff" font-weight="700">3</text>
+<rect x="30" y="36" width="52" height="36" fill="none" stroke="#0b6e99" stroke-width="2" stroke-dasharray="4 3"/><rect x="40" y="44" width="32" height="20" fill="#9aa7b2"/><text x="56" y="96">Chụp 2D,</text><text x="56" y="111">đo 3D nếu có</text></g>
+<g transform="translate(386,46)"><rect width="112" height="130" rx="12" fill="#fff" stroke="#c9d6df"/><circle cx="14" cy="12" r="11" fill="#0b6e99"/><text x="14" y="17" fill="#fff" font-weight="700">4</text>
+<path d="M30 66 L82 54" stroke="#9aa7b2" stroke-width="9"/><path d="M28 74 H84" stroke="#2f7d4f" stroke-width="4"/><text x="56" y="96">Vị trí, độ cao,</text><text x="56" y="111">độ nghiêng die</text></g>
+<g transform="translate(510,46)"><rect width="112" height="130" rx="12" fill="#fff" stroke="#c9d6df"/><circle cx="14" cy="12" r="11" fill="#0b6e99"/><text x="14" y="17" fill="#fff" font-weight="700">5</text>
+<rect x="36" y="40" width="40" height="26" fill="#9aa7b2"/><path d="M28 36 Q56 28 84 36 Q92 52 84 70 Q56 78 28 70 Q20 52 28 36Z" fill="none" stroke="#e8b27a" stroke-width="3"/><text x="56" y="96">Mẻ, nứt, cặn,</text><text x="56" y="111">dị vật, đổi màu</text></g>
+<g transform="translate(634,46)"><rect width="112" height="130" rx="12" fill="#fff" stroke="#c9d6df"/><circle cx="14" cy="12" r="11" fill="#0b6e99"/><text x="14" y="17" fill="#fff" font-weight="700">6</text>
+<rect x="18" y="38" width="34" height="24" rx="5" fill="#2f7d4f"/><text x="35" y="55" fill="#fff" font-weight="700">OK</text><rect x="60" y="38" width="34" height="24" rx="5" fill="#c0392b"/><text x="77" y="55" fill="#fff" font-weight="700">NG</text><text x="56" y="96">Phán định,</text><text x="56" y="111">review, lưu</text></g>
+</g>
+<g stroke="#0b6e99" stroke-width="2.5" marker-end="url(#a)"><path d="M126 111 H134"/><path d="M250 111 H258"/><path d="M374 111 H382"/><path d="M498 111 H506"/><path d="M622 111 H630"/></g>
+<text x="380" y="206" text-anchor="middle" font-size="12.5" fill="#66727f">Unit NG sau lò thường được đánh dấu để loại hoặc gửi phân tích (X-ray, mặt cắt), hiếm khi sửa được.</text>
+</svg>

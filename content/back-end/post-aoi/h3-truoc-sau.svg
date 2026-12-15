@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" font-family="Segoe UI,Roboto,Arial,sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#0b6e99"/></marker></defs>
+<rect width="760" height="290" rx="14" fill="#f2f7fa"/>
+<text x="380" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2530">Qua lò, die thay đổi ba thứ mà Post-AOI đo được</text>
+<g transform="translate(40,56)">
+<text x="140" y="0" text-anchor="middle" font-size="13" font-weight="700" fill="#1c2530">Trước lò</text>
+<rect x="20" y="120" width="240" height="12" fill="#2f7d4f"/><g fill="#c98a3b"><rect x="54" y="114" width="30" height="6"/><rect x="125" y="114" width="30" height="6"/><rect x="196" y="114" width="30" height="6"/></g>
+<rect x="56" y="52" width="196" height="12" fill="#9aa7b2"/><g fill="#8a99a6"><ellipse cx="79" cy="90" rx="15" ry="24"/><ellipse cx="150" cy="90" rx="15" ry="24"/><ellipse cx="221" cy="90" rx="15" ry="24"/></g>
+<path d="M30 52 V114" stroke="#0b6e99"/><path d="M24 52 h12 M24 114 h12" stroke="#0b6e99"/><text x="22" y="86" text-anchor="end" font-size="11" fill="#0b6e99">cao</text>
+<ellipse cx="140" cy="122" rx="128" ry="8" fill="#e8b27a" opacity=".5"/>
+</g>
+<path d="M330 120 H400" stroke="#0b6e99" stroke-width="3" marker-end="url(#a)"/><text x="365" y="110" text-anchor="middle" font-size="12" fill="#0b6e99">reflow</text>
+<g transform="translate(420,56)">
+<text x="140" y="0" text-anchor="middle" font-size="13" font-weight="700" fill="#2f7d4f">Sau lò</text>
+<rect x="20" y="120" width="240" height="12" fill="#2f7d4f"/><g fill="#c98a3b"><rect x="54" y="114" width="30" height="6"/><rect x="125" y="114" width="30" height="6"/><rect x="196" y="114" width="30" height="6"/></g>
+<rect x="42" y="66" width="196" height="12" fill="#9aa7b2"/><g fill="#8a99a6"><path d="M56 114 Q50 96 60 78 H78 Q88 96 82 114Z"/><path d="M127 114 Q121 96 131 78 H149 Q159 96 153 114Z"/><path d="M198 114 Q192 96 202 78 H220 Q230 96 224 114Z"/></g>
+<path d="M30 66 V114" stroke="#0b6e99"/><path d="M24 66 h12 M24 114 h12" stroke="#0b6e99"/><text x="22" y="94" text-anchor="end" font-size="11" fill="#0b6e99">thấp hơn</text>
+<g fill="#e8b27a" opacity=".85"><circle cx="40" cy="120" r="4"/><circle cx="250" cy="118" r="3"/></g>
+</g>
+<g font-size="12.5" fill="#1c2530">
+<text x="60" y="220">① <tspan font-weight="700">Vị trí:</tspan> die tự căn chỉnh, thường về gần tâm pad hơn so với trước lò.</text>
+<text x="60" y="242">② <tspan font-weight="700">Độ cao:</tspan> bump chảy và sụp xuống, die hạ thấp; die không hạ đều là dấu hiệu bất thường.</text>
+<text x="60" y="264">③ <tspan font-weight="700">Bề mặt:</tspan> flux bay hơi một phần, để lại cặn; có thể có bi hàn bắn, đổi màu do nhiệt.</text>
+</g>
+</svg>
