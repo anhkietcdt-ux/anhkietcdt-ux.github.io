@@ -1,0 +1,17 @@
+# Chris — Bán dẫn & Cơ điện tử (website tĩnh công khai)
+
+Trả lời người dùng bằng tiếng Việt.
+
+## Cách dự án hoạt động
+- `content/<nhóm>/*.md`: bài viết. `site.yaml`: tên site và các nhóm. `assets/`: CSS, JS tìm kiếm.
+- `build.py` dựng ra `site/`, gồm cả `search-index.json` và `sitemap.xml`. Bài có `draft: true` bị bỏ qua.
+- Push lên `main` → GitHub Actions (`.github/workflows/deploy.yml`) dựng và đăng lên GitHub Pages.
+
+## Lệnh
+- Xem thử: `python build.py --serve` → http://localhost:8000
+
+## Quy tắc
+1. Không commit thư mục `site/`.
+2. Giữ tương thích front matter: `title, date, tags, summary, order, draft`.
+3. Sau mỗi thay đổi: chạy `python build.py`, mở trang để kiểm tra trước khi báo xong.
+4. Khi giúp viết nội dung: không đưa thông tin thuộc NDA của khách hàng hay hãng thiết bị (thông số và recipe riêng, layout nhà máy, ảnh trong fab, trích manual).
