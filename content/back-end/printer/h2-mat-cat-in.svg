@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Segoe UI,Roboto,Arial,sans-serif">
+<defs>
+<marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9z" fill="#d9822b"/></marker>
+<marker id="b" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9z" fill="#0b6e99"/></marker>
+<pattern id="p" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#7d8790"/><circle cx="2" cy="2" r="1.6" fill="#b9c1c8"/><circle cx="5.5" cy="5" r="1.4" fill="#a3acb4"/></pattern>
+</defs>
+<rect width="760" height="330" rx="14" fill="#f2f7fa"/>
+<text x="380" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2530">Mặt cắt lúc đang in</text>
+<!-- PCB -->
+<rect x="40" y="250" width="680" height="34" fill="#2f7d4f"/><text x="60" y="272" font-size="13" fill="#fff">PCB / substrate</text>
+<!-- pads -->
+<g fill="#c98a3b"><rect x="110" y="243" width="50" height="7"/><rect x="230" y="243" width="50" height="7"/><rect x="350" y="243" width="50" height="7"/><rect x="470" y="243" width="50" height="7"/><rect x="590" y="243" width="50" height="7"/></g>
+<!-- stencil with apertures -->
+<g fill="#9aa7b2"><rect x="40" y="213" width="70" height="30"/><rect x="160" y="213" width="70" height="30"/><rect x="280" y="213" width="70" height="30"/><rect x="400" y="213" width="70" height="30"/><rect x="520" y="213" width="70" height="30"/><rect x="640" y="213" width="80" height="30"/></g>
+<!-- paste filled apertures (left = already printed) -->
+<g fill="url(#p)"><rect x="110" y="213" width="50" height="30"/><rect x="230" y="213" width="50" height="30"/><rect x="350" y="213" width="50" height="30"/></g>
+<!-- thin flux film on stencil left -->
+<rect x="40" y="211" width="390" height="2" fill="#d8c79a"/>
+<!-- rolling paste bead -->
+<ellipse cx="458" cy="196" rx="30" ry="18" fill="url(#p)"/>
+<path d="M440 190 a14 10 0 1 1 22 12" fill="none" stroke="#fff" stroke-width="2" marker-end="url(#b)"/>
+<!-- squeegee blade -->
+<path d="M418 213 L470 80 L482 84 L432 213 Z" fill="#0b6e99"/>
+<rect x="452" y="58" width="60" height="26" rx="4" transform="rotate(21 482 71)" fill="#1c2530"/>
+<!-- arrows -->
+<path d="M520 120 H600" stroke="#d9822b" stroke-width="3" marker-end="url(#a)"/><text x="560" y="110" font-size="13" text-anchor="middle" fill="#d9822b" font-weight="700">Hướng gạt</text>
+<path d="M500 40 L475 70" stroke="#d9822b" stroke-width="3" marker-end="url(#a)"/><text x="508" y="40" font-size="13" fill="#d9822b" font-weight="700">Lực ép</text>
+<!-- labels -->
+<g font-size="13" fill="#1c2530">
+<path d="M400 140 L452 140" stroke="#66727f"/><text x="250" y="144">Squeegee (lưỡi gạt) ~60°</text>
+<path d="M488 188 L548 166" stroke="#66727f"/><text x="552" y="160">Kem hàn cuộn tròn</text><text x="552" y="176" fill="#66727f" font-size="12">(rolling bead) — phải lăn tròn</text>
+<path d="M690 226 L690 206" stroke="#66727f"/><text x="720" y="200" text-anchor="end">Stencil (thép không gỉ)</text>
+<text x="615" y="275" fill="#fff" text-anchor="middle" font-size="12">↑ pad đồng (chưa in)</text>
+<path d="M135 228 L135 200" stroke="#66727f"/><text x="60" y="194">Lỗ (aperture) đã đầy kem</text>
+<text x="40" y="314" fill="#66727f" font-size="12">Lớp flux mỏng còn lại trên stencil = áp lực vừa đủ. Còn hạt kem trên mặt stencil = áp lực quá thấp.</text>
+</g>
+</svg>
