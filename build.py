@@ -105,6 +105,8 @@ def nav(active):
     items += [(f"{BASE}{s['dir']}/", s["name"], s["dir"]) for s in CFG["sections"]]
     if (CONTENT / "gioi-thieu.md").exists():
         items.append((f"{BASE}gioi-thieu/", "Giới thiệu", "gioi-thieu"))
+    if (CONTENT / "cv.md").exists():
+        items.append((f"{BASE}cv/", "CV", "cv"))
     items.append((f"{BASE}tags/", "Tag", "tags"))
     return "".join(f'<a href="{u}"{" class=on" if k == active else ""}>{e(n)}</a>' for u, n, k in items)
 
@@ -219,7 +221,8 @@ def build():
             continue
         meta, body = read_md(f)
         title = meta.get("title") or f.stem
-        write(OUT / f.stem / "index.html", title, f"<article><h1>{e(title)}</h1>{fix_relative(body)}</article>", f.stem)
+        active = "cv" if f.stem.startswith("cv") else f.stem
+        write(OUT / f.stem / "index.html", title, f"<article class=\"page {e(meta.get('class', ''))}\"><h1>{e(title)}</h1>{fix_relative(body)}</article>", active)
 
     tags = {}
     for p in posts:

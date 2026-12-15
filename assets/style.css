@@ -68,3 +68,11 @@ a.st.live{border-color:#e8731a;box-shadow:0 0 0 1px #e8731a inset}
 a.st.live:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(232,115,26,.18),0 0 0 1px #e8731a inset;text-decoration:none}
 @media(prefers-color-scheme:dark){.st{background:#1f2328;border-color:#2c3238}.st .ico{background:#f6f1ec}.btn{background:#3a2616;color:#f3a35c}}
 @media(max-width:600px){.grid{grid-template-columns:repeat(3,1fr);gap:8px}.st{padding:8px 4px 6px}.st .no{font-size:13px;left:6px;top:4px}.st .grp{display:none}.st .ico{margin:16px 0 6px}.st .nm{font-size:11.5px}.st .badge{font-size:10.5px}.mod{padding:10px}}
+/* CV */
+.page.cv{max-width:920px}
+.cv .lang{float:right;font-size:14px}
+.cv .role{font-size:18px;color:#0b6e99;font-weight:600;margin:-6px 0 10px}
+.cv .contact{color:#66727f;margin:0 0 18px}
+.cv h2{border-bottom:2px solid #e8731a;padding-bottom:4px;margin-top:28px}
+.cv h3{margin-bottom:2px}
+.cv .when{color:#66727f;font-size:14px;margin:0 0 6px}
