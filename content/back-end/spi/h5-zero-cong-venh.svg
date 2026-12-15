@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" font-family="Segoe UI,Roboto,Arial,sans-serif">
+<rect width="760" height="320" rx="14" fill="#f2f7fa"/>
+<text x="380" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2530">Mặt phẳng zero: đo chiều cao "so với cái gì"?</text>
+<g transform="translate(20,46)">
+<text x="170" y="12" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">Zero chung cả board (board cong)</text>
+<path d="M10 150 Q170 90 330 150" fill="none" stroke="#2f7d4f" stroke-width="10"/>
+<path d="M10 150 H330" stroke="#d9822b" stroke-dasharray="6 4" stroke-width="2"/>
+<rect x="150" y="108" width="40" height="18" fill="#8a99a6"/>
+<path d="M200 126 V150" stroke="#c0392b" stroke-width="2"/><text x="196" y="96" font-size="12" fill="#c0392b">đo thành cao hơn thật</text>
+<text x="170" y="190" text-anchor="middle" font-size="12" fill="#1c2530">Khối kem ở giữa board bị cộng thêm độ võng.</text>
+<text x="170" y="206" text-anchor="middle" font-size="12" fill="#1c2530">Kết quả: height/volume "cao" giả, hoặc báo lỗi cả vùng.</text>
+</g>
+<g transform="translate(400,46)">
+<text x="170" y="12" text-anchor="middle" font-size="13" font-weight="700" fill="#2f7d4f">Zero cục bộ quanh từng pad</text>
+<path d="M10 150 Q170 90 330 150" fill="none" stroke="#2f7d4f" stroke-width="10"/>
+<rect x="150" y="108" width="40" height="18" fill="#8a99a6"/>
+<g fill="none" stroke="#d9822b" stroke-width="2"><rect x="126" y="112" width="14" height="14" stroke-dasharray="3 2"/><rect x="200" y="112" width="14" height="14" stroke-dasharray="3 2"/></g>
+<path d="M126 126 H214" stroke="#d9822b" stroke-width="2"/>
+<text x="170" y="190" text-anchor="middle" font-size="12" fill="#1c2530">Máy lấy chiều cao vùng nền sát pad (khung cam)</text>
+<text x="170" y="206" text-anchor="middle" font-size="12" fill="#1c2530">làm gốc, hoặc dựng bản đồ cong vênh cả board.</text>
+</g>
+<rect x="40" y="272" width="680" height="30" rx="8" fill="#fff4e8" stroke="#e8b27a"/>
+<text x="380" y="292" text-anchor="middle" font-size="12.5" fill="#1c2530">Vùng zero đặt nhầm lên via, đường mạch, chữ in (silkscreen) hay mép solder mask là nguồn false call rất hay gặp.</text>
+</svg>
