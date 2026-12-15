@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 302" font-family="Segoe UI,Roboto,Arial,sans-serif">
+<rect width="760" height="302" rx="14" fill="#f2f7fa"/>
+<text x="380" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2530">Mỗi kiểu đèn làm nổi một thứ khác nhau</text>
+<g font-size="12" text-anchor="middle" fill="#1c2530">
+<g transform="translate(30,50)"><text x="100" y="8" font-size="13" font-weight="700" fill="#0b6e99">Đèn đồng trục</text>
+<rect x="10" y="24" width="180" height="120" rx="6" fill="#1c2530"/><rect x="50" y="54" width="100" height="60" fill="#e8eef2"/>
+<g fill="#c98a3b" opacity=".9"><rect x="22" y="34" width="14" height="10"/><rect x="164" y="124" width="14" height="10"/></g>
+<text x="100" y="166">Mặt phẳng bóng (mặt sau die)</text><text x="100" y="182">sáng rõ trên nền tối:</text><text x="100" y="198">dễ đo mép die, góc xoay</text></g>
+<g transform="translate(280,50)"><text x="100" y="8" font-size="13" font-weight="700" fill="#d9822b">Đèn góc thấp</text>
+<rect x="10" y="24" width="180" height="120" rx="6" fill="#33414f"/><rect x="50" y="54" width="100" height="60" fill="#5d6a75" stroke="#f2f7fa" stroke-width="2"/>
+<path d="M120 54 l6 8 l-8 4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="80" cy="128" r="4" fill="#fff"/>
+<text x="100" y="166">Mép, vết mẻ, dị vật nổi lên</text><text x="100" y="182">vì chúng tán xạ ánh sáng</text><text x="100" y="198">về phía camera</text></g>
+<g transform="translate(530,50)"><text x="100" y="8" font-size="13" font-weight="700" fill="#2f7d4f">Ghép nhiều ảnh</text>
+<rect x="10" y="24" width="180" height="120" rx="6" fill="#2f4f45"/><rect x="50" y="54" width="100" height="60" fill="#cfd8de" stroke="#fff" stroke-width="2"/>
+<path d="M30 54 Q40 48 50 56 V112 Q40 120 30 114Z" fill="#e8b27a" opacity=".85"/><path d="M120 54 l6 8 l-8 4" fill="none" stroke="#c0392b" stroke-width="2"/>
+<text x="100" y="166">Phần mềm phối hợp các ảnh:</text><text x="100" y="182">vị trí die, mẻ cạnh,</text><text x="100" y="198">flux tràn, dị vật</text></g>
+</g>
+<text x="380" y="286" text-anchor="middle" font-size="12.5" fill="#66727f">Hình minh họa nguyên lý; cách bố trí đèn và tên gọi cụ thể khác nhau giữa các hãng.</text>
+</svg>

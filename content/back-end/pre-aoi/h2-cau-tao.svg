@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Segoe UI,Roboto,Arial,sans-serif">
+<rect width="760" height="330" rx="14" fill="#f2f7fa"/>
+<text x="380" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2530">Cấu tạo cơ bản một máy AOI</text>
+<rect x="60" y="48" width="440" height="12" rx="4" fill="#9aa7b2"/><text x="150" y="58" text-anchor="middle" font-size="10.5" fill="#fff">trục X/Y</text>
+<g transform="translate(230,60)">
+<rect x="20" y="0" width="80" height="54" rx="6" fill="#1c2530"/><text x="60" y="32" text-anchor="middle" font-size="12" fill="#fff">Camera</text>
+<rect x="44" y="54" width="32" height="20" fill="#33414f"/>
+<rect x="30" y="80" width="60" height="6" fill="#4fb3e0" opacity=".6" transform="rotate(-20 60 83)"/><text x="122" y="90" font-size="11" fill="#0b6e99">đèn đồng trục (coaxial)</text>
+<ellipse cx="60" cy="104" rx="56" ry="9" fill="none" stroke="#d9822b" stroke-width="4"/><text x="122" y="110" font-size="11" fill="#d9822b">vòng đèn góc cao</text>
+<ellipse cx="60" cy="128" rx="84" ry="11" fill="none" stroke="#c0392b" stroke-width="4"/><text x="150" y="134" font-size="11" fill="#c0392b">vòng đèn góc thấp</text>
+<path d="M60 74 V200" stroke="#1c2530" stroke-dasharray="3 3"/>
+</g>
+<rect x="60" y="262" width="440" height="12" rx="3" fill="#2f7d4f"/>
+<g fill="#9aa7b2"><rect x="150" y="252" width="40" height="10"/><rect x="270" y="252" width="40" height="10"/><rect x="390" y="252" width="40" height="10"/></g>
+<rect x="50" y="274" width="460" height="10" fill="#66727f"/>
+<text x="280" y="306" text-anchor="middle" font-size="12" fill="#66727f">băng tải + kẹp strip</text>
+<g font-size="12.5" fill="#1c2530">
+<rect x="540" y="50" width="204" height="264" rx="10" fill="#fff" stroke="#c9d6df"/>
+<text x="552" y="74" font-weight="700">Các cụm chính</text>
+<circle cx="558" cy="98" r="6" fill="#1c2530"/><text x="572" y="102">Camera + ống kính</text>
+<circle cx="558" cy="126" r="6" fill="#d9822b"/><text x="572" y="130">Đèn nhiều góc, nhiều màu</text>
+<circle cx="558" cy="154" r="6" fill="#0b6e99"/><text x="572" y="158">Đo 3D (nếu có)</text>
+<circle cx="558" cy="182" r="6" fill="#9aa7b2"/><text x="572" y="186">Gantry X/Y</text>
+<circle cx="558" cy="210" r="6" fill="#66727f"/><text x="572" y="214">Băng tải, kẹp</text>
+<circle cx="558" cy="238" r="6" fill="#2f7d4f"/><text x="572" y="242">PC, thuật toán</text>
+<circle cx="558" cy="266" r="6" fill="#c0392b"/><text x="572" y="270">Trạm review</text>
+<text x="552" y="298" fill="#66727f" font-size="11">Bố trí thật khác nhau theo hãng.</text>
+</g>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" font-family="Segoe UI,Roboto,Arial,sans-serif">
+<rect width="760" height="340" rx="14" fill="#f2f7fa"/>
+<rect x="20" y="16" width="720" height="308" rx="10" fill="#fff" stroke="#c9d6df"/>
+<rect x="20" y="16" width="720" height="30" rx="10" fill="#1c2530"/><rect x="20" y="36" width="720" height="10" fill="#1c2530"/>
+<text x="36" y="36" font-size="13" fill="#fff" font-weight="700">Inspection Program — ví dụ minh họa các nhóm thông số (không phải màn hình thật)</text>
+<g font-size="12.5">
+<rect x="32" y="58" width="180" height="254" rx="6" fill="#eef3f6"/>
+<g fill="#1c2530">
+<text x="44" y="85">1. Strip &amp; fiducial</text>
+<text x="44" y="117">2. Ánh sáng &amp; ảnh</text>
+<rect x="38" y="130" width="168" height="28" rx="5" fill="#0b6e99"/><text x="44" y="149" fill="#fff">3. Vị trí die</text>
+<text x="44" y="181">4. Khuyết tật bề mặt</text>
+<text x="44" y="213">5. Flux, dị vật</text>
+<text x="44" y="245">6. Phán định &amp; review</text>
+<text x="44" y="277">7. Dữ liệu &amp; phản hồi</text>
+</g>
+<g transform="translate(232,58)" fill="#1c2530">
+<text x="0" y="16" font-weight="700">Vị trí die (ví dụ)</text>
+<rect x="0" y="26" width="490" height="26" fill="#eef3f6"/>
+<g font-weight="700"><text x="8" y="44">Hạng mục</text><text x="230" y="44">Giới hạn</text><text x="400" y="44">Đơn vị</text></g>
+<text x="8" y="72">Có die</text><text x="230" y="72">bắt buộc</text><text x="400" y="72">–</text>
+<text x="8" y="98">Lệch X / Y</text><text x="230" y="98">% bề rộng pad</text><text x="400" y="98">µm</text>
+<text x="8" y="124">Góc xoay θ</text><text x="230" y="124">theo kích thước die</text><text x="400" y="124">độ</text>
+<text x="8" y="150">Die đúng loại, đúng chiều</text><text x="230" y="150">theo dấu nhận dạng</text><text x="400" y="150">–</text>
+<text x="8" y="176">Nghiêng (máy có 3D)</text><text x="230" y="176">chênh cao các góc</text><text x="400" y="176">µm</text>
+<path d="M0 58 H490 M0 84 H490 M0 110 H490 M0 136 H490 M0 162 H490 M0 188 H490" stroke="#e1e8ee"/>
+<text x="0" y="214" font-size="11.5" fill="#66727f">Giới hạn thật lấy từ yêu cầu sản phẩm và khả năng tự căn chỉnh khi reflow;</text>
+<text x="0" y="230" font-size="11.5" fill="#66727f">hình chỉ minh họa cách tổ chức một recipe.</text>
+</g></g>
+</svg>

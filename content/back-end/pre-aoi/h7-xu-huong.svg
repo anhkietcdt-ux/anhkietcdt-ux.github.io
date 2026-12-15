@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 316" font-family="Segoe UI,Roboto,Arial,sans-serif">
+<rect width="760" height="316" rx="14" fill="#f2f7fa"/>
+<text x="380" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2530">Đọc dữ liệu lệch: nhìn cả đám mây điểm, không nhìn từng điểm</text>
+<g transform="translate(40,62)">
+<text x="150" y="0" text-anchor="middle" font-size="13" font-weight="700" fill="#2f7d4f">Ổn định, quanh tâm</text>
+<rect x="40" y="14" width="220" height="180" fill="#fff" stroke="#c9d6df"/><path d="M150 14 V194 M40 104 H260" stroke="#c9d6df"/>
+<rect x="80" y="44" width="140" height="120" fill="none" stroke="#c0392b" stroke-dasharray="5 4"/>
+<g fill="#0b6e99"><circle cx="148" cy="100" r="3"/><circle cx="156" cy="108" r="3"/><circle cx="142" cy="112" r="3"/><circle cx="160" cy="96" r="3"/><circle cx="150" cy="104" r="3"/><circle cx="138" cy="98" r="3"/><circle cx="154" cy="114" r="3"/><circle cx="146" cy="92" r="3"/><circle cx="162" cy="106" r="3"/><circle cx="144" cy="106" r="3"/></g>
+<text x="150" y="212" text-anchor="middle" font-size="11.5" fill="#66727f">trục ngang: lệch X, trục đứng: lệch Y</text>
+</g>
+<g transform="translate(400,62)">
+<text x="150" y="0" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">Cả đám dịch về một phía</text>
+<rect x="40" y="14" width="220" height="180" fill="#fff" stroke="#c9d6df"/><path d="M150 14 V194 M40 104 H260" stroke="#c9d6df"/>
+<rect x="80" y="44" width="140" height="120" fill="none" stroke="#c0392b" stroke-dasharray="5 4"/>
+<g fill="#d9822b"><circle cx="198" cy="80" r="3"/><circle cx="206" cy="88" r="3"/><circle cx="192" cy="92" r="3"/><circle cx="210" cy="76" r="3"/><circle cx="200" cy="84" r="3"/><circle cx="188" cy="78" r="3"/><circle cx="204" cy="94" r="3"/><circle cx="196" cy="72" r="3"/><circle cx="212" cy="86" r="3"/><circle cx="194" cy="86" r="3"/></g>
+<text x="150" y="212" text-anchor="middle" font-size="11.5" fill="#66727f">chưa vượt giới hạn nhưng đang sát biên</text>
+</g>
+<text x="380" y="300" text-anchor="middle" font-size="12.5" fill="#1c2530">Dịch đều: hiệu chuẩn hoặc offset máy gắn. Phân tán rộng: nozzle mòn, rung, flux không đều.</text>
+</svg>

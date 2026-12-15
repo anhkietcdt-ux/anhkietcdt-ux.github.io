@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 200" font-family="Segoe UI,Roboto,Arial,sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#66727f"/></marker>
+<marker id="b" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#d9822b"/></marker></defs>
+<rect width="760" height="200" rx="14" fill="#f2f7fa"/>
+<text x="380" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2530">Pre-AOI: chốt chặn cuối cùng trước khi die bị hàn cố định</text>
+<g font-size="13" text-anchor="middle" fill="#1c2530">
+<rect x="16" y="58" width="104" height="62" rx="10" fill="#fff" stroke="#c9d6df"/><text x="68" y="88">SPI</text><text x="68" y="104" fill="#66727f" font-size="12">đo kem</text>
+<rect x="142" y="58" width="130" height="62" rx="10" fill="#fff" stroke="#c9d6df"/><text x="207" y="88">Flip Chip Mounter</text><text x="207" y="104" fill="#66727f" font-size="12">đặt die</text>
+<rect x="294" y="48" width="130" height="82" rx="10" fill="#0b6e99"/><text x="359" y="84" fill="#fff" font-weight="700">Pre-AOI</text><text x="359" y="102" fill="#cfe7f3" font-size="12">kiểm die trước lò</text>
+<rect x="446" y="58" width="104" height="62" rx="10" fill="#fff" stroke="#c9d6df"/><text x="498" y="88">Oven</text><text x="498" y="104" fill="#66727f" font-size="12">reflow</text>
+<rect x="572" y="58" width="104" height="62" rx="10" fill="#fff" stroke="#c9d6df"/><text x="624" y="88">Post-AOI</text><text x="624" y="104" fill="#66727f" font-size="12">kiểm sau lò</text>
+</g>
+<g stroke="#66727f" stroke-width="2" marker-end="url(#a)"><path d="M120 89 H138"/><path d="M272 89 H290"/><path d="M424 89 H442"/><path d="M550 89 H568"/></g>
+<path d="M359 130 V156 H207 V124" fill="none" stroke="#d9822b" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#b)"/>
+<text x="283" y="174" text-anchor="middle" font-size="12" fill="#d9822b">xu hướng lệch X/Y/θ gửi về máy gắn</text>
+<text x="620" y="160" text-anchor="middle" font-size="12" fill="#66727f">Sau lò: die đã hàn,</text><text x="620" y="176" text-anchor="middle" font-size="12" fill="#66727f">sửa khó, thường bỏ cả unit</text>
+</svg>
