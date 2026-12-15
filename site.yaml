@@ -8,7 +8,7 @@ url: "https://anhkietcdt-ux.github.io"
 sections:
   - dir: back-end
     name: "Back-end Process"
-    desc: "Quy trình đóng gói và kiểm tra: wafer mount, dicing, die attach, wire bond, molding, test…"
+    desc: "Quy trình đóng gói flip chip: in kem, gắn chip, underfill, molding, gắn bi, cắt tách và kiểm tra."
   - dir: co-dien-tu
     name: "Cơ điện tử"
     desc: "Nền tảng cơ khí, điện, điều khiển, cảm biến dùng trong thiết bị bán dẫn."
