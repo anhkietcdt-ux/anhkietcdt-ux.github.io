@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" font-family="Segoe UI,Roboto,Arial,sans-serif">
+<rect width="760" height="340" rx="14" fill="#f2f7fa"/>
+<rect x="20" y="16" width="720" height="308" rx="10" fill="#fff" stroke="#c9d6df"/>
+<rect x="20" y="16" width="720" height="30" rx="10" fill="#1c2530"/><rect x="20" y="36" width="720" height="10" fill="#1c2530"/>
+<text x="36" y="36" font-size="13" fill="#fff" font-weight="700">Dispense Recipe — ví dụ minh họa cách tổ chức (không phải màn hình thật, không phải số cài thật)</text>
+<g font-size="12.5" fill="#1c2530">
+<text x="40" y="74" font-weight="700">Đường bơm theo lượt</text>
+<rect x="40" y="84" width="680" height="26" fill="#eef3f6"/>
+<g font-weight="700"><text x="50" y="102">Lượt</text></g>
+<g text-anchor="middle" font-weight="700"><text x="170" y="102">Cạnh / kiểu</text><text x="290" y="102">Khối lượng</text><text x="400" y="102">Cách mép die</text><text x="510" y="102">Tốc độ</text><text x="630" y="102">Chờ sau lượt</text></g>
+<g text-anchor="middle"><text x="170" y="130">… / I</text><text x="290" y="130">… mg</text><text x="400" y="130">… mm</text><text x="510" y="130">… mm/s</text><text x="630" y="130">… s</text>
+<text x="170" y="156">… / I</text><text x="290" y="156">… mg</text><text x="400" y="156">… mm</text><text x="510" y="156">… mm/s</text><text x="630" y="156">… s (flow-out)</text></g>
+<text x="50" y="130">1</text><text x="50" y="156">2</text>
+<path d="M40 114 H720 M40 140 H720 M40 166 H720" stroke="#e1e8ee"/>
+<text x="40" y="198" font-weight="700">Thông số chung</text>
+<text x="40" y="222">Nhiệt độ preheat / bơm / post-heat: … / … / … °C</text><text x="420" y="222">Chiều cao kim / vòi phun: … mm</text>
+<text x="40" y="246">Cân hiệu chuẩn: mỗi … unit, sai lệch cho phép ± … %</text><text x="420" y="246">Nhiệt độ syringe / van: … °C</text>
+<text x="40" y="270">Thời gian sống keo trên máy: … giờ (cảnh báo)</text><text x="420" y="270">Xả keo khi chờ quá: … phút</text>
+<text x="40" y="296" font-size="11.5" fill="#66727f">Khối lượng, nhiệt độ substrate và thời gian chờ là một bộ: giá trị thật lấy từ lần xác nhận bằng CSAM, đo fillet</text><text x="40" y="312" font-size="11.5" fill="#66727f">và vùng keo lan, trong giới hạn tài liệu kỹ thuật của vật liệu.</text>
+</g>
+</svg>

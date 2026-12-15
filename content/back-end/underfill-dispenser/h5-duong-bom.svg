@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Segoe UI,Roboto,Arial,sans-serif">
+<rect width="760" height="330" rx="14" fill="#f2f7fa"/>
+<text x="380" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2530">Nhìn từ trên: đường bơm, fillet và vùng keo lan</text>
+<g font-size="12" text-anchor="middle" fill="#1c2530">
+<g transform="translate(20,46)"><rect width="230" height="236" rx="10" fill="#fff" stroke="#c9d6df"/>
+<rect x="14" y="14" width="202" height="160" fill="#2f7d4f" opacity=".15"/><rect x="30" y="26" width="176" height="136" fill="none" stroke="#c0392b" stroke-dasharray="5 4"/>
+<path d="M44 46 H174 V142 H44Z" fill="#0b6e99" opacity=".35"/><path d="M36 40 Q30 94 36 148 L56 148 L56 40Z" fill="#0b6e99" opacity=".45"/>
+<rect x="58" y="50" width="110" height="88" fill="#9aa7b2"/><path d="M48 58 V130" stroke="#0b6e99" stroke-width="5"/><path d="M100 94 H150" stroke="#fff" stroke-width="2"/><path d="M150 94 l-8 -5 v10z" fill="#fff"/>
+<text x="115" y="194" font-weight="700">Kiểu I (một cạnh)</text><text x="115" y="210" fill="#66727f" font-size="11">mặt keo đi một chiều,</text><text x="115" y="224" fill="#66727f" font-size="11">chảy lâu nhất</text></g>
+<g transform="translate(265,46)"><rect width="230" height="236" rx="10" fill="#fff" stroke="#c9d6df"/>
+<rect x="14" y="14" width="202" height="160" fill="#2f7d4f" opacity=".15"/><rect x="30" y="26" width="176" height="136" fill="none" stroke="#c0392b" stroke-dasharray="5 4"/>
+<path d="M44 46 H174 V142 H44Z" fill="#0b6e99" opacity=".35"/><path d="M36 40 Q30 100 36 150 L184 150 Q186 146 182 140 L56 140 L56 40Z" fill="#0b6e99" opacity=".45"/>
+<rect x="58" y="50" width="110" height="88" fill="#9aa7b2"/><path d="M48 58 V146 H156" stroke="#0b6e99" stroke-width="5" fill="none"/><circle cx="160" cy="62" r="8" fill="none" stroke="#d9822b" stroke-width="2"/>
+<text x="115" y="194" font-weight="700">Kiểu L (hai cạnh)</text><text x="115" y="210" fill="#66727f" font-size="11">nhanh hơn; hai dòng gặp</text><text x="115" y="224" fill="#66727f" font-size="11">ở góc xa (khoanh cam)</text></g>
+<g transform="translate(510,46)"><rect width="230" height="236" rx="10" fill="#fff" stroke="#c9d6df"/>
+<rect x="14" y="14" width="202" height="160" fill="#2f7d4f" opacity=".15"/>
+<rect x="58" y="50" width="110" height="88" fill="#9aa7b2"/><path d="M48 40 H178 V148 H48Z" fill="none" stroke="#0b6e99" stroke-width="5"/><circle cx="113" cy="94" r="14" fill="#fff" stroke="#c0392b" stroke-width="2"/><path d="M105 86 L121 102 M121 86 L105 102" stroke="#c0392b" stroke-width="2"/>
+<text x="115" y="194" font-weight="700">Bao kín bốn cạnh</text><text x="115" y="210" fill="#66727f" font-size="11">khí không còn đường thoát,</text><text x="115" y="224" fill="#66727f" font-size="11">bị nhốt giữa die</text></g>
+</g>
+<g font-size="11.5" fill="#1c2530"><rect x="60" y="300" width="14" height="10" fill="#0b6e99" opacity=".45"/><text x="80" y="309">keo lan phía cạnh bơm</text>
+<rect x="250" y="300" width="14" height="10" fill="#0b6e99" opacity=".35"/><text x="270" y="309">keo dưới die, fillet</text>
+<path d="M420 305 H446" stroke="#c0392b" stroke-dasharray="5 4"/><text x="452" y="309">giới hạn vùng cấm</text>
+<path d="M596 305 H620" stroke="#0b6e99" stroke-width="5"/><text x="626" y="309">đường bơm</text></g>
+</svg>

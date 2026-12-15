@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 180" font-family="Segoe UI,Roboto,Arial,sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#66727f"/></marker></defs>
+<rect width="760" height="180" rx="14" fill="#f2f7fa"/>
+<text x="380" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2530">Epoxy Dispenser: bơm underfill ngay sau khi rửa flux</text>
+<g font-size="13" text-anchor="middle" fill="#1c2530">
+<rect x="16" y="58" width="130" height="62" rx="10" fill="#fff" stroke="#c9d6df"/><text x="81" y="88">Deflux, Buffer 3</text><text x="81" y="104" fill="#66727f" font-size="12">strip sạch, khô</text>
+<rect x="168" y="48" width="160" height="82" rx="10" fill="#d9822b"/><text x="248" y="84" fill="#fff" font-weight="700">Epoxy Dispenser</text><text x="248" y="102" fill="#fff4e8" font-size="12">bơm keo dọc mép die,</text><text x="248" y="117" fill="#fff4e8" font-size="12">keo tự chảy vào khe</text>
+<rect x="350" y="58" width="114" height="62" rx="10" fill="#fff" stroke="#c9d6df"/><text x="407" y="88">Unloader 2</text><text x="407" y="104" fill="#66727f" font-size="12">gom strip</text>
+<rect x="486" y="58" width="124" height="62" rx="10" fill="#fff" stroke="#c9d6df"/><text x="548" y="88">Epoxy Cure Oven</text><text x="548" y="104" fill="#66727f" font-size="12">đóng rắn keo</text>
+<rect x="632" y="58" width="112" height="62" rx="10" fill="#fff" stroke="#c9d6df"/><text x="688" y="88">CSAM</text><text x="688" y="104" fill="#66727f" font-size="12">soi rỗ, tách lớp</text>
+</g>
+<g stroke="#66727f" stroke-width="2" marker-end="url(#a)"><path d="M146 89 H164"/><path d="M328 89 H346"/><path d="M464 89 H482"/><path d="M610 89 H628"/></g>
+<text x="380" y="160" text-anchor="middle" font-size="12.5" fill="#66727f">Underfill chia ứng suất nhiệt cho cả diện tích die, thay vì để các bump gánh hết.</text>
+</svg>
