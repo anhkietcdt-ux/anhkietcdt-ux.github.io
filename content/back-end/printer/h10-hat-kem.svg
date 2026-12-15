@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" font-family="Segoe UI,Roboto,Arial,sans-serif">
+<rect width="760" height="250" rx="14" fill="#f2f7fa"/>
+<text x="380" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2530">Cỡ hạt kem và quy tắc "5 hạt"</text>
+<g font-size="13" text-anchor="middle" fill="#1c2530">
+<rect x="30" y="46" width="330" height="190" rx="10" fill="#fff" stroke="#c9d6df"/>
+<text x="195" y="70" font-weight="700">Hạt lớn nhất mỗi loại (vẽ theo tỷ lệ)</text>
+<circle cx="90" cy="140" r="45" fill="#9aa7b2"/><text x="90" y="145" font-weight="700">45 µm</text><text x="90" y="210">Type 3</text>
+<circle cx="200" cy="155" r="38" fill="#7d8790"/><text x="200" y="160" font-weight="700" fill="#fff">38 µm</text><text x="200" y="210">Type 4</text>
+<circle cx="292" cy="168" r="25" fill="#0b6e99"/><text x="292" y="173" font-weight="700" fill="#fff" font-size="12">25 µm</text><text x="292" y="210">Type 5</text>
+<rect x="380" y="46" width="350" height="190" rx="10" fill="#fff" stroke="#2f7d4f"/>
+<text x="555" y="70" font-weight="700" fill="#2f7d4f">Cạnh nhỏ nhất của lỗ ≥ 5 hạt lớn nhất</text>
+<rect x="420" y="92" width="10" height="70" fill="#9aa7b2"/><rect x="680" y="92" width="10" height="70" fill="#9aa7b2"/>
+<g fill="#7d8790"><circle cx="455" cy="127" r="24"/><circle cx="505" cy="127" r="24"/><circle cx="555" cy="127" r="24"/><circle cx="605" cy="127" r="24"/><circle cx="655" cy="127" r="24"/></g>
+<path d="M430 178 H680" stroke="#2f7d4f" stroke-width="2"/><path d="M430 172 V184 M680 172 V184" stroke="#2f7d4f" stroke-width="2"/>
+<text x="555" y="200" fill="#2f7d4f" font-weight="700">Type 4: ≥ 5 × 38 µm ≈ 0,19 mm</text>
+<text x="555" y="222" fill="#66727f" font-size="12">Type 5: ≥ 5 × 25 µm ≈ 0,125 mm</text>
+</g>
+</svg>
