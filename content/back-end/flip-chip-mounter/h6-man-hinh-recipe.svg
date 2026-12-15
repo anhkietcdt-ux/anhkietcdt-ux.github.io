@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" font-family="Segoe UI,Roboto,Arial,sans-serif">
+<rect width="760" height="340" rx="14" fill="#f2f7fa"/>
+<rect x="20" y="16" width="720" height="308" rx="10" fill="#fff" stroke="#c9d6df"/>
+<rect x="20" y="16" width="720" height="30" rx="10" fill="#1c2530"/><rect x="20" y="36" width="720" height="10" fill="#1c2530"/>
+<text x="36" y="36" font-size="13" fill="#fff" font-weight="700">Bond Recipe — ví dụ minh họa các nhóm thông số (không phải màn hình thật)</text>
+<g font-size="12.5">
+<rect x="32" y="58" width="180" height="254" rx="6" fill="#eef3f6"/>
+<g fill="#1c2530">
+<text x="44" y="85">1. Substrate &amp; fiducial</text>
+<text x="44" y="117">2. Wafer &amp; wafer map</text>
+<rect x="38" y="130" width="168" height="28" rx="5" fill="#0b6e99"/><text x="44" y="149" fill="#fff">3. Eject &amp; pick</text>
+<text x="44" y="181">4. Vision (die, bump)</text>
+<text x="44" y="213">5. Flux</text>
+<text x="44" y="245">6. Place (lực, tọa độ)</text>
+<text x="44" y="277">7. Kiểm tra &amp; ngoại lệ</text>
+</g>
+<g transform="translate(232,58)" fill="#1c2530">
+<text x="0" y="16" font-weight="700">Eject &amp; pick (ví dụ)</text>
+<g>
+<rect x="0" y="26" width="490" height="26" fill="#eef3f6"/>
+<g font-weight="700"><text x="8" y="44">Thông số</text><text x="250" y="44">Giá trị</text><text x="360" y="44">Đơn vị</text></g>
+<text x="8" y="72">Kiểu ejector / chụp</text><text x="250" y="72">nhiều kim, có kim giữa</text>
+<text x="8" y="98">Độ cao kim giai đoạn 1</text><text x="250" y="98">thấp</text><text x="360" y="98">µm</text>
+<text x="8" y="124">Thời gian chờ bóc băng</text><text x="250" y="124">theo cỡ die</text><text x="360" y="124">ms</text>
+<text x="8" y="150">Độ cao kim cuối</text><text x="250" y="150">vừa đủ tách</text><text x="360" y="150">µm</text>
+<text x="8" y="176">Tốc độ đẩy / tốc độ nhấc</text><text x="250" y="176">đồng bộ</text><text x="360" y="176">mm/s</text>
+<text x="8" y="202">Vacuum xác nhận có die</text><text x="250" y="202">ngưỡng</text><text x="360" y="202">kPa</text>
+<path d="M0 58 H490 M0 84 H490 M0 110 H490 M0 136 H490 M0 162 H490 M0 188 H490 M0 214 H490" stroke="#e1e8ee"/>
+</g>
+<text x="0" y="238" font-size="11.5" fill="#66727f">Giá trị thật phụ thuộc kích thước, độ dày die và loại băng; ghi theo hướng dẫn của hãng máy</text>
+<text x="0" y="254" font-size="11.5" fill="#66727f">và kết quả thử nghiệm. Hình chỉ minh họa cách tổ chức một recipe.</text>
+</g></g>
+</svg>

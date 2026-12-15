@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 390" font-family="Segoe UI,Roboto,Arial,sans-serif">
+<rect width="760" height="390" rx="14" fill="#f2f7fa"/>
+<text x="380" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2530">Cấu tạo cơ bản một máy gắn flip chip</text>
+<rect x="40" y="50" width="470" height="12" rx="4" fill="#9aa7b2"/><text x="150" y="60" text-anchor="middle" font-size="10.5" fill="#fff">gantry X/Y của bond head</text>
+<g transform="translate(300,62)"><rect x="0" y="0" width="50" height="60" rx="5" fill="#0b6e99"/><text x="25" y="34" text-anchor="middle" font-size="11" fill="#fff">Bond</text><text x="25" y="48" text-anchor="middle" font-size="11" fill="#fff">head</text><rect x="20" y="60" width="10" height="20" fill="#33414f"/>
+<rect x="58" y="10" width="34" height="28" rx="4" fill="#1c2530"/><text x="75" y="52" text-anchor="middle" font-size="10" fill="#66727f">camera</text><text x="75" y="64" text-anchor="middle" font-size="10" fill="#66727f">nhìn xuống</text></g>
+<g transform="translate(40,170)"><ellipse cx="90" cy="70" rx="86" ry="22" fill="#e8eef2" stroke="#9aa7b2" stroke-width="3"/>
+<g fill="#9aa7b2"><rect x="56" y="60" width="14" height="8"/><rect x="74" y="60" width="14" height="8"/><rect x="92" y="60" width="14" height="8"/><rect x="110" y="60" width="14" height="8"/><rect x="66" y="72" width="14" height="8"/><rect x="84" y="72" width="14" height="8" fill="#d9822b"/><rect x="102" y="72" width="14" height="8"/></g>
+<rect x="84" y="96" width="14" height="22" fill="#d9822b"/><text x="112" y="114" font-size="11" fill="#d9822b">ejector</text>
+<rect x="78" y="0" width="26" height="40" rx="4" fill="#33414f"/><text x="91" y="-6" text-anchor="middle" font-size="11" fill="#1c2530">đầu pick</text>
+<text x="90" y="136" text-anchor="middle" font-size="12" fill="#1c2530">Wafer table + vòng wafer</text></g>
+<g transform="translate(180,150)"><circle cx="30" cy="20" r="20" fill="none" stroke="#0b6e99" stroke-width="2.5" stroke-dasharray="6 3"/><text x="30" y="25" text-anchor="middle" font-size="11" fill="#0b6e99">flip</text><text x="30" y="58" text-anchor="middle" font-size="11" fill="#1c2530">bộ lật</text></g>
+<g transform="translate(250,200)"><path d="M10 30 L24 6 L38 30Z" fill="#1c2530"/><text x="24" y="48" text-anchor="middle" font-size="11" fill="#1c2530">camera</text><text x="24" y="61" text-anchor="middle" font-size="11" fill="#1c2530">nhìn lên</text></g>
+<g transform="translate(316,200)"><rect x="0" y="12" width="90" height="16" rx="3" fill="#e8b27a"/><rect x="-6" y="28" width="102" height="8" fill="#9aa7b2"/><rect x="60" y="0" width="8" height="14" fill="#66727f"/><text x="45" y="54" text-anchor="middle" font-size="11" fill="#1c2530">khay flux + dao gạt</text></g>
+<rect x="40" y="328" width="470" height="14" rx="3" fill="#2f7d4f"/><g fill="#9aa7b2"><rect x="240" y="318" width="30" height="10"/><rect x="320" y="318" width="30" height="10"/><rect x="400" y="318" width="30" height="10"/></g>
+<rect x="30" y="342" width="490" height="10" fill="#66727f"/>
+<text x="275" y="372" text-anchor="middle" font-size="12" fill="#66727f">băng tải + bàn kẹp substrate (thường có hút chân không, có máy gia nhiệt nhẹ)</text>
+<g font-size="12.5" fill="#1c2530">
+<rect x="540" y="50" width="204" height="300" rx="10" fill="#fff" stroke="#c9d6df"/>
+<text x="552" y="74" font-weight="700">Các cụm chính</text>
+<circle cx="558" cy="96" r="6" fill="#9aa7b2"/><text x="572" y="100">Wafer table, wafer map</text>
+<circle cx="558" cy="124" r="6" fill="#d9822b"/><text x="572" y="128">Ejector (kim, chụp)</text>
+<circle cx="558" cy="152" r="6" fill="#33414f"/><text x="572" y="156">Đầu pick + bộ lật</text>
+<circle cx="558" cy="180" r="6" fill="#0b6e99"/><text x="572" y="184">Bond head, trục Z, lực</text>
+<circle cx="558" cy="208" r="6" fill="#e8b27a"/><text x="572" y="212">Bộ nhúng flux</text>
+<circle cx="558" cy="236" r="6" fill="#1c2530"/><text x="572" y="240">Camera lên / xuống</text>
+<circle cx="558" cy="264" r="6" fill="#2f7d4f"/><text x="572" y="268">Băng tải, bàn kẹp</text>
+<circle cx="558" cy="292" r="6" fill="#66727f"/><text x="572" y="296">PC, phần mềm, MES</text>
+<text x="552" y="326" fill="#66727f" font-size="11">Bố trí thật khác nhau theo hãng.</text>
+</g>
+</svg>

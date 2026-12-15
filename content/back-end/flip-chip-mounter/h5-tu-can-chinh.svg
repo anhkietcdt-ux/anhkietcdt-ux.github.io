@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" font-family="Segoe UI,Roboto,Arial,sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#0b6e99"/></marker></defs>
+<rect width="760" height="260" rx="14" fill="#f2f7fa"/>
+<text x="380" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2530">Tự căn chỉnh khi hàn nóng chảy: cứu được lệch nhỏ, không cứu được lệch lớn</text>
+<g transform="translate(40,60)">
+<text x="110" y="0" text-anchor="middle" font-size="13" font-weight="700" fill="#1c2530">Sau khi đặt (lệch)</text>
+<rect x="20" y="96" width="180" height="12" fill="#2f7d4f"/><g fill="#c98a3b"><rect x="40" y="90" width="30" height="6"/><rect x="95" y="90" width="30" height="6"/><rect x="150" y="90" width="30" height="6"/></g>
+<rect x="44" y="50" width="160" height="12" fill="#9aa7b2"/><g fill="#8a99a6"><ellipse cx="65" cy="76" rx="13" ry="14"/><ellipse cx="120" cy="76" rx="13" ry="14"/><ellipse cx="175" cy="76" rx="13" ry="14"/></g>
+<text x="110" y="134" text-anchor="middle" font-size="12" fill="#1c2530">bump lệch khỏi tâm pad</text></g>
+<path d="M270 130 H330" stroke="#0b6e99" stroke-width="3" marker-end="url(#a)"/><text x="300" y="120" text-anchor="middle" font-size="11" fill="#0b6e99">reflow</text>
+<g transform="translate(350,60)">
+<text x="110" y="0" text-anchor="middle" font-size="13" font-weight="700" fill="#2f7d4f">Sau reflow (đã kéo về)</text>
+<rect x="20" y="96" width="180" height="12" fill="#2f7d4f"/><g fill="#c98a3b"><rect x="40" y="90" width="30" height="6"/><rect x="95" y="90" width="30" height="6"/><rect x="150" y="90" width="30" height="6"/></g>
+<rect x="30" y="56" width="160" height="12" fill="#9aa7b2"/><g fill="#8a99a6"><path d="M43 90 Q40 76 47 68 H63 Q70 76 67 90Z"/><path d="M98 90 Q95 76 102 68 H118 Q125 76 122 90Z"/><path d="M153 90 Q150 76 157 68 H173 Q180 76 177 90Z"/></g>
+<text x="110" y="134" text-anchor="middle" font-size="12" fill="#1c2530">sức căng bề mặt kéo die về giữa</text></g>
+<g transform="translate(600,60)" font-size="12" fill="#1c2530">
+<rect x="0" y="10" width="130" height="120" rx="10" fill="#fff" stroke="#c9d6df"/>
+<text x="65" y="34" text-anchor="middle" font-weight="700">Ví dụ đã công bố</text>
+<text x="10" y="58">Spec ngành hay</text><text x="10" y="74">dùng: lệch ≤ 20% pad</text>
+<text x="10" y="98">Thí nghiệm: vẫn tự</text><text x="10" y="114">căn tới ~40% pad</text>
+</g>
+<text x="380" y="222" text-anchor="middle" font-size="12.5" fill="#66727f">Tự căn chỉnh cần đủ flux, pad sạch và die nhẹ. Không dựa vào nó để bù cho máy gắn đang trôi vị trí.</text>
+</svg>
