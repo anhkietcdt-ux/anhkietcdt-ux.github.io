@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" font-family="Segoe UI,Roboto,Arial,sans-serif">
+<defs><pattern id="p" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#7d8790"/><circle cx="2" cy="2" r="1.6" fill="#b9c1c8"/></pattern></defs>
+<rect width="760" height="260" rx="14" fill="#f2f7fa"/>
+<text x="380" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2530">Tốc độ tách stencil quyết định hình dạng khối kem</text>
+<!-- left good -->
+<rect x="30" y="50" width="340" height="190" rx="12" fill="#fff" stroke="#2f7d4f" stroke-width="2"/>
+<text x="200" y="76" text-anchor="middle" font-size="14" font-weight="700" fill="#2f7d4f">✓ Tách chậm, đều</text>
+<rect x="60" y="100" width="70" height="8" fill="#9aa7b2"/><rect x="170" y="100" width="70" height="8" fill="#9aa7b2"/><rect x="280" y="100" width="60" height="8" fill="#9aa7b2"/>
+<rect x="60" y="180" width="280" height="14" fill="#2f7d4f"/>
+<g fill="#c98a3b"><rect x="130" y="175" width="40" height="5"/><rect x="240" y="175" width="40" height="5"/></g>
+<rect x="132" y="147" width="36" height="28" rx="2" fill="url(#p)"/><rect x="242" y="147" width="36" height="28" rx="2" fill="url(#p)"/>
+<text x="200" y="222" text-anchor="middle" font-size="13" fill="#1c2530">Khối kem vuông thành, đủ chiều cao</text>
+<!-- right bad -->
+<rect x="390" y="50" width="340" height="190" rx="12" fill="#fff" stroke="#c0392b" stroke-width="2"/>
+<text x="560" y="76" text-anchor="middle" font-size="14" font-weight="700" fill="#c0392b">✗ Tách quá nhanh / board bị võng</text>
+<rect x="420" y="100" width="70" height="8" fill="#9aa7b2"/><rect x="530" y="100" width="70" height="8" fill="#9aa7b2"/><rect x="640" y="100" width="60" height="8" fill="#9aa7b2"/>
+<path d="M492 108 l4 10 l4 -10z M598 108 l-4 10 l-4 -10z" fill="url(#p)"/>
+<rect x="420" y="180" width="280" height="14" fill="#2f7d4f"/>
+<g fill="#c98a3b"><rect x="490" y="175" width="40" height="5"/><rect x="600" y="175" width="40" height="5"/></g>
+<path d="M492 175 L494 158 L500 150 L506 160 L512 146 L520 156 L528 175Z" fill="url(#p)"/>
+<path d="M602 175 L604 163 L612 141 L618 158 L626 150 L638 175Z" fill="url(#p)"/>
+<text x="560" y="214" text-anchor="middle" font-size="13" fill="#1c2530">Đuôi nhọn (dog-ear), thiếu thể tích,</text>
+<text x="560" y="230" text-anchor="middle" font-size="13" fill="#1c2530">kem dính lại thành lỗ stencil</text>
+</svg>
