@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" font-family="Segoe UI,Roboto,Arial,sans-serif">
+<defs><pattern id="p" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#7d8790"/><circle cx="2" cy="2" r="1.6" fill="#b9c1c8"/></pattern></defs>
+<rect width="760" height="270" rx="14" fill="#f2f7fa"/>
+<text x="380" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2530">SPI đo gì trên mỗi khối kem?</text>
+<!-- 3D block -->
+<g transform="translate(70,60)">
+<path d="M0 120 L160 120 L210 90 L50 90Z" fill="#c98a3b"/>
+<path d="M30 110 L130 110 L130 60 L30 60Z" fill="#7d8790"/><path d="M130 110 L165 89 L165 39 L130 60Z" fill="#5f6a74"/><path d="M30 60 L130 60 L165 39 L65 39Z" fill="#a3acb4"/>
+<path d="M-12 110 V60" stroke="#0b6e99" stroke-width="3"/><text x="-28" y="90" font-size="13" fill="#0b6e99" font-weight="700">H</text>
+<path d="M30 132 H130" stroke="#2f7d4f" stroke-width="3"/><text x="70" y="150" font-size="13" fill="#2f7d4f" font-weight="700">A (diện tích)</text>
+<text x="180" y="60" font-size="13" fill="#d9822b" font-weight="700">V = thể tích</text>
+<text x="40" y="20" font-size="12" fill="#66727f">+ độ lệch X/Y so với pad</text>
+</g>
+<g font-size="13" fill="#1c2530">
+<rect x="330" y="50" width="400" height="196" rx="10" fill="#fff" stroke="#c9d6df"/>
+<text x="348" y="76" font-weight="700">Transfer efficiency (TE)</text>
+<text x="348" y="100">TE = thể tích kem đo được / thể tích lỗ stencil</text>
+<text x="348" y="122" fill="#66727f" font-size="12">Thể tích lỗ = diện tích lỗ × độ dày stencil</text>
+<text x="348" y="152" font-weight="700">Đọc số liệu SPI thế nào?</text>
+<text x="348" y="174">• Cả board cùng lệch một hướng → offset căn chỉnh</text>
+<text x="348" y="196">• Một vùng thấp kem → pin đỡ, độ phẳng, lưỡi gạt</text>
+<text x="348" y="218">• Một vài lỗ cố định thấp → lỗ tắc hoặc AR thấp</text>
+<text x="348" y="238" fill="#66727f" font-size="12">Giới hạn đạt/không đạt do quy trình của từng nhà máy đặt.</text>
+</g>
+</svg>
