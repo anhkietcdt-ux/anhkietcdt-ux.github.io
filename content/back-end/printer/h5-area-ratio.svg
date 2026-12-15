@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" font-family="Segoe UI,Roboto,Arial,sans-serif">
+<rect width="760" height="290" rx="14" fill="#f2f7fa"/>
+<text x="380" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2530">Area ratio: kem có "chịu" rời khỏi lỗ stencil không?</text>
+<!-- 3D aperture -->
+<g transform="translate(60,70)">
+<path d="M0 60 L120 60 L180 20 L60 20Z" fill="#c4ccd3"/>
+<path d="M40 52 L100 52 L130 32 L70 32Z" fill="#f2f7fa"/>
+<path d="M40 52 L100 52 L100 92 L40 92Z" fill="#9aa7b2"/>
+<path d="M100 52 L130 32 L130 72 L100 92Z" fill="#7f8b96"/>
+<path d="M0 60 L120 60 L120 100 L0 100Z" fill="#9aa7b2" opacity=".35"/>
+<path d="M40 52 L100 52" stroke="#0b6e99" stroke-width="3"/><text x="62" y="47" font-size="13" fill="#0b6e99" font-weight="700">L</text>
+<path d="M100 52 L130 32" stroke="#d9822b" stroke-width="3"/><text x="120" y="56" font-size="13" fill="#d9822b" font-weight="700">W</text>
+<path d="M140 32 L140 72" stroke="#2f7d4f" stroke-width="3"/><text x="146" y="58" font-size="13" fill="#2f7d4f" font-weight="700">T</text>
+<text x="0" y="140" font-size="13" fill="#66727f">Lỗ stencil: dài L, rộng W, dày T</text>
+<text x="0" y="160" font-size="13" fill="#66727f">Diện tích đáy kéo kem xuống pad,</text>
+<text x="0" y="176" font-size="13" fill="#66727f">diện tích thành lỗ giữ kem lại.</text>
+</g>
+<!-- formulas -->
+<g font-size="14" fill="#1c2530">
+<rect x="300" y="60" width="430" height="92" rx="10" fill="#fff" stroke="#c9d6df"/>
+<text x="318" y="88" font-weight="700">Area ratio = (L × W) / [2 × (L + W) × T]  ≥ 0,66</text>
+<text x="318" y="114" font-weight="700">Aspect ratio = W / T  ≥ 1,5</text>
+<text x="318" y="138" font-size="12" fill="#66727f">Ngưỡng theo IPC-7525, rút ra từ thực nghiệm với kem Type 3</text>
+<rect x="300" y="166" width="430" height="102" rx="10" fill="#fff" stroke="#2f7d4f"/>
+<text x="318" y="190" font-weight="700" fill="#2f7d4f">Ví dụ: pad QFN 0,25 × 0,6 mm, stencil 0,12 mm</text>
+<text x="318" y="214">Đáy = 0,25 × 0,6 = 0,150 mm²</text>
+<text x="318" y="236">Thành = 2 × (0,25 + 0,6) × 0,12 = 0,204 mm²</text>
+<text x="318" y="258">AR = 0,150 / 0,204 ≈ 0,74  ✓   |   W/T = 2,08  ✓</text>
+</g>
+</svg>
