@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 180" font-family="Segoe UI,Roboto,Arial,sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#66727f"/></marker></defs>
+<rect width="760" height="180" rx="14" fill="#f2f7fa"/>
+<text x="380" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2530">Lò reflow: nơi mối hàn giữa die và substrate thật sự hình thành</text>
+<g font-size="13" text-anchor="middle" fill="#1c2530">
+<rect x="16" y="58" width="130" height="62" rx="10" fill="#fff" stroke="#c9d6df"/><text x="81" y="88">Flip Chip Mounter</text><text x="81" y="104" fill="#66727f" font-size="12">đặt die + flux</text>
+<rect x="168" y="58" width="104" height="62" rx="10" fill="#fff" stroke="#c9d6df"/><text x="220" y="88">Pre-AOI</text><text x="220" y="104" fill="#66727f" font-size="12">kiểm vị trí</text>
+<rect x="294" y="48" width="160" height="82" rx="10" fill="#d9822b"/><text x="374" y="84" fill="#fff" font-weight="700">Reflow Oven</text><text x="374" y="102" fill="#fff4e8" font-size="12">nung theo profile,</text><text x="374" y="117" fill="#fff4e8" font-size="12">thường trong N₂</text>
+<rect x="476" y="58" width="104" height="62" rx="10" fill="#fff" stroke="#c9d6df"/><text x="528" y="88">Post-AOI</text><text x="528" y="104" fill="#66727f" font-size="12">kiểm sau lò</text>
+<rect x="602" y="58" width="142" height="62" rx="10" fill="#fff" stroke="#c9d6df"/><text x="673" y="88">Deflux, underfill</text><text x="673" y="104" fill="#66727f" font-size="12">module 2-CUF</text>
+</g>
+<g stroke="#66727f" stroke-width="2" marker-end="url(#a)"><path d="M146 89 H164"/><path d="M272 89 H290"/><path d="M454 89 H472"/><path d="M580 89 H598"/></g>
+<text x="374" y="160" text-anchor="middle" font-size="12.5" fill="#66727f">Trước lò, die chỉ dính tạm bằng flux. Sau lò, bump đã chảy, ướt pad và đông lại thành mối hàn.</text>
+</svg>

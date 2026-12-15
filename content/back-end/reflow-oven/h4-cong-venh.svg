@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" font-family="Segoe UI,Roboto,Arial,sans-serif">
+<rect width="760" height="290" rx="14" fill="#f2f7fa"/>
+<text x="380" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2530">Substrate mỏng cong theo nhiệt: die nghiêng, bump hở</text>
+<g transform="translate(40,60)">
+<text x="150" y="0" text-anchor="middle" font-size="13" font-weight="700" fill="#2f7d4f">Substrate phẳng</text>
+<rect x="20" y="110" width="260" height="12" fill="#2f7d4f"/>
+<g fill="#c98a3b"><rect x="60" y="104" width="30" height="6"/><rect x="135" y="104" width="30" height="6"/><rect x="210" y="104" width="30" height="6"/></g>
+<rect x="50" y="64" width="200" height="12" fill="#9aa7b2"/><g fill="#8a99a6"><path d="M63 104 Q60 90 67 76 H83 Q90 90 87 104Z"/><path d="M138 104 Q135 90 142 76 H158 Q165 90 162 104Z"/><path d="M213 104 Q210 90 217 76 H233 Q240 90 237 104Z"/></g>
+<text x="150" y="150" text-anchor="middle" font-size="12" fill="#1c2530">mọi bump đều chạm và ướt pad</text>
+</g>
+<g transform="translate(410,60)">
+<text x="150" y="0" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">Substrate cong khi nóng</text>
+<path d="M20 96 Q150 136 280 96 L280 108 Q150 148 20 108Z" fill="#2f7d4f"/>
+<g fill="#c98a3b"><rect x="60" y="102" width="30" height="6" transform="rotate(8 75 105)"/><rect x="135" y="112" width="30" height="6"/><rect x="210" y="102" width="30" height="6" transform="rotate(-8 225 105)"/></g>
+<rect x="50" y="64" width="200" height="12" fill="#9aa7b2"/><g fill="#8a99a6"><path d="M63 94 Q60 84 67 76 H83 Q90 84 87 94Z"/><path d="M138 112 Q135 92 142 76 H158 Q165 92 162 112Z"/><path d="M213 94 Q210 84 217 76 H233 Q240 84 237 94Z"/></g>
+<path d="M75 96 v4 M225 96 v4" stroke="#c0392b" stroke-width="2"/>
+<text x="150" y="168" text-anchor="middle" font-size="12" fill="#1c2530">bump ở mép không chạm pad: hở mối hàn (non-wet),</text><text x="150" y="184" text-anchor="middle" font-size="12" fill="#1c2530">hoặc chạm muộn khi flux đã cạn (head-in-pillow)</text>
+</g>
+<text x="380" y="276" text-anchor="middle" font-size="12.5" fill="#66727f">Giảm bằng: đỡ strip phẳng (carrier, hút đáy), ramp và ΔT nhỏ, bảo quản substrate khô.</text>
+</svg>

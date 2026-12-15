@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" font-family="Segoe UI,Roboto,Arial,sans-serif">
+<rect width="760" height="290" rx="14" fill="#f2f7fa"/>
+<text x="380" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2530">Đo profile: strip mẫu gắn thermocouple chạy cùng bộ ghi nhiệt</text>
+<g transform="translate(40,60)">
+<rect x="0" y="40" width="360" height="90" rx="4" fill="#2f7d4f"/>
+<g fill="#9aa7b2"><rect x="30" y="60" width="50" height="40"/><rect x="155" y="60" width="50" height="40"/><rect x="280" y="60" width="50" height="40"/></g>
+<g fill="#c0392b"><circle cx="55" cy="80" r="5"/><circle cx="180" cy="80" r="5"/><circle cx="305" cy="80" r="5"/><circle cx="12" cy="120" r="5"/><circle cx="348" cy="52" r="5"/></g>
+<path d="M55 80 C55 150 300 170 420 160 M180 80 C180 150 320 160 420 166 M305 80 C330 140 380 150 420 172 M12 120 C40 170 300 180 420 178 M348 52 C400 60 410 120 420 184" fill="none" stroke="#c0392b" stroke-width="1.5"/>
+<rect x="420" y="140" width="120" height="60" rx="8" fill="#1c2530"/><text x="480" y="168" text-anchor="middle" font-size="12" fill="#fff">bộ ghi nhiệt</text><text x="480" y="184" text-anchor="middle" font-size="11" fill="#9aa7b2">(trong hộp cách nhiệt)</text>
+<text x="180" y="20" text-anchor="middle" font-size="12" fill="#1c2530">• điểm đo: dưới die ở giữa strip, ở mép, ở góc, vùng nặng nhiệt và nhẹ nhiệt</text>
+</g>
+<g font-size="12" fill="#1c2530">
+<rect x="600" y="60" width="130" height="200" rx="10" fill="#fff" stroke="#c9d6df"/>
+<text x="612" y="84" font-weight="700">Đọc kết quả</text>
+<text x="612" y="108">• ramp, soak</text>
+<text x="612" y="130">• TAL, peak</text>
+<text x="612" y="152">• ΔT giữa các</text><text x="624" y="168">điểm đo</text>
+<text x="612" y="190">• so với cửa sổ</text><text x="624" y="206">quy trình</text>
+<text x="612" y="228" fill="#66727f" font-size="11">PWI &lt; 100%: nằm</text><text x="612" y="244" fill="#66727f" font-size="11">trong cửa sổ</text>
+</g>
+</svg>
