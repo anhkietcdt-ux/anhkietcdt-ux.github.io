@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Segoe UI,Roboto,Arial,sans-serif">
+<defs><pattern id="p" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#7d8790"/><circle cx="2" cy="2" r="1.6" fill="#b9c1c8"/></pattern>
+<marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#d9822b"/></marker></defs>
+<rect width="760" height="300" rx="14" fill="#f2f7fa"/>
+<text x="380" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2530">Lưỡi gạt: góc và vật liệu</text>
+<!-- 60 deg -->
+<g transform="translate(30,48)"><rect width="340" height="150" rx="10" fill="#fff" stroke="#c9d6df"/>
+<text x="170" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#0b6e99">Góc 60° (tiêu chuẩn)</text>
+<rect x="20" y="118" width="300" height="10" fill="#9aa7b2"/>
+<path d="M150 118 L190 48 L198 52 L160 118Z" fill="#0b6e99"/><ellipse cx="176" cy="110" rx="16" ry="9" fill="url(#p)"/>
+<path d="M118 118 A32 32 0 0 1 134 90" fill="none" stroke="#66727f"/><text x="96" y="104" font-size="12" fill="#66727f">60°</text>
+<path d="M174 84 V104" stroke="#d9822b" stroke-width="2" marker-end="url(#a)"/>
+<text x="220" y="70" font-size="12" fill="#1c2530">Gạt sạch, biên khối</text><text x="220" y="86" font-size="12" fill="#1c2530">kem sắc nét</text>
+</g>
+<!-- 45 deg -->
+<g transform="translate(390,48)"><rect width="340" height="150" rx="10" fill="#fff" stroke="#c9d6df"/>
+<text x="170" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">Góc 45°</text>
+<rect x="20" y="118" width="300" height="10" fill="#9aa7b2"/>
+<path d="M140 118 L200 58 L206 64 L150 118Z" fill="#d9822b"/><ellipse cx="172" cy="110" rx="16" ry="9" fill="url(#p)"/>
+<path d="M110 118 A32 32 0 0 1 124 96" fill="none" stroke="#66727f"/><text x="86" y="106" font-size="12" fill="#66727f">45°</text>
+<path d="M168 80 V104" stroke="#d9822b" stroke-width="3.5" marker-end="url(#a)"/>
+<text x="214" y="80" font-size="12" fill="#1c2530">Ép xuống mạnh hơn:</text><text x="214" y="96" font-size="12" fill="#1c2530">điền lỗ tốt hơn,</text><text x="214" y="112" font-size="12" fill="#1c2530">dễ để lại kem dày</text>
+</g>
+<!-- materials -->
+<g font-size="13" fill="#1c2530">
+<rect x="30" y="210" width="340" height="76" rx="10" fill="#fff" stroke="#0b6e99"/>
+<text x="46" y="234" font-weight="700" fill="#0b6e99">Lưỡi thép (metal)</text>
+<text x="46" y="254">Áp lực đều trên toàn chiều dài, hợp fine pitch.</text>
+<text x="46" y="272">Lựa chọn chính cho board mật độ cao.</text>
+<rect x="390" y="210" width="340" height="76" rx="10" fill="#fff" stroke="#d9822b"/>
+<text x="406" y="234" font-weight="700" fill="#d9822b">Lưỡi polyurethane (PU)</text>
+<text x="406" y="254">Mềm, ôm theo bậc của step stencil.</text>
+<text x="406" y="272">Ấn quá mạnh dễ "múc" kem ở lỗ lớn.</text>
+</g>
+</svg>
