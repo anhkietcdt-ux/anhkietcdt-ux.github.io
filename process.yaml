@@ -11,7 +11,7 @@ modules:
       - {name: "Loader 1", icon: loader, group: G1}
       - {name: "Solder Paste Printer", icon: printer, group: G1, post: back-end/printer}
       - {name: "Conveyor 1", icon: conveyor, group: G1}
-      - {name: "Solder Printing Inspection (SPI)", icon: spi, group: G1}
+      - {name: "Solder Printing Inspection (SPI)", icon: spi, group: G1, post: back-end/spi}
       - {name: "Conveyor 2", icon: conveyor, group: G1}
       - {name: "Flip Chip Mounter", icon: flipchip, group: G1}
       - {name: "Wafer Feeder", icon: wafer, group: G1}
