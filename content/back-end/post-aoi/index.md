@@ -3,7 +3,7 @@ title: "Post-AOI – kiểm tra die sau lò reflow"
 date: 2026-12-15
 tags: [AOI, post-reflow, flip chip, 3D, die tilt, recipe, X-ray]
 summary: Post-AOI kiểm gì sau lò reflow, die thay đổi thế nào qua lò, đo độ cao và độ nghiêng làm dấu hiệu gián tiếp của bump hở, recipe chi tiết, nối dữ liệu trước và sau lò.
-draft: true
+draft: false
 ---
 Sau lò reflow, bump đã chảy và đông lại, die đã được hàn cố định. **Post-AOI** chụp lại từng die để kiểm tra kết quả của cả hai máy phía trước: máy gắn đặt có đúng không, và lò hàn có làm die xê dịch, nghiêng hay để lại cặn, bi hàn, vết đổi màu không.
 

@@ -3,7 +3,7 @@ title: "Reflow Oven – lò hàn và profile nhiệt cho flip chip"
 date: 2026-12-15
 tags: [reflow, profile nhiệt, TAL, nitơ, flip chip, recipe, cong vênh]
 summary: Lò reflow làm gì, cấu tạo lò đối lưu nhiều vùng, bốn vùng của profile, cách đo profile, recipe chi tiết, cong vênh substrate và các lỗi hàn hay gặp.
-draft: true
+draft: false
 ---
 Sau Pre-AOI, die vẫn chỉ được flux giữ tạm trên substrate. **Lò reflow** nung nóng cả strip theo một đường nhiệt độ – thời gian đã tính trước (*profile*). Bump chảy lỏng, ướt pad, kéo die về giữa rồi đông lại thành mối hàn. Mọi die trên strip được hàn cùng một lúc, nên cách làm này gọi là *mass reflow*.
 

@@ -18,10 +18,10 @@ modules:
       - {name: "Conveyor 3", icon: conveyor, group: G1}
       - {name: "Pre-AOI", icon: aoi, group: G1, post: back-end/pre-aoi}
       - {name: "Conveyor 4", icon: conveyor, group: G1}
-      - {name: "Oven", icon: oven, group: G1}
+      - {name: "Oven", icon: oven, group: G1, post: back-end/reflow-oven}
       - {name: "Conveyor 5", icon: conveyor, group: G1}
       - {name: "Buffer 1", icon: buffer, group: G1}
-      - {name: "Post-AOI", icon: aoi, group: G1}
+      - {name: "Post-AOI", icon: aoi, group: G1, post: back-end/post-aoi}
       - {name: "Buffer 2", icon: buffer, group: G1}
       - {name: "Unloader", icon: unloader, group: G1}
   - code: "2-CUF"
