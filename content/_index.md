@@ -1,0 +1,1 @@
+Xin chào, mình là Chris — Service Engineer mảng thiết bị bán dẫn và SMT. Đây là nơi mình ghi lại kiến thức về quy trình back-end (packaging & test), cơ điện tử và những kinh nghiệm thực tế ở hiện trường.
