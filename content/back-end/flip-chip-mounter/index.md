@@ -3,7 +3,7 @@ title: "Flip Chip Mounter – lật chip, nhúng flux, đặt lên substrate"
 date: 2026-12-15
 tags: [flip chip, die attach, mounter, wafer feeder, flux, recipe, mass reflow]
 summary: Máy gắn flip chip làm gì, cấu tạo, cách tách die khỏi băng, nhúng flux, tự căn chỉnh khi reflow, recipe chi tiết từng nhóm thông số và các lỗi hay gặp.
-draft: true
+draft: false
 ---
 Sau khi kem hàn được in và đo ở SPI, substrate đi vào **máy gắn flip chip**. Máy lấy từng die từ wafer, lật úp mặt có bump xuống, nhúng bump vào flux rồi đặt die lên đúng vị trí trên substrate. Ở bước này die **chưa được hàn**: flux có độ dính giữ die tại chỗ, còn mối hàn chỉ hình thành khi substrate đi qua lò reflow. Cách làm này gọi là *mass reflow*.
 

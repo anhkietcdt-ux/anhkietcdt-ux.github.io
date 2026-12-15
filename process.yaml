@@ -13,10 +13,10 @@ modules:
       - {name: "Conveyor 1", icon: conveyor, group: G1}
       - {name: "Solder Printing Inspection (SPI)", icon: spi, group: G1, post: back-end/spi}
       - {name: "Conveyor 2", icon: conveyor, group: G1}
-      - {name: "Flip Chip Mounter", icon: flipchip, group: G1}
+      - {name: "Flip Chip Mounter", icon: flipchip, group: G1, post: back-end/flip-chip-mounter}
       - {name: "Wafer Feeder", icon: wafer, group: G1}
       - {name: "Conveyor 3", icon: conveyor, group: G1}
-      - {name: "Pre-AOI", icon: aoi, group: G1}
+      - {name: "Pre-AOI", icon: aoi, group: G1, post: back-end/pre-aoi}
       - {name: "Conveyor 4", icon: conveyor, group: G1}
       - {name: "Oven", icon: oven, group: G1}
       - {name: "Conveyor 5", icon: conveyor, group: G1}

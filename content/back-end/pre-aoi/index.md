@@ -3,7 +3,7 @@ title: "Pre-AOI – kiểm tra die trước lò reflow"
 date: 2026-12-15
 tags: [AOI, pre-reflow, flip chip, kiểm tra quang học, recipe, false call, SPC]
 summary: Pre-AOI kiểm gì sau máy gắn flip chip, cấu tạo, nguyên lý chiếu sáng và đo lệch die, recipe chi tiết, cách đọc dữ liệu lệch và xử lý báo nhầm.
-draft: true
+draft: false
 ---
 Sau máy gắn flip chip, die chỉ đang được flux giữ tạm trên substrate. **Pre-AOI** (Automated Optical Inspection trước lò) chụp từ trên xuống để kiểm tra từng die: có mặt không, nằm đúng chỗ không, xoay bao nhiêu, có mẻ, nứt hay dị vật không. Đây là lần cuối có thể xử lý die một cách nhẹ nhàng. Qua lò reflow rồi thì die đã hàn cố định, sửa rất khó, thường phải bỏ cả unit.
 
