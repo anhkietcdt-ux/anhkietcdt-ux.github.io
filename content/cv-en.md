@@ -19,7 +19,9 @@ Distributor and service provider for semiconductor packaging & test and SMT equi
 
 - Install, set up and commission equipment at customer factories (semiconductor and SMT) in Ho Chi Minh City, Bac Ninh, Ha Nam and other provinces.
 - Troubleshoot technical issues on site; perform preventive maintenance under service contracts.
-- Trained directly on multiple equipment types in a flip chip line: 3D optical inspection, line handling systems and other specialised machines.
+- Trained on and work hands-on with multiple equipment types: 3D SPI and AOI, solder paste printer, line handling (loader, unloader, conveyor, buffer), inline cleaning machine, scanning acoustic microscope (C-SAM), dicing saw, panel and wafer laser marking, UV optical inspection (UV AOI).
+- Take part in equipment acceptance (FAT/SAT, buy-off): run vendor checklists, measure process capability (Cpk) against customer criteria, convert vendor reports into the customer's SAT forms.
+- Troubleshoot complex issues on a dual-lane optical inspection machine: analyse software logs and processing-time data to isolate root causes (software, network, conveyor mechanics), working with the vendor and the customer.
 - Write SOPs, work instructions and training material for customers and colleagues.
 - Prepare service, daily and travel reports.
 - Provide technical consulting to customers; manage personal tools and PPE.

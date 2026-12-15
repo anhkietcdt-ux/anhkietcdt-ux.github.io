@@ -19,7 +19,9 @@ Nhà phân phối, lắp đặt và bảo trì thiết bị đóng gói, kiểm 
 
 - Lắp đặt, cài đặt và nghiệm thu thiết bị tại nhà máy khách hàng (bán dẫn và SMT) ở TP.HCM, Bắc Ninh, Hà Nam và các tỉnh khác.
 - Xử lý sự cố kỹ thuật tại hiện trường; bảo trì phòng ngừa (PM) theo hợp đồng dịch vụ.
-- Được đào tạo trực tiếp trên nhiều dòng thiết bị trong line flip chip: kiểm tra quang học 3D, hệ thống line handling và một số thiết bị chuyên dụng khác.
+- Được đào tạo và làm việc trực tiếp trên nhiều dòng thiết bị: SPI và AOI 3D, máy in kem, hệ thống line handling (loader, unloader, conveyor, buffer), máy rửa inline, kính hiển vi âm học quét (C-SAM), máy cắt wafer (dicing saw), máy khắc laser panel và wafer, máy kiểm tra quang học có đèn UV (UV AOI).
+- Tham gia nghiệm thu thiết bị (FAT/SAT, buy-off): kiểm tra theo checklist của hãng, đo năng lực quy trình (Cpk) theo tiêu chí của khách hàng, chuyển biên bản của hãng sang biểu mẫu SAT của khách.
+- Xử lý sự cố phức tạp trên máy kiểm tra quang học hai lane: phân tích log phần mềm và dữ liệu thời gian xử lý để khoanh vùng nguyên nhân (phần mềm, mạng, cơ khí băng tải), phối hợp với hãng và khách hàng.
 - Viết SOP, Work Instruction và tài liệu đào tạo cho khách hàng và đồng nghiệp.
 - Lập báo cáo dịch vụ, báo cáo hằng ngày, báo cáo công tác.
 - Tư vấn giải pháp kỹ thuật cho khách hàng; quản lý dụng cụ và đồ bảo hộ cá nhân.
