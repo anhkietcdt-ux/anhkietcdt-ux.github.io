@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" font-family="Segoe UI,Roboto,Arial,sans-serif">
+<rect width="760" height="320" rx="14" fill="#f2f7fa"/>
+<text x="380" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2530">A-scan tại một điểm → đặt gate → ảnh C-scan của một mặt</text>
+<rect x="24" y="46" width="440" height="220" rx="10" fill="#fff" stroke="#c9d6df"/>
+<text x="244" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#1c2530">A-scan (minh họa)</text>
+<path d="M44 160 H444" stroke="#c9d6df"/><path d="M44 236 H444" stroke="#8a99a6"/><text x="444" y="80" text-anchor="end" font-size="11" fill="#66727f">thời gian (độ sâu) →</text>
+<rect x="88" y="82" width="54" height="150" fill="#9aa7b2" opacity=".18" stroke="#9aa7b2" stroke-dasharray="4 3"/>
+<rect x="226" y="82" width="54" height="150" fill="#d9822b" opacity=".18" stroke="#d9822b" stroke-dasharray="4 3"/>
+<rect x="320" y="82" width="54" height="150" fill="#0b6e99" opacity=".15" stroke="#0b6e99" stroke-dasharray="4 3"/>
+<path d="M44 160 H100 L106 94 L112 220 L118 160 H240 L246 192 L252 130 L258 160 H334 L340 150 L346 170 L352 160 H444" fill="none" stroke="#1c2530" stroke-width="2"/>
+<g font-size="11" text-anchor="middle"><text x="115" y="250" fill="#66727f">mặt trên</text><text x="253" y="250" fill="#d9822b">die / underfill</text><text x="347" y="250" fill="#0b6e99">underfill / substrate</text></g>
+<g font-size="11" fill="#66727f"><text x="92" y="96">gate 1</text><text x="230" y="96">gate 2</text><text x="324" y="96">gate 3</text></g>
+<path d="M470 156 H500" stroke="#66727f" stroke-width="2"/><path d="M500 150 l10 6 l-10 6z" fill="#66727f"/>
+<rect x="520" y="46" width="216" height="220" rx="10" fill="#fff" stroke="#c9d6df"/>
+<text x="628" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#1c2530">C-scan theo gate 2</text>
+<rect x="548" y="82" width="160" height="150" fill="#1c2530"/><rect x="566" y="98" width="124" height="118" fill="#4b5a68"/>
+<g fill="#6d7d8b"><circle cx="582" cy="114" r="4"/><circle cx="604" cy="114" r="4"/><circle cx="626" cy="114" r="4"/><circle cx="648" cy="114" r="4"/><circle cx="670" cy="114" r="4"/><circle cx="582" cy="200" r="4"/><circle cx="604" cy="200" r="4"/><circle cx="626" cy="200" r="4"/><circle cx="648" cy="200" r="4"/><circle cx="670" cy="200" r="4"/></g>
+<circle cx="618" cy="150" r="9" fill="#fff"/><path d="M670 160 Q688 170 686 196 L676 196 Q674 176 664 168Z" fill="#fff"/>
+<text x="628" y="252" text-anchor="middle" font-size="11" fill="#66727f">đốm sáng: rỗ; góc sáng: chưa lấp</text>
+<text x="380" y="292" text-anchor="middle" font-size="12.5" fill="#66727f">Strip cong làm tiếng dội dời khỏi gate: dùng gate bám theo mặt trên và kiểm tra A-scan ở vùng nghi ngờ.</text>
+</svg>

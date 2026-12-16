@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 236" font-family="Segoe UI,Roboto,Arial,sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#0b6e99"/></marker></defs>
+<rect width="760" height="236" rx="14" fill="#f2f7fa"/>
+<text x="380" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2530">Một chu kỳ quét CSAM</text>
+<g font-size="12" text-anchor="middle" fill="#1c2530">
+<g transform="translate(14,48)"><rect width="96" height="130" rx="12" fill="#fff" stroke="#c9d6df"/><circle cx="14" cy="12" r="11" fill="#0b6e99"/><text x="14" y="17" fill="#fff" font-weight="700">1</text>
+<rect x="16" y="34" width="64" height="38" fill="#cfe9ff" stroke="#7fb8d4"/><rect x="24" y="56" width="48" height="6" fill="#2f7d4f"/><text x="48" y="96">Nạp mẫu,</text><text x="48" y="111">ngâm nước</text></g>
+<g transform="translate(120,48)"><rect width="96" height="130" rx="12" fill="#fff" stroke="#c9d6df"/><circle cx="14" cy="12" r="11" fill="#0b6e99"/><text x="14" y="17" fill="#fff" font-weight="700">2</text>
+<circle cx="48" cy="50" r="10" fill="none" stroke="#c98a3b" stroke-width="2"/><path d="M38 50h20M48 40v20" stroke="#c98a3b"/><text x="48" y="96">Định vị</text><text x="48" y="111">strip, unit</text></g>
+<g transform="translate(226,48)"><rect width="96" height="130" rx="12" fill="#fff" stroke="#c9d6df"/><circle cx="14" cy="12" r="11" fill="#0b6e99"/><text x="14" y="17" fill="#fff" font-weight="700">3</text>
+<path d="M14 54 H26 L30 34 L34 70 L38 54 H50 L53 44 L56 62 L59 54 H82" fill="none" stroke="#0b6e99" stroke-width="2"/><rect x="47" y="36" width="16" height="34" fill="#d9822b" opacity=".25" stroke="#d9822b"/><text x="48" y="96">Lấy nét,</text><text x="48" y="111">đặt gate</text></g>
+<g transform="translate(332,48)"><rect width="96" height="130" rx="12" fill="#fff" stroke="#d9822b" stroke-width="2"/><circle cx="14" cy="12" r="11" fill="#d9822b"/><text x="14" y="17" fill="#fff" font-weight="700">4</text>
+<path d="M20 34 H76 V42 H20 V50 H76 V58 H20 V66 H76" fill="none" stroke="#0b6e99" stroke-width="1.6"/><text x="48" y="96">Quét</text><text x="48" y="111">zig-zag X/Y</text></g>
+<g transform="translate(438,48)"><rect width="96" height="130" rx="12" fill="#fff" stroke="#c9d6df"/><circle cx="14" cy="12" r="11" fill="#0b6e99"/><text x="14" y="17" fill="#fff" font-weight="700">5</text>
+<rect x="24" y="28" width="48" height="44" fill="#4b5a68"/><circle cx="38" cy="42" r="5" fill="#fff"/><circle cx="58" cy="58" r="3" fill="#fff"/><text x="48" y="96">Dựng ảnh</text><text x="48" y="111">C-scan</text></g>
+<g transform="translate(544,48)"><rect width="96" height="130" rx="12" fill="#fff" stroke="#c9d6df"/><circle cx="14" cy="12" r="11" fill="#0b6e99"/><text x="14" y="17" fill="#fff" font-weight="700">6</text>
+<rect x="14" y="38" width="32" height="22" rx="5" fill="#2f7d4f"/><text x="30" y="54" fill="#fff" font-weight="700">OK</text><rect x="52" y="38" width="32" height="22" rx="5" fill="#c0392b"/><text x="68" y="54" fill="#fff" font-weight="700">NG</text><text x="48" y="96">Phân tích,</text><text x="48" y="111">phán định</text></g>
+<g transform="translate(650,48)"><rect width="96" height="130" rx="12" fill="#fff" stroke="#c9d6df"/><circle cx="14" cy="12" r="11" fill="#0b6e99"/><text x="14" y="17" fill="#fff" font-weight="700">7</text>
+<rect x="24" y="56" width="48" height="6" fill="#2f7d4f"/><path d="M30 34 L40 50 M66 34 L56 50" stroke="#8a99a6" stroke-width="3"/><text x="48" y="96">Lấy ra,</text><text x="48" y="111">làm khô</text></g>
+</g>
+<g stroke="#0b6e99" stroke-width="2" marker-end="url(#a)"><path d="M110 113 H117"/><path d="M216 113 H223"/><path d="M322 113 H329"/><path d="M428 113 H435"/><path d="M534 113 H541"/><path d="M640 113 H647"/></g>
+<text x="380" y="208" text-anchor="middle" font-size="12.5" fill="#66727f">Nước là môi trường truyền âm: siêu âm tần số cao gần như không đi qua không khí.</text>
+</svg>

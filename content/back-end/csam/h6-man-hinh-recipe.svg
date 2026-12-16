@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" font-family="Segoe UI,Roboto,Arial,sans-serif">
+<rect width="760" height="340" rx="14" fill="#f2f7fa"/>
+<rect x="20" y="16" width="720" height="308" rx="10" fill="#fff" stroke="#c9d6df"/>
+<rect x="20" y="16" width="720" height="30" rx="10" fill="#1c2530"/><rect x="20" y="36" width="720" height="10" fill="#1c2530"/>
+<text x="36" y="36" font-size="13" fill="#fff" font-weight="700">CSAM Recipe — ví dụ minh họa cách tổ chức (không phải màn hình thật, không phải số cài thật)</text>
+<g font-size="12.5" fill="#1c2530">
+<text x="40" y="74" font-weight="700">Gate</text>
+<rect x="40" y="84" width="680" height="26" fill="#eef3f6"/>
+<g font-weight="700"><text x="50" y="102">Gate</text><text x="200" y="102">Bám theo</text><text x="320" y="102">Vị trí / độ rộng</text><text x="470" y="102">Gain</text><text x="560" y="102">Phán theo</text></g>
+<text x="50" y="130">1 · mặt trên</text><text x="200" y="130">tự tìm</text><text x="320" y="130">… / … ns</text><text x="470" y="130">… dB</text><text x="560" y="130">—</text>
+<text x="50" y="154">2 · die / underfill</text><text x="200" y="154">gate 1</text><text x="320" y="154">… / … ns</text><text x="470" y="154">… dB</text><text x="560" y="154">biên độ</text>
+<text x="50" y="178">3 · underfill / substrate</text><text x="200" y="178">gate 1</text><text x="320" y="178">… / … ns</text><text x="470" y="178">… dB</text><text x="560" y="178">pha + biên độ</text>
+<path d="M40 114 H720 M40 138 H720 M40 162 H720 M40 186 H720" stroke="#e1e8ee"/>
+<text x="40" y="214" font-weight="700">Thông số chung</text>
+<text x="40" y="238">Đầu dò: … MHz, tiêu cự … mm, S/N …</text><text x="400" y="238">Bước quét: … µm · Tốc độ: … mm/s</text>
+<text x="40" y="262">Mặt quét: lưng die · Lấy nét: cực đại tiếng dội gate 2</text><text x="400" y="262">Nhiệt độ nước: … °C</text>
+<text x="40" y="286">Tiêu chí: rỗ tổng ≤ … % · rỗ lớn nhất ≤ … µm · không rỗ nối 2 bump</text>
+<text x="40" y="312" font-size="11.5" fill="#66727f">Ngưỡng chỉ đúng với đầu dò, gain và nhiệt độ nước lúc xác nhận bằng mẫu chuẩn. Tiêu chí lấy từ spec sản phẩm.</text>
+</g>
+</svg>

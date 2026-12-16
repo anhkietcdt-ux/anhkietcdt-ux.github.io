@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Segoe UI,Roboto,Arial,sans-serif">
+<rect width="760" height="300" rx="14" fill="#f2f7fa"/>
+<text x="380" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2530">Tần số cao: điểm hội tụ nhỏ, thấy chi tiết nhỏ, nhưng xuyên kém</text>
+<g font-size="12" text-anchor="middle" fill="#1c2530">
+<g transform="translate(30,48)"><rect width="330" height="190" rx="10" fill="#fff" stroke="#c9d6df"/>
+<text x="165" y="22" font-weight="700">Tần số thấp (vd. 50 MHz)</text>
+<rect x="141" y="34" width="48" height="28" rx="3" fill="#0b6e99"/><path d="M141 62 L165 128 L189 62Z" fill="#d9822b" opacity=".25"/><ellipse cx="165" cy="128" rx="18" ry="5" fill="#d9822b" opacity=".7"/>
+<g fill="#c98a3b"><rect x="94" y="138" width="10" height="14"/><rect x="120" y="138" width="10" height="14"/><rect x="146" y="138" width="10" height="14"/><rect x="172" y="138" width="10" height="14"/><rect x="198" y="138" width="10" height="14"/><rect x="224" y="138" width="10" height="14"/></g>
+<text x="165" y="164" fill="#66727f" font-size="11.5">λ trong nước ≈ 30 µm (tính minh họa)</text><text x="165" y="180" fill="#66727f" font-size="11.5">xuyên sâu hơn, chi tiết nhòe</text></g>
+<g transform="translate(400,48)"><rect width="330" height="190" rx="10" fill="#fff" stroke="#c9d6df"/>
+<text x="165" y="22" font-weight="700">Tần số cao (vd. 230 MHz)</text>
+<rect x="141" y="34" width="48" height="28" rx="3" fill="#0b6e99"/><path d="M141 62 L165 128 L189 62Z" fill="#d9822b" opacity=".25"/><ellipse cx="165" cy="128" rx="5" ry="3" fill="#d9822b"/>
+<g fill="#c98a3b"><rect x="94" y="138" width="10" height="14"/><rect x="120" y="138" width="10" height="14"/><rect x="146" y="138" width="10" height="14"/><rect x="172" y="138" width="10" height="14"/><rect x="198" y="138" width="10" height="14"/><rect x="224" y="138" width="10" height="14"/></g>
+<text x="165" y="164" fill="#66727f" font-size="11.5">λ trong nước ≈ 6 µm (tính minh họa)</text><text x="165" y="180" fill="#66727f" font-size="11.5">chi tiết rõ, bị hấp thụ nhiều hơn</text></g>
+</g>
+<text x="380" y="262" text-anchor="middle" font-size="12.5" fill="#66727f">J-STD-035: đầu dò ảnh dưới bề mặt khoảng 10–200 MHz, chọn tần số cao nhất còn cho tiếng dội rõ.</text>
+<text x="380" y="282" text-anchor="middle" font-size="12.5" fill="#66727f">Flip chip chưa mold quét qua silicon dễ dùng tần số cao; sau mold thường phải hạ tần số.</text>
+</svg>
