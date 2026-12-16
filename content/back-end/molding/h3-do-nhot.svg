@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Segoe UI,Roboto,Arial,sans-serif">
+<rect width="760" height="300" rx="14" fill="#f2f7fa"/>
+<text x="380" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2530">Độ nhớt của EMC theo thời gian trong khuôn nóng (minh họa)</text>
+<rect x="250" y="50" width="250" height="190" fill="#e3f1e8"/>
+<text x="375" y="68" text-anchor="middle" font-size="12" fill="#2f7d4f" font-weight="700">cửa sổ để keo chảy</text>
+<text x="375" y="84" text-anchor="middle" font-size="11.5" fill="#2f7d4f">phải lấp đầy cavity trong khoảng này</text>
+<path d="M80 240 V50 M80 240 H700" stroke="#1c2530" stroke-width="1.5"/>
+<text x="60" y="140" font-size="12" fill="#1c2530" transform="rotate(-90 60 140)" text-anchor="middle">độ nhớt</text>
+<text x="690" y="260" font-size="12" fill="#1c2530" text-anchor="end">thời gian kể từ khi keo chạm khuôn nóng →</text>
+<path d="M90 70 C150 150, 200 222, 280 226 C340 229, 420 226, 470 205 C510 186, 540 120, 580 56" fill="none" stroke="#0b6e99" stroke-width="3"/>
+<path d="M520 240 V50" stroke="#d9822b" stroke-dasharray="5 4" stroke-width="1.6"/>
+<text x="512" y="122" font-size="12" fill="#d9822b" text-anchor="end">gel:</text><text x="512" y="138" font-size="12" fill="#d9822b" text-anchor="end">keo hết chảy</text>
+<g font-size="12" fill="#1c2530">
+<text x="92" y="214">keo nóng chảy,</text><text x="92" y="230">độ nhớt giảm</text>
+<text x="375" y="182" text-anchor="middle" font-size="11.5" fill="#66727f">liên kết ngang bắt đầu, độ nhớt tăng lại</text></g>
+<text x="380" y="284" text-anchor="middle" font-size="12.5" fill="#66727f">Bơm quá sớm (keo chưa chảy hết) hay quá muộn (keo sắp gel) đều dễ gây thiếu keo, rỗ.</text>
+</svg>

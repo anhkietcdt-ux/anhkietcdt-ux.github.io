@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 180" font-family="Segoe UI,Roboto,Arial,sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#66727f"/></marker></defs>
+<rect width="760" height="180" rx="14" fill="#f2f7fa"/>
+<text x="380" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2530">Molding: bọc die trong keo epoxy, rồi sấy hoàn tất trong lò</text>
+<g font-size="13" text-anchor="middle" fill="#1c2530">
+<rect x="16" y="58" width="130" height="62" rx="10" fill="#fff" stroke="#c9d6df"/><text x="81" y="88">Epoxy Cure Oven</text><text x="81" y="104" fill="#66727f" font-size="12">sấy underfill</text>
+<rect x="168" y="58" width="112" height="62" rx="10" fill="#fff" stroke="#c9d6df"/><text x="224" y="88">CSAM</text><text x="224" y="104" fill="#66727f" font-size="12">soi rỗ underfill</text>
+<rect x="302" y="48" width="150" height="82" rx="10" fill="#d9822b"/><text x="377" y="84" fill="#fff" font-weight="700">Molding</text><text x="377" y="102" fill="#fff4e8" font-size="12">đúc keo EMC</text><text x="377" y="117" fill="#fff4e8" font-size="12">phủ kín die</text>
+<rect x="474" y="48" width="140" height="82" rx="10" fill="#0b6e99"/><text x="544" y="84" fill="#fff" font-weight="700">Mold Cure Oven</text><text x="544" y="102" fill="#e8f4fa" font-size="12">sấy sau đúc</text><text x="544" y="117" fill="#e8f4fa" font-size="12">(PMC)</text>
+<rect x="636" y="58" width="108" height="62" rx="10" fill="#fff" stroke="#c9d6df"/><text x="690" y="88">Ball Mounter</text><text x="690" y="104" fill="#66727f" font-size="12">gắn bi hàn</text>
+</g>
+<g stroke="#66727f" stroke-width="2" marker-end="url(#a)"><path d="M146 89 H164"/><path d="M280 89 H298"/><path d="M452 89 H470"/><path d="M614 89 H632"/></g>
+<text x="380" y="160" text-anchor="middle" font-size="12.5" fill="#66727f">Sau bước này die không còn lộ ra ngoài (hoặc chỉ lộ mặt lưng với kiểu exposed die).</text>
+</svg>

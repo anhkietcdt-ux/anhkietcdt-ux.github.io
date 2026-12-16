@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" font-family="Segoe UI,Roboto,Arial,sans-serif">
+<rect width="760" height="360" rx="14" fill="#f2f7fa"/>
+<rect x="20" y="16" width="720" height="328" rx="10" fill="#fff" stroke="#c9d6df"/>
+<rect x="20" y="16" width="720" height="30" rx="10" fill="#1c2530"/><rect x="20" y="36" width="720" height="10" fill="#1c2530"/>
+<text x="36" y="36" font-size="13" fill="#fff" font-weight="700">Mold Recipe — ví dụ minh họa cách tổ chức (không phải màn hình thật, không phải số cài thật)</text>
+<g font-size="12.5" fill="#1c2530">
+<text x="40" y="74" font-weight="700">Transfer: tốc độ plunger theo từng đoạn hành trình</text>
+<rect x="40" y="84" width="680" height="26" fill="#eef3f6"/>
+<g font-weight="700"><text x="50" y="102">Đoạn</text><text x="200" y="102">Vị trí kết thúc</text><text x="360" y="102">Tốc độ</text><text x="490" y="102">Áp tối đa</text></g>
+<text x="50" y="130">1 · đẩy keo qua runner</text><text x="200" y="130">… mm</text><text x="360" y="130">… mm/s</text><text x="490" y="130">… MPa</text>
+<text x="50" y="154">2 · lấp cavity</text><text x="200" y="154">… mm</text><text x="360" y="154">… mm/s</text><text x="490" y="154">… MPa</text>
+<text x="50" y="178">3 · nén (packing)</text><text x="200" y="178">—</text><text x="360" y="178">giữ áp</text><text x="490" y="178">… MPa · … s</text>
+<path d="M40 114 H720 M40 138 H720 M40 162 H720 M40 186 H720" stroke="#e1e8ee"/>
+<text x="40" y="214" font-weight="700">Thông số chung</text>
+<text x="40" y="238">Nhiệt độ khuôn trên / dưới: … / … °C</text><text x="400" y="238">Gia nhiệt strip: … °C · … s</text>
+<text x="40" y="262">Lực kẹp: … kN · Chân không: … kPa, … s</text><text x="400" y="262">Thời gian đóng rắn trong khuôn: … s</text>
+<text x="40" y="286">Viên EMC: mã …, số viên/pot …, chiều cao …</text><text x="400" y="286">Làm sạch khuôn: sau mỗi … lần đúc</text>
+<text x="40" y="310">PMC (lò): … °C · … h · tốc độ tăng/hạ nhiệt …</text>
+<text x="40" y="334" font-size="11.5" fill="#66727f">Mọi giá trị lấy từ datasheet EMC và kết quả xác nhận (DOE) của sản phẩm, không chép từ sản phẩm khác.</text>
+</g>
+</svg>

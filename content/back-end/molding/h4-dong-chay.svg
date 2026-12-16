@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Segoe UI,Roboto,Arial,sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#d9822b"/></marker></defs>
+<rect width="760" height="330" rx="14" fill="#f2f7fa"/>
+<text x="380" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2530">Đường đi của keo trong khuôn nhiều plunger (nhìn từ trên, sơ đồ)</text>
+<rect x="30" y="52" width="290" height="200" rx="4" fill="#2f7d4f" opacity=".9"/><rect x="440" y="52" width="290" height="200" rx="4" fill="#2f7d4f" opacity=".9"/>
+<g fill="#4b5a68"><rect x="50" y="70" width="250" height="74"/><rect x="50" y="160" width="250" height="74"/><rect x="460" y="70" width="250" height="74"/><rect x="460" y="160" width="250" height="74"/></g>
+<g fill="#c9d6df"><rect x="66" y="92" width="22" height="22"/><rect x="118" y="92" width="22" height="22"/><rect x="170" y="92" width="22" height="22"/><rect x="222" y="92" width="22" height="22"/><rect x="66" y="182" width="22" height="22"/><rect x="118" y="182" width="22" height="22"/><rect x="170" y="182" width="22" height="22"/><rect x="222" y="182" width="22" height="22"/>
+<rect x="516" y="92" width="22" height="22"/><rect x="568" y="92" width="22" height="22"/><rect x="620" y="92" width="22" height="22"/><rect x="672" y="92" width="22" height="22"/><rect x="516" y="182" width="22" height="22"/><rect x="568" y="182" width="22" height="22"/><rect x="620" y="182" width="22" height="22"/><rect x="672" y="182" width="22" height="22"/></g>
+<g fill="#1c2530"><circle cx="380" cy="107" r="16"/><circle cx="380" cy="197" r="16"/></g>
+<g stroke="#1c2530" stroke-width="6"><path d="M364 107 H300 M396 107 H460 M364 197 H300 M396 197 H460"/></g>
+<g stroke="#d9822b" stroke-width="2" marker-end="url(#a)" fill="none"><path d="M290 96 H250"/><path d="M470 96 H510"/><path d="M290 186 H250"/><path d="M470 186 H510"/></g>
+<g fill="#d9822b"><rect x="38" y="76" width="8" height="8"/><rect x="38" y="130" width="8" height="8"/><rect x="38" y="166" width="8" height="8"/><rect x="38" y="220" width="8" height="8"/><rect x="714" y="76" width="8" height="8"/><rect x="714" y="130" width="8" height="8"/><rect x="714" y="166" width="8" height="8"/><rect x="714" y="220" width="8" height="8"/></g>
+<g font-size="12" fill="#1c2530" text-anchor="middle">
+<text x="380" y="72">pot + plunger</text><text x="380" y="150">(cull ở đây)</text>
+<text x="332" y="98" font-size="11">runner</text><text x="428" y="98" font-size="11">runner</text><text x="175" y="270">cavity mảng (MAP): keo phủ cả cụm die</text>
+<text x="600" y="270">vent (cam) ở phía xa gate: lối thoát khí</text></g>
+<text x="380" y="300" text-anchor="middle" font-size="12.5" fill="#66727f">Keo đi từ pot qua runner, vào cavity ở gate, đẩy khí về phía vent. Chỗ lấp cuối cùng là nơi dễ thiếu keo, rỗ.</text>
+</svg>

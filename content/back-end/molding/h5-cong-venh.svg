@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Segoe UI,Roboto,Arial,sans-serif">
+<rect width="760" height="300" rx="14" fill="#f2f7fa"/>
+<text x="380" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2530">Vì sao strip cong sau khi đúc</text>
+<g transform="translate(30,48)">
+<rect width="330" height="200" rx="10" fill="#fff" stroke="#c9d6df"/>
+<text x="165" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#1c2530">Các lớp co giãn khác nhau</text>
+<rect x="40" y="56" width="250" height="34" fill="#1c2530"/><text x="165" y="78" text-anchor="middle" font-size="12" fill="#fff">EMC: co khi đóng rắn + co khi nguội</text>
+<rect x="110" y="90" width="110" height="18" fill="#9aa7b2"/><text x="165" y="103" text-anchor="middle" font-size="11" fill="#1c2530">die Si</text>
+<rect x="40" y="108" width="250" height="22" fill="#2f7d4f"/><text x="165" y="123" text-anchor="middle" font-size="11" fill="#fff">substrate (nhiều lớp đồng)</text>
+<g font-size="11.5" fill="#1c2530"><text x="20" y="158">CTE điển hình (theo một bài tổng quan):</text><text x="20" y="176">Si ~4 · EMC ~7–9 · Cu ~17 ppm/°C</text><text x="20" y="192" fill="#66727f">EMC giãn nhiều hơn hẳn khi trên Tg</text></g>
+</g>
+<g transform="translate(400,48)">
+<rect width="330" height="200" rx="10" fill="#fff" stroke="#c9d6df"/>
+<text x="165" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#1c2530">Hai kiểu cong khi về nhiệt độ phòng</text>
+<path d="M40 70 Q165 100 290 70" stroke="#1c2530" stroke-width="10" fill="none"/><path d="M40 82 Q165 112 290 82" stroke="#2f7d4f" stroke-width="8" fill="none"/>
+<text x="165" y="134" text-anchor="middle" font-size="12" fill="#1c2530">mép vểnh lên (smile)</text>
+<path d="M40 160 Q165 132 290 160" stroke="#1c2530" stroke-width="10" fill="none"/><path d="M40 172 Q165 144 290 172" stroke="#2f7d4f" stroke-width="8" fill="none"/>
+<text x="165" y="194" text-anchor="middle" font-size="12" fill="#1c2530">giữa vồng lên (cry)</text>
+</g>
+<text x="380" y="280" text-anchor="middle" font-size="12.5" fill="#66727f">Chiều và độ lớn cong phụ thuộc chiều dày EMC, die, substrate và vật liệu; hình chỉ minh họa, không theo tỷ lệ.</text>
+</svg>
