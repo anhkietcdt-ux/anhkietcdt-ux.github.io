@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 180" font-family="Segoe UI,Roboto,Arial,sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#66727f"/></marker></defs>
+<rect width="760" height="180" rx="14" fill="#f2f7fa"/>
+<text x="380" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2530">UVA: kiểm tra ngay sau hai máy bơm keo trong line phụ 6-DUV</text>
+<g font-size="13" text-anchor="middle" fill="#1c2530">
+<rect x="16" y="58" width="100" height="62" rx="10" fill="#fff" stroke="#c9d6df"/><text x="66" y="88">Loader</text><text x="66" y="104" fill="#66727f" font-size="12">cấp carrier</text>
+<rect x="136" y="58" width="130" height="62" rx="10" fill="#fff" stroke="#c9d6df"/><text x="201" y="88">Advance</text><text x="201" y="104" fill="#66727f" font-size="12">Dispenser 1</text>
+<rect x="286" y="58" width="130" height="62" rx="10" fill="#fff" stroke="#c9d6df"/><text x="351" y="88">Advance</text><text x="351" y="104" fill="#66727f" font-size="12">Dispenser 2</text>
+<rect x="436" y="48" width="170" height="82" rx="10" fill="#d9822b"/><text x="521" y="80" fill="#fff" font-weight="700">UVA (UV AOI)</text><text x="521" y="98" fill="#fff4e8" font-size="12">2 lane, đèn UV, đọc 2DID,</text><text x="521" y="113" fill="#fff4e8" font-size="12">gửi kết quả qua SECS/GEM</text>
+<rect x="626" y="58" width="118" height="62" rx="10" fill="#fff" stroke="#c9d6df"/><text x="685" y="88">Unloader</text><text x="685" y="104" fill="#66727f" font-size="12">nhận carrier</text>
+</g>
+<g stroke="#66727f" stroke-width="2" marker-end="url(#a)"><path d="M116 89 H132"/><path d="M266 89 H282"/><path d="M416 89 H432"/><path d="M606 89 H622"/></g>
+<text x="380" y="160" text-anchor="middle" font-size="12.5" fill="#66727f">Keo trong suốt khó thấy dưới đèn thường. Dưới đèn UV, keo có chất huỳnh quang tự phát sáng trên nền tối.</text>
+</svg>

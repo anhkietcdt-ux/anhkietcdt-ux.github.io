@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Segoe UI,Roboto,Arial,sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#6b4fbb"/></marker><marker id="b" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#2e86de"/></marker><marker id="c" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#9aa7b2"/></marker></defs>
+<rect width="760" height="330" rx="14" fill="#f2f7fa"/>
+<text x="380" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2530">Đèn UV làm keo phát sáng, kính lọc giữ lại ánh sáng huỳnh quang</text>
+<rect x="40" y="230" width="380" height="24" fill="#2f7d4f"/><rect x="150" y="212" width="120" height="18" fill="#9aa7b2"/>
+<path d="M130 230 Q140 210 150 212 L150 230Z M270 212 Q280 210 290 230 L270 230Z" fill="#cfe9ff" stroke="#7fb8d4"/>
+<rect x="56" y="64" width="70" height="26" rx="4" fill="#6b4fbb"/><text x="91" y="82" text-anchor="middle" font-size="11.5" fill="#fff">đèn UV</text>
+<path d="M100 92 L140 206" stroke="#6b4fbb" stroke-width="3" marker-end="url(#a)"/><text x="30" y="176" font-size="11.5" fill="#6b4fbb">UV ~365 nm</text>
+<rect x="250" y="50" width="56" height="40" rx="4" fill="#1c2530"/><rect x="254" y="90" width="48" height="10" fill="#e3c48f"/><text x="320" y="74" font-size="11.5" fill="#1c2530">camera</text><text x="320" y="98" font-size="11.5" fill="#8a6d2f">kính lọc chặn UV</text>
+<path d="M146 214 L262 104" stroke="#2e86de" stroke-width="3" marker-end="url(#b)"/><text x="134" y="106" font-size="11.5" fill="#2e86de">xanh ~400–450 nm</text>
+<path d="M232 210 L304 124" stroke="#9aa7b2" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#c)"/><text x="300" y="170" font-size="11" fill="#66727f">UV phản xạ</text><text x="300" y="184" font-size="11" fill="#66727f">bị kính lọc chặn</text>
+<text x="230" y="276" text-anchor="middle" font-size="11.5" fill="#1c2530">keo có chất làm sáng quang học (~0,01–0,2% khối lượng)</text>
+<rect x="460" y="56" width="270" height="200" rx="10" fill="#1c2530"/>
+<rect x="510" y="96" width="170" height="120" fill="#243241" stroke="#3b4a58"/><rect x="545" y="126" width="100" height="60" fill="#2a3846"/>
+<path d="M535 122 Q530 156 535 190 L545 190 L545 122Z M645 122 L655 122 Q660 156 655 190 L645 190Z" fill="#7fd3ff"/>
+<text x="595" y="80" text-anchor="middle" font-size="12" fill="#fff">ảnh camera thấy được</text>
+<text x="595" y="240" text-anchor="middle" font-size="11.5" fill="#cfe9ff">keo sáng, nền tối</text>
+<text x="380" y="304" text-anchor="middle" font-size="12" fill="#66727f">Nền (nhựa, carrier) cũng có thể phát huỳnh quang xanh và làm giảm tương phản; ánh sáng ngoài phải được che kín.</text>
+</svg>

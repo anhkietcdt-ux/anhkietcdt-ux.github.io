@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" font-family="Segoe UI,Roboto,Arial,sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#66727f"/></marker></defs>
+<rect width="760" height="350" rx="14" fill="#f2f7fa"/>
+<text x="380" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2530">Cấu tạo UVA hai lane (nhìn từ trên, sơ đồ)</text>
+<rect x="24" y="46" width="500" height="250" rx="10" fill="#fff" stroke="#c9d6df"/>
+<g font-size="12" fill="#1c2530" font-weight="700"><text x="40" y="68">Lane 1</text><text x="40" y="188">Lane 2</text></g>
+<g fill="#9aa7b2"><rect x="40" y="76" width="470" height="6"/><rect x="40" y="152" width="470" height="6"/><rect x="40" y="196" width="470" height="6"/><rect x="40" y="272" width="470" height="6"/></g>
+<g fill="#8a99a6" stroke="#5d6a75"><rect x="70" y="90" width="110" height="54" rx="3"/><rect x="250" y="90" width="110" height="54" rx="3"/><rect x="250" y="210" width="110" height="54" rx="3"/></g>
+<g fill="#d9e3ea"><rect x="82" y="100" width="14" height="14"/><rect x="104" y="100" width="14" height="14"/><rect x="126" y="100" width="14" height="14"/><rect x="148" y="100" width="14" height="14"/><rect x="82" y="122" width="14" height="14"/><rect x="104" y="122" width="14" height="14"/><rect x="126" y="122" width="14" height="14"/><rect x="148" y="122" width="14" height="14"/>
+<rect x="262" y="100" width="14" height="14"/><rect x="284" y="100" width="14" height="14"/><rect x="306" y="100" width="14" height="14"/><rect x="328" y="100" width="14" height="14"/><rect x="262" y="122" width="14" height="14"/><rect x="284" y="122" width="14" height="14"/><rect x="306" y="122" width="14" height="14"/><rect x="328" y="122" width="14" height="14"/>
+<rect x="262" y="220" width="14" height="14"/><rect x="284" y="220" width="14" height="14"/><rect x="306" y="220" width="14" height="14"/><rect x="328" y="220" width="14" height="14"/><rect x="262" y="242" width="14" height="14"/><rect x="284" y="242" width="14" height="14"/><rect x="306" y="242" width="14" height="14"/><rect x="328" y="242" width="14" height="14"/></g>
+<g fill="#d9822b"><rect x="364" y="96" width="8" height="42"/><rect x="364" y="216" width="8" height="42"/></g>
+<g fill="none" stroke="#6b4fbb" stroke-width="2" stroke-dasharray="6 4"><rect x="236" y="86" width="140" height="62" rx="4"/><rect x="236" y="206" width="140" height="62" rx="4"/></g>
+<g font-size="11" fill="#66727f"><text x="236" y="174">vùng chụp: camera + đèn UV + đèn thường</text><text x="380" y="132">stopper</text>
+<text x="70" y="174">← vào từ dispenser</text><text x="420" y="290">ra unloader →</text></g>
+<g font-size="11.5" text-anchor="middle" fill="#1c2530">
+<rect x="560" y="60" width="170" height="44" rx="8" fill="#e8f4fa" stroke="#0b6e99"/><text x="645" y="80">PC lane 1</text><text x="645" y="95" fill="#66727f" font-size="11">xử lý ảnh, recipe</text>
+<rect x="560" y="120" width="170" height="44" rx="8" fill="#e8f4fa" stroke="#0b6e99"/><text x="645" y="140">PC lane 2</text><text x="645" y="155" fill="#66727f" font-size="11">xử lý ảnh, recipe</text>
+<rect x="560" y="180" width="170" height="44" rx="8" fill="#fbe3d3" stroke="#d9822b"/><text x="645" y="200">PLC</text><text x="645" y="215" fill="#66727f" font-size="11">băng tải, stopper, đèn</text>
+<rect x="560" y="246" width="170" height="44" rx="8" fill="#fff" stroke="#1c2530"/><text x="645" y="266">Hệ thống nhà máy</text><text x="645" y="281" fill="#66727f" font-size="11">host, MES</text></g>
+<g stroke="#66727f" stroke-width="1.5" fill="none"><path d="M376 117 H540 V82 H556" marker-end="url(#a)"/><path d="M376 237 H540 V142 H556" marker-end="url(#a)"/><path d="M524 202 H556" marker-end="url(#a)"/></g>
+<path d="M738 82 H748 V268 H734" stroke="#0b6e99" stroke-width="1.5" fill="none" marker-end="url(#a)"/><path d="M738 142 H748" stroke="#0b6e99" stroke-width="1.5"/>
+<text x="560" y="312" font-size="11" fill="#0b6e99">SECS/GEM (HSMS qua TCP/IP)</text>
+<text x="274" y="324" text-anchor="middle" font-size="12" fill="#66727f">Mỗi lane có rail, stopper, cảm biến, camera và đèn riêng: phải đánh giá riêng từng lane.</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" font-family="Segoe UI,Roboto,Arial,sans-serif">
+<rect width="760" height="340" rx="14" fill="#f2f7fa"/>
+<rect x="20" y="16" width="720" height="308" rx="10" fill="#fff" stroke="#c9d6df"/>
+<rect x="20" y="16" width="720" height="30" rx="10" fill="#1c2530"/><rect x="20" y="36" width="720" height="10" fill="#1c2530"/>
+<text x="36" y="36" font-size="13" fill="#fff" font-weight="700">UVA Recipe — ví dụ minh họa cách tổ chức (không phải màn hình thật, không phải số cài thật)</text>
+<g font-size="12.5" fill="#1c2530">
+<text x="40" y="74" font-weight="700">Các bước kiểm tra</text>
+<rect x="40" y="84" width="680" height="26" fill="#eef3f6"/>
+<g font-weight="700"><text x="50" y="102">#</text><text x="80" y="102">Bước</text><text x="300" y="102">Ảnh / đèn</text><text x="430" y="102">Tiêu chí</text><text x="620" y="102">Mã lỗi</text></g>
+<text x="50" y="130">1</text><text x="80" y="130">Căn fiducial</text><text x="300" y="130">đèn thường</text><text x="430" y="130">điểm khớp ≥ …</text><text x="620" y="130">E-FID</text>
+<text x="50" y="154">2</text><text x="80" y="154">Đọc 2DID</text><text x="300" y="154">đèn thường</text><text x="430" y="154">đọc được, không trùng</text><text x="620" y="154">E-2DID</text>
+<text x="50" y="178">3</text><text x="80" y="178">Đo góc / cạnh unit</text><text x="300" y="178">đèn thường</text><text x="430" y="178">… ± …</text><text x="620" y="178">E-EDGE</text>
+<text x="50" y="202">4</text><text x="80" y="202">Có keo, độ phủ</text><text x="300" y="202">UV</text><text x="430" y="202">phủ ≥ … %</text><text x="620" y="202">E-GLUE</text>
+<text x="50" y="226">5</text><text x="80" y="226">Tràn keo</text><text x="300" y="226">UV</text><text x="430" y="226">vùng cấm sáng ≤ … %</text><text x="620" y="226">E-OVER</text>
+<path d="M40 114 H720 M40 138 H720 M40 162 H720 M40 186 H720 M40 210 H720 M40 234 H720" stroke="#e1e8ee"/>
+<text x="40" y="262">Carrier: … × … unit, bước … mm · Lane áp dụng: 1, 2 · Cường độ UV khi xác nhận: … mW/cm²</text>
+<text x="40" y="284">Gửi host: kết quả theo 2DID, ảnh unit NG · Khi mất kết nối: …</text>
+<text x="40" y="310" font-size="11.5" fill="#66727f">Ngưỡng ảnh UV chỉ đúng ở cường độ UV lúc xác nhận. Tên mã lỗi trong hình là ví dụ.</text>
+</g>
+</svg>
