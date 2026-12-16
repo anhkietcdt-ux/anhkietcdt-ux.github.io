@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" font-family="Segoe UI,Roboto,Arial,sans-serif">
+<rect width="760" height="350" rx="14" fill="#f2f7fa"/>
+<rect x="20" y="16" width="720" height="318" rx="10" fill="#fff" stroke="#c9d6df"/>
+<rect x="20" y="16" width="720" height="30" rx="10" fill="#1c2530"/><rect x="20" y="36" width="720" height="10" fill="#1c2530"/>
+<text x="36" y="36" font-size="13" fill="#fff" font-weight="700">Ball Mount Recipe — ví dụ minh họa cách tổ chức (không phải màn hình thật, không phải số cài thật)</text>
+<g font-size="12.5" fill="#1c2530">
+<rect x="40" y="62" width="680" height="26" fill="#eef3f6"/>
+<g font-weight="700"><text x="50" y="80">Trạm</text><text x="190" y="80">Thông số chính</text></g>
+<text x="50" y="108">Strip / bàn đỡ</text><text x="190" y="108">kích thước strip … · độ dày … mm · hút chân không … kPa · bù cong: bật/tắt</text>
+<text x="50" y="134">Căn chỉnh</text><text x="190" y="134">fiducial … · ngưỡng nhận dạng … · bù giãn X/Y: bật</text>
+<text x="50" y="160">Flux</text><text x="190" y="160">kiểu: pin / in · màng flux … µm · độ sâu nhúng … · thời gian chạm … ms</text>
+<text x="50" y="186">Bi</text><text x="190" y="186">cỡ bi … mm · hợp kim … · chân không hút … kPa · rung/thổi …</text>
+<text x="50" y="212">Đặt bi</text><text x="190" y="212">chiều cao đặt … · tốc độ hạ … · thổi nhả … · bù X/Y/θ …</text>
+<text x="50" y="238">Kiểm tra</text><text x="190" y="238">ngưỡng lệch … µm · bi thừa: bật · sửa tự động: tối đa … bi/strip</text>
+<text x="50" y="264">Lò (riêng)</text><text x="190" y="264">profile … · đỉnh … °C · TAL … s · O₂ … ppm</text>
+<path d="M40 92 H720 M40 118 H720 M40 144 H720 M40 170 H720 M40 196 H720 M40 222 H720 M40 248 H720 M40 274 H720" stroke="#e1e8ee"/>
+<text x="40" y="300">Layout bi: lấy từ dữ liệu thiết kế substrate (tọa độ pad), không vẽ tay.</text>
+<text x="40" y="322" font-size="11.5" fill="#66727f">Mọi giá trị lấy từ khuyến cáo của nhà sản xuất bi, flux và kết quả xác nhận sản phẩm.</text>
+</g>
+</svg>

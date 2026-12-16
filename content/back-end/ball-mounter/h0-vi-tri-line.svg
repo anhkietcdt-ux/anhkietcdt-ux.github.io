@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 180" font-family="Segoe UI,Roboto,Arial,sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#66727f"/></marker></defs>
+<rect width="760" height="180" rx="14" fill="#f2f7fa"/>
+<text x="380" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2530">Ball Mounter: tạo chân bi hàn cho package, rồi reflow cho bi bám pad</text>
+<g font-size="13" text-anchor="middle" fill="#1c2530">
+<rect x="16" y="58" width="118" height="62" rx="10" fill="#fff" stroke="#c9d6df"/><text x="75" y="88">Mold Cure Oven</text><text x="75" y="104" fill="#66727f" font-size="12">sấy sau đúc</text>
+<rect x="154" y="58" width="96" height="62" rx="10" fill="#fff" stroke="#c9d6df"/><text x="202" y="88">Loader 3</text><text x="202" y="104" fill="#66727f" font-size="12">nạp strip</text>
+<rect x="270" y="48" width="150" height="82" rx="10" fill="#d9822b"/><text x="345" y="84" fill="#fff" font-weight="700">Ball Mounter</text><text x="345" y="102" fill="#fff4e8" font-size="12">chấm flux,</text><text x="345" y="117" fill="#fff4e8" font-size="12">đặt bi lên pad</text>
+<rect x="440" y="48" width="130" height="82" rx="10" fill="#0b6e99"/><text x="505" y="84" fill="#fff" font-weight="700">Oven</text><text x="505" y="102" fill="#e8f4fa" font-size="12">reflow bi</text><text x="505" y="117" fill="#e8f4fa" font-size="12">(thường có N₂)</text>
+<rect x="590" y="58" width="154" height="62" rx="10" fill="#fff" stroke="#c9d6df"/><text x="667" y="88">Unloader 4</text><text x="667" y="104" fill="#66727f" font-size="12">→ khắc laser, cắt tách</text>
+</g>
+<g stroke="#66727f" stroke-width="2" marker-end="url(#a)"><path d="M134 89 H150"/><path d="M250 89 H266"/><path d="M420 89 H436"/><path d="M570 89 H586"/></g>
+<text x="380" y="160" text-anchor="middle" font-size="12.5" fill="#66727f">Với flux tan trong nước, sau lò còn thêm bước rửa flux trước khi đi tiếp.</text>
+</svg>

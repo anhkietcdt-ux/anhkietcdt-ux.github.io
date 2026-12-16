@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Segoe UI,Roboto,Arial,sans-serif">
+<rect width="760" height="300" rx="14" fill="#f2f7fa"/>
+<text x="380" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2530">Pad BGA: hai kiểu mở solder mask (mặt cắt, minh họa)</text>
+<g transform="translate(30,48)">
+<rect width="330" height="200" rx="10" fill="#fff" stroke="#c9d6df"/>
+<text x="165" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#1c2530">SMD: mask đè lên mép pad</text>
+<rect x="30" y="140" width="270" height="22" fill="#2f7d4f"/>
+<rect x="95" y="128" width="140" height="12" fill="#c98a3b"/>
+<path d="M30 140 V122 H125 V128 H95 V140Z M300 140 V122 H205 V128 H235 V140Z" fill="#5f9e74"/>
+<circle cx="165" cy="94" r="36" fill="#b0b8bf" stroke="#66727f"/>
+<text x="165" y="182" text-anchor="middle" font-size="11.5" fill="#1c2530">lỗ mở mask quyết định diện tích hàn</text>
+<text x="40" y="116" font-size="11" fill="#2f7d4f">mask</text><text x="290" y="155" font-size="11" fill="#fff" text-anchor="end">substrate</text>
+</g>
+<g transform="translate(400,48)">
+<rect width="330" height="200" rx="10" fill="#fff" stroke="#c9d6df"/>
+<text x="165" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#1c2530">NSMD: mask chừa khe quanh pad</text>
+<rect x="30" y="140" width="270" height="22" fill="#2f7d4f"/>
+<rect x="115" y="128" width="100" height="12" fill="#c98a3b"/>
+<path d="M30 140 V122 H95 V140Z M300 140 V122 H235 V140Z" fill="#5f9e74"/>
+<circle cx="165" cy="94" r="36" fill="#b0b8bf" stroke="#66727f"/>
+<text x="165" y="182" text-anchor="middle" font-size="11.5" fill="#1c2530">kích thước pad đồng quyết định diện tích hàn</text>
+<text x="40" y="116" font-size="11" fill="#2f7d4f">mask</text><text x="290" y="155" font-size="11" fill="#fff" text-anchor="end">substrate</text>
+</g>
+<text x="380" y="280" text-anchor="middle" font-size="12.5" fill="#66727f">Bi phải nằm giữa lỗ mở mask; flux chấm lệch hay quá nhiều dễ kéo bi trượt sang mép.</text>
+</svg>

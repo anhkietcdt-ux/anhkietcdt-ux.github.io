@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" font-family="Segoe UI,Roboto,Arial,sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#66727f"/></marker></defs>
+<rect width="760" height="340" rx="14" fill="#f2f7fa"/>
+<text x="380" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2530">Cấu tạo một máy gắn bi kiểu đầu hút (nhìn từ trên, sơ đồ)</text>
+<rect x="30" y="232" width="700" height="34" rx="4" fill="#e1e8ee" stroke="#9aa7b2"/>
+<text x="380" y="288" text-anchor="middle" font-size="12" fill="#66727f">băng tải: strip đi từ trái sang phải, dừng ở từng trạm trên bàn đỡ hút chân không</text>
+<g fill="#2f7d4f"><rect x="60" y="238" width="90" height="22"/><rect x="250" y="238" width="90" height="22"/><rect x="440" y="238" width="90" height="22"/><rect x="620" y="238" width="90" height="22"/></g>
+<g fill="#c98a3b"><circle cx="76" cy="249" r="2.5"/><circle cx="92" cy="249" r="2.5"/><circle cx="108" cy="249" r="2.5"/><circle cx="124" cy="249" r="2.5"/><circle cx="140" cy="249" r="2.5"/></g>
+<g fill="#e0b85a"><circle cx="266" cy="249" r="3"/><circle cx="282" cy="249" r="3"/><circle cx="298" cy="249" r="3"/><circle cx="314" cy="249" r="3"/><circle cx="330" cy="249" r="3"/></g>
+<g fill="#b0b8bf" stroke="#66727f" stroke-width=".6"><circle cx="456" cy="249" r="5"/><circle cx="472" cy="249" r="5"/><circle cx="488" cy="249" r="5"/><circle cx="504" cy="249" r="5"/><circle cx="520" cy="249" r="5"/><circle cx="636" cy="249" r="5"/><circle cx="652" cy="249" r="5"/><circle cx="668" cy="249" r="5"/><circle cx="684" cy="249" r="5"/><circle cx="700" cy="249" r="5"/></g>
+<g font-size="12" text-anchor="middle" fill="#1c2530">
+<rect x="40" y="56" width="130" height="150" rx="10" fill="#fff" stroke="#c9d6df"/><text x="105" y="78" font-weight="700">Camera căn chỉnh</text>
+<circle cx="105" cy="118" r="22" fill="#e8f4fa" stroke="#0b6e99" stroke-width="2"/><circle cx="105" cy="118" r="8" fill="#0b6e99"/><text x="105" y="166" fill="#66727f" font-size="11">fiducial strip,</text><text x="105" y="181" fill="#66727f" font-size="11">bù lệch, bù giãn</text>
+<rect x="210" y="56" width="170" height="150" rx="10" fill="#fff" stroke="#c9d6df"/><text x="295" y="78" font-weight="700">Cụm flux</text>
+<rect x="226" y="92" width="64" height="44" rx="4" fill="#fbf1d8" stroke="#c98a3b"/><text x="258" y="118" font-size="11">khay flux</text>
+<rect x="300" y="92" width="64" height="44" rx="4" fill="#e1e8ee" stroke="#8a99a6"/><text x="332" y="112" font-size="11">pin tool</text><text x="332" y="126" font-size="11">/ stencil</text>
+<text x="295" y="166" fill="#66727f" font-size="11">dao gạt giữ màng flux</text><text x="295" y="181" fill="#66727f" font-size="11">dày đều trong khay</text>
+<rect x="410" y="56" width="160" height="150" rx="10" fill="#fff" stroke="#d9822b" stroke-width="2"/><text x="490" y="78" font-weight="700">Cụm bi</text>
+<rect x="424" y="92" width="62" height="44" rx="4" fill="#eef3f6" stroke="#9aa7b2"/><text x="455" y="112" font-size="11">bể bi,</text><text x="455" y="126" font-size="11">rung/thổi</text>
+<rect x="494" y="92" width="62" height="44" rx="4" fill="#0b6e99"/><text x="525" y="112" font-size="11" fill="#fff">đầu hút</text><text x="525" y="126" font-size="11" fill="#fff">bi</text>
+<text x="490" y="166" fill="#66727f" font-size="11">khử tĩnh điện, camera</text><text x="490" y="181" fill="#66727f" font-size="11">soi đầu hút đủ bi</text>
+<rect x="600" y="56" width="130" height="150" rx="10" fill="#fff" stroke="#c9d6df"/><text x="665" y="78" font-weight="700">Kiểm tra, sửa</text>
+<rect x="626" y="92" width="78" height="44" rx="4" fill="#e8f4fa" stroke="#0b6e99"/><text x="665" y="112" font-size="11">camera</text><text x="665" y="126" font-size="11">sau đặt</text>
+<text x="665" y="166" fill="#66727f" font-size="11">thiếu, thừa, lệch bi;</text><text x="665" y="181" fill="#66727f" font-size="11">đầu sửa từng bi</text>
+</g>
+<g stroke="#66727f" stroke-width="1.5" marker-end="url(#a)"><path d="M105 206 V230"/><path d="M295 206 V230"/><path d="M490 206 V230"/><path d="M665 206 V230"/></g>
+<text x="380" y="318" text-anchor="middle" font-size="12" fill="#66727f">Sau máy là lò reflow; với flux tan trong nước còn có máy rửa.</text>
+</svg>
