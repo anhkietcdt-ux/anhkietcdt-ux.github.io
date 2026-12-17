@@ -37,16 +37,16 @@ modules:
       - {name: "Unloader 2", icon: unloader, group: G2}
       - {name: "Epoxy Cure Oven", icon: cure, group: G2}
       - {name: "CSAM", icon: csam, group: G2}
-      - {name: "Molding", icon: molding, group: G4}
-      - {name: "Mold Cure Oven", icon: cure, group: G4}
+      - {name: "Molding", icon: molding, group: G4, post: back-end/molding}
+      - {name: "Mold Cure Oven", icon: cure, group: G4, post: back-end/molding}
   - code: "3-BAM"
     name: "Gắn bi"
     desc: "Gắn bi hàn lên substrate rồi reflow."
     stations:
       - {name: "Loader 3", icon: loader, group: G3}
-      - {name: "Ball Mounter", icon: ball, group: G3}
+      - {name: "Ball Mounter", icon: ball, group: G3, post: back-end/ball-mounter}
       - {name: "Conveyor 8", icon: conveyor, group: G3}
-      - {name: "Oven", icon: oven, group: G3}
+      - {name: "Oven", icon: oven, group: G3, post: back-end/ball-mounter}
       - {name: "Conveyor 9", icon: conveyor, group: G3}
       - {name: "Unloader 4", icon: unloader, group: G3}
   - code: "4-FIN"

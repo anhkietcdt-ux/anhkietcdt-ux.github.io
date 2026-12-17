@@ -3,7 +3,7 @@ title: "Ball Mounter – gắn bi hàn lên substrate và reflow bi"
 date: 2026-12-17
 tags: [ball mount, ball attach, bi hàn, BGA, flux, reflow, flip chip, recipe]
 summary: Máy gắn bi làm gì sau khi đúc khuôn, cấu tạo các trạm căn chỉnh, flux, cấp bi và kiểm tra, pad BGA và cách chấm flux, bi thay đổi thế nào qua lò, recipe chi tiết, kiểm tra sau gắn bi (đồng phẳng, ball shear) và các lỗi hay gặp.
-draft: true
+draft: false
 ---
 Sau khi đúc khuôn và sấy, die đã nằm kín trong lớp keo. Mặt dưới của substrate là một mảng **pad BGA** chưa có gì. **Ball Mounter** (máy gắn bi, ball attach) chấm flux lên từng pad, đặt một viên bi hàn lên mỗi pad, rồi strip đi qua **lò reflow** để bi chảy ra và bám vào pad. Mảng bi này chính là chân của package, sau này được hàn xuống bo mạch của khách hàng.
 

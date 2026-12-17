@@ -3,7 +3,7 @@ title: "Molding – đúc khuôn bọc flip chip và sấy sau đúc (PMC)"
 date: 2026-12-17
 tags: [molding, EMC, transfer molding, compression molding, PMC, cong vênh, flip chip, recipe]
 summary: Máy đúc khuôn làm gì sau khi underfill đã sấy và qua CSAM, cấu tạo khu press, độ nhớt và cửa sổ chảy của keo EMC, đường đi của keo trong khuôn, cong vênh, recipe chi tiết, sấy sau đúc ở Mold Cure Oven, bảo dưỡng khuôn và các lỗi đúc hay gặp.
-draft: true
+draft: false
 ---
 Sau underfill, die đã được giữ chắc trên substrate, nhưng mặt lưng và cạnh die vẫn lộ ra ngoài. Máy **molding** (đúc khuôn) ép một lớp keo epoxy đúc (EMC, epoxy molding compound) phủ kín die trên cả strip. Lớp keo này che chắn die khỏi va chạm, ẩm và bụi, làm package cứng vững để các bước sau (gắn bi, khắc laser, cắt tách) xử lý được. Ngay sau máy đúc là **Mold Cure Oven**: lò sấy cả magazine strip nhiều giờ để keo đóng rắn hoàn toàn.
 
