@@ -12,6 +12,31 @@
   const pin = (p, act) => L.divIcon({ className: 'spin' + (act ? ' act' : ''), iconSize: [26, 26], iconAnchor: [13, 13],
     html: `<span style="--dc:${p.color}">${p.k}</span>` });
 
+
+  // 0) xem ảnh lớn
+  const lb = document.querySelector('.lightbox');
+  if (lb) {
+    let list = [], idx = 0, title = '';
+    const img = lb.querySelector('img'), cap = lb.querySelector('figcaption');
+    const show = () => {
+      img.src = list[idx]; img.alt = title;
+      cap.textContent = list.length > 1 ? `${title} · ${idx + 1}/${list.length}` : title;
+      lb.classList.toggle('multi', list.length > 1);
+    };
+    document.querySelectorAll('.lb-open').forEach(b => b.addEventListener('click', () => {
+      try { list = JSON.parse(b.dataset.photos); } catch (e) { list = []; }
+      if (!list.length) return;
+      idx = 0; title = b.dataset.title || ''; show();
+      lb.showModal ? lb.showModal() : lb.setAttribute('open', '');
+    }));
+    const step = d => { idx = (idx + d + list.length) % list.length; show(); };
+    lb.querySelector('.lb-prev').addEventListener('click', () => step(-1));
+    lb.querySelector('.lb-next').addEventListener('click', () => step(1));
+    lb.querySelector('.lb-x').addEventListener('click', () => lb.close());
+    lb.addEventListener('click', ev => { if (ev.target === lb) lb.close(); });
+    lb.addEventListener('keydown', ev => { if (ev.key === 'ArrowLeft') step(-1); if (ev.key === 'ArrowRight') step(1); });
+  }
+
   // 1) lộ trình vẽ tay: chạy một lần khi cuộn tới
   const route = document.querySelector('.route');
   if (route) {

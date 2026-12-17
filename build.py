@@ -295,7 +295,9 @@ def trip_story(t):
         ph = _photos(pl)
         zh = str(pl.get("zh", "") or "")
         if ph:
-            media = f'<img src="{e(ph[0])}" alt="{e(pl["name"])}" loading="lazy">' + (f'<span class="more">{len(ph)} ảnh</span>' if len(ph) > 1 else "")
+            media = (f'<button type="button" class="lb-open" data-photos="{e(json.dumps(ph))}" data-title="{e(pl["name"])}" aria-label="Xem ảnh lớn: {e(pl["name"])}">'
+                     f'<img src="{e(ph[0])}" alt="{e(pl["name"])}" loading="lazy">'
+                     + (f'<span class="more">{len(ph)} ảnh</span>' if len(ph) > 1 else "") + '</button>')
         else:
             txt = zh or pl["name"]
             media = f'<span class="scroll{" long" if len(txt) > 5 else ""}" lang="zh">{e(txt)}</span>'
@@ -350,8 +352,11 @@ def trip_story(t):
             f'<h1><span class="h-main">{e(t.get("headline", t["name"]))}</span><span class="h-sub">{e(t.get("subhead", ""))}</span></h1>'
             f'<p class="jn-lede">{e(t.get("tagline", ""))}</p><p class="jn-facts">{e(facts)}</p></div>'
             f'<div class="jn-vert" lang="zh" aria-hidden="true">{zh_v}{seal_html}</div></div></div>'
-            f'{_ribbon(t.get("ribbon"), days)}'
+            + (f'<figure class="jn-coverphoto"><img src="{e(t["cover"]["photo"])}" alt="{e(t["cover"].get("caption", ""))}"><figcaption>{e(t["cover"].get("caption", ""))}</figcaption></figure>' if t.get("cover") else "")
+            + f'{_ribbon(t.get("ribbon"), days)}'
             f'{"".join(parts)}'
+            f'<dialog class="lightbox" aria-label="Ảnh"><button type="button" class="lb-x" aria-label="Đóng">✕</button><button type="button" class="lb-prev" aria-label="Ảnh trước">‹</button>'
+            f'<figure><img alt=""><figcaption></figcaption></figure><button type="button" class="lb-next" aria-label="Ảnh sau">›</button></dialog>'
             f'<dialog class="mapdlg" aria-label="Vị trí trên bản đồ"><div class="dlg-top"><b class="dlg-t"></b><button type="button" class="dlg-x" aria-label="Đóng">✕</button></div><div id="dmap"></div></dialog>'
             f'</div>'
             f'<script>window.STORY={json.dumps(data, ensure_ascii=False)};</script>'

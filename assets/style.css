@@ -369,3 +369,25 @@ box-shadow:0 0 0 1px rgba(184,149,90,.45),0 14px 30px -20px rgba(30,36,51,.45);o
 .collage>.stop:nth-of-type(n){margin-top:0}
 .collage>.stop .sp,.collage>.stop .sp.noimg{aspect-ratio:4/3}
 .pass{grid-template-columns:minmax(0,1fr)}.pass-stub{border-left:0;border-top:2px dashed rgba(184,149,90,.6)}}
+/* ảnh thật: giữ đúng khung hình gốc, bấm để xem lớn */
+.sp:not(.noimg){aspect-ratio:auto!important;display:block;background:none}
+.sp:not(.noimg)::after{inset:0;border:0;box-shadow:inset 0 0 0 1px rgba(30,36,51,.08)}
+.lb-open{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;position:relative}
+.lb-open img{display:block;width:100%;height:auto;max-height:82vh;object-fit:cover}
+.lb-open:focus-visible{outline:2px solid #B8323C;outline-offset:3px}
+.stop.feature .lb-open img{max-height:72vh}
+.lightbox{max-width:96vw;max-height:94vh;padding:0;border:0;background:transparent;overflow:visible}
+.lightbox::backdrop{background:rgba(21,26,36,.88);backdrop-filter:blur(4px)}
+.lightbox[open]{display:flex;align-items:center;gap:12px;animation:dlg .35s cubic-bezier(.2,.8,.2,1)}
+.lightbox figure{margin:0;text-align:center}
+.lightbox img{display:block;max-width:86vw;max-height:84vh;width:auto;height:auto;border-radius:2px;box-shadow:0 30px 80px -20px rgba(0,0,0,.6)}
+.lightbox figcaption{margin-top:10px;color:#EEF2EF;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px}
+.lightbox button{border:0;background:rgba(238,242,239,.12);color:#fff;cursor:pointer;border-radius:50%;width:44px;height:44px;font-size:26px;line-height:1;flex:0 0 auto}
+.lightbox button:hover{background:rgba(238,242,239,.25)}
+.lb-x{position:absolute;top:-52px;right:0}
+.lb-prev,.lb-next{visibility:hidden}.lightbox.multi .lb-prev,.lightbox.multi .lb-next{visibility:visible}
+@media(max-width:600px){.lightbox img{max-width:92vw}.lb-prev,.lb-next{position:absolute;bottom:-56px}.lb-prev{left:30%}.lb-next{right:30%}}
+.jn-coverphoto{position:relative;width:100vw;margin:0 0 clamp(40px,6vw,80px) calc(50% - 50vw);height:min(78vh,760px);overflow:hidden}
+.jn-coverphoto img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.jn-coverphoto figcaption{position:absolute;left:clamp(16px,4vw,56px);bottom:clamp(14px,3vw,32px);color:#F3F5F4;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(18px,2vw,24px);text-shadow:0 2px 12px rgba(0,0,0,.5)}
+@media(max-width:600px){.jn-coverphoto{height:52vh}}
