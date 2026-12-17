@@ -9,6 +9,7 @@ from pathlib import Path
 
 import markdown
 import yaml
+from illus import xsec, life_art
 
 ROOT = Path(__file__).parent
 CONTENT, OUT, ASSETS = ROOT / "content", ROOT / "site", ROOT / "assets"
@@ -217,56 +218,21 @@ def toc_html(tokens):
     return f'<nav class="toc"><b>Nội dung</b><ul>{"".join(items)}</ul></nav>' if items else ""
 
 
-def xsec(layers):
-    """Mặt cắt minh họa một unit, viewBox 200x112."""
-    L = set(layers); g = []
-    px = (64, 84, 116, 136)
-    x0, w0 = (20, 160) if "done" in L else (6, 188)  # còn dạng strip → vẽ tràn sang unit bên cạnh
-    if "tape" in L:
-        g.append('<rect x="4" y="96" width="192" height="6" rx="2" fill="#9cc6e4"/><rect x="2" y="90" width="8" height="16" rx="2" fill="#66727f"/><rect x="190" y="90" width="8" height="16" rx="2" fill="#66727f"/>')
-    g.append(f'<rect x="{x0}" y="62" width="{w0}" height="16" rx="2" fill="#3f7f5a"/>'
-             f'<path d="M{x0+4} 70h{w0-8}M{x0+4} 74h{w0-8}" stroke="#5f9c77" stroke-width="1"/>')
-    g += [f'<rect x="{x-7}" y="58" width="14" height="4" fill="#d9822b"/>' for x in px]
-    if "balls" in L:
-        g += [f'<rect x="{x-6}" y="78" width="12" height="3" fill="#d9822b"/><circle cx="{x}" cy="87" r="7" fill="#b9c2cb" stroke="#8a99a6"/>' for x in ((36, 68, 100, 132, 164) if "done" in L else (4, 36, 68, 100, 132, 164, 196))]
-    if "mold" in L:
-        g.append(f'<rect x="{x0}" y="18" width="{w0}" height="44" rx="2" fill="#2d333b"/>')
-    if "paste" in L:
-        g += [f'<rect x="{x-6}" y="51" width="12" height="7" rx="2" fill="#9aa7b2"/>' for x in px]
-    if "die" in L:
-        dy = 32 if "joint" in L else 28
-        if "joint" in L:
-            g += [f'<ellipse cx="{x}" cy="52" rx="6" ry="6.5" fill="#c3cbd3" stroke="#8a99a6" stroke-width=".8"/>' for x in px]
-        else:
-            g += [f'<circle cx="{x}" cy="{dy + 18}" r="4.5" fill="#c3cbd3" stroke="#8a99a6" stroke-width=".8"/>' for x in px]
-        if "flux" in L:
-            g += [f'<ellipse cx="{x}" cy="56" rx="9" ry="3" fill="#f3d27a" opacity=".85"/>' for x in px]
-        if "uf" in L:
-            g.append('<path d="M46 62 L56 46 H144 L154 62 Z" fill="#e8a05c" opacity=".9"/>')
-            if "joint" in L:
-                g += [f'<ellipse cx="{x}" cy="52" rx="5.5" ry="6" fill="#c3cbd3"/>' for x in px]
-        dc = "#7d8c9b" if "mold" in L else "#55606c"
-        g.append(f'<rect x="56" y="{dy}" width="88" height="14" rx="2" fill="{dc}"/>'
-                 f'<path d="M60 {dy+4}h80" stroke="#9fb0c0" stroke-width="1"/>')
-    if "mark" in L:
-        g.append('<text x="158" y="29" font-size="8" font-family="monospace" fill="#f3a35c" text-anchor="middle">A1B2</text>')
-    if "cut" in L:
-        g.append('<path d="M20 12V97M180 12V97" stroke="#f2f7fa" stroke-width="5"/>')
-    if "done" in L:
-        g.append('<circle cx="186" cy="16" r="10" fill="#2f7d4f"/><path d="M181 16l4 4 7-8" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>')
-    return '<svg viewBox="0 0 200 112" aria-hidden="true">' + "".join(g) + '</svg>'
-
 
 def flow_strip(P):
     steps = P.get("flow") or []
     if not steps:
         return ""
-    cards = []
+    cards, prev = [], set()
     for i, s in enumerate(steps, 1):
+        L = s.get("layers") or []
+        new = [x for x in L if x not in prev]
+        hl = s.get("hl") or (new[-1] if new else ("clean" if "flux" in prev - set(L) else None))
+        prev = set(L)
         ins = "".join(f'<span class="in">＋ {e(x)}</span>' for x in (s.get("in") or []))
         chk = f'<span class="ck">🔍 {e(s["check"])}</span>' if s.get("check") else ""
         cards.append(f'<a class="fs reveal" href="#m-{e(s.get("mod", ""))}"><span class="fn">{i:02d}</span>'
-                     f'<span class="fm">{e(s.get("mod", ""))}</span>{xsec(s.get("layers") or [])}'
+                     f'<span class="fm">{e(s.get("mod", ""))}</span>{xsec(L, hl)}'
                      f'<b>{e(s["name"])}</b><small>{e(s.get("desc", ""))}</small>'
                      f'<span class="fi">{ins}{chk}</span></a>')
     return (f'<div class="flow"><h3>{e(P.get("flow_title", "Đường đi của sản phẩm"))}</h3>'
@@ -302,93 +268,6 @@ def process_map(published_urls):
 
 
 # ---------- trang Vòng đời ----------
-def life_art(kind):
-    W = '<svg viewBox="0 0 200 112" aria-hidden="true">'
-    t = lambda x, y, s, c="#1c2530", z=8: f'<text x="{x}" y="{y}" font-size="{z}" fill="{c}" text-anchor="middle" font-family="Segoe UI,Roboto,Arial,sans-serif">{s}</text>'
-    if kind == "spec":
-        g = ['<rect x="58" y="8" width="84" height="96" rx="6" fill="#fff" stroke="#9aa7b2"/>',
-             '<rect x="58" y="8" width="84" height="14" rx="6" fill="#0b6e99"/>', t(100, 18, "SPEC", "#fff", 8)]
-        for (x, y, c, n) in ((66, 30, "#0b6e99", "CPU"), (102, 30, "#2f7d4f", "GPU"), (66, 58, "#d9822b", "NPU"), (102, 58, "#c98a3b", "Modem")):
-            g.append(f'<rect x="{x}" y="{y}" width="32" height="22" rx="3" fill="{c}" opacity=".9"/>' + t(x + 16, y + 14, n, "#fff", 7))
-        g.append('<path d="M66 88h68M66 95h48" stroke="#c3cbd3" stroke-width="3" stroke-linecap="round"/>')
-        return W + "".join(g) + "</svg>"
-    if kind == "design":
-        g = ['<rect x="56" y="12" width="88" height="88" rx="4" fill="#3b4652"/>']
-        for (x, y, w, h, c) in ((62, 18, 36, 30, "#0b6e99"), (102, 18, 36, 18, "#2f7d4f"), (102, 40, 36, 30, "#d9822b"),
-                                (62, 52, 36, 18, "#c98a3b"), (62, 74, 76, 20, "#6f86a0")):
-            g.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="2" fill="{c}" opacity=".85"/>')
-        g.append('<path d="M80 48v4M120 36v4M98 60h4M100 70v4" stroke="#f2f7fa" stroke-width="1.5"/>')
-        g.append('<g font-family="monospace" font-size="7" fill="#66727f"><text x="6" y="30">always@</text><text x="10" y="42">q &lt;= d;</text><text x="6" y="54">end</text></g>')
-        g.append('<path d="M40 50h12" stroke="#d9822b" stroke-width="2"/>')
-        return W + "".join(g) + "</svg>"
-    if kind == "mask":
-        g = ['<rect x="44" y="10" width="112" height="92" rx="4" fill="#dfe9f0" stroke="#8a99a6"/>',
-             '<rect x="66" y="26" width="68" height="60" fill="#1c2530"/>']
-        for i in range(6):
-            g.append(f'<rect x="{72 + i * 10}" y="32" width="4" height="{20 + (i % 3) * 8}" fill="#dfe9f0"/>')
-        g.append('<rect x="72" y="70" width="56" height="4" fill="#dfe9f0"/><rect x="72" y="78" width="30" height="3" fill="#dfe9f0"/>')
-        g.append('<rect x="52" y="16" width="96" height="80" fill="none" stroke="#d9822b" stroke-dasharray="4 3"/>')
-        return W + "".join(g) + "</svg>"
-    if kind == "material":
-        g = ['<rect x="18" y="26" width="44" height="64" fill="#aeb8c2"/><ellipse cx="40" cy="26" rx="22" ry="7" fill="#c9d1d9"/>'
-             '<ellipse cx="40" cy="90" rx="22" ry="7" fill="#97a3ae"/><path d="M40 8v11" stroke="#8a99a6" stroke-width="2"/>']
-        for i in range(4):
-            g.append(f'<ellipse cx="108" cy="{84 - i * 9}" rx="30" ry="9" fill="#{["b9c2cb", "c3cbd3", "cfd6dd", "dde3e8"][i]}" stroke="#8a99a6" stroke-width=".7"/>')
-        g.append('<rect x="156" y="34" width="24" height="62" rx="10" fill="#0b6e99"/><rect x="163" y="24" width="10" height="12" rx="2" fill="#66727f"/>' + t(168, 70, "N₂", "#fff", 9))
-        return W + "".join(g) + "</svg>"
-    if kind == "fab":
-        g = ['<defs><clipPath id="wf"><circle cx="86" cy="56" r="44"/></clipPath></defs>',
-             '<circle cx="86" cy="56" r="45" fill="#c3cbd3" stroke="#8a99a6"/><g clip-path="url(#wf)">']
-        cols = ["#6f86a0", "#7d93ab", "#5f7893"]
-        for i in range(9):
-            for j in range(9):
-                bad = (i * 7 + j * 3) % 17 == 0
-                g.append(f'<rect x="{44 + i * 10}" y="{14 + j * 10}" width="9" height="9" fill="{"#d9534f" if bad else cols[(i + j) % 3]}"/>')
-        g.append('</g><path d="M80 101h12" stroke="#f2f7fa" stroke-width="3"/>')
-        g.append('<rect x="146" y="14" width="40" height="12" rx="2" fill="#66727f"/><path d="M152 26l8 20M166 26v20M180 26l-8 20" stroke="#d9822b" stroke-width="1.6"/>' + t(166, 62, "probe", "#66727f", 8))
-        return W + "".join(g) + "</svg>"
-    if kind == "substrate":
-        return xsec(["sub"]).replace('aria-hidden="true">', 'aria-hidden="true"><path d="M60 62v16M100 62v16M140 62v16" stroke="#d9822b" stroke-width="2"/>', 1)
-    if kind == "package":
-        return xsec(["sub", "joint", "uf", "die", "mold", "balls", "mark"])
-    if kind == "test":
-        g = ['<rect x="34" y="22" width="76" height="70" rx="6" fill="none" stroke="#d9822b" stroke-width="3"/>',
-             '<rect x="46" y="34" width="52" height="46" rx="3" fill="#2d333b"/>' + t(72, 60, "A1B2", "#f3a35c", 9),
-             '<circle cx="155" cy="57" r="34" fill="#dfe9f0" stroke="#8a99a6"/><circle cx="155" cy="57" r="10" fill="#9aa7b2"/>',
-             '<circle cx="155" cy="57" r="24" fill="none" stroke="#b9c2cb" stroke-dasharray="3 3"/>']
-        return W + "".join(g) + "</svg>"
-    if kind == "pcba":
-        g = ['<rect x="12" y="18" width="176" height="78" rx="6" fill="#2f7d4f"/>',
-             '<path d="M30 40h40M30 50h40M130 34h40M130 80h40M100 30v-8M100 84v8" stroke="#5f9c77" stroke-width="1.5"/>',
-             '<rect x="76" y="34" width="48" height="46" rx="3" fill="#2d333b"/>' + t(100, 61, "SoC", "#f3a35c", 9),
-             '<rect x="138" y="44" width="28" height="22" rx="2" fill="#55606c"/>']
-        g += [f'<rect x="{x}" y="{y}" width="8" height="4" fill="#c98a3b"/>' for (x, y) in ((28, 64), (40, 64), (28, 76), (40, 76), (54, 70), (140, 24), (152, 24), (170, 70))]
-        return W + "".join(g) + "</svg>"
-    if kind == "phone":
-        g = ['<rect x="126" y="18" width="52" height="80" rx="4" fill="#2f7d4f" opacity=".85"/><rect x="140" y="40" width="22" height="20" rx="2" fill="#2d333b"/>',
-             '<rect x="62" y="6" width="58" height="100" rx="11" fill="#1c2530"/><rect x="67" y="14" width="48" height="84" rx="6" fill="#bfe6f5"/>',
-             '<rect x="84" y="9" width="14" height="3" rx="1.5" fill="#55606c"/>',
-             '<path d="M120 50h14" stroke="#d9822b" stroke-width="2" stroke-dasharray="3 2"/>']
-        return W + "".join(g) + "</svg>"
-    if kind == "user":
-        g = ['<path d="M30 46h52l-6 56H36z" fill="#d9822b"/><path d="M44 46c0-18 24-18 24 0" fill="none" stroke="#c0661a" stroke-width="3"/>',
-             '<rect x="104" y="14" width="50" height="86" rx="10" fill="#1c2530"/><rect x="108" y="21" width="42" height="72" rx="5" fill="#bfe6f5"/>',
-             '<path d="M129 64c-8-6-12-10-12-15a5 5 0 0 1 12-2 5 5 0 0 1 12 2c0 5-4 9-12 15z" fill="#d9534f"/>']
-        return W + "".join(g) + "</svg>"
-    if kind == "recycle":
-        import math
-        g = ['<circle cx="100" cy="56" r="38" fill="none" stroke="#2f7d4f" stroke-width="7" stroke-dasharray="64 15.6"/>']
-        for i in range(3):
-            q = math.radians(i * 120 + 96)
-            x, y = 100 + 38 * math.cos(q), 56 + 38 * math.sin(q)
-            tx, ty, nx, ny = -math.sin(q), math.cos(q), math.cos(q), math.sin(q)
-            pts = [(x + 9 * tx, y + 9 * ty), (x + 8 * nx, y + 8 * ny), (x - 8 * nx, y - 8 * ny)]
-            g.append('<path d="M' + " L".join(f"{u:.1f} {v:.1f}" for u, v in pts) + 'z" fill="#2f7d4f"/>')
-        g.append('<rect x="86" y="45" width="28" height="22" rx="3" fill="#2d333b"/><rect x="94" y="51" width="12" height="10" fill="#c98a3b"/>')
-        return W + "".join(g) + "</svg>"
-    return W + "</svg>"
-
-
 def lifecycle_page():
     f = ROOT / "lifecycle.yaml"
     if not f.exists():
@@ -412,7 +291,7 @@ def lifecycle_page():
         tls = "".join(f'<span class="tl">{e(x)}</span>' for x in s.get("tools", []))
         link = f'<p><a class="btn" href="{BASE}{e(s["link"]["u"])}">{e(s["link"]["t"])}</a></p>' if s.get("link") else ""
         details.append(
-            f'<article class="lst reveal" id="s-{e(s["key"])}"><div class="la">{life_art(s["art"])}{badge(s["vn"])}</div>'
+            f'<article class="lst reveal" id="s-{e(s["key"])}"><div class="la">{life_art(s["art"], True)}{badge(s["vn"])}</div>'
             f'<div class="lb"><span class="lph">{i:02d} · {e(s["phase"])}</span><h2>{e(s["name"])}</h2>'
             f'<h4>Làm gì</h4><ul>{do}</ul>'
             f'<div class="lchips"><div><h4>Đầu vào</h4>{ins}</div><div><h4>Thiết bị / công cụ</h4>{tls}</div></div>'
