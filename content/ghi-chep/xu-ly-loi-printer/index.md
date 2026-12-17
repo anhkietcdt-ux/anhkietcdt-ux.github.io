@@ -5,7 +5,7 @@ tags: [printer, troubleshooting, stencil, kem hàn, SPI, PM]
 summary: Sổ tay xử lý sự cố cho máy in kem hàn - việc cần làm trước khi đụng vào máy, bảng tra nhanh triệu chứng → nguyên nhân → cách xử lý, phân tích 4 lỗi điển hình, các nhóm alarm theo cụm máy, PM liên quan và checklist sau khi xử lý.
 draft: false
 ---
-Bài này là phần "đi hiện trường" của bài [Printer – in kem hàn](/back-end/printer/). Bài kia giải thích máy làm gì và recipe ra sao; bài này trả lời câu hỏi khi đứng trước máy: **lỗi này do đâu, kiểm cái gì trước, sửa thế nào và làm sao để nó không quay lại**.
+Bài này là phần "đi hiện trường" của bài [Printer – in kem hàn](/back-end/printer/). Bài kia giải thích máy làm gì và recipe ra sao; bài này trả lời câu hỏi khi đứng trước máy: **lỗi này do đâu, kiểm cái gì trước, sửa thế nào và làm sao để nó không quay lại**. Phần phương pháp chung (an toàn, Is/Is-Not, thử từng biến, xác nhận bằng dữ liệu) nằm ở bài [Quy trình xử lý sự cố cho FSE](/ghi-chep/quy-trinh-xu-ly-su-co/).
 
 Nội dung ghép từ hai nguồn: manual của một dòng printer châu Âu (giấu tên, đã viết lại bằng lời của mình) và các tài liệu xử lý lỗi in công khai ở cuối bài. Các con số chỉ để định hướng; giá trị thật luôn lấy theo spec máy và datasheet kem đang dùng.
 
