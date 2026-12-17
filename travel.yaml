@@ -1,14 +1,54 @@
-# Bản đồ du lịch — trang /du-lich/
-# Thêm chuyến đi: copy một khối trong "trips", sửa tên, màu, các điểm (lat/lon lấy từ Google Maps:
-# chuột phải vào địa điểm → bấm dòng số đầu tiên để copy "vĩ độ, kinh độ").
-# Ảnh: bỏ file vào content/du-lich/ rồi ghi photo: /du-lich/ten-anh.jpg
+# Bản đồ du lịch — trang /du-lich/ và mỗi chuyến có "days" sẽ có trang hành trình riêng /du-lich/<slug>/
+# Mỗi điểm: name, zh (tên tiếng Trung, tùy chọn), lat, lon, time (tùy chọn), note, photo
+# Ảnh: bỏ vào content/du-lich/<slug>/ rồi ghi photo: /du-lich/<slug>/ten-anh.jpg (photos: [...] để có nhiều ảnh)
 title: "Những nơi mình đã đi qua"
 intro: "Mỗi chuyến đi một màu. Bấm vào ghim để xem ảnh và ghi chú, bấm tên chuyến bên cạnh để bay tới đó."
-trips: []
-#  - name: "Ví dụ: Đà Lạt"
-#    emoji: "🌲"
-#    color: "#2f7d4f"
-#    date: "12/2026"
-#    route: true          # vẽ đường nối các điểm theo thứ tự
-#    places:
-#      - {name: "Hồ Xuân Hương", lat: 11.9416, lon: 108.4419, date: "27/12", note: "Đi dạo buổi sáng", photo: ""}
+trips:
+  - name: "Thượng Hải – Ô Trấn – Hàng Châu"
+    slug: thuong-hai-o-tran-hang-chau-2026
+    emoji: "🏮"
+    color: "#d9534f"
+    date: "18–22/10/2026"
+    route: true
+    tagline: "5 ngày 5 đêm đi từ phố thị hiện đại bậc nhất Trung Quốc về những thủy trấn Giang Nam ngàn năm, khép lại bên Tây Hồ."
+    cities: ["Thượng Hải", "Ô Trấn", "Bộc Viện", "Hàng Châu"]
+    flights:
+      - {code: "MU282", from: "TP.HCM (SGN)", to: "Thượng Hải (PVG)", dep: "02:35", arr: "08:00", date: "18/10", a: [10.8188, 106.6519], b: [31.1434, 121.8052]}
+      - {code: "MU869", from: "Hàng Châu (HGH)", to: "TP.HCM (SGN)", dep: "23:10", arr: "02:10 (+1)", date: "22/10", a: [30.2295, 120.4344], b: [10.8188, 106.6519]}
+    food: ["Lẩu Trung Hoa", "BBQ", "Mì cua lông", "Bữa tối ở nhà hàng Warehouse No.3"]
+    days:
+      - title: "TP.HCM → Thượng Hải"
+        date: "18/10"
+        color: "#d9534f"
+        places:
+          - {name: "Bắc Bến Thượng Hải (North Bund)", zh: "北外滩", lat: 31.2502, lon: 121.4985, time: "Sáng", note: "Bờ sông nơi sông Tô Châu đổ vào Hoàng Phố, khu tài chính mới kiêm không gian nghệ thuật công cộng của Thượng Hải."}
+          - {name: "Miếu Thành Hoàng", zh: "城隍庙", lat: 31.2272, lon: 121.4921, time: "Trưa", note: "Khu phố ẩm thực và mua sắm, kiến trúc mái cong cổ kính xen giữa nhà cao tầng."}
+          - {name: "Phố đi bộ Nam Kinh", zh: "南京路步行街", lat: 31.2370, lon: 121.4790, time: "Chiều", note: "Được gọi là \"Trung Hoa đệ nhất lộ\", con phố mua sắm sầm uất nhất Thượng Hải."}
+          - {name: "Bến Thượng Hải (The Bund)", zh: "外滩", lat: 31.2380, lon: 121.4861, time: "Tối", note: "Nhìn sang bờ Phố Đông: tháp Đông Phương Minh Châu, tháp Kim Mậu, Trung tâm Tài chính Thượng Hải."}
+      - title: "Thượng Hải – ngày tự do"
+        date: "19/10"
+        color: "#e8731a"
+        note: "Ngày tự do trong tour (không xe, không hướng dẫn viên). Sẽ cập nhật mình đã đi đâu."
+        places: []
+      - title: "Thượng Hải: cà phê, phố Tây và Phố Đông"
+        date: "20/10"
+        color: "#c98a3b"
+        places:
+          - {name: "Starbucks Reserve Roastery", zh: "星巴克臻选烘焙工坊", lat: 31.2296, lon: 121.4566, time: "Sáng", note: "Một trong những tiệm Starbucks lớn nhất thế giới, có cả xưởng rang cà phê ngay giữa quán."}
+          - {name: "Con tàu Louis Vuitton", zh: "路易号", lat: 31.2312, lon: 121.4592, time: "Sáng", note: "Tòa nhà hình con tàu khổng lồ ở Tĩnh An, điểm check-in mới của Thượng Hải."}
+          - {name: "Đường Vũ Khang", zh: "武康路", lat: 31.2056, lon: 121.4380, time: "Sáng", note: "Con phố cây ngô đồng trong khu tô giới Pháp cũ, nhiều biệt thự kiến trúc Pháp."}
+          - {name: "Tân Thiên Địa", zh: "新天地", lat: 31.2190, lon: 121.4747, time: "Trưa", note: "Khu nhà Thạch Khố Môn cổ được cải tạo thành phố nhà hàng, giải trí và mua sắm."}
+          - {name: "Lục Gia Chủy", zh: "陆家嘴", lat: 31.2397, lon: 121.4998, time: "Chiều", note: "Bán đảo bên bờ Đông sông Hoàng Phố, rừng nhà chọc trời tạo nên đường chân trời quen thuộc của Thượng Hải."}
+      - title: "Thượng Hải → Ô Trấn → Bộc Viện"
+        date: "21/10"
+        color: "#2f7d4f"
+        places:
+          - {name: "Ô Trấn (Tây Sách)", zh: "乌镇西栅", lat: 30.7450, lon: 120.4820, time: "Cả ngày", note: "Thủy trấn Giang Nam với cầu đá, đường lát đá và nhà gỗ chạm khắc, còn giữ nếp sống hơn nghìn năm."}
+          - {name: "Bộc Viện (nghỉ đêm)", zh: "濮院", lat: 30.6700, lon: 120.6250, time: "Tối", note: "Nghỉ đêm ở khách sạn 5 sao trong khu cổ trấn."}
+      - title: "Bộc Viện → Hàng Châu → TP.HCM"
+        date: "22/10"
+        color: "#0b6e99"
+        places:
+          - {name: "Bộc Viện cổ trấn", zh: "濮院古镇", lat: 30.6712, lon: 120.6262, time: "Sáng", note: "Thủy trấn thuộc Đồng Hương, Gia Hưng (Chiết Giang), nằm trên tuyến Đại Vận Hà Kinh – Hàng, kênh rạch và kiến trúc kiểu Giang Nam."}
+          - {name: "Tây Hồ", zh: "西湖", lat: 30.2469, lon: 120.1442, time: "Chiều", note: "Hồ nước ngọt được UNESCO công nhận Di sản Văn hóa Thế giới, nổi tiếng cảnh \"sơn thủy hữu tình\"."}
+          - {name: "Liễu Lãng Văn Oanh", zh: "柳浪闻莺", lat: 30.2430, lon: 120.1590, time: "Chiều", note: "Công viên hàng liễu rủ ven bờ Đông Nam Tây Hồ, một trong Tây Hồ thập cảnh."}

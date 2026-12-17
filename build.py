@@ -167,6 +167,21 @@ def post_cards(ps, show_section=True, empty="Chưa có bài viết."):
     return f'<div class="cards">{"".join(post_card(p, show_section) for p in ps)}</div>' if ps else f'<p class="empty">{empty}</p>'
 
 
+def _trip_places(t):
+    if t.get("days"):
+        out = []
+        for d in t["days"]:
+            for pl in (d.get("places") or []):
+                q = dict(pl); q.setdefault("date", d.get("date", "")); out.append(q)
+        return out
+    return t.get("places") or []
+
+
+def _photos(pl):
+    ph = pl.get("photos") or ([pl["photo"]] if pl.get("photo") else [])
+    return [str(x) for x in ph if x]
+
+
 def travel_page():
     f = ROOT / "travel.yaml"
     if not f.exists():
@@ -177,14 +192,16 @@ def travel_page():
     for t in trips:
         places = [{"n": str(pl.get("name", "")), "lat": float(pl["lat"]), "lon": float(pl["lon"]),
                    "d": str(pl.get("date", "") or ""), "note": str(pl.get("note", "") or ""),
-                   "img": str(pl.get("photo", "") or "")} for pl in (t.get("places") or [])]
+                   "img": (_photos(pl) or [""])[0]} for pl in _trip_places(t)]
+        url = f'{BASE}du-lich/{t["slug"]}/' if t.get("slug") and t.get("days") else ""
         data.append({"name": str(t.get("name", "")), "color": str(t.get("color", "#e8731a")),
                      "emoji": str(t.get("emoji", "📍")), "date": str(t.get("date", "") or ""),
-                     "note": str(t.get("note", "") or ""), "route": bool(t.get("route", True)), "places": places})
+                     "note": str(t.get("note", "") or ""), "route": bool(t.get("route", True)), "places": places, "url": url})
     n_places = sum(len(t["places"]) for t in data)
     lst = "".join(
-        f'<button class="trip reveal" data-i="{i}" style="--c:{e(t["color"])}"><span class="te">{e(t["emoji"])}</span>'
+        f'<div class="tripw reveal"><button class="trip" data-i="{i}" style="--c:{e(t["color"])}"><span class="te">{e(t["emoji"])}</span>'
         f'<span><b>{e(t["name"])}</b><small>{e(t["date"])} · {len(t["places"])} điểm</small></span></button>'
+        + (f'<a class="tripgo" style="--c:{e(t["color"])}" href="{t["url"]}">Xem nhật ký hành trình →</a>' if t["url"] else "") + "</div>"
         for i, t in enumerate(data)) or '<p class="empty">Chưa có chuyến đi nào — sắp cập nhật ✈️</p>'
     intro = markdown.markdown(T.get("intro", ""))
     body = (f'<section class="travel"><div class="th reveal"><h1>{e(T.get("title", "Hành trình"))} <span class="wave">🗺️</span></h1>'
@@ -197,7 +214,81 @@ def travel_page():
             f'<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>'
             f'<script src="{BASE}assets/travel.js" defer></script>')
     head = '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">'
-    return body, head
+    stories = [trip_story(t) for t in trips if t.get("slug") and t.get("days")]
+    return body, head, stories
+
+
+SKYLINE = """<svg class="skyline" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<g fill="currentColor">
+<rect x="40" y="150" width="60" height="70"/><rect x="110" y="130" width="40" height="90"/><rect x="160" y="160" width="70" height="60"/>
+<rect x="250" y="120" width="34" height="100"/><rect x="292" y="140" width="50" height="80"/>
+<path d="M430 220V96h6V60h4V30h4v30h4v36h6v124z"/><circle cx="442" cy="96" r="22"/><circle cx="442" cy="150" r="14"/><path d="M420 220l14-56h16l14 56z" opacity=".9"/>
+<rect x="500" y="140" width="46" height="80"/>
+<path d="M590 220V70l6-8V40h8v22l6 8v150z"/><path d="M584 100h32M586 130h28M588 160h24" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>
+<path d="M640 220V40l34-16v196z"/><rect x="651" y="44" width="12" height="16" fill-opacity="0" stroke="#fff" stroke-opacity=".25" stroke-width="3"/>
+<path d="M700 220V36c4-18 26-28 30-34 4 10 10 18 10 34v184z"/>
+<rect x="770" y="120" width="44" height="100"/><rect x="824" y="150" width="60" height="70"/><rect x="896" y="110" width="36" height="110"/>
+<rect x="944" y="146" width="70" height="74"/><rect x="1024" y="128" width="42" height="92"/><rect x="1076" y="160" width="84" height="60"/>
+</g></svg>"""
+
+
+def trip_story(t):
+    color = str(t.get("color", "#d9534f"))
+    days = t["days"]
+    flights = t.get("flights") or []
+    places_n = sum(len(d.get("places") or []) for d in days)
+    data = {"color": color, "days": [], "flights": flights}
+    parts, k = [], 0
+
+    def flight_card(fl, i):
+        return (f'<article class="fly reveal" data-fly="{i}"><span class="fi">✈️</span><div><b>{e(fl["from"])} → {e(fl["to"])}</b>'
+                f'<small>{e(fl.get("date", ""))} · chuyến {e(fl.get("code", ""))} · {e(fl.get("dep", ""))} → {e(fl.get("arr", ""))}</small></div></article>')
+
+    if flights:
+        parts.append(flight_card(flights[0], 0))
+    for di, d in enumerate(days):
+        dc = str(d.get("color", color))
+        dd = {"color": dc, "title": str(d.get("title", "")), "places": []}
+        stops = []
+        for pl in (d.get("places") or []):
+            k += 1
+            ph = _photos(pl)
+            zh = str(pl.get("zh", "") or "")
+            if ph:
+                media = f'<img src="{e(ph[0])}" alt="{e(pl["name"])}" loading="lazy">' + (f'<span class="more">+{len(ph) - 1} ảnh</span>' if len(ph) > 1 else "")
+            else:
+                media = f'<span class="art{" long" if len(zh or pl["name"]) > 4 else ""}">{e(zh or pl["name"])}</span><span class="soon">ảnh sắp có</span>'
+            dd["places"].append({"n": str(pl["name"]), "lat": float(pl["lat"]), "lon": float(pl["lon"]), "k": k})
+            stops.append(f'<article class="stop reveal" data-day="{di}" data-k="{k}"><div class="sp" style="--dc:{dc}">{media}<span class="sk">{k}</span></div>'
+                         f'<div class="sb"><span class="tm">{e(pl.get("time", ""))}</span><h3>{e(pl["name"])}'
+                         + (f' <small>{e(zh)}</small>' if zh else "") + f'</h3><p>{e(pl.get("note", ""))}</p></div></article>')
+        data["days"].append(dd)
+        note = f'<p class="dnote">{e(d["note"])}</p>' if d.get("note") else ""
+        parts.append(f'<section class="day" data-day="{di}" style="--dc:{dc}"><div class="dh reveal" data-dayhead="{di}"><span class="dn">Ngày {di + 1}</span>'
+                     f'<div><b>{e(d.get("title", ""))}</b><small>{e(d.get("date", ""))}</small></div></div>{note}{"".join(stops)}</section>')
+    if len(flights) > 1:
+        parts.append(flight_card(flights[1], 1))
+    if t.get("food"):
+        parts.append('<article class="food reveal" data-all="1"><h3>🍜 Ăn gì trên đường</h3><div>'
+                     + "".join(f'<span>{e(x)}</span>' for x in t["food"]) + '</div></article>')
+    cities = t.get("cities") or []
+    title = " <i>·</i> ".join(e(c) for c in cities if c != "Bộc Viện") or e(t["name"])
+    legend = "".join(f'<span style="--dc:{e(d.get("color", color))}">Ngày {i + 1}</span>' for i, d in enumerate(days))
+    body = (f'<section class="story" style="--c:{e(color)}">'
+            f'<header class="sh"><div class="lanterns" aria-hidden="true"><i></i><i></i><i></i></div>{SKYLINE}'
+            f'<div class="shi"><a class="back" href="{BASE}du-lich/">← Bản đồ du lịch</a>'
+            f'<p class="kick">{e(t.get("emoji", "📍"))} Nhật ký hành trình · {e(t.get("date", ""))}</p><h1>{title}</h1>'
+            f'<p class="tagl">{e(t.get("tagline", ""))}</p>'
+            f'<div class="sstats"><span><b class="count" data-n="{len(days)}">0</b>ngày</span>'
+            f'<span><b class="count" data-n="{len(cities)}">0</b>thành phố</span>'
+            f'<span><b class="count" data-n="{places_n}">0</b>địa điểm</span>'
+            f'<span><b class="count" data-n="{len(flights)}">0</b>chuyến bay</span></div></div></header>'
+            f'<div class="sgrid"><div class="stl">{"".join(parts)}</div>'
+            f'<div class="smap"><div id="smap"></div><div class="mleg">{legend}</div></div></div></section>'
+            f'<script>window.STORY={json.dumps(data, ensure_ascii=False)};</script>'
+            f'<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>'
+            f'<script src="{BASE}assets/travel-story.js" defer></script>')
+    return t["slug"], str(t["name"]), body
 
 
 def post_list(ps, show_section=False, empty="Chưa có bài viết."):
@@ -393,6 +484,8 @@ def build():
     tp = travel_page()
     if tp:
         write(OUT / "du-lich" / "index.html", "Du lịch", tp[0], "du-lich", "Bản đồ những nơi mình đã đi qua.", head=tp[1])
+        for slug, name, body in tp[2]:
+            write(OUT / "du-lich" / slug / "index.html", name, body, "du-lich", f"Nhật ký hành trình {name}.", head=tp[1])
     write(OUT / "404.html", "Không tìm thấy", f'<h1>Không tìm thấy trang</h1><p><a href="{BASE}">Về trang chủ</a></p>', "")
 
     index = [{"t": p["title"], "u": p["url"], "s": p["section"]["name"], "g": p["tags"],
@@ -402,6 +495,7 @@ def build():
     site_url = CFG.get("url", "").rstrip("/")
     urls = [BASE] + [f"{BASE}{s['dir']}/" for s in CFG["sections"]] + [p["url"] for p in posts]
     urls += [f"{BASE}{x}/" for x in ("vong-doi", "du-lich", "cv", "cv-en") if (OUT / x / "index.html").exists()]
+    urls += [f"{BASE}du-lich/{d.name}/" for d in sorted((OUT / "du-lich").glob("*")) if (d / "index.html").exists()] if (OUT / "du-lich").exists() else []
     (OUT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
         + "".join(f"<url><loc>{site_url}{u}</loc></url>" for u in urls) + "</urlset>\n", encoding="utf-8")
