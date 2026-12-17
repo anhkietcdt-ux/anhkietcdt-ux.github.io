@@ -233,6 +233,46 @@ def _airport(s):
     return (m.group(1), m.group(2)) if m else (str(s), "")
 
 
+def _ribbon(rb, days):
+    """Lộ trình vẽ tay: hai bản (ngang cho màn rộng, dọc cho điện thoại)."""
+    if not rb:
+        return ""
+    H = [(70, 236), (330, 96), (560, 182), (770, 104), (970, 190), (1135, 246)]
+    V = [(70, 40), (250, 150), (100, 300), (255, 430), (100, 560), (250, 680)]
+
+    def one(P, w, h, cls, horiz):
+        n = min(len(rb), len(P))
+        pts = P[:n]
+        g = [f'<svg class="rib {cls}" viewBox="0 0 {w} {h}" role="img" aria-label="Lộ trình: ' + ", ".join(e(r["vn"]) for r in rb) + '">']
+        # bay đi, bay về: cung nét đứt vàng
+        def arc(p1, p2, bend):
+            mx, my = (p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2
+            return f"M{p1[0]} {p1[1]} Q{mx + bend[0]} {my + bend[1]} {p2[0]} {p2[1]}"
+        f1 = arc(pts[0], pts[1], (-60, -70) if horiz else (60, -40))
+        f2 = arc(pts[n - 2], pts[n - 1], (40, -80) if horiz else (60, 30))
+        g.append(f'<path id="fl1{cls}" d="{f1}" class="rib-fly"/><path d="{f2}" class="rib-fly"/>')
+        # dòng kênh giữa các thành phố
+        canal = f"M{pts[1][0]} {pts[1][1]}"
+        for i in range(2, n - 1):
+            (x0, y0), (x1, y1) = pts[i - 1], pts[i]
+            cx = (x0 + x1) / 2
+            canal += (f" C{cx} {y0} {cx} {y1} {x1} {y1}" if horiz else f" C{x0} {(y0 + y1) / 2} {x1} {(y0 + y1) / 2} {x1} {y1}")
+        g.append(f'<path d="{canal}" class="rib-water"/><path d="{canal}" class="rib-canal"/>')
+        g.append(f'<text class="rib-plane"><textPath href="#fl1{cls}" startOffset="0%">✈<animate attributeName="startOffset" from="0%" to="100%" dur="5s" begin="indefinite" fill="freeze"/></textPath></text>')
+        for i, (r, (x, y)) in enumerate(zip(rb, pts)):
+            dcol = days[r["day"]].get("color", "#B8323C") if r.get("day") is not None and r["day"] < len(days) else "#B8955A"
+            big = r.get("day") is not None
+            href = f' href="#d{r["day"]}"' if big else ""
+            g.append(f'<a class="rib-node{" big" if big else ""}"{href} style="--dc:{dcol}">'
+                     f'<circle cx="{x}" cy="{y}" r="{11 if big else 6}"/>'
+                     + (f'<text x="{x}" y="{y - 22}" class="rib-zh" lang="zh">{e(r.get("zh", ""))}</text>' if big and r.get("zh") else "")
+                     + f'<text x="{x}" y="{y + (32 if big else 24)}" class="rib-vn">{e(r["vn"])}</text>'
+                     f'<text x="{x}" y="{y + (50 if big else 42)}" class="rib-tag">{e(r.get("tag", ""))}</text></a>')
+        g.append("</svg>")
+        return "".join(g)
+    return '<figure class="route">' + one(H, 1200, 300, "h", True) + one(V, 340, 740, "v", False) + "</figure>"
+
+
 def trip_story(t):
     color = str(t.get("color", "#B8323C"))
     days = t["days"]
@@ -251,36 +291,54 @@ def trip_story(t):
                 f'<div><dt>Ngày</dt><dd>{e(fl.get("date", ""))}</dd></div>'
                 f'<div><dt>Giờ</dt><dd>{e(fl.get("dep", ""))} – {e(fl.get("arr", ""))}</dd></div></dl></div>')
 
+    def stop_html(pl, kk, dc, feature):
+        ph = _photos(pl)
+        zh = str(pl.get("zh", "") or "")
+        if ph:
+            media = f'<img src="{e(ph[0])}" alt="{e(pl["name"])}" loading="lazy">' + (f'<span class="more">{len(ph)} ảnh</span>' if len(ph) > 1 else "")
+        else:
+            txt = zh or pl["name"]
+            media = f'<span class="scroll{" long" if len(txt) > 5 else ""}" lang="zh">{e(txt)}</span>'
+        tm = TIME_LABEL.get(str(pl.get("time", "")), str(pl.get("time", "")))
+        q = ""
+        return (f'<div class="stop{" feature" if feature else ""}" data-k="{kk}"><figure class="sp{"" if ph else " noimg"}" style="--dc:{dc}">{media}</figure>'
+                f'<div class="sb"><p class="tm"><span class="seal-n">{kk}</span>{e(tm)}</p><h3>{e(pl["name"])}'
+                + (f' <span class="zh" lang="zh">{e(zh)}</span>' if zh else "") + f'</h3><p class="sn">{e(pl.get("note", ""))}</p>'
+                f'<button class="where" type="button" data-k="{kk}">Xem vị trí</button></div></div>{q}')
+
     if flights:
-        parts.append(boarding(flights[0], 0))
+        parts.append(f'<div class="band-in">{boarding(flights[0], 0)}</div>')
     for di, d in enumerate(days):
         dc = str(d.get("color", color))
-        dd = {"color": dc, "places": []}
-        stops = []
-        for pl in (d.get("places") or []):
+        dd = {"color": dc, "places": [], "label": f"Ngày {di + 1}"}
+        pls = d.get("places") or []
+        items = []
+        for j, pl in enumerate(pls):
             k += 1
-            ph = _photos(pl)
-            zh = str(pl.get("zh", "") or "")
-            if ph:
-                media = f'<img src="{e(ph[0])}" alt="{e(pl["name"])}" loading="lazy">' + (f'<span class="more">{len(ph)} ảnh</span>' if len(ph) > 1 else "")
-            else:
-                media = f'<span class="scroll" lang="zh">{e(zh)}</span>' if zh else f'<span class="scroll">{e(pl["name"])}</span>'
             dd["places"].append({"n": str(pl["name"]), "lat": float(pl["lat"]), "lon": float(pl["lon"]), "k": k})
-            tm = TIME_LABEL.get(str(pl.get("time", "")), str(pl.get("time", "")))
-            stops.append(f'<div class="stop" data-day="{di}" data-k="{k}"><figure class="sp" style="--dc:{dc}">{media}</figure>'
-                         f'<div class="sb"><p class="tm"><span class="seal-n">{k}</span>{e(tm)}</p><h3>{e(pl["name"])}'
-                         + (f' <span class="zh" lang="zh">{e(zh)}</span>' if zh else "") + f'</h3><p>{e(pl.get("note", ""))}</p></div></div>')
+            items.append(stop_html(pl, k, dc, j == 0))
         data["days"].append(dd)
-        note = f'<p class="dnote">{e(d["note"])}</p>' if d.get("note") else ""
         zn = ZH_NUM[di + 1] if di + 1 < len(ZH_NUM) else str(di + 1)
-        parts.append(f'<section class="jday" style="--dc:{dc}"><div class="dh" data-dayhead="{di}"><span class="dnum" lang="zh" aria-hidden="true">{zn}</span>'
-                     f'<div><p class="dlabel">Ngày {_vn(di + 1)}, {e(d.get("date", ""))}</p><h2>{e(d.get("title", ""))}</h2></div></div>'
-                     f'{note}{"".join(stops)}</section>')
+        quotes = "".join(f'<blockquote class="pull">{e(pl["quote"])}</blockquote>' for pl in pls if pl.get("quote"))
+        if items:
+            body_d = items[0] + (f'<div class="collage">{"".join(items[1:])}</div>' if len(items) > 1 else "") + quotes
+        else:
+            body_d = (f'<div class="blank"><p>{e(d.get("note", ""))}</p><span class="blank-lines" aria-hidden="true"></span></div>')
+        note = f'<p class="dnote">{e(d["note"])}</p>' if d.get("note") and items else ""
+        parts.append(f'<section class="band" id="d{di}" style="--dc:{dc}"><div class="band-in">'
+                     f'<div class="dh"><p class="dlabel">Ngày {_vn(di + 1)}, {e(d.get("date", ""))}</p><h2>{e(d.get("title", ""))}</h2></div>'
+                     f'{note}{body_d}</div></section>')
+    tail = []
     if len(flights) > 1:
-        parts.append(boarding(flights[1], 1))
+        tail.append(boarding(flights[1], 1))
     if t.get("food"):
-        parts.append('<section class="table" data-all="1"><h2>Những bữa ăn trong tour</h2><ul>'
-                     + "".join(f'<li>{e(x)}</li>' for x in t["food"]) + '</ul></section>')
+        tail.append('<section class="menu"><h2>Thực đơn của chuyến đi</h2><p class="menu-sub">Những bữa có trong chương trình tour</p><ol>'
+                    + "".join(f'<li><span>{e(x)}</span></li>' for x in t["food"]) + '</ol></section>')
+    chips = "".join(f'<button type="button" class="chip-d" data-day="{i}" style="--dc:{e(d.get("color", color))}">Ngày {i + 1}</button>'
+                    for i, d in enumerate(days) if d.get("places"))
+    tail.append(f'<section class="wholemap"><h2>Cả hành trình trên bản đồ</h2><div class="chips"><button type="button" class="chip-d on" data-day="-1">Tất cả</button>{chips}</div>'
+                f'<div id="smap"></div></section>')
+    parts.append(f'<div class="band-in">{"".join(tail)}</div>')
     zh_v = "".join(f'<span>{e(z)}</span>' for z in (t.get("zh") or []))
     seal = str(t.get("seal", "") or "")
     seal_html = (f'<div class="seal" lang="zh" aria-hidden="true">' + "".join(f"<i>{e(ch)}</i>" for ch in seal[:4]) + "</div>") if seal else ""
@@ -292,8 +350,10 @@ def trip_story(t):
             f'<h1><span class="h-main">{e(t.get("headline", t["name"]))}</span><span class="h-sub">{e(t.get("subhead", ""))}</span></h1>'
             f'<p class="jn-lede">{e(t.get("tagline", ""))}</p><p class="jn-facts">{e(facts)}</p></div>'
             f'<div class="jn-vert" lang="zh" aria-hidden="true">{zh_v}{seal_html}</div></div></div>'
-            f'<div class="jn-grid"><div class="jn-text">{"".join(parts)}</div>'
-            f'<aside class="jn-map" aria-label="Bản đồ hành trình"><div id="smap"></div></aside></div></div>'
+            f'{_ribbon(t.get("ribbon"), days)}'
+            f'{"".join(parts)}'
+            f'<dialog class="mapdlg" aria-label="Vị trí trên bản đồ"><div class="dlg-top"><b class="dlg-t"></b><button type="button" class="dlg-x" aria-label="Đóng">✕</button></div><div id="dmap"></div></dialog>'
+            f'</div>'
             f'<script>window.STORY={json.dumps(data, ensure_ascii=False)};</script>'
             f'<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>'
             f'<script src="{BASE}assets/travel-story.js" defer></script>')

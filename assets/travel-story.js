@@ -1,72 +1,77 @@
-// Trang nhật ký hành trình: bản đồ dính bên cạnh, cuộn tới điểm nào thì bản đồ bay tới điểm đó
+// Trang nhật ký hành trình: lộ trình vẽ tay, bản đồ bật lên khi bấm "Xem vị trí", bản đồ toàn hành trình ở cuối trang
 (() => {
-  const S = window.STORY, box = document.getElementById('smap');
-  if (!S || !box || !window.L) return;
+  const S = window.STORY;
+  if (!S) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const map = L.map(box, { scrollWheelZoom: false, zoomControl: true, attributionControl: true });
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+  const tiles = () => L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
     maxZoom: 19, subdomains: 'abcd',
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
-  }).addTo(map);
-  box.addEventListener('click', () => map.scrollWheelZoom.enable(), { once: true });
+  });
+  const places = {};
+  S.days.forEach(d => d.places.forEach(p => { places[p.k] = Object.assign({ color: d.color }, p); }));
+  const pin = (p, act) => L.divIcon({ className: 'spin' + (act ? ' act' : ''), iconSize: [26, 26], iconAnchor: [13, 13],
+    html: `<span style="--dc:${p.color}">${p.k}</span>` });
 
-  // đường bay: cung cong giữa hai sân bay
+  // 1) lộ trình vẽ tay: chạy một lần khi cuộn tới
+  const route = document.querySelector('.route');
+  if (route) {
+    const start = () => {
+      route.classList.add('go');
+      route.querySelectorAll('animate').forEach(a => { try { reduce ? a.endElement() : a.beginElement(); } catch (e) {} });
+    };
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { start(); io.disconnect(); } }, { threshold: .35 });
+      io.observe(route);
+    } else start();
+  }
+
+  if (!window.L) return;
+
+  // 2) "Xem vị trí": bản đồ trong hộp thoại
+  const dlg = document.querySelector('.mapdlg');
+  let dmap = null, dmark = null;
+  document.querySelectorAll('.where').forEach(b => b.addEventListener('click', () => {
+    const p = places[b.dataset.k]; if (!p || !dlg) return;
+    dlg.querySelector('.dlg-t').textContent = p.n;
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    if (!dmap) { dmap = L.map('dmap', { zoomControl: true }); tiles().addTo(dmap); }
+    setTimeout(() => {
+      dmap.invalidateSize();
+      dmap.setView([p.lat, p.lon], 15);
+      if (dmark) dmark.remove();
+      dmark = L.marker([p.lat, p.lon], { icon: pin(p, true) }).addTo(dmap);
+    }, 60);
+  }));
+  if (dlg) {
+    dlg.querySelector('.dlg-x').addEventListener('click', () => dlg.close ? dlg.close() : dlg.removeAttribute('open'));
+    dlg.addEventListener('click', ev => { if (ev.target === dlg) dlg.close(); });
+  }
+
+  // 3) bản đồ toàn hành trình (đứng yên, không chạy theo khi cuộn)
+  const box = document.getElementById('smap');
+  if (!box) return;
+  const map = L.map(box, { scrollWheelZoom: false });
+  tiles().addTo(map);
+  box.addEventListener('click', () => map.scrollWheelZoom.enable(), { once: true });
   const arc = (a, b) => {
-    const pts = [], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
-    const dx = b[1] - a[1], dy = b[0] - a[0], cx = mx + dx * 0.18, cy = my - dy * 0.18;
-    for (let t = 0; t <= 1.0001; t += 0.04) {
-      pts.push([(1 - t) * (1 - t) * a[0] + 2 * (1 - t) * t * cx + t * t * b[0], (1 - t) * (1 - t) * a[1] + 2 * (1 - t) * t * cy + t * t * b[1]]);
-    }
+    const pts = [], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, cx = mx + (b[1] - a[1]) * 0.18, cy = my - (b[0] - a[0]) * 0.18;
+    for (let t = 0; t <= 1.0001; t += 0.04) pts.push([(1 - t) * (1 - t) * a[0] + 2 * (1 - t) * t * cx + t * t * b[0], (1 - t) * (1 - t) * a[1] + 2 * (1 - t) * t * cy + t * t * b[1]]);
     return pts;
   };
-  const flyB = (S.flights || []).map(f => {
-    const line = L.polyline(arc(f.a, f.b), { color: '#B8955A', weight: 1.5, dashArray: '2 6', opacity: .9 }).addTo(map);
-    [f.a, f.b].forEach(p => L.circleMarker(p, { radius: 4, color: '#fff', weight: 2, fillColor: '#B8955A', fillOpacity: 1 }).addTo(map));
-    return line.getBounds();
-  });
-
-  const markers = {}, all = [], dayB = [];
-  S.days.forEach((d, di) => {
+  (S.flights || []).forEach(f => L.polyline(arc(f.a, f.b), { color: '#B8955A', weight: 1.5, dashArray: '2 6' }).addTo(map));
+  const all = [], dayB = [];
+  S.days.forEach(d => {
     const pts = d.places.map(p => [p.lat, p.lon]);
     pts.forEach(x => all.push(x));
     if (pts.length > 1) L.polyline(pts, { color: d.color, weight: 2.5, opacity: .9 }).addTo(map);
-    d.places.forEach(p => {
-      const icon = L.divIcon({ className: 'spin', iconSize: [26, 26], iconAnchor: [13, 13],
-        html: `<span style="--dc:${d.color}">${p.k}</span>` });
-      markers[p.k] = L.marker([p.lat, p.lon], { icon, title: p.n }).addTo(map)
-        .on('click', () => { const el = document.querySelector(`.stop[data-k="${p.k}"]`); if (el) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); });
-    });
+    d.places.forEach(p => L.marker([p.lat, p.lon], { icon: pin(places[p.k]), title: p.n }).addTo(map).bindTooltip(p.n));
     dayB.push(pts.length ? L.latLngBounds(pts) : null);
   });
   const allB = L.latLngBounds(all);
-  map.fitBounds(allB.pad(0.15));
-
-  const go = (b, z) => {
-    if (!b) return;
-    const opt = { duration: reduce ? 0 : 1.1, maxZoom: z || 14, padding: [30, 30] };
-    if (b.lat !== undefined) { reduce ? map.setView(b, z || 14) : map.flyTo(b, z || 14, { duration: 1.1 }); }
-    else reduce ? map.fitBounds(b, opt) : map.flyToBounds(b, opt);
-  };
-  let cur = null;
-  const act = el => {
-    if (el === cur) return; cur = el;
-    document.querySelectorAll('.stop.on, .dh.on, .pass.on').forEach(x => x.classList.remove('on'));
-    Object.values(markers).forEach(m => m.getElement() && m.getElement().classList.remove('act'));
-    el.classList.add('on');
-    if (el.dataset.k) {
-      const m = markers[el.dataset.k];
-      if (m) { go(m.getLatLng(), 14); m.getElement() && m.getElement().classList.add('act'); }
-    } else if (el.dataset.dayhead !== undefined) {
-      const b = dayB[+el.dataset.dayhead]; go(b ? b.pad(0.25) : allB.pad(0.15), 12);
-    } else if (el.dataset.fly !== undefined) {
-      go(flyB[+el.dataset.fly].pad(0.1), 6);
-    } else if (el.dataset.all) {
-      go(allB.pad(0.15), 9);
-    }
-  };
-  const io = new IntersectionObserver(es => {
-    es.filter(x => x.isIntersecting).forEach(x => act(x.target));
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  document.querySelectorAll('.stop, .dh, .pass, .table').forEach(el => io.observe(el));
-  setTimeout(() => map.invalidateSize(), 300);
+  map.fitBounds(allB.pad(0.12));
+  document.querySelectorAll('.chip-d').forEach(c => c.addEventListener('click', () => {
+    document.querySelectorAll('.chip-d').forEach(x => x.classList.toggle('on', x === c));
+    const i = +c.dataset.day, b = i < 0 ? allB.pad(0.12) : dayB[i] && dayB[i].pad(0.3);
+    if (b) reduce ? map.fitBounds(b, { maxZoom: 14 }) : map.flyToBounds(b, { duration: 1, maxZoom: 14 });
+  }));
 })();
