@@ -218,6 +218,9 @@ SPI 3D đo từng khối kem: chiều cao, diện tích, thể tích và độ l
 !!! warning "Trước khi chỉnh thông số"
     Kiểm vật tư trước: kem, stencil, lưỡi gạt, giấy lau. Vật tư thay đổi theo từng ca, còn thông số máy thì không tự thay đổi. Line đang chạy ổn mà đột nhiên lỗi thì nguyên nhân thường nằm ở thứ vừa thay đổi.
 
+!!! note "Xử lý sự cố"
+    Sổ tay xử lý lỗi khi đứng trước máy (bảng tra nhanh, alarm, PM, checklist): [Xử lý lỗi máy in kem](/ghi-chep/xu-ly-loi-printer/).
+
 ## Tài liệu tham khảo
 
 - IPC-7525C, [Stencil Design Guidelines](https://www.ipc.org/TOC/IPC-7525C_TOC.pdf) (mục lục)
