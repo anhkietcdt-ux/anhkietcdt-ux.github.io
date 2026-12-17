@@ -218,77 +218,90 @@ def travel_page():
     return body, head, stories
 
 
-SKYLINE = """<svg class="skyline" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-<g fill="currentColor">
-<rect x="40" y="150" width="60" height="70"/><rect x="110" y="130" width="40" height="90"/><rect x="160" y="160" width="70" height="60"/>
-<rect x="250" y="120" width="34" height="100"/><rect x="292" y="140" width="50" height="80"/>
-<path d="M430 220V96h6V60h4V30h4v30h4v36h6v124z"/><circle cx="442" cy="96" r="22"/><circle cx="442" cy="150" r="14"/><path d="M420 220l14-56h16l14 56z" opacity=".9"/>
-<rect x="500" y="140" width="46" height="80"/>
-<path d="M590 220V70l6-8V40h8v22l6 8v150z"/><path d="M584 100h32M586 130h28M588 160h24" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>
-<path d="M640 220V40l34-16v196z"/><rect x="651" y="44" width="12" height="16" fill-opacity="0" stroke="#fff" stroke-opacity=".25" stroke-width="3"/>
-<path d="M700 220V36c4-18 26-28 30-34 4 10 10 18 10 34v184z"/>
-<rect x="770" y="120" width="44" height="100"/><rect x="824" y="150" width="60" height="70"/><rect x="896" y="110" width="36" height="110"/>
-<rect x="944" y="146" width="70" height="74"/><rect x="1024" y="128" width="42" height="92"/><rect x="1076" y="160" width="84" height="60"/>
-</g></svg>"""
+VN_NUM = ["không", "một", "hai", "ba", "bốn", "năm", "sáu", "bảy", "tám", "chín", "mười", "mười một", "mười hai",
+          "mười ba", "mười bốn", "mười lăm", "mười sáu", "mười bảy", "mười tám", "mười chín", "hai mươi"]
+ZH_NUM = "〇一二三四五六七八九十"
+TIME_LABEL = {"Sáng": "Buổi sáng", "Trưa": "Buổi trưa", "Chiều": "Buổi chiều", "Tối": "Buổi tối"}
+
+
+def _vn(n):
+    return VN_NUM[n] if 0 <= n < len(VN_NUM) else str(n)
+
+
+def _airport(s):
+    m = re.match(r"\s*(.*?)\s*\((\w+)\)", str(s))
+    return (m.group(1), m.group(2)) if m else (str(s), "")
 
 
 def trip_story(t):
-    color = str(t.get("color", "#d9534f"))
+    color = str(t.get("color", "#B8323C"))
     days = t["days"]
     flights = t.get("flights") or []
     places_n = sum(len(d.get("places") or []) for d in days)
+    cities = t.get("cities") or []
     data = {"color": color, "days": [], "flights": flights}
     parts, k = [], 0
 
-    def flight_card(fl, i):
-        return (f'<article class="fly reveal" data-fly="{i}"><span class="fi">✈️</span><div><b>{e(fl["from"])} → {e(fl["to"])}</b>'
-                f'<small>{e(fl.get("date", ""))} · chuyến {e(fl.get("code", ""))} · {e(fl.get("dep", ""))} → {e(fl.get("arr", ""))}</small></div></article>')
+    def boarding(fl, i):
+        c1, a1 = _airport(fl["from"]); c2, a2 = _airport(fl["to"])
+        return (f'<div class="pass" data-fly="{i}"><div class="pass-main"><p class="pass-route">'
+                f'<span>{e(a1)}</span><span class="pass-plane" aria-hidden="true">✈</span><span>{e(a2)}</span></p>'
+                f'<p class="pass-cities">{e(c1)} đến {e(c2)}</p></div>'
+                f'<dl class="pass-stub"><div><dt>Chuyến</dt><dd>{e(fl.get("code", ""))}</dd></div>'
+                f'<div><dt>Ngày</dt><dd>{e(fl.get("date", ""))}</dd></div>'
+                f'<div><dt>Giờ</dt><dd>{e(fl.get("dep", ""))} – {e(fl.get("arr", ""))}</dd></div></dl></div>')
 
     if flights:
-        parts.append(flight_card(flights[0], 0))
+        parts.append(boarding(flights[0], 0))
     for di, d in enumerate(days):
         dc = str(d.get("color", color))
-        dd = {"color": dc, "title": str(d.get("title", "")), "places": []}
+        dd = {"color": dc, "places": []}
         stops = []
         for pl in (d.get("places") or []):
             k += 1
             ph = _photos(pl)
             zh = str(pl.get("zh", "") or "")
             if ph:
-                media = f'<img src="{e(ph[0])}" alt="{e(pl["name"])}" loading="lazy">' + (f'<span class="more">+{len(ph) - 1} ảnh</span>' if len(ph) > 1 else "")
+                media = f'<img src="{e(ph[0])}" alt="{e(pl["name"])}" loading="lazy">' + (f'<span class="more">{len(ph)} ảnh</span>' if len(ph) > 1 else "")
             else:
-                media = f'<span class="art{" long" if len(zh or pl["name"]) > 4 else ""}">{e(zh or pl["name"])}</span><span class="soon">ảnh sắp có</span>'
+                media = f'<span class="scroll" lang="zh">{e(zh)}</span>' if zh else f'<span class="scroll">{e(pl["name"])}</span>'
             dd["places"].append({"n": str(pl["name"]), "lat": float(pl["lat"]), "lon": float(pl["lon"]), "k": k})
-            stops.append(f'<article class="stop reveal" data-day="{di}" data-k="{k}"><div class="sp" style="--dc:{dc}">{media}<span class="sk">{k}</span></div>'
-                         f'<div class="sb"><span class="tm">{e(pl.get("time", ""))}</span><h3>{e(pl["name"])}'
-                         + (f' <small>{e(zh)}</small>' if zh else "") + f'</h3><p>{e(pl.get("note", ""))}</p></div></article>')
+            tm = TIME_LABEL.get(str(pl.get("time", "")), str(pl.get("time", "")))
+            stops.append(f'<div class="stop" data-day="{di}" data-k="{k}"><figure class="sp" style="--dc:{dc}">{media}</figure>'
+                         f'<div class="sb"><p class="tm"><span class="seal-n">{k}</span>{e(tm)}</p><h3>{e(pl["name"])}'
+                         + (f' <span class="zh" lang="zh">{e(zh)}</span>' if zh else "") + f'</h3><p>{e(pl.get("note", ""))}</p></div></div>')
         data["days"].append(dd)
         note = f'<p class="dnote">{e(d["note"])}</p>' if d.get("note") else ""
-        parts.append(f'<section class="day" data-day="{di}" style="--dc:{dc}"><div class="dh reveal" data-dayhead="{di}"><span class="dn">Ngày {di + 1}</span>'
-                     f'<div><b>{e(d.get("title", ""))}</b><small>{e(d.get("date", ""))}</small></div></div>{note}{"".join(stops)}</section>')
+        zn = ZH_NUM[di + 1] if di + 1 < len(ZH_NUM) else str(di + 1)
+        parts.append(f'<section class="jday" style="--dc:{dc}"><div class="dh" data-dayhead="{di}"><span class="dnum" lang="zh" aria-hidden="true">{zn}</span>'
+                     f'<div><p class="dlabel">Ngày {_vn(di + 1)}, {e(d.get("date", ""))}</p><h2>{e(d.get("title", ""))}</h2></div></div>'
+                     f'{note}{"".join(stops)}</section>')
     if len(flights) > 1:
-        parts.append(flight_card(flights[1], 1))
+        parts.append(boarding(flights[1], 1))
     if t.get("food"):
-        parts.append('<article class="food reveal" data-all="1"><h3>🍜 Ăn gì trên đường</h3><div>'
-                     + "".join(f'<span>{e(x)}</span>' for x in t["food"]) + '</div></article>')
-    cities = t.get("cities") or []
-    title = " <i>·</i> ".join(e(c) for c in cities if c != "Bộc Viện") or e(t["name"])
-    legend = "".join(f'<span style="--dc:{e(d.get("color", color))}">Ngày {i + 1}</span>' for i, d in enumerate(days))
-    body = (f'<section class="story" style="--c:{e(color)}">'
-            f'<header class="sh"><div class="lanterns" aria-hidden="true"><i></i><i></i><i></i></div>{SKYLINE}'
-            f'<div class="shi"><a class="back" href="{BASE}du-lich/">← Bản đồ du lịch</a>'
-            f'<p class="kick">{e(t.get("emoji", "📍"))} Nhật ký hành trình · {e(t.get("date", ""))}</p><h1>{title}</h1>'
-            f'<p class="tagl">{e(t.get("tagline", ""))}</p>'
-            f'<div class="sstats"><span><b class="count" data-n="{len(days)}">0</b>ngày</span>'
-            f'<span><b class="count" data-n="{len(cities)}">0</b>thành phố</span>'
-            f'<span><b class="count" data-n="{places_n}">0</b>địa điểm</span>'
-            f'<span><b class="count" data-n="{len(flights)}">0</b>chuyến bay</span></div></div></header>'
-            f'<div class="sgrid"><div class="stl">{"".join(parts)}</div>'
-            f'<div class="smap"><div id="smap"></div><div class="mleg">{legend}</div></div></div></section>'
+        parts.append('<section class="table" data-all="1"><h2>Những bữa ăn trong tour</h2><ul>'
+                     + "".join(f'<li>{e(x)}</li>' for x in t["food"]) + '</ul></section>')
+    zh_v = "".join(f'<span>{e(z)}</span>' for z in (t.get("zh") or []))
+    seal = str(t.get("seal", "") or "")
+    seal_html = (f'<div class="seal" lang="zh" aria-hidden="true">' + "".join(f"<i>{e(ch)}</i>" for ch in seal[:4]) + "</div>") if seal else ""
+    facts = (f'{_vn(len(days)).capitalize()} ngày, {_vn(len(cities))} thành phố, {_vn(places_n)} điểm dừng'
+             + (f', {_vn(len(flights))} chuyến bay.' if flights else "."))
+    body = (f'<div class="jn">'
+            f'<div class="jn-hero"><a class="jn-back" href="{BASE}du-lich/">Về bản đồ du lịch</a>'
+            f'<div class="jn-cover"><div class="jn-title"><p class="jn-date">{e(t.get("date_long", t.get("date", "")))}</p>'
+            f'<h1><span class="h-main">{e(t.get("headline", t["name"]))}</span><span class="h-sub">{e(t.get("subhead", ""))}</span></h1>'
+            f'<p class="jn-lede">{e(t.get("tagline", ""))}</p><p class="jn-facts">{e(facts)}</p></div>'
+            f'<div class="jn-vert" lang="zh" aria-hidden="true">{zh_v}{seal_html}</div></div></div>'
+            f'<div class="jn-grid"><div class="jn-text">{"".join(parts)}</div>'
+            f'<aside class="jn-map" aria-label="Bản đồ hành trình"><div id="smap"></div></aside></div></div>'
             f'<script>window.STORY={json.dumps(data, ensure_ascii=False)};</script>'
             f'<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>'
             f'<script src="{BASE}assets/travel-story.js" defer></script>')
     return t["slug"], str(t["name"]), body
+
+
+STORY_HEAD = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Be+Vietnam+Pro:wght@300;400;600&display=swap">'
+              '<style>body{background:#EEF2EF}.bg-blobs{display:none}@media(prefers-color-scheme:dark){body{background:#151A24}}</style>')
 
 
 def post_list(ps, show_section=False, empty="Chưa có bài viết."):
@@ -485,7 +498,7 @@ def build():
     if tp:
         write(OUT / "du-lich" / "index.html", "Du lịch", tp[0], "du-lich", "Bản đồ những nơi mình đã đi qua.", head=tp[1])
         for slug, name, body in tp[2]:
-            write(OUT / "du-lich" / slug / "index.html", name, body, "du-lich", f"Nhật ký hành trình {name}.", head=tp[1])
+            write(OUT / "du-lich" / slug / "index.html", name, body, "du-lich", f"Nhật ký hành trình {name}.", head=tp[1] + STORY_HEAD)
     write(OUT / "404.html", "Không tìm thấy", f'<h1>Không tìm thấy trang</h1><p><a href="{BASE}">Về trang chủ</a></p>', "")
 
     index = [{"t": p["title"], "u": p["url"], "s": p["section"]["name"], "g": p["tags"],

@@ -4,7 +4,7 @@
   if (!S || !box || !window.L) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const map = L.map(box, { scrollWheelZoom: false, zoomControl: true, attributionControl: true });
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
     maxZoom: 19, subdomains: 'abcd',
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
   }).addTo(map);
@@ -20,8 +20,8 @@
     return pts;
   };
   const flyB = (S.flights || []).map(f => {
-    const line = L.polyline(arc(f.a, f.b), { color: '#66727f', weight: 2, dashArray: '4 8', opacity: .8 }).addTo(map);
-    [f.a, f.b].forEach(p => L.circleMarker(p, { radius: 5, color: '#fff', weight: 2, fillColor: '#66727f', fillOpacity: 1 }).addTo(map));
+    const line = L.polyline(arc(f.a, f.b), { color: '#B8955A', weight: 1.5, dashArray: '2 6', opacity: .9 }).addTo(map);
+    [f.a, f.b].forEach(p => L.circleMarker(p, { radius: 4, color: '#fff', weight: 2, fillColor: '#B8955A', fillOpacity: 1 }).addTo(map));
     return line.getBounds();
   });
 
@@ -29,9 +29,9 @@
   S.days.forEach((d, di) => {
     const pts = d.places.map(p => [p.lat, p.lon]);
     pts.forEach(x => all.push(x));
-    if (pts.length > 1) L.polyline(pts, { color: d.color, weight: 4, opacity: .85, className: 'sroute' }).addTo(map);
+    if (pts.length > 1) L.polyline(pts, { color: d.color, weight: 2.5, opacity: .9 }).addTo(map);
     d.places.forEach(p => {
-      const icon = L.divIcon({ className: 'spin', iconSize: [30, 30], iconAnchor: [15, 15],
+      const icon = L.divIcon({ className: 'spin', iconSize: [26, 26], iconAnchor: [13, 13],
         html: `<span style="--dc:${d.color}">${p.k}</span>` });
       markers[p.k] = L.marker([p.lat, p.lon], { icon, title: p.n }).addTo(map)
         .on('click', () => { const el = document.querySelector(`.stop[data-k="${p.k}"]`); if (el) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); });
@@ -50,7 +50,7 @@
   let cur = null;
   const act = el => {
     if (el === cur) return; cur = el;
-    document.querySelectorAll('.stop.on, .dh.on, .fly.on').forEach(x => x.classList.remove('on'));
+    document.querySelectorAll('.stop.on, .dh.on, .pass.on').forEach(x => x.classList.remove('on'));
     Object.values(markers).forEach(m => m.getElement() && m.getElement().classList.remove('act'));
     el.classList.add('on');
     if (el.dataset.k) {
@@ -67,6 +67,6 @@
   const io = new IntersectionObserver(es => {
     es.filter(x => x.isIntersecting).forEach(x => act(x.target));
   }, { rootMargin: '-45% 0px -50% 0px' });
-  document.querySelectorAll('.stop, .dh, .fly, .food').forEach(el => io.observe(el));
+  document.querySelectorAll('.stop, .dh, .pass, .table').forEach(el => io.observe(el));
   setTimeout(() => map.invalidateSize(), 300);
 })();
