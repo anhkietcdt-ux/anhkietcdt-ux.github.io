@@ -1,0 +1,5 @@
+Thư mục này dùng cho trang /bao-cao-ngay/ (xuất báo cáo ngày ra PDF ngay trên trình duyệt).
+
+- jspdf.umd.min.js: jsPDF 4.2.1, MIT License, (c) 2010-2025 James Hall, yWorks GmbH. https://github.com/parallax/jsPDF
+- jspdf.plugin.autotable.min.js: jsPDF-AutoTable 5.0.9, MIT License, (c) Simon Bengtsson. https://github.com/simonbengtsson/jsPDF-AutoTable
+- carlito-regular.ttf, carlito-bold.ttf: bản rút gọn (Latin + tiếng Việt) của font Carlito, SIL Open Font License 1.1, (c) tyPoland Lukasz Dziedzic. Font Carlito có cùng số đo chữ với Calibri.

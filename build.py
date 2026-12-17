@@ -130,7 +130,7 @@ def write(path: Path, title, body, active, description=None, head=""):
 <div class="search"><input id="q" type="search" placeholder="Tìm bài…" autocomplete="off" aria-label="Tìm bài"><div id="results"></div></div>
 <nav>{nav(active)}</nav></div></header>
 <main><div class="wrap">{body}</div></main>
-<footer><div class="wrap">© {dt.date.today().year} {e(CFG.get('author', ''))}</div></footer>
+<footer><div class="wrap">© {dt.date.today().year} {e(CFG.get('author', ''))} · <a href="{BASE}bao-cao-ngay/">Báo cáo ngày</a></div></footer>
 <script src="{BASE}assets/search.js" defer></script><script src="{BASE}assets/fx.js" defer></script></body></html>"""
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(doc, encoding="utf-8")
@@ -481,6 +481,35 @@ def lifecycle_page():
 
 
 # ---------- dựng ----------
+
+def report_page():
+    """Trang /bao-cao-ngay/: điền báo cáo công việc hằng ngày, xuất PDF ngay trên trình duyệt (không gửi dữ liệu đi đâu)."""
+    body = """<section class="br">
+<h1>Báo cáo công việc hằng ngày</h1>
+<p class="br-lead">Điền công việc trong ngày rồi bấm <b>Tải PDF</b>. Dữ liệu chỉ lưu trên trình duyệt của máy này, không gửi lên đâu cả.</p>
+<form id="br-form" onsubmit="return false" autocomplete="on">
+<div class="br-head">
+<label>Nhân viên<input id="br-name" name="name" autocomplete="name" placeholder="Họ và tên"></label>
+<label>Ngày<input id="br-date" name="date" type="date"></label>
+</div>
+<div class="br-cols" aria-hidden="true"><span>Khung giờ</span><span>Trạng thái</span></div>
+<div id="br-rows"></div>
+<button type="button" id="br-add" class="br-ghost">+ Thêm dòng</button>
+<div class="br-actions">
+<button type="button" id="br-pdf" class="br-main">Tải PDF</button>
+<button type="button" id="br-share" class="br-main br-alt" hidden>Gửi PDF (Zalo, mail…)</button>
+<button type="button" id="br-new" class="br-ghost">Báo cáo mới</button>
+</div>
+<p id="br-msg" class="br-msg" role="status" aria-live="polite"></p>
+<div id="br-history" class="br-history" hidden><label>Mở lại báo cáo đã xuất<select id="br-hist-sel"></select></label></div>
+</form>
+</section>"""
+    head = (f'<meta name="robots" content="noindex"><meta name="theme-color" content="#0b6e99">'
+            f'<script src="{BASE}assets/bao-cao/jspdf.umd.min.js" defer></script>'
+            f'<script src="{BASE}assets/bao-cao/jspdf.plugin.autotable.min.js" defer></script>'
+            f'<script src="{BASE}assets/bao-cao/bao-cao.js" defer></script>')
+    return body, head
+
 def build():
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -555,6 +584,8 @@ def build():
     home = (f'{hero}<h2 class="hd reveal">Khám phá</h2><div class="secs">{life_card}{blocks}{travel_card}</div>'
             f'<h2 class="hd reveal">Bài mới nhất ✨</h2>{post_cards(latest)}')
     write(OUT / "index.html", CFG["title"], home, "home")
+    rb, rh = report_page()
+    write(OUT / "bao-cao-ngay" / "index.html", "Báo cáo ngày", rb, "bao-cao-ngay", "Điền báo cáo công việc hằng ngày và xuất PDF.", rh)
     lp = lifecycle_page()
     if lp:
         write(OUT / "vong-doi" / "index.html", "Vòng đời một con chip", lp, "vong-doi",
