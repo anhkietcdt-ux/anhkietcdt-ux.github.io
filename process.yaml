@@ -3,18 +3,36 @@
 # post (tùy chọn): đường dẫn bài viết, vd back-end/printer → thẻ bấm được
 title: "Bản đồ quy trình back-end (flip chip)"
 intro: "Mỗi thẻ là một máy trong line. Thẻ có nhãn **Đọc bài** là đã có bài viết chi tiết; các thẻ khác sẽ được bổ sung dần."
+# flow: đường đi của sản phẩm qua line — mỗi bước là trạng thái sản phẩm sau công đoạn đó.
+# layers: các lớp vẽ trên mặt cắt minh họa (sub, paste, die, joint, flux, uf, mold, balls, mark, tape, cut, done)
+# in: vật tư đưa vào ở bước đó; check: máy kiểm tra ngay sau bước đó; mod: module trên bản đồ bên dưới
+flow_title: "Đường đi của sản phẩm"
+flow_intro: "Mặt cắt minh họa (không theo tỉ lệ) của một unit qua từng công đoạn. Nhãn **＋** là vật tư được đưa vào; bấm vào thẻ để xuống module tương ứng."
+flow:
+  - {name: "Substrate trần", mod: "1-CAM", desc: "Strip substrate có pad đồng, nạp vào Loader.", in: ["Substrate (strip)"], layers: [sub]}
+  - {name: "In kem hàn", mod: "1-CAM", desc: "Kem hàn được in qua stencil lên từng pad.", in: ["Kem hàn"], check: "SPI", layers: [sub, paste]}
+  - {name: "Úp chip", mod: "1-CAM", desc: "Die lấy từ wafer đã cắt, lật úp cho bump chạm kem hàn.", in: ["Wafer / die có bump"], check: "Pre-AOI", layers: [sub, paste, die]}
+  - {name: "Reflow", mod: "1-CAM", desc: "Kem và bump chảy thành mối hàn; còn lại cặn flux.", check: "Post-AOI", layers: [sub, joint, flux, die]}
+  - {name: "Rửa flux", mod: "2-CUF", desc: "Rửa sạch cặn flux trong khe dưới die.", in: ["Hóa chất rửa", "Nước DI"], layers: [sub, joint, die]}
+  - {name: "Underfill + sấy", mod: "2-CUF", desc: "Keo chảy mao dẫn lấp khe dưới die, sấy cho đóng rắn.", in: ["Keo underfill"], check: "CSAM", layers: [sub, joint, uf, die]}
+  - {name: "Đúc khuôn", mod: "2-CUF", desc: "Bọc die bằng keo EMC, sấy sau đúc (PMC).", in: ["EMC"], layers: [sub, joint, uf, die, mold]}
+  - {name: "Gắn bi", mod: "3-BAM", desc: "Chấm flux, đặt bi hàn ở mặt dưới rồi reflow.", in: ["Bi hàn", "Flux"], layers: [sub, joint, uf, die, mold, balls]}
+  - {name: "Khắc laser", mod: "4-FIN", desc: "Khắc mã nhận dạng lên mặt mold.", layers: [sub, joint, uf, die, mold, balls, mark]}
+  - {name: "Dán lên khung", mod: "4-FIN", desc: "Strip được dán lên tape căng trên ring frame.", in: ["Tape", "Ring frame"], layers: [tape, sub, joint, uf, die, mold, balls, mark]}
+  - {name: "Cắt tách", mod: "4-FIN", desc: "Dao cắt tách strip thành từng unit, tưới nước DI.", in: ["Nước DI (+CO2)"], layers: [tape, sub, joint, uf, die, mold, balls, mark, cut]}
+  - {name: "Kiểm tra", mod: "5-INS", desc: "Soi ngoại quan, kiểm tra không phá hủy, ra thành phẩm.", check: "Microscope · TTT · X-ray", layers: [sub, joint, uf, die, mold, balls, mark, cut, done]}
 modules:
   - code: "1-CAM"
     name: "Gắn chip"
     desc: "In kem, gắn flip chip lên substrate, reflow và kiểm tra AOI trước/sau lò."
     stations:
-      - {name: "Loader 1", icon: loader, group: G1}
-      - {name: "Solder Paste Printer", icon: printer, group: G1, post: back-end/printer}
+      - {name: "Loader 1", icon: loader, group: G1, in: "substrate"}
+      - {name: "Solder Paste Printer", icon: printer, group: G1, post: back-end/printer, in: "kem hàn"}
       - {name: "Conveyor 1", icon: conveyor, group: G1}
       - {name: "Solder Printing Inspection (SPI)", icon: spi, group: G1, post: back-end/spi}
       - {name: "Conveyor 2", icon: conveyor, group: G1}
       - {name: "Flip Chip Mounter", icon: flipchip, group: G1, post: back-end/flip-chip-mounter}
-      - {name: "Wafer Feeder", icon: wafer, group: G1}
+      - {name: "Wafer Feeder", icon: wafer, group: G1, in: "wafer"}
       - {name: "Conveyor 3", icon: conveyor, group: G1}
       - {name: "Pre-AOI", icon: aoi, group: G1, post: back-end/pre-aoi}
       - {name: "Conveyor 4", icon: conveyor, group: G1}
@@ -30,21 +48,21 @@ modules:
     stations:
       - {name: "Loader 2", icon: loader, group: G2}
       - {name: "Conveyor 6", icon: conveyor, group: G2}
-      - {name: "Deflux", icon: deflux, group: G2, post: back-end/deflux}
+      - {name: "Deflux", icon: deflux, group: G2, post: back-end/deflux, in: "hóa chất rửa"}
       - {name: "Conveyor 7", icon: conveyor, group: G2}
       - {name: "Buffer 3", icon: buffer, group: G2}
-      - {name: "Epoxy Dispenser", icon: dispenser, group: G2, post: back-end/underfill-dispenser}
+      - {name: "Epoxy Dispenser", icon: dispenser, group: G2, post: back-end/underfill-dispenser, in: "underfill"}
       - {name: "Unloader 2", icon: unloader, group: G2}
       - {name: "Epoxy Cure Oven", icon: cure, group: G2}
       - {name: "CSAM", icon: csam, group: G2, post: back-end/csam}
-      - {name: "Molding", icon: molding, group: G4, post: back-end/molding}
+      - {name: "Molding", icon: molding, group: G4, post: back-end/molding, in: "EMC"}
       - {name: "Mold Cure Oven", icon: cure, group: G4, post: back-end/molding}
   - code: "3-BAM"
     name: "Gắn bi"
     desc: "Gắn bi hàn lên substrate rồi reflow."
     stations:
       - {name: "Loader 3", icon: loader, group: G3}
-      - {name: "Ball Mounter", icon: ball, group: G3, post: back-end/ball-mounter}
+      - {name: "Ball Mounter", icon: ball, group: G3, post: back-end/ball-mounter, in: "bi hàn, flux"}
       - {name: "Conveyor 8", icon: conveyor, group: G3}
       - {name: "Oven", icon: oven, group: G3, post: back-end/ball-mounter}
       - {name: "Conveyor 9", icon: conveyor, group: G3}
@@ -54,8 +72,8 @@ modules:
     desc: "Khắc laser, dán package lên khung, cắt tách và các hệ thống phụ trợ."
     stations:
       - {name: "Laser Mark Machine", icon: laser, group: G4}
-      - {name: "Package Mount", icon: mount, group: G4}
-      - {name: "Dicing Machine", icon: dicing, group: G4}
+      - {name: "Package Mount", icon: mount, group: G4, in: "tape, frame"}
+      - {name: "Dicing Machine", icon: dicing, group: G4, in: "nước DI"}
       - {name: "Water Recycling System", icon: water, group: G4}
       - {name: "CO2 Injector", icon: co2, group: G4}
   - code: "5-INS"
@@ -70,7 +88,7 @@ modules:
     desc: "Line phụ: bơm keo bằng hai máy dispenser, sau đó kiểm tra quang học 2 lane có đèn UV (UVA)."
     stations:
       - {name: "Loader", icon: loader}
-      - {name: "Advance Dispenser 1", icon: dispenser}
-      - {name: "Advance Dispenser 2", icon: dispenser}
+      - {name: "Advance Dispenser 1", icon: dispenser, in: "keo"}
+      - {name: "Advance Dispenser 2", icon: dispenser, in: "keo"}
       - {name: "UVA (UV AOI)", icon: aoi, post: back-end/uva}
       - {name: "Unloader", icon: unloader}

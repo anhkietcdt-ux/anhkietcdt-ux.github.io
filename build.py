@@ -215,13 +215,70 @@ def toc_html(tokens):
     return f'<nav class="toc"><b>Nội dung</b><ul>{"".join(items)}</ul></nav>' if items else ""
 
 
+def xsec(layers):
+    """Mặt cắt minh họa một unit, viewBox 200x112."""
+    L = set(layers); g = []
+    px = (64, 84, 116, 136)
+    x0, w0 = (20, 160) if "done" in L else (6, 188)  # còn dạng strip → vẽ tràn sang unit bên cạnh
+    if "tape" in L:
+        g.append('<rect x="4" y="96" width="192" height="6" rx="2" fill="#9cc6e4"/><rect x="2" y="90" width="8" height="16" rx="2" fill="#66727f"/><rect x="190" y="90" width="8" height="16" rx="2" fill="#66727f"/>')
+    g.append(f'<rect x="{x0}" y="62" width="{w0}" height="16" rx="2" fill="#3f7f5a"/>'
+             f'<path d="M{x0+4} 70h{w0-8}M{x0+4} 74h{w0-8}" stroke="#5f9c77" stroke-width="1"/>')
+    g += [f'<rect x="{x-7}" y="58" width="14" height="4" fill="#d9822b"/>' for x in px]
+    if "balls" in L:
+        g += [f'<rect x="{x-6}" y="78" width="12" height="3" fill="#d9822b"/><circle cx="{x}" cy="87" r="7" fill="#b9c2cb" stroke="#8a99a6"/>' for x in ((36, 68, 100, 132, 164) if "done" in L else (4, 36, 68, 100, 132, 164, 196))]
+    if "mold" in L:
+        g.append(f'<rect x="{x0}" y="18" width="{w0}" height="44" rx="2" fill="#2d333b"/>')
+    if "paste" in L:
+        g += [f'<rect x="{x-6}" y="51" width="12" height="7" rx="2" fill="#9aa7b2"/>' for x in px]
+    if "die" in L:
+        dy = 32 if "joint" in L else 28
+        if "joint" in L:
+            g += [f'<ellipse cx="{x}" cy="52" rx="6" ry="6.5" fill="#c3cbd3" stroke="#8a99a6" stroke-width=".8"/>' for x in px]
+        else:
+            g += [f'<circle cx="{x}" cy="{dy + 18}" r="4.5" fill="#c3cbd3" stroke="#8a99a6" stroke-width=".8"/>' for x in px]
+        if "flux" in L:
+            g += [f'<ellipse cx="{x}" cy="56" rx="9" ry="3" fill="#f3d27a" opacity=".85"/>' for x in px]
+        if "uf" in L:
+            g.append('<path d="M46 62 L56 46 H144 L154 62 Z" fill="#e8a05c" opacity=".9"/>')
+            if "joint" in L:
+                g += [f'<ellipse cx="{x}" cy="52" rx="5.5" ry="6" fill="#c3cbd3"/>' for x in px]
+        dc = "#7d8c9b" if "mold" in L else "#55606c"
+        g.append(f'<rect x="56" y="{dy}" width="88" height="14" rx="2" fill="{dc}"/>'
+                 f'<path d="M60 {dy+4}h80" stroke="#9fb0c0" stroke-width="1"/>')
+    if "mark" in L:
+        g.append('<text x="158" y="29" font-size="8" font-family="monospace" fill="#f3a35c" text-anchor="middle">A1B2</text>')
+    if "cut" in L:
+        g.append('<path d="M20 12V97M180 12V97" stroke="#f2f7fa" stroke-width="5"/>')
+    if "done" in L:
+        g.append('<circle cx="186" cy="16" r="10" fill="#2f7d4f"/><path d="M181 16l4 4 7-8" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>')
+    return '<svg viewBox="0 0 200 112" aria-hidden="true">' + "".join(g) + '</svg>'
+
+
+def flow_strip(P):
+    steps = P.get("flow") or []
+    if not steps:
+        return ""
+    cards = []
+    for i, s in enumerate(steps, 1):
+        ins = "".join(f'<span class="in">＋ {e(x)}</span>' for x in (s.get("in") or []))
+        chk = f'<span class="ck">🔍 {e(s["check"])}</span>' if s.get("check") else ""
+        cards.append(f'<a class="fs reveal" href="#m-{e(s.get("mod", ""))}"><span class="fn">{i:02d}</span>'
+                     f'<span class="fm">{e(s.get("mod", ""))}</span>{xsec(s.get("layers") or [])}'
+                     f'<b>{e(s["name"])}</b><small>{e(s.get("desc", ""))}</small>'
+                     f'<span class="fi">{ins}{chk}</span></a>')
+    return (f'<div class="flow"><h3>{e(P.get("flow_title", "Đường đi của sản phẩm"))}</h3>'
+            f'{markdown.markdown(P.get("flow_intro", ""))}'
+            f'<div class="ftrack">{"".join(cards)}</div></div>')
+
+
 def process_map(published_urls):
     f = ROOT / "process.yaml"
     if not f.exists():
         return ""
     P = yaml.safe_load(f.read_text(encoding="utf-8"))
     out = [f'<section class="pmap" id="ban-do"><h2>{e(P.get("title", "Bản đồ quy trình"))}</h2>',
-           markdown.markdown(P.get("intro", ""))]
+           markdown.markdown(P.get("intro", "")), flow_strip(P)]
     for m in P["modules"]:
         cards = []
         for i, st in enumerate(m["stations"], 1):
@@ -229,11 +286,12 @@ def process_map(published_urls):
             live = url in published_urls
             tag = f'<span class="grp">{e(st["group"])}</span>' if st.get("group") else ""
             badge = '<span class="badge on">Đọc bài →</span>' if live else '<span class="badge">Sắp có</span>'
+            mat = f'<span class="mat">＋ {e(st["in"])}</span>' if st.get("in") else ""
             inner = (f'<span class="no">{i:02d}</span>{tag}<span class="ico"><svg viewBox="0 0 64 64">'
                      f'<use href="{BASE}assets/icons.svg#i-{e(st.get("icon", "conveyor"))}"/></svg></span>'
-                     f'<span class="nm">{e(st["name"])}</span>{badge}')
+                     f'<span class="nm">{e(st["name"])}</span>{mat}{badge}')
             cards.append(f'<a class="st live" href="{url}">{inner}</a>' if live else f'<div class="st">{inner}</div>')
-        out.append(f'<div class="mod"><div class="mh"><span class="code">{e(m["code"])}</span>'
+        out.append(f'<div class="mod" id="m-{e(m["code"])}"><div class="mh"><span class="code">{e(m["code"])}</span>'
                    f'<b>{e(m["name"])}</b><span class="md">{e(m.get("desc", ""))}</span></div>'
                    f'<div class="grid">{"".join(cards)}</div></div>')
     out.append("</section>")
