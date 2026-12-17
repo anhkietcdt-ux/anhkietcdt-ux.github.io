@@ -71,7 +71,7 @@ modules:
     name: "Hoàn thiện"
     desc: "Khắc laser, dán package lên khung, cắt tách và các hệ thống phụ trợ."
     stations:
-      - {name: "Laser Mark Machine", icon: laser, group: G4}
+      - {name: "Laser Mark Machine", icon: laser, group: G4, post: back-end/laser-mark}
       - {name: "Package Mount", icon: mount, group: G4, in: "tape, frame"}
       - {name: "Dicing Machine", icon: dicing, group: G4, in: "nước DI"}
       - {name: "Water Recycling System", icon: water, group: G4}
