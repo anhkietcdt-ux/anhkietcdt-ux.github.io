@@ -41,8 +41,9 @@ trips:
       - title: "Một ngày tự do ở Thượng Hải"
         date: "19/10"
         color: "#B8955A"
-        note: "Ngày này tour để khách tự đi, không có xe hay hướng dẫn viên. Mình sẽ cập nhật đã đi những đâu."
-        places: []
+        note: "Ngày này tour để khách tự đi, không có xe hay hướng dẫn viên."
+        places:
+          - {name: "Vườn kính Thượng Hải (Shanghai Greenhouse)", zh: "上海温室花园", lat: 31.1757, lon: 121.4722, time: "Ngày tự do", photo: "/du-lich/thuong-hai-o-tran-hang-chau-2026/vuon-kinh.jpg", note: "Vườn kính trong Công viên Văn hóa Expo bên bờ Phố Đông, xây trên nền nhà máy thép cũ, được giới thiệu là vườn kính lớn nhất châu Á. Ba nhà kính: sa mạc, rừng mưa có cầu treo trên cao và thung lũng hoa."}
       - title: "Cà phê, phố Tây và bờ Phố Đông"
         date: "20/10"
         color: "#5B6B95"
