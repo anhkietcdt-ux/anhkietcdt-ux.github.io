@@ -108,6 +108,10 @@ Bảo dưỡng giống hệt loader vì cơ khí giống nhau: dầu cho trục 
 !!! warning "Strip trầy hoặc cấn mép trong magazine"
     Đây là lỗi chất lượng, không chỉ là lỗi máy. Khi khách báo strip trầy, kiểm lần lượt: cụm căn strip có làm việc không, tay đẩy có vào giữa rãnh không, mép strip có lòi ra khỏi rãnh khi trục Z chạy không, vật liệu rãnh magazine có còn tốt không.
 
+
+!!! note "Xử lý sự cố"
+    Các lỗi cấp line khi các máy vận chuyển chạy cùng nhau (line đứng không rõ máy nào giữ, kẹt ở chỗ nối, đổi model, dữ liệu OK/NG lệch): [Xử lý lỗi vận chuyển cả line](/ghi-chep/xu-ly-loi-van-chuyen/).
+
 ## Tài liệu tham khảo
 
 - IPC, [IPC-SMEMA-9851 Mechanical Equipment Interface Standard](https://webstore.ansi.org/standards/ipc/ipcsmema98512007)

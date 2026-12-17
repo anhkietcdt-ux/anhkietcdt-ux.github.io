@@ -126,6 +126,10 @@ Các mục đáng kiểm khi nghiệm thu một băng tải trung chuyển:
 - Chạy liên tục vài giờ không kẹt, không lệch đai; bộ đếm không sai.
 - SMEMA với máy trước và sau, recipe lưu được sau khi tắt mở nguồn, EMG làm máy dừng và không tự chạy lại.
 
+
+!!! note "Xử lý sự cố"
+    Các lỗi cấp line khi các máy vận chuyển chạy cùng nhau (line đứng không rõ máy nào giữ, kẹt ở chỗ nối, đổi model, dữ liệu OK/NG lệch): [Xử lý lỗi vận chuyển cả line](/ghi-chep/xu-ly-loi-van-chuyen/).
+
 ## Tài liệu tham khảo
 
 - IPC, [IPC-SMEMA-9851 Mechanical Equipment Interface Standard](https://webstore.ansi.org/standards/ipc/ipcsmema98512007)

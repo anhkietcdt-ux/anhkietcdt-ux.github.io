@@ -132,6 +132,10 @@ Ngoài các mục chung (ngoại quan, an toàn, điện, khí, ESD), buffer c�
 - Tín hiệu đầy làm buffer dừng nhận; tín hiệu gần đầy tắt Machine Ready với máy trước.
 - Chạy liên tục vài giờ ở FIFO rồi chuyển sang LIFO, không mất strip, bộ đếm không sai.
 
+
+!!! note "Xử lý sự cố"
+    Các lỗi cấp line khi các máy vận chuyển chạy cùng nhau (line đứng không rõ máy nào giữ, kẹt ở chỗ nối, đổi model, dữ liệu OK/NG lệch): [Xử lý lỗi vận chuyển cả line](/ghi-chep/xu-ly-loi-van-chuyen/).
+
 ## Tài liệu tham khảo
 
 - IPTE, [PCB buffer system MBU – mô tả nguyên lý buffer nhiều tầng](https://www.directindustry.com/prod/ipte-factory-automation-nv/product-4595839-2645782.html)

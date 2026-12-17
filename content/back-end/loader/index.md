@@ -159,6 +159,10 @@ Khi lắp loader tại nhà máy khách, trình tự hợp lý là:
 9. Chạy strip thật nhiều chu kỳ liên tiếp không lỗi, chạy liên tục vài giờ, kiểm bộ đếm không sai số.
 10. Đào tạo người vận hành, bàn giao tài liệu và bản sao lưu thông số.
 
+
+!!! note "Xử lý sự cố"
+    Các lỗi cấp line khi các máy vận chuyển chạy cùng nhau (line đứng không rõ máy nào giữ, kẹt ở chỗ nối, đổi model, dữ liệu OK/NG lệch): [Xử lý lỗi vận chuyển cả line](/ghi-chep/xu-ly-loi-van-chuyen/).
+
 ## Tài liệu tham khảo
 
 - IPC, [IPC-SMEMA-9851 Mechanical Equipment Interface Standard](https://webstore.ansi.org/standards/ipc/ipcsmema98512007)
