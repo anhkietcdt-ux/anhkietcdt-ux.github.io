@@ -2,7 +2,7 @@
 # Mỗi máy (station): name, icon (tên icon trong assets/icons.svg), group (tùy chọn),
 # post (tùy chọn): đường dẫn bài viết, vd back-end/printer → thẻ bấm được
 title: "Bản đồ quy trình back-end (flip chip)"
-intro: "Mỗi thẻ là một máy trong line. Thẻ có nhãn **Đọc bài** là đã có bài viết chi tiết; các thẻ khác sẽ được bổ sung dần."
+intro: "Đây là chặng đóng gói trong [vòng đời một con chip](/vong-doi/). Mỗi thẻ là một máy trong line. Thẻ có nhãn **Đọc bài** là đã có bài viết chi tiết; các thẻ khác sẽ được bổ sung dần."
 # flow: đường đi của sản phẩm qua line — mỗi bước là trạng thái sản phẩm sau công đoạn đó.
 # layers: các lớp vẽ trên mặt cắt minh họa (sub, paste, die, joint, flux, uf, mold, balls, mark, tape, cut, done)
 # in: vật tư đưa vào ở bước đó; check: máy kiểm tra ngay sau bước đó; mod: module trên bản đồ bên dưới

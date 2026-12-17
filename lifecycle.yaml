@@ -1,0 +1,199 @@
+# Trang "Vòng đời một con chip" — /vong-doi/
+# Mỗi chặng: key, name, art (hình minh họa), vn (strong | have | build | forming | none), vn_label,
+# do (làm gì), inputs (đầu vào), tools (thiết bị/công cụ), vn_text (Việt Nam đang ở đâu), link (tùy chọn), src (nguồn công khai)
+# Quy tắc: không ghi tên công ty/hãng; số liệu phải có nguồn công khai.
+title: "Vòng đời một con chip"
+intro: "Theo chân một con chip xử lý (SoC) flip chip cho điện thoại, loại chip điển hình đi qua line back-end trên trang này, từ lúc còn là ý tưởng tới khi bị tháo ra tái chế. Mỗi chặng có ghi Việt Nam đang ở mức nào, dựa trên số liệu công khai (cập nhật 12/2026)."
+updated: "12/2026"
+status:
+  strong: {label: "Mạnh", color: "#2f7d4f"}
+  have: {label: "Đã có", color: "#1f9e9e"}
+  build: {label: "Đang xây", color: "#d9822b"}
+  forming: {label: "Đang hình thành", color: "#c98a3b"}
+  none: {label: "Chưa có", color: "#8a99a6"}
+summary:
+  - {n: "86", t: "công ty thiết kế chip"}
+  - {n: "14", t: "dự án đóng gói & kiểm thử"}
+  - {n: "82", t: "doanh nghiệp vật liệu & thiết bị"}
+  - {n: "0 → 1", t: "fab: nhà máy đầu tiên đang xây"}
+summary_src: {t: "VietNamNet, 12/2026", u: "https://vietnamnet.vn/en/vietnam-s-semiconductor-revenue-projected-to-exceed-23-billion-usd-in-2026-2582019.html"}
+goal: "Mục tiêu tới 2030: doanh thu bán dẫn 25 tỷ USD, 100 doanh nghiệp thiết kế chip, 1 nhà máy chế tạo chip, 10 nhà máy đóng gói và kiểm thử, ít nhất 50.000 kỹ sư bán dẫn."
+goal_src: {t: "Tiền Phong, 12/2026", u: "https://tienphong.vn/nganh-ban-dan-viet-nam-huong-den-muc-tieu-thu-25-ty-usd-vao-nam-2030-post1899831.tpo"}
+stages:
+  - key: spec
+    phase: "Thiết kế"
+    name: "Định nghĩa sản phẩm"
+    art: spec
+    vn: forming
+    do:
+      - "Chọn thị trường (ví dụ điện thoại tầm trung), chốt chức năng, hiệu năng, mức tiêu thụ điện và giá thành mục tiêu."
+      - "Vẽ kiến trúc: bao nhiêu nhân CPU, GPU, NPU, modem, bộ nhớ đệm; chọn node công nghệ và kiểu package (FC-CSP cho điện thoại, FC-BGA cho chip lớn)."
+      - "Quyết định khối nào tự làm, khối nào mua IP ngoài."
+    inputs: ["Nhu cầu thị trường", "IP mua ngoài"]
+    tools: ["Mô hình kiến trúc", "Mô phỏng hiệu năng"]
+    vn_text: "Phần lớn công ty thiết kế chip ở Việt Nam là chi nhánh làm theo dự án của công ty mẹ ở nước ngoài, nên khâu định nghĩa sản phẩm chủ yếu nằm ở trụ sở nước ngoài. Đã có vài chip chuyên dụng do đơn vị trong nước tự định nghĩa, ví dụ một chip bảo mật trên tiến trình 28 nm công bố 11/2026."
+    src:
+      - {t: "VnBusiness", u: "https://vnbusiness.vn/phat-trien-nhan-luc-ban-dan-can-hanh-dong-mang-tinh-dot-pha-de-dat-muc-tieu.html"}
+      - {t: "Vietcetera, 2026", u: "https://vietcetera.com/en/where-does-vietnam-stand-in-the-global-chip-race"}
+  - key: design
+    phase: "Thiết kế"
+    name: "Thiết kế vi mạch"
+    art: design
+    vn: strong
+    do:
+      - "Front-end: viết RTL cho từng khối, verification bằng mô phỏng để bắt lỗi logic trước khi tốn tiền chế tạo."
+      - "Back-end: synthesis ra netlist, place & route, kiểm tra timing, công suất, DRC/LVS (sign-off)."
+      - "Chèn DFT (scan chain, BIST) để sau này máy test bắt được lỗi trên từng die."
+      - "Kết quả cuối là file layout GDSII gửi cho fab."
+    inputs: ["IP block", "PDK + thư viện cell của fab"]
+    tools: ["Phần mềm EDA", "Server mô phỏng", "FPGA prototype"]
+    vn_text: "Đây là khâu Việt Nam có nhiều người nhất: khoảng 86 công ty thiết kế chip (12/2026) và hơn 7.000 kỹ sư thiết kế. Kỹ sư Việt đã tham gia gần như mọi bước, từ kiến trúc tới physical design và DFT. Phần thiết kế tiên tiến nhất và phát triển IP vẫn chủ yếu làm ở nước ngoài."
+    src:
+      - {t: "VietNamNet, 12/2026", u: "https://vietnamnet.vn/en/vietnam-s-semiconductor-revenue-projected-to-exceed-23-billion-usd-in-2026-2582019.html"}
+      - {t: "QĐND, 2026", u: "https://en.qdnd.vn/economy/news/viet-nam-moving-deeper-into-global-regional-semiconductor-value-chains-594738"}
+      - {t: "VnEconomy, 06/2026", u: "https://en.vneconomy.vn/vietnamese-engineers-expanding-role-across-global-semiconductor-value-chain.htm"}
+      - {t: "Vietcetera, 2026", u: "https://vietcetera.com/en/where-does-vietnam-stand-in-the-global-chip-race"}
+  - key: tapeout
+    phase: "Thiết kế"
+    name: "Tape-out & photomask"
+    art: mask
+    vn: forming
+    do:
+      - "Gửi GDSII cho fab. Fab làm bộ photomask, mỗi lớp layout một tấm; một chip hiện đại cần vài chục lớp."
+      - "Bản thử (prototype) thường đi theo MPW: nhiều thiết kế của nhiều đơn vị ghép chung một lượt wafer để chia chi phí."
+    inputs: ["File GDSII", "Tấm thạch anh làm mask"]
+    tools: ["Máy ghi mask", "Máy soi & sửa mask"]
+    vn_text: "Các đơn vị thiết kế trong nước chủ yếu phải đặt sản xuất thử ở fab nước ngoài. Từ 26/6/2026 có Trung tâm quốc gia hỗ trợ sản xuất thử chip, điều phối tape-out theo mô hình MPW; giai đoạn 2026–2027 Nhà nước hỗ trợ 100% chi phí sản xuất thử. Ngay đợt đầu đã có 12 đơn vị đăng ký sản xuất thử khoảng 30.000 chip."
+    src:
+      - {t: "Nhân Dân, 06/2026", u: "https://nhandan.vn/post-971627.html"}
+      - {t: "VietNamNet, 06/2026", u: "https://vietnamnet.vn/ra-mat-trung-tam-quoc-gia-ho-tro-san-xuat-thu-chip-ban-dan-2529625.html"}
+      - {t: "VietnamPlus, 06/2026", u: "https://www.vietnamplus.vn/viet-nam-lan-dau-co-trung-tam-ho-tro-san-xuat-thu-chip-ban-dan-post1120604.vnp"}
+  - key: material
+    phase: "Chế tạo"
+    name: "Vật liệu cho fab"
+    art: material
+    vn: forming
+    do:
+      - "Kéo phôi silicon đơn tinh thể, cắt lát, mài và đánh bóng thành wafer phẳng gần như tuyệt đối."
+      - "Chuẩn bị khí siêu sạch, hóa chất ướt, photoresist, slurry CMP, target kim loại cho lắng đọng."
+    inputs: ["Silicon tinh khiết", "Khí đặc chủng", "Hóa chất", "Photoresist"]
+    tools: ["Lò kéo tinh thể", "Máy cưa & đánh bóng wafer"]
+    vn_text: "Các khâu đầu nguồn (vật liệu, thiết bị, chế tạo wafer) ở Việt Nam còn rất ít; phần lớn nhà cung cấp là doanh nghiệp nước ngoài và nhiều vật tư phải nhập khẩu. Tính đến 12/2026 có khoảng 82 doanh nghiệp hoạt động trong mảng vật liệu và thiết bị bán dẫn."
+    src:
+      - {t: "VietNamNet, 2026", u: "https://vietnamnet.vn/en/vietnam-seeks-deeper-role-in-global-semiconductor-value-chain-2568369.html"}
+      - {t: "VietNamNet, 12/2026", u: "https://vietnamnet.vn/en/vietnam-s-semiconductor-revenue-projected-to-exceed-23-billion-usd-in-2026-2582019.html"}
+  - key: fab
+    phase: "Chế tạo"
+    name: "Chế tạo wafer (front-end)"
+    art: fab
+    vn: build
+    do:
+      - "Lặp đi lặp lại các vòng: tạo lớp (oxi hóa, CVD/PVD) → quang khắc → khắc → cấy ion → CMP. Tổng cộng khoảng 1.000 bước, mất chừng 3 tháng cho một lô wafer."
+      - "Phần dưới làm transistor (FEOL), phần trên đi dây đồng nhiều tầng (BEOL)."
+      - "Cuối fab: bumping (tạo bump hàn trên pad) và wafer sort, tức là châm kim test từng die, đánh dấu die lỗi trước khi cắt."
+    inputs: ["Wafer trần", "Bộ photomask", "Khí, hóa chất"]
+    tools: ["Máy quang khắc", "Etcher", "CVD / PVD", "Implanter", "CMP", "Prober + tester"]
+    vn_text: "Chế tạo chip là công đoạn duy nhất trong chuỗi mà Việt Nam chưa làm được. Nhà máy chế tạo chip đầu tiên khởi công ngày 16/1/2026 tại Khu Công nghệ cao Hòa Lạc, diện tích 27 ha. Mục tiêu là hết năm 2027 xây xong và nhận chuyển giao công nghệ, cả dự án chạy theo lộ trình 2026–2030."
+    src:
+      - {t: "VTC News, 01/2026", u: "https://vtcnews.vn/khoi-cong-nha-may-che-tao-chip-ban-dan-dau-tien-tai-viet-nam-ar998679.html"}
+      - {t: "VnEconomy, 01/2026", u: "https://vneconomy.vn/viet-nam-se-buoc-vao-nhom-so-it-quoc-gia-so-huu-nang-luc-che-tao-chip-ban-dan.htm"}
+      - {t: "VCCI, 01/2026", u: "https://vcci.com.vn/tin-tuc/khoi-cong-nha-may-che-tao-chip-ban-dan-dau-tien-tai-viet-nam"}
+  - key: substrate
+    phase: "Chế tạo"
+    name: "Đế package (substrate)"
+    art: substrate
+    vn: build
+    do:
+      - "Chạy song song với fab: ép nhiều lớp đồng và điện môi, khoan via bằng laser, mạ, tạo pad cho bump phía trên và bi hàn phía dưới."
+      - "Substrate là cầu nối: dàn hàng nghìn bump li ti của die ra thành lưới bi đủ to để hàn lên bo mạch."
+    inputs: ["Lá đồng", "Vật liệu điện môi", "Hóa chất mạ"]
+    tools: ["Khoan laser", "Dây chuyền mạ", "Phơi sáng", "AOI"]
+    vn_text: "Nhà máy substrate đầu tiên ở Việt Nam nằm tại Hải Phòng, vốn khoảng 1 tỷ USD, khởi công quý 3/2026 và dự kiến xong 5/2027. Giai đoạn đầu làm substrate RF-SiP và FC-CSP cho điện thoại; dây chuyền FC-BGA cho server AI vẫn đang đàm phán."
+    src:
+      - {t: "TechNode Global, 07/2026", u: "https://technode.global/2026/07/06/koreas-lg-innotek-to-begin-building-1b-semiconductor-substrate-plant-in-vietnams-hai-phong-in-q3-2026/"}
+      - {t: "ECNS, 07/2026", u: "https://www.ecns.cn/m/cns-wire/2026-07-09/detail-ihfhemcv3614920.shtml"}
+  - key: assembly
+    phase: "Đóng gói & kiểm thử"
+    name: "Đóng gói (back-end)"
+    art: package
+    vn: strong
+    link: {t: "Xem 12 bước chi tiết trên bản đồ quy trình →", u: "back-end/#ban-do"}
+    do:
+      - "Wafer được cắt thành die, die lật úp gắn lên substrate qua kem hàn, rồi reflow."
+      - "Rửa flux, bơm underfill, đúc khuôn EMC, gắn bi hàn, khắc laser, cắt tách thành từng unit."
+    inputs: ["Die đã sort", "Substrate", "Kem hàn", "Underfill", "EMC", "Bi hàn"]
+    tools: ["Printer + SPI", "Flip chip mounter", "Lò reflow", "Dispenser", "Máy đúc", "Ball mounter", "Dicing saw"]
+    vn_text: "Đây là thế mạnh rõ nhất của Việt Nam: 14 dự án đóng gói và kiểm thử tính đến 12/2026, trong đó có những nhà máy back-end lớn nhất của các tập đoàn nước ngoài. Mục tiêu tới 2030 là 10 nhà máy đóng gói và kiểm thử."
+    src:
+      - {t: "VietNamNet, 12/2026", u: "https://vietnamnet.vn/en/vietnam-s-semiconductor-revenue-projected-to-exceed-23-billion-usd-in-2026-2582019.html"}
+      - {t: "SEMI", u: "https://www.semi.org/sea/taxonomy/term/46891?page=1"}
+      - {t: "Tiền Phong, 12/2026", u: "https://tienphong.vn/nganh-ban-dan-viet-nam-huong-den-muc-tieu-thu-25-ty-usd-vao-nam-2030-post1899831.tpo"}
+  - key: test
+    phase: "Đóng gói & kiểm thử"
+    name: "Kiểm thử cuối (final test)"
+    art: test
+    vn: have
+    do:
+      - "Test điện từng chip trên máy ATE, handler gắp chip vào socket, có khi test ở nhiều nhiệt độ."
+      - "Burn-in và test độ tin cậy để loại chip yếu; phân loại (bin) theo tốc độ và chất lượng."
+      - "Đóng tray hoặc tape & reel, dán nhãn, giao cho nhà máy lắp bo."
+    inputs: ["Chip đã đóng gói", "Chương trình test"]
+    tools: ["ATE tester", "Handler", "Lò burn-in", "Máy tape & reel"]
+    vn_text: "Kiểm thử đi kèm các nhà máy đóng gói. Nhà máy kiểm thử và đóng gói đầu tiên do doanh nghiệp Việt làm chủ chạy thử từ 11/2026 tại Bắc Ninh. Nhà máy có 6 dây chuyền, công suất thiết kế tối đa 300 triệu chip mỗi năm, dùng ATE kết hợp handler, đặt trong phòng sạch ISO class 7. Giai đoạn 1 có thêm khu burn-in và test độ tin cậy."
+    src:
+      - {t: "VCCI, 11/2026", u: "https://vcci.com.vn/tin-tuc/fpt-van-hanh-thu-nghiem-nha-may-kiem-thu-va-dong-goi-chip-ban-dan"}
+      - {t: "Báo Đầu tư, 2026", u: "https://baodautu.vn/intech-ec-vinh-du-dong-hanh-trien-khai-nha-may-kiem-thu-va-dong-goi-chip-ban-dan-dau-tien-do-nguoi-viet-lam-chu-d534241.html"}
+  - key: pcba
+    phase: "Lên thiết bị"
+    name: "Lắp lên bo mạch (SMT)"
+    art: pcba
+    vn: strong
+    do:
+      - "In kem lên PCB, gắn chip SoC cùng hàng trăm linh kiện nhỏ, reflow."
+      - "Kiểm tra bằng SPI, AOI; chip BGA có mối hàn khuất bên dưới nên phải soi X-ray; sau đó test chức năng bo."
+    inputs: ["Chip (tape & reel)", "PCB", "Kem hàn", "Linh kiện thụ động"]
+    tools: ["Printer + SPI", "Máy gắn linh kiện", "Lò reflow", "AOI", "X-ray", "Máy test bo"]
+    vn_text: "Lắp ráp điện tử là trụ cột xuất khẩu của Việt Nam: máy tính, sản phẩm điện tử, linh kiện cùng điện thoại chiếm 38,2% kim ngạch xuất khẩu 5 tháng đầu 2026."
+    src:
+      - {t: "VnEconomy, 06/2026", u: "https://en.vneconomy.vn/computers-electronic-products-phones-account-for-38-of-vietnams-exports-in-5m.htm"}
+  - key: device
+    phase: "Lên thiết bị"
+    name: "Lắp ráp điện thoại (box build)"
+    art: phone
+    vn: strong
+    do:
+      - "Ráp bo vào vỏ cùng màn hình, pin, camera, loa; nạp phần mềm."
+      - "Test RF, camera, cảm biến, độ kín nước; đóng hộp kèm phụ kiện rồi xuất đi."
+    inputs: ["Bo mạch", "Màn hình", "Pin", "Camera", "Vỏ"]
+    tools: ["Dây chuyền lắp ráp", "Máy test RF", "Máy test kín nước"]
+    vn_text: "Các nhà máy ở Việt Nam làm ra khoảng một nửa sản lượng smartphone toàn cầu của một hãng điện thoại Hàn Quốc. Điện thoại và linh kiện xuất khẩu 9 tháng đầu 2026 đạt 51,8 tỷ USD, tăng 20%."
+    src:
+      - {t: "FN News, 08/2026", u: "https://en.fnnews.com/news/202608281119416522"}
+      - {t: "Việt Nam News, 10/2026", u: "https://vietnamnews.vn/economy/1801889/mobile-phone-exports-rise-20-to-51-8-billion-in-first-nine-months.html"}
+  - key: user
+    phase: "Sử dụng"
+    name: "Đến tay người dùng"
+    art: user
+    vn: have
+    do:
+      - "Phân phối, bán lẻ, kích hoạt; nhà sản xuất cập nhật phần mềm suốt vài năm."
+      - "Bảo hành, sửa chữa: thay màn hình, pin; nặng hơn thì thay bo, hoặc gỡ chip BGA ra làm lại bi (re-ball)."
+    inputs: ["Phần mềm cập nhật", "Linh kiện thay thế"]
+    tools: ["Trạm khò BGA", "Máy test"]
+    vn_text: "Khâu phân phối, bán lẻ, bảo hành và sửa chữa đã phổ biến trong nước. Chip trong máy thì gần như chắc chắn được chế tạo ở nước ngoài, dù có thể đã được đóng gói, kiểm thử hoặc lắp ráp tại Việt Nam."
+    src: []
+  - key: eol
+    phase: "Hết vòng đời"
+    name: "Thu hồi & tái chế"
+    art: recycle
+    vn: forming
+    do:
+      - "Thu gom, tháo rời, tách nhựa, kim loại, pin."
+      - "Thu hồi đồng, vàng, bạc, palladium từ bo mạch và chip bằng quy trình luyện kim có kiểm soát khí thải, nước thải."
+    inputs: ["Thiết bị cũ"]
+    tools: ["Dây chuyền tháo dỡ", "Nghiền, tuyển", "Luyện kim thu hồi"]
+    vn_text: "Việt Nam đã lập khung EPR (trách nhiệm mở rộng của nhà sản xuất), nhưng vẫn còn khoảng cách giữa chính sách và thị trường tái chế thực tế. Năm 2025, Việt Nam là nước nhập khẩu rác điện tử lớn thứ hai thế giới. Nhiều nơi tái chế phi chính thức vẫn đốt dây lấy đồng hoặc dùng axit tách vàng, phát tán kim loại nặng và khí độc."
+    src:
+      - {t: "UNDP Việt Nam, 03/2026", u: "https://www.undp.org/vi/vietnam/press-releases/tham-van-ky-thuat-ve-trach-nhiem-mo-rong-cua-nha-san-xuat-epr-hoan-thien-chinh-sach-va-tang-cuong-hieu-qua-thuc-thi"}
+      - {t: "Kinh tế Sài Gòn, 07/2026", u: "https://thesaigontimes.vn/rac-thai-dien-tu-phan-2-phan-noi-cua-tang-bang/"}
+      - {t: "Nhân Dân", u: "https://nhandan.vn/bai-toan-xu-ly-rac-thai-dien-tu-post990681.html"}
