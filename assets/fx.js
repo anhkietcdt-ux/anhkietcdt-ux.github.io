@@ -1,0 +1,41 @@
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // hiện dần khi cuộn tới
+  const els = document.querySelectorAll('.reveal, .mod, .st, article h2, article img, .admonition, .tbl');
+  if (!reduce && 'IntersectionObserver' in window) {
+    els.forEach(el => el.classList.add('rv'));
+    const io = new IntersectionObserver(es => es.forEach(en => {
+      if (!en.isIntersecting) return;
+      const el = en.target, sib = el.parentElement ? [...el.parentElement.children].filter(x => x.classList.contains('rv')) : [];
+      el.style.transitionDelay = Math.min(sib.indexOf(el), 8) * 55 + 'ms';
+      el.classList.add('in'); io.unobserve(el);
+    }), { rootMargin: '0px 0px -8% 0px' });
+    els.forEach(el => io.observe(el));
+  }
+  // chữ chạy ở trang chủ
+  const r = document.getElementById('role');
+  if (r) {
+    let roles = []; try { roles = JSON.parse(r.dataset.roles || '[]'); } catch (e) {}
+    if (reduce || roles.length < 2) { r.textContent = roles[0] || ''; }
+    else {
+      let i = 0, j = 0, del = false;
+      const tick = () => {
+        const w = roles[i];
+        r.textContent = w.slice(0, j);
+        if (!del && j === w.length) { del = true; return setTimeout(tick, 1600); }
+        if (del && j === 0) { del = false; i = (i + 1) % roles.length; }
+        j += del ? -1 : 1; setTimeout(tick, del ? 35 : 70);
+      };
+      tick();
+    }
+  }
+  // đếm số
+  document.querySelectorAll('.count').forEach(c => {
+    const n = +c.dataset.n || 0; if (reduce || !n) { c.textContent = n; return; }
+    let k = 0; const step = () => { k += Math.max(1, Math.ceil(n / 30)); c.textContent = Math.min(k, n); if (k < n) requestAnimationFrame(step); };
+    setTimeout(step, 300);
+  });
+  // header co lại khi cuộn
+  const h = document.querySelector('header');
+  addEventListener('scroll', () => h && h.classList.toggle('small', scrollY > 30), { passive: true });
+})();

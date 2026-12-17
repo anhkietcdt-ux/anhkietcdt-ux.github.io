@@ -1,0 +1,14 @@
+# Bản đồ du lịch — trang /du-lich/
+# Thêm chuyến đi: copy một khối trong "trips", sửa tên, màu, các điểm (lat/lon lấy từ Google Maps:
+# chuột phải vào địa điểm → bấm dòng số đầu tiên để copy "vĩ độ, kinh độ").
+# Ảnh: bỏ file vào content/du-lich/ rồi ghi photo: /du-lich/ten-anh.jpg
+title: "Những nơi mình đã đi qua"
+intro: "Mỗi chuyến đi một màu. Bấm vào ghim để xem ảnh và ghi chú, bấm tên chuyến bên cạnh để bay tới đó."
+trips: []
+#  - name: "Ví dụ: Đà Lạt"
+#    emoji: "🌲"
+#    color: "#2f7d4f"
+#    date: "12/2026"
+#    route: true          # vẽ đường nối các điểm theo thứ tự
+#    places:
+#      - {name: "Hồ Xuân Hương", lat: 11.9416, lon: 108.4419, date: "27/12", note: "Đi dạo buổi sáng", photo: ""}

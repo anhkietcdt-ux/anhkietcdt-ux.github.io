@@ -105,25 +105,30 @@ def nav(active):
     items += [(f"{BASE}{s['dir']}/", s["name"], s["dir"]) for s in CFG["sections"]]
     if (CONTENT / "gioi-thieu.md").exists():
         items.append((f"{BASE}gioi-thieu/", "Giới thiệu", "gioi-thieu"))
+    if (ROOT / "travel.yaml").exists():
+        items.append((f"{BASE}du-lich/", "Du lịch", "du-lich"))
     if (CONTENT / "cv.md").exists():
         items.append((f"{BASE}cv/", "CV", "cv"))
     items.append((f"{BASE}tags/", "Tag", "tags"))
     return "".join(f'<a href="{u}"{" class=on" if k == active else ""}>{e(n)}</a>' for u, n, k in items)
 
 
-def write(path: Path, title, body, active, description=None):
+def write(path: Path, title, body, active, description=None, head=""):
     full = f"{title} · {CFG['title']}" if title != CFG["title"] else title
     desc = e(description or CFG.get("description", ""))
     doc = f"""<!doctype html><html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(full)}</title><meta name="description" content="{desc}">
-<link rel="stylesheet" href="{BASE}assets/style.css"></head><body>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="{BASE}assets/style.css">{head}</head><body>
+<div class="bg-blobs" aria-hidden="true"><i></i><i></i><i></i></div>
 <header><div class="wrap"><a class="brand" href="{BASE}">{e(CFG['title'])}</a>
 <div class="search"><input id="q" type="search" placeholder="Tìm bài…" autocomplete="off" aria-label="Tìm bài"><div id="results"></div></div>
 <nav>{nav(active)}</nav></div></header>
 <main><div class="wrap">{body}</div></main>
 <footer><div class="wrap">© {dt.date.today().year} {e(CFG.get('author', ''))}</div></footer>
-<script src="{BASE}assets/search.js" defer></script></body></html>"""
+<script src="{BASE}assets/search.js" defer></script><script src="{BASE}assets/fx.js" defer></script></body></html>"""
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(doc, encoding="utf-8")
 
@@ -133,6 +138,63 @@ def post_item(p, show_section=False):
     summ = f"<p>{e(p['summary'])}</p>" if p["summary"] else ""
     num = f'<span class="n">{e(p["order"])}</span>' if p["order"] is not None else ""
     return f'<li>{num}<a href="{p["url"]}">{e(p["title"])}</a><span class="d">{fmt(p["date"])}</span>{sec}{summ}</li>'
+
+
+def thumb(p):
+    imgs = re.findall(r'<img[^>]*src="([^"]+)"', p["body"])
+    if not imgs:
+        return ""
+    src = imgs[1] if len(imgs) > 1 else imgs[0]
+    if not src.startswith(("/", "http")):
+        src = p["url"] + src.split("../")[-1]
+    return src
+
+
+def post_card(p, show_section=True):
+    t = thumb(p)
+    img = f'<span class="thumb"><img src="{t}" alt="" loading="lazy"></span>' if t else '<span class="thumb none">📘</span>'
+    summ = p["summary"]
+    summ = summ if len(summ) <= 140 else summ[:137].rsplit(" ", 1)[0] + "…"
+    chip = f'<span class="chip">{e(p["section"]["name"])}</span>' if show_section else ""
+    return (f'<a class="card reveal" href="{p["url"]}">{img}<span class="cb">{chip}'
+            f'<b>{e(p["title"])}</b><span class="cs">{e(summ)}</span><span class="cd">{fmt(p["date"])}</span></span></a>')
+
+
+def post_cards(ps, show_section=True, empty="Chưa có bài viết."):
+    return f'<div class="cards">{"".join(post_card(p, show_section) for p in ps)}</div>' if ps else f'<p class="empty">{empty}</p>'
+
+
+def travel_page():
+    f = ROOT / "travel.yaml"
+    if not f.exists():
+        return None
+    T = yaml.safe_load(f.read_text(encoding="utf-8")) or {}
+    trips = T.get("trips") or []
+    data = []
+    for t in trips:
+        places = [{"n": str(pl.get("name", "")), "lat": float(pl["lat"]), "lon": float(pl["lon"]),
+                   "d": str(pl.get("date", "") or ""), "note": str(pl.get("note", "") or ""),
+                   "img": str(pl.get("photo", "") or "")} for pl in (t.get("places") or [])]
+        data.append({"name": str(t.get("name", "")), "color": str(t.get("color", "#e8731a")),
+                     "emoji": str(t.get("emoji", "📍")), "date": str(t.get("date", "") or ""),
+                     "note": str(t.get("note", "") or ""), "route": bool(t.get("route", True)), "places": places})
+    n_places = sum(len(t["places"]) for t in data)
+    lst = "".join(
+        f'<button class="trip reveal" data-i="{i}" style="--c:{e(t["color"])}"><span class="te">{e(t["emoji"])}</span>'
+        f'<span><b>{e(t["name"])}</b><small>{e(t["date"])} · {len(t["places"])} điểm</small></span></button>'
+        for i, t in enumerate(data)) or '<p class="empty">Chưa có chuyến đi nào — sắp cập nhật ✈️</p>'
+    intro = markdown.markdown(T.get("intro", ""))
+    body = (f'<section class="travel"><div class="th reveal"><h1>{e(T.get("title", "Hành trình"))} <span class="wave">🗺️</span></h1>'
+            f'<div class="lead">{intro}</div>'
+            f'<div class="stats"><span><b class="count" data-n="{len(data)}">0</b> chuyến đi</span>'
+            f'<span><b class="count" data-n="{n_places}">0</b> địa điểm</span></div></div>'
+            f'<div class="tgrid"><div id="map" class="reveal"></div><aside class="trips">{lst}'
+            f'<button class="trip all" data-i="-1">🌏 <b>Xem tất cả</b></button></aside></div></section>'
+            f'<script>window.TRAVEL={json.dumps(data, ensure_ascii=False)};</script>'
+            f'<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>'
+            f'<script src="{BASE}assets/travel.js" defer></script>')
+    head = '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">'
+    return body, head
 
 
 def post_list(ps, show_section=False, empty="Chưa có bài viết."):
@@ -214,7 +276,7 @@ def build():
             write(p["out"], p["title"], body, sec["dir"], p["summary"] or None)
         extra = pmap + "<h2>Tất cả bài viết</h2>" if sec["dir"] == pmap_sec and pmap else ""
         write(OUT / sec["dir"] / "index.html", sec["name"],
-              f'<h1>{e(sec["name"])}</h1><p class="lead">{e(sec.get("desc", ""))}</p>{extra}{post_list(ps)}', sec["dir"], sec.get("desc"))
+              f'<div class="ph reveal"><h1>{e(sec["name"])}</h1><p class="lead">{e(sec.get("desc", ""))}</p></div>{extra}{post_cards(ps, False)}', sec["dir"], sec.get("desc"))
 
     for f in CONTENT.glob("*.md"):  # trang lẻ, vd gioi-thieu.md
         if f.name.startswith("_"):
@@ -234,13 +296,26 @@ def build():
     write(OUT / "tags" / "index.html", "Tag", f"<h1>Tag</h1><p>{cloud or 'Chưa có tag.'}</p>{sections}", "tags")
 
     intro = read_md(CONTENT / "_index.md")[1] if (CONTENT / "_index.md").exists() else ""
+    H = CFG.get("hero", {}) or {}
+    roles = json.dumps(H.get("roles", []), ensure_ascii=False)
+    btns = "".join(f'<a class="hbtn{" alt" if i else ""}" href="{e(b["url"])}">{e(b["text"])}</a>' for i, b in enumerate(H.get("buttons", [])))
+    hero = (f'<section class="hero reveal"><div class="avatar">{e(H.get("avatar", "👋"))}</div>'
+            f'<div><p class="hi">{e(H.get("hello", "Xin chào!"))}</p><h1>{e(H.get("name", CFG["author"]))}</h1>'
+            f'<p class="roles">⚙️ <span id="role" data-roles=\'{e(roles)}\'></span><span class="caret">|</span></p>'
+            f'<div class="intro">{intro}</div><div class="hbtns">{btns}</div></div></section>')
+    latest = sorted(posts, key=lambda p: -(p["date"] or dt.date.min).toordinal())[:6]
     blocks = "".join(
-        f'<section class="group"><h2><a href="{BASE}{s["dir"]}/">{e(s["name"])}</a></h2>'
-        f'<p class="lead">{e(s.get("desc", ""))}</p>'
-        + (f'<p><a class="btn" href="{BASE}{s["dir"]}/#ban-do">Xem bản đồ quy trình →</a></p>' if s["dir"] == pmap_sec and pmap else "")
-        + f'{post_list(by_sec[s["dir"]])}</section>'
+        f'<a class="sec reveal" href="{BASE}{s["dir"]}/"><span class="si">{e(s.get("icon", "📂"))}</span>'
+        f'<b>{e(s["name"])}</b><span>{e(s.get("desc", ""))}</span><small>{len(by_sec[s["dir"]])} bài</small></a>'
         for s in CFG["sections"])
-    write(OUT / "index.html", CFG["title"], f'<div class="intro">{intro}</div>{blocks}', "home")
+    travel_card = (f'<a class="sec reveal travel-card" href="{BASE}du-lich/"><span class="si">🗺️</span><b>Du lịch</b>'
+                   f'<span>Bản đồ những nơi mình đã đi qua.</span><small>xem bản đồ →</small></a>') if (ROOT / "travel.yaml").exists() else ""
+    home = (f'{hero}<h2 class="hd reveal">Khám phá</h2><div class="secs">{blocks}{travel_card}</div>'
+            f'<h2 class="hd reveal">Bài mới nhất ✨</h2>{post_cards(latest)}')
+    write(OUT / "index.html", CFG["title"], home, "home")
+    tp = travel_page()
+    if tp:
+        write(OUT / "du-lich" / "index.html", "Du lịch", tp[0], "du-lich", "Bản đồ những nơi mình đã đi qua.", head=tp[1])
     write(OUT / "404.html", "Không tìm thấy", f'<h1>Không tìm thấy trang</h1><p><a href="{BASE}">Về trang chủ</a></p>', "")
 
     index = [{"t": p["title"], "u": p["url"], "s": p["section"]["name"], "g": p["tags"],
@@ -249,6 +324,7 @@ def build():
 
     site_url = CFG.get("url", "").rstrip("/")
     urls = [BASE] + [f"{BASE}{s['dir']}/" for s in CFG["sections"]] + [p["url"] for p in posts]
+    urls += [f"{BASE}{x}/" for x in ("du-lich", "cv", "cv-en") if (OUT / x / "index.html").exists()]
     (OUT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
         + "".join(f"<url><loc>{site_url}{u}</loc></url>" for u in urls) + "</urlset>\n", encoding="utf-8")

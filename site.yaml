@@ -1,17 +1,31 @@
 # Cấu hình website — sửa tên, mô tả tùy ý
-title: "Chris — Bán dẫn & Cơ điện tử"
-description: "Kiến thức và kinh nghiệm thực tế về quy trình back-end bán dẫn (packaging & test) và cơ điện tử."
+title: "Chris — Kỹ thuật & Hành trình"
+description: "Kiến thức thực tế về quy trình back-end bán dẫn, cơ điện tử, và bản đồ những nơi mình đã đi qua."
 author: "Chris"
 url: "https://anhkietcdt-ux.github.io"
 
 # Các nhóm bài (thư mục trong content/), theo thứ tự hiện trên trang chủ
 sections:
   - dir: back-end
+    icon: "🔬"
     name: "Back-end Process"
     desc: "Quy trình đóng gói flip chip: in kem, gắn chip, underfill, molding, gắn bi, cắt tách và kiểm tra."
   - dir: co-dien-tu
+    icon: "⚙️"
     name: "Cơ điện tử"
     desc: "Nền tảng cơ khí, điện, điều khiển, cảm biến dùng trong thiết bị bán dẫn."
   - dir: ghi-chep
+    icon: "🧰"
     name: "Ghi chép hiện trường"
     desc: "Kinh nghiệm lắp đặt, troubleshooting, bảo trì tại nhà máy."
+
+# Khối chào ở trang chủ
+hero:
+  avatar: "👨‍🔧"
+  hello: "Xin chào, mình là"
+  name: "Chris (Anh Kiệt)"
+  roles: ["Field Service Engineer", "Kỹ sư Cơ điện tử", "Viết về thiết bị bán dẫn", "Lưu lại những chuyến đi"]
+  buttons:
+    - {text: "🔬 Bản đồ quy trình", url: "/back-end/#ban-do"}
+    - {text: "🗺️ Bản đồ du lịch", url: "/du-lich/"}
+    - {text: "📄 CV", url: "/cv/"}
