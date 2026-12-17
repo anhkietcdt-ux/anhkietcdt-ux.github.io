@@ -3,7 +3,7 @@ title: "UVA – kiểm tra quang học có đèn UV sau máy bơm keo"
 date: 2026-12-16
 tags: [AOI, UV, huỳnh quang, 2DID, SECS/GEM, dispenser, recipe, radiometer]
 summary: Máy UVA trong line phụ 6-DUV làm gì, cấu tạo hai lane, vì sao đèn UV làm keo hiện rõ, ảnh hưởng của rail băng tải tới vị trí chụp và việc đọc mã 2D, recipe chi tiết, kiểm tra đèn UV bằng radiometer và các lỗi hay gặp.
-draft: true
+draft: false
 ---
 Trong line phụ 6-DUV, hai máy dispenser bơm keo lên từng unit. Ngay sau đó, máy **UVA** (UV AOI) chụp lại từng carrier hoặc tray, đọc mã 2D của từng unit, kiểm tra theo các bước trong recipe rồi gửi kết quả và ảnh về hệ thống của nhà máy.
 

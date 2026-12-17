@@ -3,7 +3,7 @@ title: "CSAM – soi rỗ và tách lớp underfill bằng siêu âm"
 date: 2026-12-16
 tags: [CSAM, SAM, siêu âm, underfill, void, delamination, flip chip, recipe]
 summary: Máy kính hiển vi âm học quét (CSAM) làm gì sau khi sấy underfill, cấu tạo, vì sao siêu âm thấy được rỗ và tách lớp, A-scan, gate và C-scan, chọn tần số, recipe chi tiết, cách đọc ảnh, tránh ảnh giả và các lỗi hay gặp.
-draft: true
+draft: false
 ---
 Underfill đã được bơm và sấy đóng rắn. Nhìn từ ngoài, die trông hoàn hảo, nhưng bên dưới có thể còn rỗ khí, chỗ keo chưa lấp tới, hay chỗ keo bong khỏi die hoặc substrate. Camera và X-ray đều khó thấy những lỗi này. Máy **CSAM** (kính hiển vi âm học quét, scanning acoustic microscope, chế độ C-scan) dùng sóng siêu âm để "nhìn" xuyên qua die và soi từng lớp bên trong.
 
