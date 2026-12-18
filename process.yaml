@@ -81,7 +81,7 @@ modules:
     desc: "Kiểm tra ngoại quan và kiểm tra không phá hủy."
     stations:
       - {name: "Microscope", icon: microscope}
-      - {name: "TTT Inspection", icon: ttt}
+      - {name: "TTT Inspection", icon: ttt, post: back-end/ttt-inspection}
       - {name: "X-ray", icon: xray}
   - code: "6-DUV"
     name: "Dispense & UV"
