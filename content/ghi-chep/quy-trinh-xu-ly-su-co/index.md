@@ -5,7 +5,7 @@ tags: [troubleshooting, FSE, Is/Is-Not, LOTO, root cause, service report]
 summary: Khung 7 bước dùng chung cho mọi máy trên line back-end - an toàn, thu thập thông tin, khoanh vùng Is/Is-Not, tách lỗi máy / vật liệu / recipe / người, thử từng biến, xác nhận bằng dữ liệu, khóa lại và ghi chép.
 draft: false
 ---
-Mỗi bài "xử lý lỗi" theo máy trên site này (ví dụ [Xử lý lỗi máy in kem](/ghi-chep/xu-ly-loi-printer/)) trả lời câu hỏi *lỗi này của máy này do đâu*. Bài này đứng phía trên: **cách suy nghĩ khi gặp một sự cố bất kỳ**, kể cả với máy mình chưa từng thấy. Các bài theo máy sẽ link về đây cho phần chung.
+Mỗi bài "xử lý lỗi" theo máy trên site này (ví dụ [Xử lý lỗi máy in kem](/ghi-chep/xu-ly-loi-printer/)) trả lời câu hỏi *lỗi này của máy này do đâu*. Bài này đứng phía trên: **cách suy nghĩ khi gặp một sự cố bất kỳ**, kể cả với máy mình chưa từng thấy. Các bài theo máy sẽ link về đây cho phần chung. Phần kỹ thuật dùng chung cho mọi máy (lớp cơ khí, I/O, PLC, PC, truyền thông) nằm ở bài [Troubleshooting cơ bản](/ghi-chep/troubleshooting-co-ban/).
 
 Khi đến site, khách cần line chạy lại càng sớm càng tốt. Chính áp lực đó khiến người ta hay đoán, đổi vài thứ cùng lúc, thấy chạy được là về. Lỗi thường quay lại sau vài ngày, và lúc đó không ai biết lần trước thực sự đã sửa cái gì. Khung dưới đây giúp tránh vòng lặp này mà không làm chậm hơn bao nhiêu.
 
