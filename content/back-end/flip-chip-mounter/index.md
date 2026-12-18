@@ -184,6 +184,10 @@ Recipe của máy gắn flip chip lưu toàn bộ cài đặt cho **một tổ h
 !!! warning "Trước khi chỉnh offset"
     Pre-AOI báo lệch chưa chắc là máy gắn lệch. Hãy kiểm tra Pre-AOI đo đúng chưa (ánh sáng, điểm tham chiếu), và substrate có bị cong hoặc giãn bất thường không. Chỉnh offset máy gắn theo một phép đo sai sẽ làm cả lô lệch theo.
 
+
+!!! note "Xử lý sự cố"
+    Cách đọc kiểu lệch, khoanh vùng nứt die, kiểm flux và tách non-wet do máy hay do substrate: [Xử lý lỗi máy gắn flip chip](/ghi-chep/xu-ly-loi-flip-chip-mounter/).
+
 ## Tài liệu tham khảo
 
 - Semiconductor Digest, [The Back-end Process: Step 2 – Die Placement](https://sst.semiconductor-digest.com/?p=35636) (cách cấp die, tách die, cấp flux, tự căn chỉnh)
