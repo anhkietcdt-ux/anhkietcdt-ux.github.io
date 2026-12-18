@@ -69,7 +69,7 @@ Theo một bài công khai về cắt QFN, lưỡi resin cho package thường d
 
 Nước DI dùng để cắt có điện trở rất cao (khoảng 18 MΩ·cm), gần như cách điện. Khi phun áp lực lên bề mặt cách điện, nó làm tích điện tĩnh, có thể gây phóng tĩnh điện (ESD) làm hỏng linh kiện và hút bụi bám lại. Cách phổ biến là **hòa CO2 vào nước** để giảm điện trở. Tài liệu kỹ thuật công khai của một hãng máy cắt lớn cho biết càng nhiều CO2 thì điện tích trên phôi càng giảm nhưng lưỡi mòn nhanh hơn. Ở dải tiêu chuẩn của hãng (khoảng 0,5–1,0 MΩ·cm) thì độ mòn lưỡi tương đương nước DI.
 
-Đây là lý do trên bản đồ quy trình có hai trạm phụ trợ đi kèm máy cắt: bộ bơm CO2 và hệ tái chế nước.
+Đây là lý do trên bản đồ quy trình có hai trạm phụ trợ đi kèm máy cắt: bộ bơm CO2 và hệ tái chế nước (xem bài [Hệ thống phụ trợ cho dicing](/back-end/tien-ich/)).
 
 ## 4. Recipe
 

@@ -74,8 +74,8 @@ modules:
       - {name: "Laser Mark Machine", icon: laser, group: G4, post: back-end/laser-mark}
       - {name: "Package Mount", icon: mount, group: G4, post: back-end/package-mount, in: "tape, frame"}
       - {name: "Dicing Machine", icon: dicing, group: G4, post: back-end/dicing, in: "nước DI"}
-      - {name: "Water Recycling System", icon: water, group: G4}
-      - {name: "CO2 Injector", icon: co2, group: G4}
+      - {name: "Water Recycling System", icon: water, group: G4, post: back-end/tien-ich}
+      - {name: "CO2 Injector", icon: co2, group: G4, post: back-end/tien-ich}
   - code: "5-INS"
     name: "Kiểm tra"
     desc: "Kiểm tra ngoại quan và kiểm tra không phá hủy."
