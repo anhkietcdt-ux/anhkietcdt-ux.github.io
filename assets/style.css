@@ -420,3 +420,7 @@ box-shadow:0 0 0 1px rgba(184,149,90,.45),0 14px 30px -20px rgba(30,36,51,.45);o
 .br-msg{min-height:1.6em;font-size:14px;color:#2f7d4f;margin:10px 0 0}.br-msg.bad{color:#c0392b}
 .br-history{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
 @media(max-width:560px){.br-head{grid-template-columns:1fr}.br-main{flex:1 1 100%}#br-new{margin-left:0;flex:1 1 100%}.br-cols{display:none}}
+
+/* Nền bản đồ OSM: dịu màu cho hợp giao diện */
+#map .leaflet-tile-pane{filter:saturate(.8)}
+#smap .leaflet-tile-pane,#dmap .leaflet-tile-pane{filter:saturate(.55) contrast(.95) brightness(1.04)}

@@ -200,7 +200,7 @@ def travel_page():
     n_places = sum(len(t["places"]) for t in data)
     lst = "".join(
         f'<div class="tripw reveal"><button class="trip" data-i="{i}" style="--c:{e(t["color"])}"><span class="te">{e(t["emoji"])}</span>'
-        f'<span><b>{e(t["name"])}</b><small>{e(t["date"])} · {len(t["places"])} điểm</small></span></button>'
+        f'<span><b>{e(t["name"])}</b><small>{(e(t["date"]) + " · ") if t["date"] else ""}{len(t["places"])} điểm</small></span></button>'
         + (f'<a class="tripgo" style="--c:{e(t["color"])}" href="{t["url"]}">Xem nhật ký hành trình →</a>' if t["url"] else "") + "</div>"
         for i, t in enumerate(data)) or '<p class="empty">Chưa có chuyến đi nào — sắp cập nhật ✈️</p>'
     intro = markdown.markdown(T.get("intro", ""))
@@ -288,8 +288,8 @@ def trip_story(t):
                 f'<span>{e(a1)}</span><span class="pass-plane" aria-hidden="true">✈</span><span>{e(a2)}</span></p>'
                 f'<p class="pass-cities">{e(c1)} đến {e(c2)}</p></div>'
                 f'<dl class="pass-stub"><div><dt>Chuyến</dt><dd>{e(fl.get("code", ""))}</dd></div>'
-                f'<div><dt>Ngày</dt><dd>{e(fl.get("date", ""))}</dd></div>'
-                f'<div><dt>Giờ</dt><dd>{e(fl.get("dep", ""))} – {e(fl.get("arr", ""))}</dd></div></dl></div>')
+                + (f'<div><dt>Ngày</dt><dd>{e(fl["date"])}</dd></div>' if fl.get("date") else "")
+                + (f'<div><dt>Giờ</dt><dd>{e(fl["dep"])} – {e(fl.get("arr", ""))}</dd></div>' if fl.get("dep") else "") + '</dl></div>')
 
     def stop_html(pl, kk, dc, feature):
         ph = _photos(pl)
@@ -328,7 +328,7 @@ def trip_story(t):
             body_d = (f'<div class="blank"><p>{e(d.get("note", ""))}</p><span class="blank-lines" aria-hidden="true"></span></div>')
         note = f'<p class="dnote">{e(d["note"])}</p>' if d.get("note") and items else ""
         parts.append(f'<section class="band" id="d{di}" style="--dc:{dc}"><div class="band-in">'
-                     f'<div class="dh"><p class="dlabel">Ngày {_vn(di + 1)}, {e(d.get("date", ""))}</p><h2>{e(d.get("title", ""))}</h2></div>'
+                     f'<div class="dh"><p class="dlabel">Ngày {_vn(di + 1)}{(", " + e(d["date"])) if d.get("date") else ""}</p><h2>{e(d.get("title", ""))}</h2></div>'
                      f'{note}{body_d}</div></section>')
     tail = []
     if len(flights) > 1:
@@ -348,7 +348,7 @@ def trip_story(t):
              + (f', {_vn(len(flights))} chuyến bay.' if flights else "."))
     body = (f'<div class="jn">'
             f'<div class="jn-hero"><a class="jn-back" href="{BASE}du-lich/">Về bản đồ du lịch</a>'
-            f'<div class="jn-cover"><div class="jn-title"><p class="jn-date">{e(t.get("date_long", t.get("date", "")))}</p>'
+            f'<div class="jn-cover"><div class="jn-title">' + (f'<p class="jn-date">{e(t.get("date_long") or t.get("date"))}</p>' if (t.get("date_long") or t.get("date")) else "") +
             f'<h1><span class="h-main">{e(t.get("headline", t["name"]))}</span><span class="h-sub">{e(t.get("subhead", ""))}</span></h1>'
             f'<p class="jn-lede">{e(t.get("tagline", ""))}</p><p class="jn-facts">{e(facts)}</p></div>'
             f'<div class="jn-vert" lang="zh" aria-hidden="true">{zh_v}{seal_html}</div></div></div>'
