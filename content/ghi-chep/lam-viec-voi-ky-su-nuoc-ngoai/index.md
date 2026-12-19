@@ -76,7 +76,7 @@ Phần lớn kỹ sư hãng ở châu Á cũng dùng tiếng Anh như ngôn ng�
 
 ![Câu hỏi đóng và câu hỏi mở](t2-kiem-tra-hieu.svg)
 
-"Do you understand?" gần như luôn nhận được câu trả lời "Yes", vì nói "No" là mất mặt, với cả hai phía. Thay vào đó, sau một giải thích dài, hãy tóm tắt lại, hoặc tốt hơn là nhờ người kia tóm tắt để kiểm tra. Một câu hỏi tự nhiên kiểu *"Just to make sure we're aligned, could you summarize the main steps?"* hoạt động tốt hơn nhiều.
+"Do you understand?" gần như luôn nhận được câu trả lời "Yes": nhiều người ngại nói "No" vì sợ mất mặt, hoặc sợ làm người giải thích phật lòng. Thay vào đó, sau một giải thích dài, hãy tóm tắt lại, hoặc tốt hơn là nhờ người kia tóm tắt để kiểm tra. Một câu hỏi tự nhiên kiểu *"Just to make sure we're aligned, could you summarize the main steps?"* hoạt động tốt hơn nhiều.
 
 Chiều ngược lại cũng vậy. Khi kỹ sư hãng giải thích cho mình, hãy chủ động nói lại bằng lời của mình: *"So the sequence is A, then B, and we check C before D. Is that correct?"* Đây không phải dấu hiệu kém, mà là cách làm của người cẩn thận.
 
@@ -96,7 +96,7 @@ Chiều ngược lại cũng vậy. Khi kỹ sư hãng giải thích cho mình, 
 
 ![Thang nói thẳng và ngầm hiểu](t1-thang-ngu-canh.svg)
 
-Một khung hữu ích là thang **low-context / high-context** trong cuốn *The Culture Map* của Erin Meyer. Ở các nền văn hóa low-context như Mỹ hay Úc, thông điệp được nói thẳng và rõ ràng. Ở các nền văn hóa high-context như Nhật hay Ấn Độ, người nghe phải đọc ý nằm giữa các câu chữ. Nhật được xem là nền văn hóa high-context nhất thế giới; Trung Quốc và Hàn Quốc cũng nằm ở phía high-context. Mỹ thì ở cực ngược lại, với kiểu họp kết thúc bằng biên bản và các bước tiếp theo rõ ràng, không để gì cho may rủi. Meyer nhấn mạnh rằng không bên nào đúng hay sai một cách tuyệt đối.
+Một khung hữu ích là thang **low-context / high-context** trong cuốn *The Culture Map* của Erin Meyer. Ở các nền văn hóa low-context như Mỹ hay Úc, thông điệp được nói thẳng và rõ ràng. Ở các nền văn hóa high-context như Nhật, người nghe phải đọc ý nằm giữa các câu chữ. Meyer xếp Nhật ở cực high-context nhất trên thang của bà; Trung Quốc và Hàn Quốc cũng nằm ở phía high-context. Mỹ thì ở cực ngược lại, với kiểu họp kết thúc bằng biên bản và các bước tiếp theo rõ ràng, không để gì cho may rủi. Meyer nhấn mạnh rằng không bên nào đúng hay sai một cách tuyệt đối.
 
 Ở hiện trường, điều này thể hiện thế này:
 
