@@ -4,6 +4,29 @@
 title: "Những nơi mình đã đi qua"
 intro: "Mỗi chuyến đi một màu. Bấm vào ghim để xem ảnh và ghi chú, bấm tên chuyến bên cạnh để bay tới đó."
 trips:
+  - name: "Đà Nẵng – Hội An"
+    slug: da-nang-hoi-an-2026
+    emoji: "🏮"
+    color: "#0E7C86"
+    zh: ["沱灢", "會安"]
+    seal: "會安遊記"
+    cover: {photo: "/du-lich/da-nang-hoi-an-2026/den-long.jpg", caption: "Phố đèn lồng Hội An"}
+    headline: "Đà Nẵng"
+    subhead: "và phố cổ Hội An"
+    route: true
+    tagline: "Một ngày gói gọn: chui hang Ngũ Hành Sơn, lên chùa Linh Ứng trên bán đảo Sơn Trà, dạo bờ sông Hàn, ăn vặt xứ Quảng rồi khép lại ở phố cổ Hội An với đèn lồng và hoa đăng."
+    cities: ["Đà Nẵng", "Hội An"]
+    food: ["Bánh bèo chén", "Bánh bột lọc", "Nem lụi cuốn bánh tráng", "Bò lá lốt"]
+    food_note: "Vài món ăn vặt ở Đà Nẵng"
+    food_photos: ["/du-lich/da-nang-hoi-an-2026/banh-beo.jpg", "/du-lich/da-nang-hoi-an-2026/nem-lui.jpg"]
+    days:
+      - title: "Núi, chùa, sông Hàn và phố cổ"
+        color: "#0E7C86"
+        places:
+          - {name: "Ngũ Hành Sơn", zh: "五行山", lat: 16.0036, lon: 108.2636, photos: ["/du-lich/da-nang-hoi-an-2026/hang-dong.jpg", "/du-lich/da-nang-hoi-an-2026/vong-hai-dai.jpg"], quote: "Năm ngọn núi mang tên ngũ hành", note: "Cụm núi đá vôi và đá cẩm thạch phía nam Đà Nẵng, mỗi núi mang tên một hành: Kim, Mộc, Thủy, Hỏa, Thổ. Thủy Sơn là ngọn lớn và cao nhất, khoảng 160 m, có nhiều hang động, chùa và đài ngắm cảnh nhìn ra biển Non Nước."}
+          - {name: "Chùa Linh Ứng Bãi Bụt", zh: "靈應寺", lat: 16.1003, lon: 108.2777, photo: "/du-lich/da-nang-hoi-an-2026/linh-ung.jpg", note: "Ngôi chùa trên bán đảo Sơn Trà, một trong ba chùa Linh Ứng của Đà Nẵng. Nổi bật là tượng Quan Thế Âm cao 67 m quay mặt ra biển, tòa sen dưới chân rộng 35 m; khuôn viên có vườn bonsai và mái ngói xanh."}
+          - {name: "Cầu Thuận Phước, bờ sông Hàn", zh: "順福橋", lat: 16.0919, lon: 108.2220, photos: ["/du-lich/da-nang-hoi-an-2026/song-han.jpg", "/du-lich/da-nang-hoi-an-2026/thuan-phuoc-1.jpg"], note: "Cầu treo dây võng bắc qua hạ lưu sông Hàn ngay gần cửa biển, thông xe năm 2009. Toàn cầu dài khoảng 1.850 m, nhịp chính giữa hai trụ tháp dài 405 m."}
+          - {name: "Phố cổ Hội An", zh: "會安", lat: 15.8771, lon: 108.3280, photos: ["/du-lich/da-nang-hoi-an-2026/den-long.jpg", "/du-lich/da-nang-hoi-an-2026/hoa-dang.jpg", "/du-lich/da-nang-hoi-an-2026/song-hoai.jpg"], quote: "Đèn lồng, thuyền gỗ và hoa đăng trên sông Hoài", note: "Thương cảng xưa được UNESCO công nhận Di sản Thế giới năm 1999. Phố đèn lồng rực màu, đi thuyền gỗ trên sông Hoài và thả đèn hoa đăng cầu bình an."}
   - name: "Huế qua đèo Hải Vân"
     slug: hue-2026
     emoji: "🏯"

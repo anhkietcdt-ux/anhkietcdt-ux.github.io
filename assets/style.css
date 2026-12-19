@@ -424,3 +424,7 @@ box-shadow:0 0 0 1px rgba(184,149,90,.45),0 14px 30px -20px rgba(30,36,51,.45);o
 /* Nền bản đồ OSM: dịu màu cho hợp giao diện */
 #map .leaflet-tile-pane{filter:saturate(.8)}
 #smap .leaflet-tile-pane,#dmap .leaflet-tile-pane{filter:saturate(.55) contrast(.95) brightness(1.04)}
+
+/* Ảnh món ăn trong phần thực đơn chuyến đi */
+.menu-ph{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;max-width:760px;margin:22px auto 0}
+.menu-ph img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.12)}

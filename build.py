@@ -334,8 +334,10 @@ def trip_story(t):
     if len(flights) > 1:
         tail.append(boarding(flights[1], 1))
     if t.get("food"):
-        tail.append('<section class="menu"><h2>Thực đơn của chuyến đi</h2><p class="menu-sub">Những bữa có trong chương trình tour</p><ol>'
-                    + "".join(f'<li><span>{e(x)}</span></li>' for x in t["food"]) + '</ol></section>')
+        tail.append(f'<section class="menu"><h2>Thực đơn của chuyến đi</h2><p class="menu-sub">{e(t.get("food_note", "Những bữa có trong chương trình tour"))}</p><ol>'
+                    + "".join(f'<li><span>{e(x)}</span></li>' for x in t["food"]) + '</ol>'
+                    + ('<div class="menu-ph">' + "".join(f'<img src="{e(u)}" alt="Món ăn trong chuyến đi" loading="lazy">' for u in t.get("food_photos", [])) + '</div>' if t.get("food_photos") else '')
+                    + '</section>')
     chips = "".join(f'<button type="button" class="chip-d" data-day="{i}" style="--dc:{e(d.get("color", color))}">Ngày {i + 1}</button>'
                     for i, d in enumerate(days) if d.get("places"))
     tail.append(f'<section class="wholemap"><h2>Cả hành trình trên bản đồ</h2><div class="chips"><button type="button" class="chip-d on" data-day="-1">Tất cả</button>{chips}</div>'
