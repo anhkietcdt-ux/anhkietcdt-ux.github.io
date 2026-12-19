@@ -1,0 +1,2 @@
+2026-12-20 bao-cao-tuan Tuần 14–20/12: 25 bài kỹ thuật đăng (back-end 21, ghi-chep 6 tính cả bài cũ; co-dien-tu 0), trang Báo cáo ngày, Vòng đời chip, bản đồ quy trình; review 2 bài (lam-viec-voi-ky-su-nuoc-ngoai, printer); link nội bộ trong site/: 0 lỗi. Tồn: 25 bài chưa review, nhóm co-dien-tu trống, 10+ bài máy chưa có bài xử lý lỗi riêng.
+2026-12-20 ra-NDA laser-mark: tên hãng trong mục Tài liệu tham khảo (nguồn về cấp laser) → thay bằng tài liệu công khai của FOPH Thụy Sĩ.

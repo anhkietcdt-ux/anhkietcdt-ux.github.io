@@ -181,4 +181,4 @@ Nguồn laser dùng để khắc thường thuộc **Class 4** theo IEC 60825-1,
 - RP Photonics, [Scanning Lenses](https://rp-photonics.com/scanning_lenses.html)
 - ISO, [ISO/IEC 29158:2025 – Bar code symbol quality test specification – Direct part mark (DPM)](https://www.iso.org/standard/87123.html)
 - IEC, [IEC 60825-1 Safety of laser products (preview)](https://www.vde-verlag.de/iec-normen/preview-pdf/info_iec60825-1%7Bed3.0%7Db.pdf)
-- Keyence, [Understanding Laser Classes and Laser Safety](https://www.keyence.com/products/marker/laser-marker/resources/laser-marking-resources/understanding-laser-classes-laser-safety.jsp)
+- Swiss Federal Office of Public Health (FOPH), [Material processing with lasers: laser engraving, laser welding, laser cutting, laser cleaning](https://www.bag.admin.ch/dam/en/sd-web/PdQu50QLo1Xz/2025_Faktenblatt-Materialbearbeitung%20mit%20Laser_EN.pdf)
