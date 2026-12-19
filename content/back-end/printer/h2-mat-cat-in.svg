@@ -23,7 +23,7 @@
 <path d="M418 213 L470 80 L482 84 L432 213 Z" fill="#0b6e99"/>
 <rect x="452" y="58" width="60" height="26" rx="4" transform="rotate(21 482 71)" fill="#1c2530"/>
 <!-- arrows -->
-<path d="M520 120 H600" stroke="#d9822b" stroke-width="3" marker-end="url(#a)"/><text x="560" y="110" font-size="13" text-anchor="middle" fill="#d9822b" font-weight="700">Hướng gạt</text>
+<path d="M520 120 H600" stroke="#d9822b" stroke-width="3" marker-end="url(#a)"/><text x="560" y="102" font-size="13" text-anchor="middle" fill="#d9822b" font-weight="700">Hướng gạt</text>
 <path d="M500 40 L475 70" stroke="#d9822b" stroke-width="3" marker-end="url(#a)"/><text x="508" y="40" font-size="13" fill="#d9822b" font-weight="700">Lực ép</text>
 <!-- labels -->
 <g font-size="13" fill="#1c2530">

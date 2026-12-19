@@ -5,7 +5,7 @@ tags: [SMT, printer, stencil, kem hàn, recipe, SPI]
 summary: Printer làm gì, cấu tạo, recipe chi tiết từng nhóm thông số, stencil và area ratio, bảo quản kem hàn, đọc SPI và xử lý lỗi in.
 draft: false
 ---
-Trong một line SMT, printer là máy đứng đầu và nhìn có vẻ đơn giản nhất: phết kem hàn qua một tấm thép đục lỗ. Nhưng nhiều nghiên cứu ước tính khoảng **50–70% lỗi hàn** sau reflow bắt nguồn từ bước in kem. In sai thì máy gắp đặt (pick & place) và lò reflow chạy chuẩn đến đâu cũng không cứu được.
+Trong một line SMT, printer là máy đứng đầu và nhìn có vẻ đơn giản nhất: phết kem hàn qua một tấm thép đục lỗ. Nhưng nhiều tài liệu trong ngành ước tính khoảng **50–70% lỗi hàn** (có nguồn nói tới khoảng 70%) sau reflow bắt nguồn từ bước in kem. In sai thì máy gắp đặt (pick & place) và lò reflow chạy chuẩn đến đâu cũng không cứu được.
 
 ![Vị trí printer trong line](h0-vi-tri-line.svg)
 
@@ -55,7 +55,7 @@ Hai dấu hiệu nhìn bằng mắt cho biết in đã đúng chưa:
 
 ![Lưỡi gạt: góc và vật liệu](h9-luoi-gat.svg)
 
-**Góc lưỡi gạt** là thứ ít ai để ý nhưng ảnh hưởng rõ. Góc 45° ép kem xuống mạnh hơn nên điền lỗ tốt, nhưng gạt không sạch và dễ để lại lớp kem dày. Góc 60° gạt sạch hơn, biên khối kem sắc hơn. Các nghiên cứu cho thấy góc tấn (góc thực tế khi lưỡi đã bị ép cong) khoảng 50–60° cho kết quả lặp lại tốt hơn góc 30–45°. Lưu ý: khi có áp lực, lưỡi thép mỏng bị uốn nên góc thực tế luôn nhỏ hơn góc lắp vài độ.
+**Góc lưỡi gạt** là thứ ít ai để ý nhưng ảnh hưởng rõ. Góc 45° ép kem xuống mạnh hơn nên điền lỗ tốt, nhưng gạt không sạch và dễ để lại lớp kem dày. Góc 60° gạt sạch hơn, biên khối kem sắc hơn. Các nghiên cứu cho thấy góc tấn (góc thực tế khi lưỡi đã bị ép cong) khoảng 50–60° cho kết quả lặp lại tốt hơn góc 30–45°. Lưu ý: góc tấn thực tế do độ võng của lưỡi dưới áp lực quyết định; lưỡi thép mỏng bị uốn nên góc thực tế thường nhỏ hơn góc lắp vài độ.
 
 **Vật liệu lưỡi:** lưỡi thép giữ áp lực đều trên toàn chiều dài, là lựa chọn chính cho board mật độ cao và fine pitch. Lưỡi polyurethane mềm, ôm được theo bậc của step stencil, nhưng ấn mạnh dễ "múc" kem ở lỗ lớn.
 
@@ -92,8 +92,8 @@ Recipe là file lưu toàn bộ cài đặt cho **một tổ hợp board + stenc
 | Loại lưỡi | Thép cho fine pitch; PU cho step stencil | Xem mục 3 |
 | Chiều dài lưỡi | Dài hơn vùng có lỗ khoảng 25 mm | Dùng tấm chắn hai đầu để kem không tràn ra ngoài |
 | Góc lưỡi | 60° (khoảng 45–60°) | Máy có đầu in chỉnh góc bằng servo thì góc là một thông số trong recipe |
-| Áp lực | Khoảng 0,18–0,3 kg cho mỗi cm chiều dài lưỡi | Tính theo chiều dài: lưỡi 30 cm × 0,18 kg/cm = 5,4 kg |
-| Tốc độ gạt | Khoảng 20–100 mm/s | Lỗ nhỏ, fine pitch thì chạy chậm hơn để kem kịp điền |
+| Áp lực | Khoảng 0,18–0,3 kg cho mỗi cm chiều dài lưỡi (lưỡi thép, tương đương 2–3 N/cm) | Tính theo chiều dài: lưỡi 30 cm × 0,18 kg/cm = 5,4 kg. Datasheet kem có thể cho dải rộng hơn, ví dụ 70–250 g/cm |
+| Tốc độ gạt | Khoảng 20–100 mm/s (một datasheet kem ghi 25–100 mm/s) | Lỗ nhỏ, fine pitch thì chạy chậm hơn để kem kịp điền |
 | Chế độ in | Gạt 2 chiều, mỗi board 1 lượt | Lưỡi trước và lưỡi sau luân phiên, nên cả hai phải cùng tình trạng |
 | Hành trình gạt | Vượt quá vùng có lỗ ít nhất 20 mm mỗi phía | Hành trình ngắn quá thì lỗ ở mép không được gạt đủ |
 | Khe in (print gap) | 0 mm, in tiếp xúc | Chỉ dùng khe hở với lưới in (screen), không dùng với stencil thép |
@@ -118,7 +118,7 @@ Recipe là file lưu toàn bộ cài đặt cho **một tổ hợp board + stenc
 
 | Thông số | Điểm khởi đầu tham khảo | Lưu ý thực tế |
 |---|---|---|
-| Chu kỳ lau | Lau khô mỗi 6–10 board là điểm xuất phát phổ biến | Không có chuẩn chung; chốt theo kết quả SPI |
+| Chu kỳ lau | Lau khô mỗi 6–10 board là điểm xuất phát phổ biến; một datasheet kem ghi mỗi 10–25 lần in | Không có chuẩn chung; chốt theo kết quả SPI |
 | Chuỗi lau | W → V → D, hoặc V → V → D | Sau lau ướt luôn có hút hoặc lau khô |
 | Tốc độ lau | Khoảng 50 mm/s khi lau ướt/khô, 25 mm/s khi hút | Hút chậm thì kéo được kem trong lỗ tốt hơn |
 | Lượng dung môi | Vừa đủ thấm giấy | Nhiều quá thì cả chuỗi biến thành lau ướt, dung môi pha loãng kem |
@@ -192,9 +192,9 @@ Bị thiếu kem kéo dài ở một vị trí cố định thì kiểm tra area
 
 ![Vòng đời kem hàn](h11-kem-han.svg)
 
-- **Bảo quản lạnh** khoảng 3–10 °C, tùy hãng kem. Hũ để đứng, ống (cartridge) để đầu xuống dưới.
-- **Rã đông tự nhiên** ở nhiệt độ phòng ít nhất 2–4 giờ trước khi mở nắp. Mở khi kem còn lạnh thì hơi nước sẽ ngưng tụ vào kem.
-- **Không làm ấm bằng nhiệt** (máy sấy, để gần máy nóng). Khuấy đều sau khi kem đã về nhiệt độ phòng.
+- **Bảo quản lạnh** dưới 10 °C, dải cụ thể theo datasheet (ví dụ một datasheet ghi 3–8 °C). Có loại kem cho phép trữ đông, có loại không. Hũ để đứng, ống (cartridge) để đầu xuống dưới.
+- **Rã đông tự nhiên** ở nhiệt độ phòng, để nguyên nắp: thường ít nhất 2 giờ, hũ lớn hoặc kem trữ đông cần 4 giờ trở lên (có datasheet ghi 4–8 giờ). Mở khi kem còn lạnh thì hơi nước sẽ ngưng tụ vào kem.
+- **Không làm ấm bằng máy sấy hay để gần máy nóng**, không đưa kem lên quá khoảng 25 °C. Hũ kem khuấy nhẹ bằng spatula sau khi đã về nhiệt độ phòng, không khuấy quá mạnh hay quá lâu; kem dạng ống thường không cần khuấy.
 - **Lượng kem trên stencil:** cuộn kem đường kính cỡ 1–1,5 cm, chạy hết chiều dài vùng in. Châm thêm ít một và thường xuyên, đừng đổ một lần thật nhiều.
 - **Độ ẩm quan trọng ở Việt Nam:** một datasheet ghi thời gian sống trên stencil hơn 8 giờ ở độ ẩm 30–45%, nhưng chỉ khoảng 4 giờ ở độ ẩm 45–75%. Xưởng không kiểm soát ẩm tốt thì phải thay kem sớm hơn.
 
