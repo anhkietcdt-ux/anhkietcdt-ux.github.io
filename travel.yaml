@@ -4,6 +4,33 @@
 title: "Những nơi mình đã đi qua"
 intro: "Mỗi chuyến đi một màu. Bấm vào ghim để xem ảnh và ghi chú, bấm tên chuyến bên cạnh để bay tới đó."
 trips:
+  - name: "Huế qua đèo Hải Vân"
+    slug: hue-2026
+    emoji: "🏯"
+    color: "#6B4E8C"
+    date: "5–6/12/2026"
+    date_long: "5 – 6 tháng 12, 2026"
+    zh: ["順化", "海雲"]
+    seal: "順化遊記"
+    cover: {photo: "/du-lich/hue-2026/ngo-mon.jpg", caption: "Trước Ngọ Môn, chiều ngày đầu tiên"}
+    headline: "Huế"
+    subhead: "qua đèo Hải Vân về cố đô"
+    route: true
+    tagline: "Hai ngày ngắn: vượt đèo Hải Vân, chiều dạo trước Kỳ Đài và Ngọ Môn, sáng hôm sau lên chùa Thiên Mụ nhìn xuống sông Hương."
+    cities: ["Huế"]
+    days:
+      - title: "Vượt đèo, chiều dạo Kinh thành"
+        date: "5/12"
+        color: "#6B4E8C"
+        places:
+          - {name: "Đèo Hải Vân", zh: "海雲關", lat: 16.1985, lon: 108.1318, time: "Sáng", quote: "Thiên hạ đệ nhất hùng quan", note: "Con đèo dài khoảng 20 km trên dãy Bạch Mã, ranh giới giữa Đà Nẵng và Huế. Trên đỉnh là cửa ải Hải Vân Quan xây năm 1826 đời Minh Mạng; mặt hướng Đà Nẵng khắc sáu chữ \"Thiên hạ đệ nhất hùng quan\"."}
+          - {name: "Kỳ Đài", zh: "旗臺", lat: 16.4657, lon: 107.5787, photo: "/du-lich/hue-2026/ky-dai.jpg", time: "Chiều", note: "Đài cờ ở chính giữa mặt Nam Kinh thành, đối diện Ngọ Môn, xây năm 1807 đời Gia Long. Phần đài gồm ba tầng chồng lên nhau, cao tổng cộng khoảng 17,5 m."}
+          - {name: "Ngọ Môn", zh: "午門", lat: 16.4679, lon: 107.5788, photo: "/du-lich/hue-2026/ngo-mon.jpg", time: "Chiều", note: "Cổng chính phía Nam của Hoàng thành, xây năm 1833 đời Minh Mạng. Tên gọi nghĩa là cổng quay về hướng Ngọ, tức hướng Nam; xưa cửa giữa chỉ dành cho vua."}
+      - title: "Sáng lên chùa Thiên Mụ"
+        date: "6/12"
+        color: "#2F7D6B"
+        places:
+          - {name: "Chùa Thiên Mụ", zh: "天姥寺", lat: 16.4535, lon: 107.5447, photos: ["/du-lich/hue-2026/thien-mu-1.jpg", "/du-lich/hue-2026/thien-mu-2.jpg", "/du-lich/hue-2026/song-huong.jpg"], time: "Sáng", quote: "Tháp Phước Duyên bảy tầng bên dòng Hương", note: "Ngôi chùa trên đồi Hà Khê, bờ Bắc sông Hương, khởi lập năm 1601 đời chúa Nguyễn Hoàng. Tháp Phước Duyên bảy tầng cao khoảng 21 m được xây năm 1844 đời Thiệu Trị. Từ đồi nhìn ra là khúc sông Hương uốn quanh chân núi."}
   - name: "Thượng Hải – Ô Trấn – Hàng Châu"
     slug: thuong-hai-o-tran-hang-chau-2026
     emoji: "🏮"
