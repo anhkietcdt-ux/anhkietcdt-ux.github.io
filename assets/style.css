@@ -362,6 +362,7 @@ box-shadow:0 0 0 1px rgba(184,149,90,.45),0 14px 30px -20px rgba(30,36,51,.45);o
 .jn-cover{grid-template-columns:minmax(0,1fr)}
 .jn-vert{position:absolute;right:0;top:48px;font-size:30px;gap:4px;padding-bottom:0}
 .seal{left:auto;right:4px;bottom:-66px;width:56px;height:56px}.seal i{font-size:18px;line-height:23px}
+.jn-lede{padding-right:64px}
 .h-main{font-size:clamp(56px,17vw,90px);max-width:calc(100% - 60px)}
 .rib.h{display:none}.rib.v{display:block}
 .stop.feature{grid-template-columns:minmax(0,1fr)}

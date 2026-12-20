@@ -4,6 +4,29 @@
 title: "Những nơi mình đã đi qua"
 intro: "Mỗi chuyến đi một màu. Bấm vào ghim để xem ảnh và ghi chú, bấm tên chuyến bên cạnh để bay tới đó."
 trips:
+  - name: "Seoul"
+    slug: seoul-2026
+    emoji: "🏯"
+    color: "#2E5E8C"
+    zh: ["光化門"]
+    seal: "漢陽遊記"
+    cover: {photo: "/du-lich/seoul-2026/gwanghwamun.jpg", caption: "Trước cổng Gwanghwamun, cung Gyeongbokgung"}
+    headline: "Seoul"
+    subhead: "cổng cung và tháp cao"
+    route: true
+    tagline: "Đi qua hai lớp thời gian của Seoul: cổng cung điện triều Joseon và tháp Namsan ở trung tâm cũ, sân đấu LCK giữa phố Jongno, rồi tòa tháp cao nhất Hàn Quốc bên bờ đông sông Hàn."
+    cities: ["Seoul"]
+    days:
+      - title: "Jongno và Namsan"
+        color: "#2E5E8C"
+        places:
+          - {name: "Cổng Gwanghwamun", zh: "光化門", lat: 37.5760, lon: 126.9770, photo: "/du-lich/seoul-2026/gwanghwamun.jpg", quote: "Cổng chính phía nam của cung Gyeongbokgung", note: "Cổng được dựng năm 1395 dưới triều vua Taejo, vị vua đầu tiên của nhà Joseon. Cổng bị thiêu rụi trong chiến tranh cuối thế kỷ XVI và được dựng lại năm 1865. Đợt trùng tu lớn kéo dài từ 2006 đến 2010; ngày 15/8/2010 cổng mở cửa trở lại đúng dịp lễ Giải phóng. Năm 2023, tấm biển tên được làm lại với nền đen chữ vàng như trong ảnh."}
+          - {name: "Sân đấu LoL Park", zh: "鍾路", lat: 37.5705, lon: 126.9832, photo: "/du-lich/seoul-2026/lol-park.jpg", note: "Sân thi đấu dành riêng cho giải Liên Minh Huyền Thoại Hàn Quốc (LCK), nằm ở tầng 3 tòa Gran Seoul, sát ga Jonggak. Sân mở cửa từ tháng 9/2018, khu thi đấu khoảng 450 chỗ ngồi. Hành lang trưng bày áo đấu và logo của các đội đang thi đấu trong giải."}
+          - {name: "Tháp N Seoul (Namsan)", zh: "南山", lat: 37.5514, lon: 126.9880, photo: "/du-lich/seoul-2026/n-seoul-tower.jpg", quote: "Khóa tình yêu trên đỉnh Namsan", note: "Tháp truyền hình kiêm đài quan sát trên đỉnh núi Namsan, thân tháp cao khoảng 236,7 m, hoàn thành năm 1971 và đổi tên thành N Seoul Tower năm 2005. Hàng rào quanh chân tháp phủ kín ổ khóa của các cặp đôi."}
+      - title: "Bờ đông sông Hàn"
+        color: "#4A7FA8"
+        places:
+          - {name: "Tháp Lotte World", zh: "蠶室", lat: 37.5126, lon: 127.1025, photo: "/du-lich/seoul-2026/lotte-tower.jpg", quote: "555 m, 123 tầng", note: "Tòa nhà cao nhất Hàn Quốc ở khu Jamsil, mở cửa ngày 3/4/2017. Đài quan sát Seoul Sky chiếm bảy tầng trên cùng (117–123), trong đó có sàn kính nhìn thẳng xuống thành phố."}
   - name: "Núi Bà Đen – chùa Hang"
     slug: nui-ba-den-2026
     emoji: "⛰️"
