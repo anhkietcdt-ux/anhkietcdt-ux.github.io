@@ -18,6 +18,10 @@ sections:
     icon: "🧰"
     name: "Ghi chép hiện trường"
     desc: "Kinh nghiệm lắp đặt, troubleshooting, bảo trì tại nhà máy."
+  - dir: kinh-te
+    icon: "📈"
+    name: "Kinh tế & MBA"
+    desc: "Kinh tế học và quản trị công nghệ: ghi chép từ chương trình MBA Quản trị công nghệ, nhìn vào ngành bán dẫn và dịch vụ kỹ thuật."
 
 # Khối chào ở trang chủ
 hero:

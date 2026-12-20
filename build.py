@@ -110,6 +110,8 @@ def nav(active):
         items.append((f"{BASE}vong-doi/", "Vòng đời chip", "vong-doi"))
     if (ROOT / "travel.yaml").exists():
         items.append((f"{BASE}du-lich/", "Du lịch", "du-lich"))
+    if (ROOT / "books.yaml").exists():
+        items.append((f"{BASE}tu-sach/", "Tủ sách", "tu-sach"))
     if (CONTENT / "cv.md").exists():
         items.append((f"{BASE}cv/", "CV", "cv"))
     items.append((f"{BASE}tags/", "Tag", "tags"))
@@ -512,6 +514,92 @@ def report_page():
             f'<script src="{BASE}assets/bao-cao/bao-cao.js" defer></script>')
     return body, head
 
+# ---------- tủ sách ----------
+BOOK_STATUS = [("dang-doc", "Đang đọc"), ("doc-xong", "Đã đọc"), ("muon-doc", "Muốn đọc")]
+BOOK_COLORS = ["#2E5E8C", "#8B4A2B", "#2F7D4F", "#7A5C2E", "#5B4A8B", "#9E3B2F", "#1F6F78", "#4F6D7A"]
+
+
+def load_books():
+    f = ROOT / "books.yaml"
+    if not f.exists():
+        return None
+    books = (yaml.safe_load(f.read_text(encoding="utf-8")) or {}).get("books") or []
+    seen = set()
+    for i, b in enumerate(books):
+        slug = b.get("slug") or slugify(b.get("title", f"sach-{i}"))
+        while slug in seen:
+            slug += "-2"
+        seen.add(slug)
+        b["slug"] = slug
+        b["status"] = b.get("status") if b.get("status") in dict(BOOK_STATUS) else "muon-doc"
+        b["color"] = b.get("color") or BOOK_COLORS[sum(map(ord, slug)) % len(BOOK_COLORS)]
+        b["category"] = str(b.get("category") or "Khác")
+        b["review_html"] = markdown.markdown(str(b["review"]), extensions=MD_EXT) if b.get("review") else ""
+    return books
+
+
+def _stars(n):
+    try:
+        n = max(0, min(5, int(n)))
+    except (TypeError, ValueError):
+        return ""
+    return f'<span class="stars" aria-label="{n} trên 5 sao">' + "★" * n + '<i>' + "★" * (5 - n) + "</i></span>"
+
+
+def _cover(b, big=False):
+    return (f'<div class="bcover{" big" if big else ""}" style="--bc:{e(b["color"])}"><span class="bc-cat">{e(b["category"])}</span>'
+            f'<b>{e(b["title"])}</b><span class="bc-au">{e(b.get("author", ""))}</span></div>')
+
+
+def books_page():
+    books = load_books()
+    if books is None:
+        return None
+    cnt = {k: sum(b["status"] == k for b in books) for k, _ in BOOK_STATUS}
+    cats = sorted({b["category"] for b in books}, key=fold)
+    chips = "".join(f'<button type="button" class="bchip" data-cat="{e(c)}">{e(c)}</button>' for c in cats)
+
+    def card(b):
+        link = b["review_html"] != ""
+        inner = (_cover(b) + f'<div class="bmeta"><b>{e(b["title"])}</b><span>{e(b.get("author", ""))}</span>'
+                 + (_stars(b.get("rating")) if b["status"] == "doc-xong" and b.get("rating") else "")
+                 + (f'<small>Đọc xong {e(b["finished"])}</small>' if b.get("finished") else "")
+                 + (f'<p>{e(b["note"])}</p>' if b.get("note") else "")
+                 + ('<span class="bmore">Đọc cảm nhận →</span>' if link else "") + '</div>')
+        tag = f'a href="{BASE}tu-sach/{b["slug"]}/"' if link else "div"
+        return f'<{tag} class="book" data-cat="{e(b["category"])}">{inner}</{tag.split()[0]}>'
+
+    shelves = ""
+    for k, name in BOOK_STATUS:
+        bs = [b for b in books if b["status"] == k]
+        if not bs:
+            continue
+        shelves += f'<section class="shelf" id="{k}"><h2>{name} <small>{len(bs)}</small></h2><div class="srow">{"".join(card(b) for b in bs)}</div></section>'
+    stats = (f'<p class="bstats"><b>{cnt["doc-xong"]}</b> cuốn đã đọc · <b>{cnt["dang-doc"]}</b> đang đọc · <b>{cnt["muon-doc"]}</b> muốn đọc</p>'
+             if books else "")
+    empty = "" if books else '<div class="bempty"><div class="srow ghost"><i></i><i></i><i></i><i></i><i></i></div><p>Kệ sách đang được sắp xếp. Những cuốn đầu tiên sẽ sớm lên kệ.</p></div>'
+    filt = (f'<div class="bfilter"><button type="button" class="bchip on" data-cat="">Tất cả</button>{chips}</div>' if len(cats) > 1 else "")
+    js = """<script>document.querySelectorAll('.bchip').forEach(function(c){c.onclick=function(){var v=c.dataset.cat;
+document.querySelectorAll('.bchip').forEach(function(x){x.classList.toggle('on',x===c)});
+document.querySelectorAll('.book').forEach(function(b){b.hidden=!!v&&b.dataset.cat!==v});
+document.querySelectorAll('.shelf').forEach(function(s){s.hidden=!s.querySelector('.book:not([hidden])')})}})</script>"""
+    body = (f'<div class="ph reveal"><h1>Tủ sách</h1><p class="lead">Những cuốn sách mình đã đọc, đang đọc và muốn đọc — kèm vài dòng cảm nhận.</p>{stats}</div>'
+            f'{filt}{shelves}{empty}{js}')
+    pages = []
+    for b in books:
+        if not b["review_html"]:
+            continue
+        st = dict(BOOK_STATUS)[b["status"]]
+        meta = "".join(f'<li><span>{k}</span>{v}</li>' for k, v in [
+            ("Tác giả", e(b.get("author", ""))), ("Thể loại", e(b["category"])), ("Trạng thái", st),
+            ("Đọc xong", e(b.get("finished", ""))), ("Đánh giá", _stars(b.get("rating")) if b.get("rating") else "")] if v)
+        pb = (f'<p><a href="{BASE}tu-sach/">← Tủ sách</a></p><div class="bdetail">{_cover(b, True)}<div><h1>{e(b["title"])}</h1>'
+              f'<ul class="binfo">{meta}</ul>{tag_links([str(t) for t in b.get("tags") or []])}'
+              + (f'<p class="lead">{e(b["note"])}</p>' if b.get("note") else "") + f'<article>{b["review_html"]}</article></div></div>')
+        pages.append((b["slug"], b["title"], pb, b.get("note")))
+    return body, pages, len(books)
+
+
 def build():
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -583,7 +671,9 @@ def build():
                    f'<span>Bản đồ những nơi mình đã đi qua.</span><small>xem bản đồ →</small></a>') if (ROOT / "travel.yaml").exists() else ""
     life_card = (f'<a class="sec reveal life-card" href="{BASE}vong-doi/"><span class="si">🔁</span><b>Vòng đời một con chip</b>'
                  f'<span>Từ ý tưởng, thiết kế, chế tạo, đóng gói tới điện thoại và tái chế — Việt Nam đã có gì.</span><small>xem hành trình →</small></a>') if (ROOT / "lifecycle.yaml").exists() else ""
-    home = (f'{hero}<h2 class="hd reveal">Khám phá</h2><div class="secs">{life_card}{blocks}{travel_card}</div>'
+    book_card = (f'<a class="sec reveal book-card" href="{BASE}tu-sach/"><span class="si">📚</span><b>Tủ sách</b>'
+                 f'<span>Sách đã đọc, đang đọc và muốn đọc, kèm cảm nhận.</span><small>mở tủ sách →</small></a>') if (ROOT / "books.yaml").exists() else ""
+    home = (f'{hero}<h2 class="hd reveal">Khám phá</h2><div class="secs">{life_card}{blocks}{travel_card}{book_card}</div>'
             f'<h2 class="hd reveal">Bài mới nhất ✨</h2>{post_cards(latest)}')
     write(OUT / "index.html", CFG["title"], home, "home")
     rb, rh = report_page()
@@ -597,6 +687,11 @@ def build():
         write(OUT / "du-lich" / "index.html", "Du lịch", tp[0], "du-lich", "Bản đồ những nơi mình đã đi qua.", head=tp[1])
         for slug, name, body in tp[2]:
             write(OUT / "du-lich" / slug / "index.html", name, body, "du-lich", f"Nhật ký hành trình {name}.", head=tp[1] + STORY_HEAD)
+    bp = books_page()
+    if bp:
+        write(OUT / "tu-sach" / "index.html", "Tủ sách", bp[0], "tu-sach", "Tủ sách của Chris: sách đã đọc, đang đọc và muốn đọc.")
+        for slug, name, body, note in bp[1]:
+            write(OUT / "tu-sach" / slug / "index.html", name, body, "tu-sach", note or f"Cảm nhận về cuốn {name}.")
     write(OUT / "404.html", "Không tìm thấy", f'<h1>Không tìm thấy trang</h1><p><a href="{BASE}">Về trang chủ</a></p>', "")
 
     index = [{"t": p["title"], "u": p["url"], "s": p["section"]["name"], "g": p["tags"],
@@ -605,7 +700,8 @@ def build():
 
     site_url = CFG.get("url", "").rstrip("/")
     urls = [BASE] + [f"{BASE}{s['dir']}/" for s in CFG["sections"]] + [p["url"] for p in posts]
-    urls += [f"{BASE}{x}/" for x in ("vong-doi", "du-lich", "cv", "cv-en") if (OUT / x / "index.html").exists()]
+    urls += [f"{BASE}{x}/" for x in ("vong-doi", "du-lich", "tu-sach", "cv", "cv-en") if (OUT / x / "index.html").exists()]
+    urls += [f"{BASE}tu-sach/{d.name}/" for d in sorted((OUT / "tu-sach").glob("*")) if (d / "index.html").exists()] if (OUT / "tu-sach").exists() else []
     urls += [f"{BASE}du-lich/{d.name}/" for d in sorted((OUT / "du-lich").glob("*")) if (d / "index.html").exists()] if (OUT / "du-lich").exists() else []
     (OUT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'

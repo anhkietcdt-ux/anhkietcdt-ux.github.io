@@ -1,0 +1,12 @@
+# Tủ sách — mỗi cuốn là một mục trong `books`. Thêm/sửa ở đây rồi push là trang /tu-sach/ tự cập nhật.
+# Trường:
+#   title, author (bắt buộc)
+#   status: doc-xong | dang-doc | muon-doc
+#   category: vd "Kinh tế", "Quản trị", "Kỹ thuật", "Kỹ năng", "Văn học", "Lịch sử"
+#   rating: 1–5 (chỉ khi đã đọc xong)
+#   finished: năm hoặc "MM/YYYY" đọc xong (tùy chọn)
+#   color: màu bìa giả lập, vd "#2E5E8C" (tùy chọn, bỏ trống thì tự chọn)
+#   note: 1–3 câu cảm nhận ngắn, hiện ở thẻ sách
+#   review: bài cảm nhận dài (markdown, tùy chọn) — có thì sách có trang riêng
+#   tags: [..] (tùy chọn)
+books: []
