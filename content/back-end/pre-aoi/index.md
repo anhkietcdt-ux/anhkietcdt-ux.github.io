@@ -98,7 +98,7 @@ Recipe Pre-AOI lưu cài đặt cho **một tổ hợp die + substrate**. Đổi
 | Thông số | Điểm khởi đầu tham khảo | Lưu ý thực tế |
 |---|---|---|
 | Có die | Bắt buộc | Mất die phải luôn bị chặn |
-| Lệch X/Y | Theo % bề rộng pad, trong khả năng tự căn chỉnh khi reflow | Một tài liệu ngành dùng mốc khoảng 20–25% pad; giới hạn thật do sản phẩm quyết định |
+| Lệch X/Y | Theo % bề rộng pad, trong khả năng tự căn chỉnh khi reflow | Một bài kỹ thuật nêu mốc thông dụng là die lệch không quá 20% so với tâm pad (có nơi siết xuống 10%); giới hạn thật do sản phẩm quyết định |
 | Góc xoay θ | Theo kích thước die | Die lớn xoay một góc nhỏ đã làm bump ở góc lệch nhiều |
 | Đúng loại, đúng chiều | Theo dấu nhận dạng trên mặt sau die nếu có | Quan trọng khi line chạy nhiều loại die |
 | Nghiêng (máy 3D) | Chênh cao giữa các góc die | Nghiêng trước lò dễ thành hở mối hàn một phía |
@@ -200,4 +200,4 @@ Siết giới hạn thì bớt lọt lỗi nhưng tăng báo nhầm, và ngượ
 - JLCPCB, [AOI Detection Working Principle](https://jlcpcb.com/blog/aoi-detection-working-principle) (đèn vòng nhiều góc, nhiều màu)
 - Averroes, [Automated Optical Inspection: How It Works, Where It Falls Short](https://averroes.ai/hub/aoi) (cách ra quyết định, đánh đổi false call và escape)
 - Semiconductor Digest, [The Back-end Process: Step 2 – Die Placement](https://sst.semiconductor-digest.com/?p=35636) (khả năng tự căn chỉnh khi reflow)
-- B. J. Lewis, I-Connect007, [Increased Yield and Reliability of the Flip Chip Process](https://iconnect007.com/article/52461/increased-yield-and-reliability-of-the-flip-chip-process/52464/smt) (mốc lệch 20% pad)
+- B. J. Lewis, I-Connect007, [Increased Yield and Reliability of the Flip Chip Process](https://iconnect007.com/article/52461/increased-yield-and-reliability-of-the-flip-chip-process/52464/smt) (mốc lệch 20% pad, khả năng tự căn chỉnh)
