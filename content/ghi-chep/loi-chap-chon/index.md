@@ -7,7 +7,7 @@ draft: false
 ---
 Loại cuộc gọi khó chịu nhất với FSE: "máy thỉnh thoảng báo lỗi, reset là chạy lại". Tới nơi, máy chạy bình thường cả buổi. Người ta dễ ghi "không tìm thấy lỗi" rồi về, và vài hôm sau cuộc gọi lặp lại.
 
-Trong ngành bảo trì, hiện tượng này có tên là **No Fault Found** (không tìm thấy lỗi). Các nghiên cứu về nó xếp lỗi chập chờn vào loại khó chẩn đoán nhất và coi đây là một trong những nguyên nhân chính dẫn tới kết quả "không tìm thấy lỗi". Một tác giả còn đề nghị gọi đúng tên là **"chưa tìm thấy lỗi"**: lỗi vẫn ở đó, chỉ là cách tìm chưa đúng.
+Trong ngành bảo trì, hiện tượng này có tên là **No Fault Found** (không tìm thấy lỗi). Các nghiên cứu về nó xếp lỗi chập chờn vào loại khó chẩn đoán nhất và coi đây là một trong những nguyên nhân chính dẫn tới kết quả "không tìm thấy lỗi". Một bài hội nghị còn đề nghị gọi đúng tên là **"Fault NOT Found"** (chưa tìm thấy lỗi): lỗi đã thật sự xảy ra, chỉ là chưa được chẩn đoán ra.
 
 Bài này nối tiếp hai bài nền: [Quy trình xử lý sự cố](/ghi-chep/quy-trinh-xu-ly-su-co/) (khung 7 bước) và [Troubleshooting cơ bản](/ghi-chep/troubleshooting-co-ban/) (nhìn máy theo từng lớp). Phần ở đây dành cho lúc bước "thử giả thuyết" bế tắc vì lỗi không chịu hiện ra.
 
@@ -168,7 +168,7 @@ Cách kiểm tra:
 - S. Khan và cộng sự (Coventry University), [Bài báo về lỗi chập chờn và No Fault Found (PDF)](https://pure.coventry.ac.uk/ws/files/4037892/khan2013comb.pdf) (lỗi chập chờn là nguyên nhân chính của No Fault Found)
 - S. Khan, P. Phillips, C. Hockley, I. Jennions, [No Fault Found events in maintenance engineering Part 2: Root causes, technical developments and future research](https://core.ac.uk/download/228146155.pdf), Reliability Engineering and System Safety
 - Wikipedia, [No fault found](https://en.wikipedia.org/wiki/No_fault_found)
-- Baker, [Bài hội nghị HUMS 2019 về "Fault NOT Found" (PDF)](https://humsconference.com.au/Papers2019/Peer_Reviewed/HUMS2019_Baker.pdf)
+- J.W.C. Baker, G.M. Huby (HUMS 2019), [No Fault Found or More Correctly, Fault NOT Found; its Causes, its Cost and its Correction (PDF)](https://humsconference.com.au/Papers2019/Peer_Reviewed/HUMS2019_Baker.pdf)
 - PLC Tutor (Đại học Coimbra lưu trữ), [PLC Tutor: thời gian trễ đầu vào và chu kỳ quét](https://home.isr.uc.pt/~lino/AIR/Arquivo/PLC_Tutor/whatmeans.htm)
 - Rockwell Automation, [Configure a latch input](https://www.rockwellautomation.com/en-gb/docs/factorytalk-design-workbench/1-00-00/ftdw-help-ditamap/i-o-condifurations/embedded-i-o/turn-on-latch-inputs.html)
 - Applied EE Notebook, [Thermal & Intermittent Faults](https://applied-ee.github.io/ee-notebook/docs/retro-legacy/testing-and-troubleshooting/thermal-and-intermittent-faults/)
@@ -177,4 +177,4 @@ Cách kiểm tra:
 - Wikipedia, [Flexible cable](https://en.wikipedia.org/wiki/Flexible_cable) (cáp thường và cáp chịu uốn)
 - W. L. Gore & Associates, [Ghi chú kỹ thuật về nguyên nhân hỏng của cáp chịu uốn](https://www.gore.com/node/4396/)
 - IEICE Transactions, [Tóm tắt các bài của M. Antler về fretting ở tiếp điểm đầu nối](https://global.ieice.org/en_transactions/Author/a_name=Morton%20ANTLER)
-- Sandia National Laboratories, [Báo cáo về mỡ tiếp điểm và ăn mòn fretting ở đầu nối (PDF)](https://www.osti.gov/servlets/purl/13968)
+- Sandia National Laboratories, [MIL-L-87177 and CLT:X-10 lubricants improve electrical connector fretting corrosion behavior (PDF)](https://www.osti.gov/servlets/purl/13968)
