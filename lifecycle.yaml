@@ -93,6 +93,7 @@ stages:
       - "Cuối fab: bumping (tạo bump hàn trên pad) và wafer sort, tức là châm kim test từng die, đánh dấu die lỗi trước khi cắt."
     inputs: ["Wafer trần", "Bộ photomask", "Khí, hóa chất"]
     tools: ["Máy quang khắc", "Etcher", "CVD / PVD", "Implanter", "CMP", "Prober + tester"]
+    link: {t: "Đọc bài Quang khắc →", u: "back-end/quang-khac/"}
     vn_text: "Chế tạo chip là công đoạn duy nhất trong chuỗi mà Việt Nam chưa làm được. Nhà máy chế tạo chip đầu tiên khởi công ngày 16/1/2026 tại Khu Công nghệ cao Hòa Lạc, diện tích 27 ha. Mục tiêu là hết năm 2027 xây xong và nhận chuyển giao công nghệ, cả dự án chạy theo lộ trình 2026–2030."
     src:
       - {t: "VTC News, 01/2026", u: "https://vtcnews.vn/khoi-cong-nha-may-che-tao-chip-ban-dan-dau-tien-tai-viet-nam-ar998679.html"}
