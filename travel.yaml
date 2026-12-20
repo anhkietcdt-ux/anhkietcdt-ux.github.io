@@ -4,6 +4,28 @@
 title: "Những nơi mình đã đi qua"
 intro: "Mỗi chuyến đi một màu. Bấm vào ghim để xem ảnh và ghi chú, bấm tên chuyến bên cạnh để bay tới đó."
 trips:
+  - name: "Thâm Quyến – Đông Quan"
+    slug: tham-quyen-2026
+    emoji: "🐘"
+    color: "#9E3B2F"
+    zh: ["深圳"]
+    seal: "深莞遊記"
+    cover: {photo: "/du-lich/tham-quyen-2026/voi-van-tuong.jpg", caption: "Chú voi áo bông trên nóc khu thương mại Vạn Tượng Thiên Địa"}
+    headline: "Thâm Quyến"
+    subhead: "và Đông Quan"
+    route: true
+    tagline: "Thâm Quyến hiện đại với chú voi khổng lồ trên nóc khu thương mại và con phố điện tử Hoa Cường Bắc, rồi sang Đông Quan thăm một làng cổ thời Minh lên đèn bên hồ."
+    cities: ["Thâm Quyến", "Đông Quan"]
+    days:
+      - title: "Thâm Quyến"
+        color: "#9E3B2F"
+        places:
+          - {name: "Vạn Tượng Thiên Địa (MixC World)", zh: "萬象天地", lat: 22.5413, lon: 113.9560, photo: "/du-lich/tham-quyen-2026/voi-van-tuong.jpg", quote: "Chú voi mặc áo bông", note: "Tác phẩm sắp đặt Bubblecoat Elephant của nghệ sĩ Hà Lan Florentijn Hofman, người làm ra chú vịt vàng khổng lồ. Chú voi được đặt cố định trên mép mái khu thương mại, lớp da mô phỏng chiếc áo bông mùa đông của người Trung Quốc, chiếc vòi dài khoảng 24 m buông gần chạm mặt đất."}
+          - {name: "Phố điện tử Hoa Cường Bắc", zh: "華強北", lat: 22.5445, lon: 114.0858, photo: "/du-lich/tham-quyen-2026/hoa-cuong-bac.jpg", quote: "Con phố điện tử số một Trung Quốc", note: "Khu chợ điện tử thuộc quận Phúc Điền, được xem là một trong những trung tâm mua bán điện tử lớn nhất thế giới: từ linh kiện, dây cáp, chip, LED đến điện thoại và thiết bị tiêu dùng. Gốc gác khu này bắt đầu từ năm 1979, khi Quảng Đông chuyển ba nhà máy quân sự về Thâm Quyến. Lúc ghé, phố đang treo băng rôn chào hội nghị APEC 2026 do Thâm Quyến đăng cai."}
+      - title: "Đông Quan"
+        color: "#B8742E"
+        places:
+          - {name: "Làng cổ Tây Khê", zh: "西溪古村", lat: 22.975, lon: 113.905, photos: ["/du-lich/tham-quyen-2026/tay-khe.jpg", "/du-lich/tham-quyen-2026/pho-dem.jpg"], quote: "Nguyệt Túy Tây Khê lên đèn", note: "Làng cổ ở trấn Liêu Bộ, Đông Quan, dựng từ thời Minh, đến nay khoảng 500 năm, là một trong những làng Quảng Phủ còn giữ khá nguyên vẹn ở đồng bằng Châu Giang. Các ngõ xếp theo kiểu bàn cờ; làng được xếp hạng di tích trọng điểm quốc gia năm 2006. Buổi tối, dãy nhà hàng thuyền hoa Nguyệt Túy Tây Khê bên hồ lên đèn và soi bóng xuống mặt nước. Ảnh thứ hai chụp trên phố Đông Quan buổi tối."}
   - name: "Seoul"
     slug: seoul-2026
     emoji: "🏯"
