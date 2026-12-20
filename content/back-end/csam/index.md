@@ -226,6 +226,9 @@ Theo J-STD-035, mỗi điểm bất thường trên C-scan nên được kiểm 
 !!! warning "Trước khi kết luận lỗi quy trình"
     Ảnh CSAM xấu đi đột ngột trên mọi sản phẩm cùng lúc thường là do **máy** (nước, đầu dò, gain, nhiệt độ nước), không phải do quy trình. Chạy lại mẫu chuẩn trước. Nếu mẫu chuẩn vẫn cho kết quả như lúc xác nhận, khi đó mới quay về điều tra máy rửa flux, máy bơm underfill và lò sấy.
 
+!!! note "Xử lý sự cố"
+    Khi chính máy có vấn đề (A-scan mất tín hiệu, đốm giả do bọt khí, vùng ảnh đen, ảnh răng cưa, không về gốc), xem sổ tay [Xử lý lỗi máy CSAM](/ghi-chep/xu-ly-loi-csam/).
+
 ## Tài liệu tham khảo
 
 - IPC/JEDEC, [J-STD-035: Acoustic Microscopy for Nonhermetic Encapsulated Electronic Components](https://www.navsea.navy.mil/Portals/103/Documents/NSWC_Crane/SD-18/Test%20Methods/jstd035.pdf) (bản 1999; dải tần, chế độ quét, mẫu chuẩn, ghi nhận kết quả)
