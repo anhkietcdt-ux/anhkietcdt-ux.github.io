@@ -1,0 +1,78 @@
+# Luồng đọc: nhóm bài thành nhánh và thứ tự đọc.
+# - Bài mới chưa có trong nhánh nào vẫn hiện ở nhánh "Bài khác" (không bị mất).
+# - back-end: nhánh tự sinh theo module trong process.yaml, không cần khai ở đây.
+# - Mỗi mục trong posts: slug (chuỗi) hoặc {post: slug, label: nhãn ngắn, icon: id trong assets/icons.svg}.
+# - {label: ..., icon: ..., soon: true}: máy chưa có bài, hiện mờ "sắp có".
+
+sections:
+  ghi-chep:
+    root: "Kỹ năng thực chiến"
+    branches:
+      - key: tu-duy
+        name: "Tư duy xử lý sự cố"
+        icon: "🧭"
+        color: "#0b6e99"
+        desc: "Khung chung cho mọi máy: tách triệu chứng, khoanh vùng, kiểm từ nhanh tới lâu. Nên đọc trước."
+        posts: [quy-trinh-xu-ly-su-co, troubleshooting-co-ban]
+      - key: theo-may
+        name: "Xử lý lỗi theo máy trên line"
+        icon: "🛠️"
+        color: "#e8731a"
+        desc: "Sổ tay mang theo khi đi site, xếp theo thứ tự máy trên line back-end."
+        line: true
+        posts:
+          - {post: xu-ly-loi-van-chuyen, label: "Vận chuyển", icon: conveyor}
+          - {post: xu-ly-loi-printer, label: "Printer", icon: printer}
+          - {post: xu-ly-loi-spi, label: "SPI", icon: spi}
+          - {post: xu-ly-loi-flip-chip-mounter, label: "Mounter", icon: flipchip}
+          - {post: xu-ly-loi-aoi, label: "AOI", icon: aoi}
+          - {post: xu-ly-loi-reflow-oven, label: "Reflow", icon: oven}
+          - {label: "Deflux", icon: deflux, soon: true}
+          - {label: "Underfill", icon: dispenser, soon: true}
+          - {post: xu-ly-loi-csam, label: "CSAM", icon: csam}
+          - {label: "Molding", icon: molding, soon: true}
+          - {label: "Ball Mount", icon: ball, soon: true}
+          - {post: xu-ly-loi-uva, label: "UVA", icon: cure}
+      - key: con-nguoi
+        name: "Làm việc với con người"
+        icon: "🤝"
+        color: "#2f7d4f"
+        desc: "Giao tiếp với khách hàng và kỹ sư hãng, báo cáo, phối hợp khi đi site."
+        posts: [lam-viec-voi-ky-su-nuoc-ngoai]
+
+# Khối "Bắt đầu từ đâu?" ở trang chủ
+start:
+  - key: moi-vao-nghe
+    icon: "🧑‍🔧"
+    q: "Mới vào nghề FSE"
+    hint: "Nắm cách nghĩ trước, máy móc sau."
+    steps:
+      - {post: ghi-chep/troubleshooting-co-ban}
+      - {post: ghi-chep/quy-trinh-xu-ly-su-co}
+      - {url: "/back-end/", label: "Bản đồ line back-end", note: "Nhìn cả line một lượt: máy nào đứng ở đâu, làm gì."}
+      - {post: ghi-chep/lam-viec-voi-ky-su-nuoc-ngoai}
+  - key: may-dang-loi
+    icon: "🚨"
+    q: "Máy trên line đang lỗi"
+    hint: "Chọn máy, mở sổ tay xử lý lỗi."
+    line: ghi-chep/theo-may
+    steps:
+      - {post: ghi-chep/quy-trinh-xu-ly-su-co}
+  - key: hieu-cong-doan
+    icon: "🔬"
+    q: "Hiểu một công đoạn"
+    hint: "Đi theo đường của sản phẩm qua line."
+    steps:
+      - {post: back-end/printer}
+      - {post: back-end/spi}
+      - {post: back-end/flip-chip-mounter}
+      - {post: back-end/reflow-oven}
+      - {url: "/back-end/", label: "Các công đoạn tiếp theo", note: "Rửa flux, underfill, molding, gắn bi, cắt tách, kiểm tra."}
+  - key: toan-canh
+    icon: "🌏"
+    q: "Nhìn toàn cảnh ngành"
+    hint: "Từ thiết kế chip tới nhà máy ở Việt Nam."
+    steps:
+      - {url: "/vong-doi/", label: "Vòng đời một con chip", note: "Thiết kế, chế tạo, đóng gói, tới tay người dùng và tái chế."}
+      - {post: back-end/quang-khac}
+      - {url: "/kinh-te/", label: "Kinh tế & MBA", note: "Nhìn ngành bán dẫn và dịch vụ kỹ thuật bằng con mắt quản trị."}

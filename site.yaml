@@ -15,9 +15,9 @@ sections:
     name: "Cơ điện tử"
     desc: "Nền tảng cơ khí, điện, điều khiển, cảm biến dùng trong thiết bị bán dẫn."
   - dir: ghi-chep
-    icon: "🧰"
-    name: "Ghi chép hiện trường"
-    desc: "Kinh nghiệm lắp đặt, troubleshooting, bảo trì tại nhà máy."
+    icon: "🧭"
+    name: "Kỹ năng thực chiến"
+    desc: "Sổ tay của kỹ sư hiện trường: tư duy xử lý sự cố, xử lý lỗi từng máy trên line, và làm việc với khách hàng, kỹ sư hãng."
   - dir: kinh-te
     icon: "📈"
     name: "Kinh tế & MBA"

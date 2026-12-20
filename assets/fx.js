@@ -1,7 +1,7 @@
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // hiện dần khi cuộn tới
-  const els = document.querySelectorAll('.reveal, .mod, .st, article h2, article img, .admonition, .tbl');
+  const els = document.querySelectorAll('.reveal, .mod, .st, article h2, article img, .admonition, .tbl, .bh, .lf, .mline');
   if (!reduce && 'IntersectionObserver' in window) {
     els.forEach(el => el.classList.add('rv'));
     const io = new IntersectionObserver(es => es.forEach(en => {
@@ -35,6 +35,24 @@
     let k = 0; const step = () => { k += Math.max(1, Math.ceil(n / 30)); c.textContent = Math.min(k, n); if (k < n) requestAnimationFrame(step); };
     setTimeout(step, 300);
   });
+  // chọn luồng ở trang chủ
+  document.querySelectorAll('.sopt').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('.sopt').forEach(x => { x.classList.toggle('on', x === btn); x.setAttribute('aria-selected', x === btn); });
+    document.querySelectorAll('.spane').forEach(p => p.classList.toggle('on', p.id === btn.dataset.sp));
+  }));
+  // mở bản đồ chi tiết khi vào bằng #ban-do
+  const det = document.getElementById('ban-do');
+  if (det && det.tagName === 'DETAILS' && location.hash === '#ban-do') det.open = true;
+  // mục lục: tô mục đang đọc
+  const tl = [...document.querySelectorAll('.toc a[href^="#"]')];
+  if (tl.length && 'IntersectionObserver' in window) {
+    const map = new Map(tl.map(a => [decodeURIComponent(a.getAttribute('href').slice(1)), a]));
+    const io2 = new IntersectionObserver(es => es.forEach(en => {
+      if (!en.isIntersecting) return;
+      tl.forEach(a => a.classList.remove('act')); const a = map.get(en.target.id); if (a) a.classList.add('act');
+    }), { rootMargin: '-110px 0px -70% 0px' });
+    document.querySelectorAll('article h2[id], article h3[id]').forEach(h => io2.observe(h));
+  }
   // header co lại khi cuộn
   const h = document.querySelector('header');
   addEventListener('scroll', () => h && h.classList.toggle('small', scrollY > 30), { passive: true });

@@ -88,6 +88,8 @@ def load_posts():
                 "out": OUT / sec["dir"] / slug / "index.html",
                 "body": body if bundle else fix_relative(body),
                 "toc": toc,
+                "slug": slug,
+                "mins": max(1, round(len(plain(body).split()) / 220)),
             })
     return posts
 
@@ -416,10 +418,11 @@ def flow_strip(P):
 def process_map(published_urls):
     f = ROOT / "process.yaml"
     if not f.exists():
-        return ""
+        return "", ""
     P = yaml.safe_load(f.read_text(encoding="utf-8"))
-    out = [f'<section class="pmap" id="ban-do"><h2>{e(P.get("title", "Bản đồ quy trình"))}</h2>',
-           markdown.markdown(P.get("intro", "")), flow_strip(P)]
+    head = (f'<section class="pmap"><h2>{e(P.get("title", "Bản đồ quy trình"))}</h2>'
+            + markdown.markdown(P.get("intro", "")) + flow_strip(P) + "</section>")
+    out = []
     for m in P["modules"]:
         cards = []
         for i, st in enumerate(m["stations"], 1):
@@ -435,9 +438,147 @@ def process_map(published_urls):
         out.append(f'<div class="mod" id="m-{e(m["code"])}"><div class="mh"><span class="code">{e(m["code"])}</span>'
                    f'<b>{e(m["name"])}</b><span class="md">{e(m.get("desc", ""))}</span></div>'
                    f'<div class="grid">{"".join(cards)}</div></div>')
-    out.append("</section>")
-    return "".join(out)
+    return head, "".join(out)
 
+
+
+# ---------- luồng đọc (paths.yaml) ----------
+PATHS = (yaml.safe_load((ROOT / "paths.yaml").read_text(encoding="utf-8")) or {}) if (ROOT / "paths.yaml").exists() else {}
+BR_COLORS = ["#e8731a", "#0b6e99", "#2f7d4f", "#8a5cc2", "#c2477a", "#3a8f9e"]
+
+
+def _short(t, n=150):
+    t = t or ""
+    return t if len(t) <= n else t[:n - 3].rsplit(" ", 1)[0] + "…"
+
+
+def build_branches(sec, ps):
+    """Nhóm bài của một mục thành các nhánh theo thứ tự đọc."""
+    by_slug = {p["slug"]: p for p in ps}
+    used, out = set(), []
+    if sec["dir"] == "back-end" and (ROOT / "process.yaml").exists():
+        P = yaml.safe_load((ROOT / "process.yaml").read_text(encoding="utf-8"))
+        for i, m in enumerate(P.get("modules", [])):
+            items = []
+            for st in m["stations"]:
+                sl = (st.get("post") or "").strip("/").split("/")[-1]
+                if sl in by_slug and sl not in used:
+                    used.add(sl)
+                    items.append({"post": by_slug[sl]})
+            if items:
+                out.append({"key": "nhanh-" + slugify(m["code"]), "name": m["name"], "code": m["code"],
+                            "color": BR_COLORS[i % len(BR_COLORS)], "desc": m.get("desc", ""), "items": items})
+    else:
+        conf = ((PATHS.get("sections") or {}).get(sec["dir"]) or {})
+        for b in conf.get("branches") or []:
+            items = []
+            for it in b.get("posts") or []:
+                it = dict(it) if isinstance(it, dict) else {"post": it}
+                p = by_slug.get(it.get("post"))
+                if p:
+                    used.add(p["slug"])
+                    items.append({**it, "post": p})
+                elif it.get("soon"):
+                    items.append({**it, "post": None})
+            if any(x["post"] for x in items):
+                out.append({**b, "items": items})
+    rest = [p for p in ps if p["slug"] not in used]
+    if rest:
+        out.append({"key": "khac", "name": "Kiến thức mở rộng" if sec["dir"] == "back-end" else "Bài khác",
+                    "icon": "📎", "color": "#66727f", "desc": "Các bài chưa xếp vào nhánh nào ở trên.",
+                    "items": [{"post": p} for p in rest]})
+    return out
+
+
+def line_strip(items):
+    cells = []
+    for it in items:
+        ico = f'<svg viewBox="0 0 64 64" aria-hidden="true"><use href="{BASE}assets/icons.svg#i-{e(it.get("icon", "conveyor"))}"/></svg>'
+        lab = e(it.get("label") or (it["post"]["title"] if it.get("post") else ""))
+        if it.get("post"):
+            cells.append(f'<a class="mc" href="{it["post"]["url"]}" title="{e(it["post"]["title"])}">{ico}<span>{lab}</span></a>')
+        else:
+            cells.append(f'<span class="mc soon" title="Sắp có">{ico}<span>{lab}</span><i>sắp có</i></span>')
+    return f'<div class="mline"><div class="mtrack">{"<span class=ma></span>".join(cells)}</div></div>'
+
+
+def _leaf(p, n):
+    return (f'<li class="lf"><a class="leaf" href="{p["url"]}"><span class="ln">{n}</span>'
+            f'<span class="lt"><b>{e(p["title"])}</b><small>{e(_short(p["summary"]))}</small></span>'
+            f'<span class="lm">{p["mins"]} phút</span></a></li>')
+
+
+def tree_html(sec, branches, root=None):
+    if not branches:
+        return '<p class="empty">Chưa có bài viết.</p>'
+    root = root or ((PATHS.get("sections") or {}).get(sec["dir"]) or {}).get("root") or sec["name"]
+    pills = "".join(
+        f'<a class="ovn" href="#{e(b["key"])}" style="--c:{b["color"]}"><span>{e(b.get("icon") or b.get("code", ""))}</span>'
+        f'<b>{e(b["name"])}</b><small>{sum(1 for x in b["items"] if x["post"])} bài</small></a>' for b in branches)
+    ov = (f'<div class="ov reveal"><span class="ovr">{e(root)}</span><div class="ovb" style="--n:{len(branches)}">{pills}</div></div>'
+          if len(branches) > 1 else "")
+    blocks = []
+    for b in branches:
+        ps = [x["post"] for x in b["items"] if x["post"]]
+        badge = f'<span class="bi">{e(b["icon"])}</span>' if b.get("icon") else f'<span class="bi code">{e(b.get("code", ""))}</span>'
+        line = line_strip(b["items"]) if b.get("line") else ""
+        blocks.append(f'<section class="lbr" id="{e(b["key"])}" style="--c:{b["color"]}"><div class="bh">{badge}'
+                      f'<div><h2>{e(b["name"])}</h2><p>{e(b.get("desc", ""))}</p></div><span class="bn">{len(ps)} bài</span></div>'
+                      f'{line}<ol class="leaves">{"".join(_leaf(p, i) for i, p in enumerate(ps, 1))}</ol></section>')
+    return f'{ov}<div class="tree">{"".join(blocks)}</div>'
+
+
+def path_nav(p, branches, sec):
+    """Hộp luồng đọc đầu bài + nút đọc tiếp cuối bài."""
+    seq = [(b, x["post"]) for b in branches for x in b["items"] if x["post"]]
+    idx = next((i for i, (_, q) in enumerate(seq) if q is p), None)
+    if idx is None:
+        return "", ""
+    b = seq[idx][0]
+    inb = [q for bb, q in seq if bb is b]
+    k = inb.index(p)
+    dots = "".join(f'<a href="{q["url"]}" title="{e(q["title"])}"{" class=on aria-current=page" if q is p else ""}>{i}</a>'
+                   for i, q in enumerate(inb, 1))
+    top = (f'<div class="path" role="navigation" style="--c:{b["color"]}" aria-label="Luồng đọc"><span class="pl">Luồng đọc · '
+           f'<a href="{BASE}{sec["dir"]}/#{e(b["key"])}">{e(b["name"])}</a></span>'
+           f'<span class="pdots">{dots}</span><span class="pc">Bài {k + 1}/{len(inb)} · {p["mins"]} phút đọc</span></div>')
+    prv = seq[idx - 1][1] if idx > 0 else None
+    nxt = seq[idx + 1][1] if idx < len(seq) - 1 else None
+    pv = f'<a class="pv" href="{prv["url"]}"><small>← Bài trước</small><b>{e(prv["title"])}</b></a>' if prv else "<span></span>"
+    nx = f'<a class="nx" href="{nxt["url"]}"><small>Đọc tiếp →</small><b>{e(nxt["title"])}</b></a>' if nxt else "<span></span>"
+    return top, f'<div class="pnext" style="--c:{b["color"]}">{pv}{nx}</div>'
+
+
+def start_block(posts, branches_by_sec):
+    opts = PATHS.get("start") or []
+    if not opts:
+        return ""
+    by_url = {p["url"]: p for p in posts}
+    tabs, panes = [], []
+    for i, o in enumerate(opts):
+        steps = []
+        for st in o.get("steps") or []:
+            if st.get("post"):
+                q = by_url.get(f'{BASE}{st["post"].strip("/")}/')
+                if not q:
+                    continue
+                url, lab, note = q["url"], q["title"], _short(q["summary"], 110)
+            else:
+                url, lab, note = st["url"], st.get("label", ""), st.get("note", "")
+            steps.append(f'<li><a class="sstep" href="{e(url)}"><span class="ssn">{len(steps) + 1}</span>'
+                         f'<span><b>{e(lab)}</b><small>{e(note)}</small></span></a></li>')
+        line = ""
+        if o.get("line"):
+            sd, key = o["line"].split("/")
+            br = next((b for b in branches_by_sec.get(sd, []) if b["key"] == key), None)
+            if br:
+                line = f'<p class="shint">Chọn máy đang lỗi:</p>{line_strip(br["items"])}<p class="shint">Hoặc đọc khung chung trước:</p>'
+        tabs.append(f'<button type="button" class="sopt{" on" if i == 0 else ""}" data-sp="sp-{e(o["key"])}" role="tab" '
+                    f'aria-selected="{"true" if i == 0 else "false"}"><span>{e(o.get("icon", ""))}</span>'
+                    f'<b>{e(o["q"])}</b><small>{e(o.get("hint", ""))}</small></button>')
+        panes.append(f'<div class="spane{" on" if i == 0 else ""}" id="sp-{e(o["key"])}" role="tabpanel">{line}<ol class="ssteps">{"".join(steps)}</ol></div>')
+    return (f'<section class="start reveal"><div class="sq"><h2>Bắt đầu từ đâu?</h2><p>Chọn việc đang cần, đi theo luồng gợi ý.</p>'
+            f'<div class="sopts" role="tablist">{"".join(tabs)}</div></div><div class="spanes">{"".join(panes)}</div></section>')
 
 
 # ---------- trang Vòng đời ----------
@@ -622,20 +763,29 @@ def build():
     published = {p["url"] for p in posts}
     pmap_sec = (yaml.safe_load((ROOT / "process.yaml").read_text(encoding="utf-8")) or {}).get("section", "back-end") \
         if (ROOT / "process.yaml").exists() else None
-    pmap = process_map(published)
+    pmap_head, pmap_mods = process_map(published)
+    branches_by_sec = {sec["dir"]: build_branches(sec, by_sec[sec["dir"]]) for sec in CFG["sections"]}
 
     for sec in CFG["sections"]:
         ps = by_sec[sec["dir"]]
+        brs = branches_by_sec[sec["dir"]]
         for i, p in enumerate(ps):
-            prev_ = f'<a href="{ps[i-1]["url"]}">← {e(ps[i-1]["title"])}</a>' if i > 0 else "<span></span>"
-            next_ = f'<a href="{ps[i+1]["url"]}">{e(ps[i+1]["title"])} →</a>' if i < len(ps) - 1 else "<span></span>"
+            top, bottom = path_nav(p, brs, sec)
+            if not bottom:
+                prev_ = f'<a href="{ps[i-1]["url"]}">← {e(ps[i-1]["title"])}</a>' if i > 0 else "<span></span>"
+                next_ = f'<a href="{ps[i+1]["url"]}">{e(ps[i+1]["title"])} →</a>' if i < len(ps) - 1 else "<span></span>"
+                bottom = f'<div class="pager">{prev_}{next_}</div>'
             meta = f'<a href="{BASE}{sec["dir"]}/">{e(sec["name"])}</a>' + (f' · {fmt(p["date"])}' if p["date"] else "")
             body = (f'<div class="post"><div><article><h1>{e(p["title"])}</h1><div class="meta">{meta}<br>{tag_links(p["tags"])}</div>'
-                    f'{p["body"]}</article><div class="pager">{prev_}{next_}</div></div>{toc_html(p["toc"])}</div>')
+                    f'{top}{p["body"]}</article>{bottom}</div>{toc_html(p["toc"])}</div>')
             write(p["out"], p["title"], body, sec["dir"], p["summary"] or None)
-        extra = pmap + "<h2>Tất cả bài viết</h2>" if sec["dir"] == pmap_sec and pmap else ""
+        if sec["dir"] == pmap_sec and pmap_head:
+            mid = (f'{pmap_head}<h2 class="hd">Luồng đọc theo line</h2>{tree_html(sec, brs, "Line back-end")}'
+                   f'<details class="pdet" id="ban-do"><summary>Bản đồ chi tiết từng trạm trong line</summary>{pmap_mods}</details>')
+        else:
+            mid = tree_html(sec, brs)
         write(OUT / sec["dir"] / "index.html", sec["name"],
-              f'<div class="ph reveal"><h1>{e(sec["name"])}</h1><p class="lead">{e(sec.get("desc", ""))}</p></div>{extra}{post_cards(ps, False)}', sec["dir"], sec.get("desc"))
+              f'<div class="ph reveal"><h1>{e(sec["name"])}</h1><p class="lead">{e(sec.get("desc", ""))}</p></div>{mid}', sec["dir"], sec.get("desc"))
 
     for f in CONTENT.glob("*.md"):  # trang lẻ, vd gioi-thieu.md
         if f.name.startswith("_"):
@@ -673,7 +823,7 @@ def build():
                  f'<span>Từ ý tưởng, thiết kế, chế tạo, đóng gói tới điện thoại và tái chế — Việt Nam đã có gì.</span><small>xem hành trình →</small></a>') if (ROOT / "lifecycle.yaml").exists() else ""
     book_card = (f'<a class="sec reveal book-card" href="{BASE}tu-sach/"><span class="si">📚</span><b>Tủ sách</b>'
                  f'<span>Sách đã đọc, đang đọc và muốn đọc, kèm cảm nhận.</span><small>mở tủ sách →</small></a>') if (ROOT / "books.yaml").exists() else ""
-    home = (f'{hero}<h2 class="hd reveal">Khám phá</h2><div class="secs">{life_card}{blocks}{travel_card}{book_card}</div>'
+    home = (f'{hero}{start_block(posts, branches_by_sec)}<h2 class="hd reveal">Khám phá</h2><div class="secs">{life_card}{blocks}{travel_card}{book_card}</div>'
             f'<h2 class="hd reveal">Bài mới nhất ✨</h2>{post_cards(latest)}')
     write(OUT / "index.html", CFG["title"], home, "home")
     rb, rh = report_page()

@@ -14,4 +14,5 @@ Trả lời người dùng bằng tiếng Việt.
 1. Không commit thư mục `site/`.
 2. Giữ tương thích front matter: `title, date, tags, summary, order, draft`.
 3. Sau mỗi thay đổi: chạy `python build.py`, mở trang để kiểm tra trước khi báo xong.
-4. Khi giúp viết nội dung: không đưa thông tin thuộc NDA của khách hàng hay hãng thiết bị (thông số và recipe riêng, layout nhà máy, ảnh trong fab, trích manual).
+4. Bài mới trong `content/ghi-chep/` (mục "Kỹ năng thực chiến"): thêm slug vào đúng nhánh trong `paths.yaml` (luồng đọc). Bài back-end tự xếp theo `process.yaml`.
+5. Khi giúp viết nội dung: không đưa thông tin thuộc NDA của khách hàng hay hãng thiết bị (thông số và recipe riêng, layout nhà máy, ảnh trong fab, trích manual).
