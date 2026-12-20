@@ -4,6 +4,39 @@
 title: "Những nơi mình đã đi qua"
 intro: "Mỗi chuyến đi một màu. Bấm vào ghim để xem ảnh và ghi chú, bấm tên chuyến bên cạnh để bay tới đó."
 trips:
+  - name: "Malaysia"
+    slug: malaysia-2026
+    emoji: "🇲🇾"
+    color: "#2B6E6A"
+    zh: ["大馬"]
+    seal: "南洋遊記"
+    cover: {photo: "/du-lich/malaysia-2026/sultan-abdul-samad.jpg", caption: "Quảng trường Độc Lập trước tòa nhà Sultan Abdul Samad"}
+    headline: "Malaysia"
+    subhead: "Kuala Lumpur và Penang"
+    route: true
+    tagline: "Từ phố người Hoa, khu chợ Art Deco và quảng trường Độc Lập ở Kuala Lumpur, tới tháp đôi về đêm, động Batu với 272 bậc cầu vồng, rồi ra đảo Penang dạo phố tranh tường George Town."
+    cities: ["Kuala Lumpur", "Penang"]
+    days:
+      - title: "Phố cổ Kuala Lumpur"
+        color: "#2B6E6A"
+        places:
+          - {name: "Phố Petaling", zh: "茨廠街", lat: 3.1438, lon: 101.6980, photo: "/du-lich/malaysia-2026/petaling.jpg", quote: "Khu phố người Hoa giữa Kuala Lumpur", note: "Con phố chính của khu người Hoa ở Kuala Lumpur, mái che dài suốt phố, hai bên là sạp hàng, quán ăn và nhà phố cũ. Tấm biển ở cổng viết bằng tiếng Mã Lai, tiếng Anh và chữ Hán; dải băng chào mừng ghi đủ bốn thứ tiếng Mã Lai, Anh, Hoa, Tamil."}
+          - {name: "Central Market (Pasar Seni)", zh: "中央藝術坊", lat: 3.1458, lon: 101.6956, photos: ["/du-lich/malaysia-2026/central-market.jpg", "/du-lich/malaysia-2026/hieu-sach.jpg"], quote: "Since 1888", note: "Khởi đầu là chợ tươi năm 1888; tòa nhà xanh nhạt kiểu Art Deco hiện nay hoàn thành năm 1937. Nay chợ thành nơi bán đồ thủ công, vải batik, tranh và quà lưu niệm, chỉ cách phố Petaling vài phút đi bộ. Cùng ngày còn ghé một hiệu sách, giữa những bức tường kệ sách cao kín trần."}
+          - {name: "Quảng trường Độc Lập (Dataran Merdeka)", zh: "獨立廣場", lat: 3.1479, lon: 101.6934, photos: ["/du-lich/malaysia-2026/sultan-abdul-samad.jpg", "/du-lich/malaysia-2026/dataran-merdeka.jpg"], quote: "Nơi Malaysia tuyên bố độc lập", note: "Ngày 31/8/1957, nền độc lập được tuyên bố tại bãi cỏ này, thời Anh vốn là sân cricket. Cột cờ cao khoảng 95 m đứng ở một góc quảng trường. Đối diện là tòa nhà Sultan Abdul Samad, hoàn thành năm 1897, mái vòm hình củ hành ốp đồng, phong cách Ấn–Hồi (Indo-Saracenic)."}
+      - title: "Tháp đôi về đêm"
+        color: "#3E5C8A"
+        places:
+          - {name: "Tháp đôi Petronas", zh: "雙子塔", lat: 3.1579, lon: 101.7116, photo: "/du-lich/malaysia-2026/petronas.jpg", quote: "452 m, 88 tầng", note: "Hai tòa tháp 88 tầng cao 451,9 m, từng là tòa nhà cao nhất thế giới từ 1998 đến 2004 và đến nay vẫn là tháp đôi cao nhất thế giới. Cây cầu nối hai tháp nằm ở tầng 41–42. Ban đêm cả hai tháp sáng trắng, đứng từ ngã tư phía trước mới chụp được trọn chiều cao."}
+      - title: "Động Batu"
+        color: "#B07A2A"
+        places:
+          - {name: "Động Batu (Batu Caves)", zh: "黑風洞", lat: 3.2379, lon: 101.6840, photos: ["/du-lich/malaysia-2026/batu-murugan.jpg", "/du-lich/malaysia-2026/batu-trong-dong.jpg"], quote: "272 bậc cầu vồng", note: "Quần thể đền Hindu trong các hang đá vôi ở ngoại ô Kuala Lumpur. Tượng thần Murugan dát vàng cao 42,7 m, khánh thành năm 2006, là tượng cao nhất Malaysia. 272 bậc thang dẫn lên hang đền được sơn bảy màu từ tháng 8/2018. Trong lòng hang cao vút là những ngôi đền nhỏ sặc sỡ dưới vách đá phủ rêu."}
+      - title: "George Town, Penang"
+        color: "#2F7D8C"
+        places:
+          - {name: "Bờ biển George Town", zh: "檳城", lat: 5.4131, lon: 100.3416, photo: "/du-lich/malaysia-2026/penang-bien.jpg", note: "Đứng trên cầu gỗ nhìn ra eo biển giữa đảo Penang và đất liền, nước xanh ngọc, tàu thuyền qua lại, phía xa là cây cầu vượt biển nối đảo với bán đảo Mã Lai. Khu phố cổ George Town được UNESCO công nhận di sản thế giới năm 2008."}
+          - {name: "Tranh tường Kids on Bicycle", zh: "壁畫", lat: 5.41468, lon: 100.33823, photo: "/du-lich/malaysia-2026/penang-xe-dap.jpg", quote: "Một chiếc xe đạp thật, hai đứa trẻ vẽ", note: "Bức tranh tường nổi tiếng nhất George Town trên phố Armenian, do họa sĩ Ernest Zacharevic vẽ năm 2012 cho George Town Festival: hai chị em vẽ trên tường ngồi trên một chiếc xe đạp thật gắn vào tường. Khách xếp hàng chờ để chụp ảnh cùng."}
+          - {name: "Con hẻm ô màu", zh: "傘巷", lat: 5.4170, lon: 100.3380, photo: "/du-lich/malaysia-2026/penang-hem-o.jpg", note: "Một con hẻm nhỏ trong phố cổ, phía trên giăng kín những chiếc ô bảy màu, hai bên là tường trắng và tranh vẽ mèo."}
   - name: "Bắc Ninh"
     slug: bac-ninh-2026
     emoji: "🎶"
