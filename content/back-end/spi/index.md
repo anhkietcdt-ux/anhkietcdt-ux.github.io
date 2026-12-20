@@ -233,6 +233,9 @@ Trước khi dùng số đo SPI để chỉnh quy trình, cần biết sai số 
     - Kiểm tra băng tải, kẹp, độ rơ của trục X/Y.
     - Lịch hiệu chuẩn và cách hiệu chuẩn cụ thể làm theo tài liệu của hãng máy.
 
+!!! note "Xử lý sự cố"
+    Khi chính máy có vấn đề (số đo trôi, false call tăng, băng tải, alarm), xem sổ tay [Xử lý lỗi máy SPI](/ghi-chep/xu-ly-loi-spi/).
+
 ## Tài liệu tham khảo
 
 - T.-W. Hui, G. K.-H. Pang, [3-D Measurement of Solder Paste Using Two-Step Phase Shift Profilometry](https://hub.hku.hk/bitstream/10722/58757/1/Content.pdf), IEEE Trans. Electronics Packaging Manufacturing, 2008
