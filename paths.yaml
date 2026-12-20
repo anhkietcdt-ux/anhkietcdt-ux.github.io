@@ -13,7 +13,7 @@ sections:
         icon: "🧭"
         color: "#0b6e99"
         desc: "Khung chung cho mọi máy: tách triệu chứng, khoanh vùng, kiểm từ nhanh tới lâu. Nên đọc trước."
-        posts: [quy-trinh-xu-ly-su-co, troubleshooting-co-ban]
+        posts: [quy-trinh-xu-ly-su-co, troubleshooting-co-ban, loi-chap-chon]
       - key: theo-may
         name: "Xử lý lỗi theo máy trên line"
         icon: "🛠️"
