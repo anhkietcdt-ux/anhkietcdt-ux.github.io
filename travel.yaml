@@ -4,6 +4,29 @@
 title: "Những nơi mình đã đi qua"
 intro: "Mỗi chuyến đi một màu. Bấm vào ghim để xem ảnh và ghi chú, bấm tên chuyến bên cạnh để bay tới đó."
 trips:
+  - name: "Tam Đảo"
+    slug: tam-dao-2026
+    emoji: "🌫️"
+    color: "#4F6D7A"
+    zh: ["三島"]
+    seal: "三島遊記"
+    cover: {photo: "/du-lich/tam-dao-2026/lau-dai.jpg", caption: "Trên ban công lâu đài Tam Đảo nhìn ra thị trấn"}
+    headline: "Tam Đảo"
+    subhead: "thị trấn trong mây"
+    route: true
+    tagline: "Hai ngày trên thị trấn nghỉ mát người Pháp dựng giữa núi: lâu đài kiểu châu Âu, những dãy nhà bám sườn đồi, phiến đá khắc chữ và một buổi hoàng hôn nhìn xuống đồng bằng."
+    cities: ["Tam Đảo"]
+    days:
+      - title: "Lâu đài và thị trấn"
+        color: "#4F6D7A"
+        places:
+          - {name: "Lâu đài Tam Đảo", zh: "古堡", lat: 21.4578, lon: 105.6452, photo: "/du-lich/tam-dao-2026/lau-dai.jpg", quote: "Một góc châu Âu giữa núi", note: "Lâu đài nằm trên đồi Toàn Quyền, gần trung tâm thị trấn. Kiến trúc pha trộn Tân Gothic và Phục Hưng, lấy cảm hứng từ lâu đài Peleș (Romania) và Neuschwanstein (Đức). Từ ban công nhìn ra được các khách sạn mái nhọn và ngọn núi có tháp truyền hình phía sau."}
+          - {name: "Thị trấn trên sườn núi", zh: "三島", lat: 21.4560, lon: 105.6440, photo: "/du-lich/tam-dao-2026/thi-tran.jpg", note: "Thị trấn nằm ở độ cao khoảng 900 m. Tên Tam Đảo (Ba Đảo) đến từ ba ngọn Thạch Bàn, Thiên Thị và Phù Nghĩa, những ngày mây phủ trông như ba hòn đảo nhô lên. Hơn 100 năm trước người Pháp chọn nơi đây làm khu nghỉ dưỡng, từng có tới 163 công trình kiểu Pháp; nay nhà cửa, khách sạn xếp tầng tầng trên sườn đồi."}
+      - title: "Đá chữ và hoàng hôn"
+        color: "#B07A3C"
+        places:
+          - {name: "Phiến đá chữ Tam Đảo", zh: "石", lat: 21.4552, lon: 105.6448, photo: "/du-lich/tam-dao-2026/da-chu.jpg", note: "Phiến đá trắng lớn khắc hai chữ Tam Đảo bằng nét thư pháp, một điểm chụp ảnh quen thuộc trong thị trấn."}
+          - {name: "Hoàng hôn trên núi", zh: "夕陽", lat: 21.4595, lon: 105.6405, photo: "/du-lich/tam-dao-2026/hoang-hon.jpg", quote: "Mặt trời lặn sau dãy núi", note: "Chiều muộn ngồi trên một sân gỗ bên sườn núi, nhìn mặt trời xuống dần sau các dãy núi phía tây, bên dưới là đồng bằng mờ sương."}
   - name: "Núi Cấm – Miếu Bà Chúa Xứ"
     slug: nui-cam-2026
     emoji: "🙏"
