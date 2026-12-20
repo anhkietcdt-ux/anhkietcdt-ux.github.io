@@ -166,6 +166,9 @@ Nối thêm dữ liệu X-ray cho các unit nghi ngờ sẽ cho biết dấu hi�
 !!! warning "Post-AOI đạt không có nghĩa là mối hàn đạt"
     Post-AOI không nhìn thấy mối hàn. Một unit qua Post-AOI vẫn có thể có bump hở hoặc bắc cầu. Kế hoạch kiểm tra phải có X-ray (theo mẫu hoặc toàn bộ tùy sản phẩm) và test điện ở cuối line; Post-AOI chỉ là một lớp lọc trong đó.
 
+!!! note "Xử lý sự cố"
+    Khi chính máy có vấn đề (số đo trôi, false call tăng, băng tải, alarm), xem sổ tay [Xử lý lỗi máy AOI](/ghi-chep/xu-ly-loi-aoi/).
+
 ## Tài liệu tham khảo
 
 - Semiconductor Digest, [X-Ray Inspection Identifies Flip Chip Defects](https://sst.semiconductor-digest.com/?p=35342) (góc nghiêng X-ray, giới hạn phát hiện nứt)

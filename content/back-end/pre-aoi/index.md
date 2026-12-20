@@ -188,6 +188,9 @@ Siết giới hạn thì bớt lọt lỗi nhưng tăng báo nhầm, và ngượ
 | Fiducial khó đọc | Cả strip lệch cùng chiều | Đổi kiểu đèn cho fiducial, dùng fiducial cục bộ |
 | Giới hạn quá chặt so với khả năng tự căn chỉnh | Nhiều unit bị loại nhưng sau lò vẫn tốt | Nới giới hạn có dữ liệu chứng minh |
 
+!!! note "Xử lý sự cố"
+    Khi chính máy có vấn đề (số đo trôi, false call tăng, băng tải, alarm), xem sổ tay [Xử lý lỗi máy AOI](/ghi-chep/xu-ly-loi-aoi/).
+
 ## Tài liệu tham khảo
 
 - L. Sherwood, P. Lipson, [To be or not to be (before reflow): That is the question (in AOI)](https://www.electronics.org/system/files/technical_resource/E9%26S03_02.pdf), IPC APEX (chi phí sửa theo khâu, tỉ lệ lỗi gắn, dữ liệu lệch)
