@@ -27,7 +27,7 @@ def read_md(path: Path, with_toc=False):
         meta = yaml.safe_load(fm) or {}
     md = markdown.Markdown(extensions=MD_EXT)
     body = md.convert(text)
-    body = body.replace("<table>", '<div class="tbl"><table>').replace("</table>", "</table></div>")
+    body = body.replace("<table>", '<div class="tbx"><div class="tbl"><table>').replace("</table>", "</table></div></div>")
     return (meta, body, md.toc_tokens) if with_toc else (meta, body)
 
 

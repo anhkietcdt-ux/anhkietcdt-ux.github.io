@@ -1,7 +1,7 @@
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // hiện dần khi cuộn tới
-  const els = document.querySelectorAll('.reveal, .mod, .st, article h2, article img, .admonition, .tbl, .bh, .lf, .mline');
+  const els = document.querySelectorAll('.reveal, .mod, .st, article h2, article img, .admonition, .tbx, .bh, .lf, .mline');
   if (!reduce && 'IntersectionObserver' in window) {
     els.forEach(el => el.classList.add('rv'));
     const io = new IntersectionObserver(es => es.forEach(en => {
@@ -12,6 +12,16 @@
     }), { rootMargin: '0px 0px -8% 0px' });
     els.forEach(el => io.observe(el));
   }
+  // bảng rộng: bóng mờ mép khi còn cột bị khuất, gợi ý vuốt ngang
+  document.querySelectorAll('.tbx').forEach(w => {
+    const t = w.querySelector('.tbl'); if (!t) return;
+    const h = document.createElement('div'); h.className = 'tbx-h'; h.textContent = 'Vuốt ngang để xem thêm cột →'; w.appendChild(h);
+    const upd = () => {
+      const m = t.scrollWidth - t.clientWidth;
+      w.classList.toggle('scr', m > 2); w.classList.toggle('sl', t.scrollLeft > 2); w.classList.toggle('sr', t.scrollLeft < m - 2);
+    };
+    t.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+  });
   // chữ chạy ở trang chủ
   const r = document.getElementById('role');
   if (r) {

@@ -480,6 +480,20 @@ article img{margin:28px auto}
 .tbl th{background:color-mix(in srgb,var(--acc) 11%,var(--card));font-weight:700;font-size:14px;white-space:nowrap}
 .tbl td{padding:10px 12px}.tbl td:first-child{font-weight:600}
 .tbl tbody tr:nth-child(even){background:color-mix(in srgb,var(--code) 55%,transparent)}
+/* bảng rộng: khung ngoài giữ bóng mép, bảng cuộn bên trong */
+.tbx{position:relative;margin:1.3em 0 1.6em}.tbx>.tbl{margin:0}
+.tbx::after{content:"";position:absolute;top:1px;bottom:1px;right:1px;width:28px;border-radius:0 12px 12px 0;pointer-events:none;opacity:0;transition:opacity .25s;
+background:linear-gradient(to left,rgba(31,42,54,.16),rgba(31,42,54,0))}
+.tbx.sr::after{opacity:1}
+.tbx-h{display:none;margin:6px 2px 0;font-size:12.5px;color:var(--mute);text-align:right;transition:opacity .25s}
+.tbx.scr .tbx-h{display:block}.tbx.scr:not(.sr) .tbx-h{opacity:0}
+.tbx.scr td:first-child,.tbx.scr th:first-child{position:sticky;left:0;z-index:1;background:var(--card);transition:box-shadow .25s}
+.tbx.scr tbody tr:nth-child(even) td:first-child{background:color-mix(in srgb,var(--code) 55%,var(--card))}
+.tbx.scr th:first-child{background:color-mix(in srgb,var(--acc) 11%,var(--card))}
+.tbx.sl td:first-child,.tbx.sl th:first-child{box-shadow:7px 0 8px -6px rgba(31,42,54,.3)}
+@media(prefers-color-scheme:dark){.tbx::after{background:linear-gradient(to left,rgba(0,0,0,.55),rgba(0,0,0,0))}.tbx.sl td:first-child,.tbx.sl th:first-child{box-shadow:7px 0 8px -6px rgba(0,0,0,.7)}}
+@media(max-width:600px){.tbl table{font-size:14px;line-height:1.55}.tbl th{font-size:13px}.tbl td,.tbl th{padding:8px 10px}
+.tbl table:has(th:nth-child(4)){min-width:640px}.tbl{-webkit-overflow-scrolling:touch;scrollbar-width:thin}}
 .admonition{border:0;border-left:4px solid var(--acc);background:color-mix(in srgb,var(--acc) 7%,var(--card));box-shadow:none;padding:10px 20px 8px}
 .admonition.warning,.admonition.danger{border-left-color:var(--org);background:color-mix(in srgb,var(--org) 8%,var(--card))}
 @media(prefers-color-scheme:dark){.admonition.warning{background:color-mix(in srgb,var(--org) 12%,var(--card))}}
