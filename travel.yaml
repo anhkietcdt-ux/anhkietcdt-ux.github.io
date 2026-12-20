@@ -4,6 +4,28 @@
 title: "Những nơi mình đã đi qua"
 intro: "Mỗi chuyến đi một màu. Bấm vào ghim để xem ảnh và ghi chú, bấm tên chuyến bên cạnh để bay tới đó."
 trips:
+  - name: "Thái Lan"
+    slug: thai-lan-2026
+    emoji: "🌴"
+    color: "#1F5C99"
+    zh: ["泰國"]
+    seal: "暹羅遊記"
+    cover: {photo: "/du-lich/thai-lan-2026/iconsiam.jpg", caption: "Trước ICONSIAM bên bờ sông Chao Phraya"}
+    headline: "Thái Lan"
+    subhead: "Bangkok và Pattaya"
+    route: true
+    tagline: "Từ bờ sông Chao Phraya ở Bangkok xuống biển Pattaya: trung tâm thương mại bên sông, khu vườn nhiệt đới đầy xương rồng và dòng chữ PATTAYA CITY trên đồi nhìn ra vịnh."
+    cities: ["Bangkok", "Pattaya"]
+    days:
+      - title: "Bangkok"
+        color: "#1F5C99"
+        places:
+          - {name: "ICONSIAM và sông Chao Phraya", zh: "暹羅", lat: 13.7267, lon: 100.5105, photos: ["/du-lich/thai-lan-2026/iconsiam.jpg", "/du-lich/thai-lan-2026/song-chao-phraya.jpg"], quote: "Bên bờ Thonburi", note: "Khu phức hợp thương mại, khách sạn và căn hộ ở bờ Thonburi của sông Chao Phraya, đối diện khu trung tâm Bangkok. Trung tâm thương mại mở cửa tháng 11/2018, mặt ngoài phủ kính gấp nếp; tầng trệt có khu chợ nổi tái hiện trong nhà. Dọc bờ sông là công viên ven sông rộng hơn 10.000 m², tàu thuyền qua lại liên tục."}
+      - title: "Pattaya"
+        color: "#D0803A"
+        places:
+          - {name: "Vườn nhiệt đới Nong Nooch", zh: "花園", lat: 12.7647, lon: 100.9358, photo: "/du-lich/thai-lan-2026/nong-nooch.jpg", quote: "Cả một sân xương rồng", note: "Khu vườn ở huyện Sattahip, phía nam Pattaya. Năm 1954 vợ chồng Pisit và Nongnooch Tansacha mua mảnh đất này định làm vườn cây ăn trái, sau đổi ý trồng cây và hoa nhiệt đới; vườn mở cửa đón khách từ năm 1980 và mang tên bà Nongnooch. Ngay gần cổng chính là khu nhà kính xương rồng, trồng kín những cây xương rồng thùng vàng như trong ảnh."}
+          - {name: "Dòng chữ PATTAYA CITY", zh: "芭堤雅", lat: 12.9230, lon: 100.8705, photo: "/du-lich/thai-lan-2026/pattaya.jpg", note: "Dòng chữ lớn PATTAYA màu đỏ và city màu trắng nằm trên đồi Pratumnak, ngay sau bến Bali Hai, nhìn ra vịnh Pattaya đầy tàu cao tốc chờ khách ra đảo. Biển chữ đã có hơn 20 năm và vừa được làm mới với hệ thống đèn LED."}
   - name: "Tam Đảo"
     slug: tam-dao-2026
     emoji: "🌫️"
