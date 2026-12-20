@@ -4,6 +4,25 @@
 title: "Những nơi mình đã đi qua"
 intro: "Mỗi chuyến đi một màu. Bấm vào ghim để xem ảnh và ghi chú, bấm tên chuyến bên cạnh để bay tới đó."
 trips:
+  - name: "Núi Bà Đen – chùa Hang"
+    slug: nui-ba-den-2026
+    emoji: "⛰️"
+    color: "#8A5A2B"
+    zh: ["西補陀山"]
+    seal: "西寧遊記"
+    cover: {photo: "/du-lich/nui-ba-den-2026/tuong-phat-ba.jpg", caption: "Dưới chân tượng Phật Bà Tây Bổ Đà Sơn"}
+    headline: "Núi Bà Đen"
+    subhead: "lên nóc nhà Nam Bộ"
+    route: true
+    tagline: "Một ngày ở Tây Ninh: ghé chùa Hang trong lòng hang đá, chiêm bái tượng Phật Bà Tây Bổ Đà Sơn trên đỉnh núi, dâng đăng khi trời tối và xem nhạc nước dưới chân tượng Di Lặc."
+    cities: ["Tây Ninh"]
+    days:
+      - title: "Từ chùa Hang lên đỉnh núi"
+        color: "#8A5A2B"
+        places:
+          - {name: "Chùa Hang (Linh Sơn Long Châu)", zh: "靈山龍珠", lat: 11.3745, lon: 106.1620, note: "Ngôi chùa dựng trong lòng hang đá tự nhiên trên sườn núi, ở khu Ma Thiên Lãnh, nơi ba ngọn núi Bà Đen, núi Heo và núi Phụng gặp nhau. Chùa khởi nguồn từ một am nhỏ trong hang vào khoảng giữa thế kỷ XIX; chánh điện thờ Linh Sơn Thánh Mẫu. Có tuyến cáp treo nối chân núi với khu chùa Hang ở lưng chừng núi."}
+          - {name: "Tượng Phật Bà Tây Bổ Đà Sơn", zh: "西補陀山", lat: 11.3814, lon: 106.1711, photos: ["/du-lich/nui-ba-den-2026/tuong-phat-ba.jpg", "/du-lich/nui-ba-den-2026/dang-den.jpg"], quote: "Nóc nhà Nam Bộ, 986 m", note: "Tượng đồng cao 72 m trên đỉnh núi cao nhất Nam Bộ, đúc từ hơn 170 tấn đồng đỏ, khánh thành năm 2021, giữ kỷ lục tượng Phật Bà bằng đồng cao nhất châu Á trên đỉnh núi. Khi trời tối, du khách cầm đèn giấy dự lễ dâng đăng trên quảng trường đỉnh núi."}
+          - {name: "Tượng Di Lặc và nhạc nước", zh: "彌勒", lat: 11.3822, lon: 106.1724, photo: "/du-lich/nui-ba-den-2026/nhac-nuoc-di-lac.jpg", quote: "Nụ cười hỷ xả giữa nước và ánh sáng", note: "Tôn tượng Bồ Tát Di Lặc bằng đá sa thạch cao 36 m, rộng 45 m, nặng hơn 5.000 tấn, an vị năm 2024. Quanh tượng là thác nước nhân tạo; mỗi tối có show nhạc nước kết hợp ánh sáng ngay dưới chân tượng."}
   - name: "Đà Nẵng – Hội An"
     slug: da-nang-hoi-an-2026
     emoji: "🏮"
