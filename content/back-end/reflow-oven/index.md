@@ -185,6 +185,9 @@ Bảng dưới là profile **phân loại** không chì theo IPC/JEDEC J-STD-020
 !!! warning "Trước khi sửa profile"
     Lỗi hàn thấy sau lò chưa chắc do lò. Hãy loại trừ ba thứ trước: profile đo được có còn trong cửa sổ không, nồng độ O₂ lúc chạy lô đó bao nhiêu, và dữ liệu Pre-AOI của lô đó có bất thường không. Sửa nhiệt độ lò để bù cho lỗi ở máy gắn sẽ làm hỏng cửa sổ quy trình cho các lô sau.
 
+!!! note "Xử lý sự cố"
+    Khoanh vùng lỗi do lò hay công đoạn trước, kiểm thermocouple trước khi sửa profile, tìm vùng thiếu nitơ, cặn flux ở vùng nguội: [Xử lý lỗi lò reflow](/ghi-chep/xu-ly-loi-reflow-oven/).
+
 ## Tài liệu tham khảo
 
 - IPC, [IPC-7530B: Guidelines for Temperature Profiling for Mass Soldering Processes (mục lục)](https://www.ipc.org/TOC/IPC-7530B-TOC.pdf)
