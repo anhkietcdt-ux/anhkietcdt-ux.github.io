@@ -17,12 +17,12 @@ Bài này lấy một dòng **SPI 3D của một hãng châu Á** làm tham chi�
 
 ![Chu kỳ kiểm tra](h1-chu-ky.svg)
 
-1. **Nạp board:** băng tải nhận board từ printer, kẹp cạnh giữ cố định. Board phải nằm yên tuyệt đối trong lúc chụp, vì phương pháp dịch pha giả định vật đứng yên giữa các lần chụp.
-2. **Đọc barcode và fiducial:** camera chụp ảnh 2D để đọc mã board và tìm fiducial. Từ đó máy biết board nào, đặt bản đồ pad từ Gerber lên đúng vị trí thật.
-3. **Đo nền và bù cong vênh:** máy đo bề mặt board để dựng mặt phẳng tham chiếu (zero). Chiều cao kem luôn được tính so với mặt này.
-4. **Chiếu vân và chụp:** đầu đo chạy qua từng vùng nhìn (FOV). Ở mỗi vùng, máy chiếu vân sáng lên board và chụp nhiều ảnh.
-5. **Tính toán:** phần mềm dựng bản đồ chiều cao, tách từng khối kem, tính chiều cao, diện tích, thể tích, độ lệch rồi so với giới hạn của nhóm pad.
-6. **Phán định:** board đạt thì đi tiếp sang mounter. Board lỗi thì dừng lại, hoặc báo về trạm review để người vận hành xác nhận.
+1. **Nạp board:** băng tải nhận board từ printer qua tín hiệu SMEMA, chạy tới khi chạm stopper, rồi tấm kẹp hai bên ray ép giữ cạnh board. Board phải nằm yên tuyệt đối trong lúc chụp, vì phương pháp dịch pha giả định vật đứng yên giữa các lần chụp.
+2. **Tìm fiducial, đọc barcode:** camera chụp ảnh 2D để tìm fiducial và đọc mã board. Từ đó máy biết board nào, đặt bản đồ pad từ Gerber lên đúng vị trí thật. Nếu có bad mark, máy bỏ qua board con bị đánh dấu.
+3. **Chiếu vân và chụp:** đầu đo chạy qua từng vùng nhìn (FOV) theo đường quét đã lập trong chương trình. Ở mỗi vùng, lần lượt từng máy chiếu chiếu vân và camera chụp một loạt ảnh dịch pha.
+4. **Dựng bản đồ chiều cao:** phần mềm ghép dữ liệu các hướng chiếu, lấy chiều cao vùng nền quanh từng pad làm zero và trừ phần cong vênh của board. Zero được tính ngay từ dữ liệu 3D vừa chụp, không phải một lượt đo riêng.
+5. **Tính toán:** tách từng khối kem, tính chiều cao, diện tích, thể tích, độ lệch, kiểm bắc cầu, rồi so với giới hạn của nhóm pad.
+6. **Phán định:** board đạt thì tự ra, đi tiếp sang mounter. Board lỗi thì đèn tháp chuyển đỏ và máy chờ review: người vận hành xem từng pad lỗi, xác nhận lỗi thật hay báo nhầm, rồi nhả board. Tùy cách nhà máy cài đặt, board NG có thể bị giữ lại trong máy cho đến khi có người xử lý.
 
 Bước người mới hay xem nhẹ là **bước 6**. Máy báo NG không có nghĩa là board hỏng. Nếu người vận hành bấm cho qua mọi báo lỗi vì "máy hay báo nhầm", SPI coi như vô dụng. Ngược lại, nếu máy báo nhầm quá nhiều, line sẽ ách tắc và mọi người mất niềm tin vào máy. Mục 7 nói kỹ chuyện này.
 
@@ -37,12 +37,16 @@ Bước người mới hay xem nhẹ là **bước 6**. Máy báo NG không có 
 | Đèn 2D | Ảnh màu để đọc fiducial, barcode, xem lại lỗi | Đèn yếu hoặc lệch màu làm đọc fiducial chập chờn |
 | Gantry X/Y | Đưa đầu đo tới từng FOV | Rơ, rung, mòn ray làm ghép ảnh lệch, đo offset sai |
 | Băng tải, kẹp | Giữ board phẳng và đứng yên | Kẹp lỏng, board rung; ray sai độ rộng làm board cong |
+| Bộ điều khiển đèn và máy chiếu | Cấp dòng cho từng kênh đèn, ra lệnh từng máy chiếu đổi vân | Đèn báo trên các bo phải sáng; mất giao tiếp thì máy không chụp được |
+| Ray tự chỉnh độ rộng | Đổi độ rộng ray theo chương trình khi đổi model | Hai đầu ray phải song song; không chỉnh được khi còn board trong máy |
+| Mạch an toàn | Nút dừng khẩn, công tắc cửa, khóa chế độ bảo trì | Mạch hai kênh: dừng khẩn hay mở cửa thì cắt nguồn động lực của gantry và băng tải |
 | PC xử lý ảnh | Tính bản đồ chiều cao, phán định, lưu dữ liệu | Ổ cứng đầy, mạng tới server dữ liệu chập chờn |
 
 **Các dòng máy khác nhau ở đâu?**
 
 - **Cách đo chiều cao:** đa số máy hiện nay chiếu vân (moiré, dịch pha). Một số dòng cũ hơn quét laser tam giác lượng.
-- **Số hướng chiếu:** một hướng thì rẻ và nhanh, nhưng dễ dính vùng bóng. Hai đến bốn hướng giảm bóng, đổi lại tốn thời gian chụp.
+- **Số hướng chiếu:** một hướng thì rẻ và nhanh, nhưng dễ dính vùng bóng. Hai đến bốn hướng giảm bóng, đổi lại tốn thời gian chụp. Máy tham chiếu của bài dùng bốn máy chiếu đặt quanh camera.
+- **Số lane:** có dòng một lane, có dòng hai lane cho line chạy song song; mỗi lane có cơ cấu kẹp riêng cần chỉnh đồng bộ.
 - **Camera và FOV:** pixel nhỏ đo kem nhỏ chính xác hơn, nhưng FOV hẹp lại, phải chụp nhiều vùng hơn, cycle time dài hơn. Máy cho line SMT thường và máy cho đóng gói tiên tiến (bump, SiP) khác nhau chủ yếu ở điểm này.
 - **Dải đo chiều cao:** máy đo được vật cao hơn thì đo được cả board cong nhiều, linh kiện đã gắn ở mặt dưới, hoặc bump.
 
@@ -84,6 +88,12 @@ Recipe (inspection program) là file lưu toàn bộ cài đặt cho **một t�
 
 ![Các nhóm thông số trong recipe](h6-man-hinh-recipe.svg)
 
+**Trình tự làm một chương trình mới** (máy tham chiếu tách làm hai phần mềm, nhiều hãng khác gộp làm một):
+
+1. **Chuyển đổi Gerber:** nạp lớp paste, chọn vùng board, chuyển các hình vẽ thành pad, nạp file tọa độ linh kiện (CAD XY / centroid) để gán pad vào linh kiện, chia block cho từng board con, khai báo fiducial, nhân mảng cho cả panel.
+2. **Biên tập chương trình:** chọn fiducial toàn cục, gán thông số cho từng nhóm pad, bỏ chọn các pad không cần kiểm (ví dụ fiducial không dùng), rồi cho phần mềm lập đường quét FOV.
+3. **Chạy thử trên máy:** học lại fiducial trên board thật (vùng tìm, điểm khớp), học barcode và bad mark, chạy vài board để chỉnh giới hạn (mục 4.4).
+
 ### 4.1 Dữ liệu đầu vào và board
 
 | Thông số | Ý nghĩa | Lưu ý thực tế |
@@ -101,6 +111,9 @@ Recipe (inspection program) là file lưu toàn bộ cài đặt cho **một t�
 | Fiducial | 2–3 điểm, càng xa nhau càng tốt | Dùng cùng fiducial với printer để so offset cho nhất quán |
 | Barcode | Đọc bằng camera hoặc đầu đọc rời | Không đọc được barcode thì dữ liệu mất khả năng truy xuất |
 | Bad mark (skip mark) | Đánh dấu board con bỏ qua | Board con bị bỏ phải được printer và mounter bỏ qua giống hệt |
+| Ngưỡng bad mark | Học trên board có dấu thật, thử lại trên board không có dấu | Dấu thật phải đạt, chỗ không có dấu phải trượt rõ ràng; ngưỡng sát quá là nhận nhầm |
+| Vùng tìm pad (search margin) | Rộng hơn pad một chút | Rộng quá thì ôm sang kem của pad bên cạnh; hẹp quá thì kem lệch nhiều bị cắt mất |
+| Đổi chương trình tự động | Theo barcode hoặc dấu trên panel | Tiện khi line chạy nhiều model, nhưng phải kiểm kỹ lần đầu để không nạp nhầm chương trình |
 
 ### 4.3 Zero và cong vênh
 
@@ -124,6 +137,8 @@ Recipe (inspection program) là file lưu toàn bộ cài đặt cho **một t�
 | Offset | Khoảng 25% bề rộng pad | Offset lệch đều về một phía là lỗi căn chỉnh printer |
 | Cân bằng giữa hai pad | Tỉ lệ thể tích hai đầu chip không quá lệch | Lệch nhiều dễ gây dựng đứng (tombstone) |
 | Skip pad | Chỉ khi có lý do ghi rõ | Pad bị skip là pad không ai kiểm. Ghi lý do và người duyệt |
+| Độ dày stencil theo nhóm | Khai trước khi đặt giới hạn Height | Giới hạn Height theo % tính trên độ dày này; khai sai thì mọi giới hạn Height lệch theo |
+| Thư viện thông số | Theo cỡ pad hoặc theo mã linh kiện | Dùng lại cho model mới để giới hạn nhất quán; có thể chép thư viện sang máy cùng dòng |
 
 **Cách đặt giới hạn thực tế:** chạy một loạt board từ quy trình in đã ổn định, lấy phân bố số đo của từng nhóm, rồi đặt giới hạn bao ngoài phân bố đó. Sau đó đối chiếu với lỗi ở AOI sau lò: nhóm nào lọt lỗi thì siết lại, nhóm nào báo nhầm nhiều mà sau lò vẫn tốt thì nới ra. Giới hạn cuối cùng do nhà máy hoặc khách hàng quyết định.
 
@@ -142,7 +157,9 @@ Recipe (inspection program) là file lưu toàn bộ cài đặt cho **một t�
 | Hành động khi NG | Dừng line, chờ review | Chế độ "chỉ cảnh báo" dễ biến thành "luôn cho qua" |
 | Quyền review | Người được đào tạo | Mỗi lần cho qua phải ghi lại, để sau này xem lại giới hạn |
 | Closed loop offset | Gửi offset X/Y/θ trung bình về printer | Chỉ bật khi offset của SPI đã được kiểm chứng là đúng |
-| Closed loop lau stencil | Volume giảm dần hoặc bridge tăng thì gọi lau | Bổ sung, không thay thế chu kỳ lau định kỳ |
+| Closed loop lau stencil | Gọi lau khi hiệu suất chuyển kem (thể tích đo / thể tích lỗ) giảm, hệ số biến thiên (CV) tăng, hoặc missing, bridge, tai chó lặp lại | Bổ sung, không thay thế chu kỳ lau định kỳ |
+| Liên kết với printer | Hai chiều: SPI gửi kết quả cho printer, printer gửi thông tin in cho SPI | Thường trao đổi bằng file qua thư mục dùng chung hoặc giao thức chuẩn; mất mạng thì closed loop ngưng mà line vẫn chạy |
+| Giữ board NG trong máy | Bật khi muốn chắc board lỗi không trôi xuống | Line dừng lâu hơn nếu không có người trực review |
 | Feed-forward sang mounter | Báo vị trí kem thật cho máy gắp đặt | Có ở một số hệ thống; mounter đặt linh kiện theo kem thay vì theo pad |
 | SPC | Lưu dữ liệu theo nhóm pad | Theo dõi xu hướng quan trọng hơn từng board riêng lẻ |
 
@@ -193,6 +210,7 @@ Khi đọc dữ liệu, nhìn **kiểu phân bố** trước khi nhìn từng đ
 | Bắc cầu | Kem nằm giữa hai pad | Kem lem do hở khe, mặt dưới stencil bẩn, kem chảy sệ | Lau ướt và hút chân không, kiểm tra đỡ board, nhiệt độ phòng |
 | Lệch | Offset cùng chiều trên cả board | Căn chỉnh printer, fiducial đọc sai, stencil giãn | Kiểm tra camera printer, fiducial, closed loop offset |
 | Đỉnh nhọn, tai chó | Height cao cục bộ, hình dạng xấu | Tách stencil nhanh, thành lỗ nhám | Giảm tốc độ tách, vệ sinh hoặc thay stencil |
+| Coplanarity | Chiều cao các khối kem trong cùng một linh kiện chênh nhau quá mức | Đỡ board không đều dưới linh kiện lớn, lỗ tắc một phần, stencil chùng | Quan trọng với BGA, QFN, connector dài: xem bản đồ chiều cao cả linh kiện, không chỉ từng pad |
 
 !!! warning "Trước khi chỉnh printer"
     Hãy chắc chắn SPI đo đúng. Lấy một board vừa báo lỗi, nhìn tận mắt dưới kính hiển vi. Nếu kem trông bình thường mà máy báo lỗi, vấn đề nằm ở recipe SPI (zero, ngưỡng, giới hạn), không phải ở printer. Chỉnh printer theo một máy đo sai chỉ làm quy trình tệ hơn.
@@ -225,13 +243,63 @@ Trước khi dùng số đo SPI để chỉnh quy trình, cần biết sai số 
 
 - GR&R dưới khoảng **10%** dải dung sai thường được coi là đạt. Từ 10% đến 30% thì tùy ứng dụng. Trên 30% thì máy chưa đủ để phân biệt tốt và xấu.
 - GR&R đạt với một cỡ pad chưa có nghĩa là đạt với pad nhỏ hơn. Một nghiên cứu GR&R trên SPI cho thấy máy đủ cho QFP pitch 0,635 mm chưa chắc đủ cho pitch 0,4 hay 0,3 mm.
-- Nên có **board chuẩn** (board mẫu hoặc tấm hiệu chuẩn có chiều cao biết trước) để kiểm tra định kỳ. Số đo trên board chuẩn trôi dần là dấu hiệu cần hiệu chuẩn lại.
+- Nên có **board chuẩn** (board mẫu hoặc tấm hiệu chuẩn có chiều cao biết trước) để kiểm tra định kỳ. Số đo trên board chuẩn trôi dần là dấu hiệu cần hiệu chuẩn lại. Việc hiệu chuẩn thật sự dùng jig riêng (mục 8).
+- Máy có chế độ **chạy lặp một board** (board nằm yên, máy đo lại nhiều vòng). Chế độ này chỉ cho thấy độ lặp của phần đo; muốn tính cả sai số do kẹp và nạp board thì phải cho board ra vào băng tải giữa các lần đo.
 
-!!! note "Kiểm tra định kỳ (gợi ý chung)"
-    - Chạy board chuẩn theo tần suất nhà máy quy định, ghi lại Height và Volume của vài pad cố định để thấy xu hướng.
-    - Giữ sạch kính bảo vệ của camera và máy chiếu.
-    - Kiểm tra băng tải, kẹp, độ rơ của trục X/Y.
-    - Lịch hiệu chuẩn và cách hiệu chuẩn cụ thể làm theo tài liệu của hãng máy.
+## 8. Hiệu chuẩn
+
+![Trình tự hiệu chuẩn](h10-hieu-chuan.svg)
+
+Hiệu chuẩn đi theo thứ tự **từ phần cứng tới phép đo**: bước sau dựa trên kết quả bước trước, nên làm lại bước đầu thì phải làm lại các bước sau.
+
+| Bước | Dụng cụ | Mục đích | FSE cần để ý |
+|---|---|---|---|
+| Kiểm camera, máy chiếu | Phần mềm cấu hình | Camera được nhận đúng loại; mỗi máy chiếu chụp đủ số ảnh vân, vân mịn và đều | Một máy chiếu thiếu ảnh hay vân mờ thì dừng ở đây, chưa hiệu chuẩn 3D được |
+| Gantry, băng tải | Không cần | Về gốc, học giới hạn hành trình; ray về gốc và đo độ rộng ở hai đầu | Ray lệch hai đầu thì board kẹp vênh, mọi số đo sau đó đều nhiễu |
+| Lấy nét camera | Jig lấy nét | Chỉnh độ cao camera đến khi chỉ số nét cao nhất, mở khẩu lớn để độ sâu trường ảnh nông, dễ thấy điểm nét | Siết lại giá camera sau khi chỉnh; làm sau khi thay camera hay ống kính |
+| Hiệu chuẩn pixel | Tấm fiducial chuẩn | Tính kích thước một pixel, độ xoay và hệ số cân bằng X/Y của ảnh camera so với trục máy | Chỉ chạy khi điểm khớp của fiducial trên tấm đủ cao; sai ở đây làm sai Area, Volume và Offset |
+| Hiệu chuẩn đèn | Thẻ xám | Chỉnh dòng từng kênh đèn để ảnh đạt mức sáng đích | Đóng hết nắp máy trước khi chạy để ánh sáng ngoài không lọt vào |
+| Hiệu chuẩn 3D | Jig nhiều bậc có chiều cao biết trước | Xây quan hệ giữa hiệu pha và chiều cao cho từng máy chiếu, lấy một bậc làm mốc 0 | Vùng nền quanh mỗi bậc phải sạch; không chạm tay lên mặt jig, thổi bụi bằng bóng thổi |
+
+Sau hiệu chuẩn 3D, kiểm lại bằng hai cách: xem **hiệu pha** của từng máy chiếu trên các bậc (các máy chiếu phải cho kết quả đều nhau) và xem **ảnh 3D ghép** của các bậc (bậc phải phẳng, đúng hình). Bậc méo, có đảo nhô hay lõm là phải làm lại.
+
+**Khi nào hiệu chuẩn lại:**
+
+- Kiểm tra đèn hoặc kiểm tra 3D hằng tháng không đạt.
+- Định kỳ: tài liệu máy tham chiếu đặt hiệu chuẩn 3D theo quý và năm (tham khảo, theo lịch của hãng và nhà máy).
+- Sau khi thay camera, ống kính, máy chiếu, bo điều khiển đèn.
+- Sau khi chuyển máy hoặc cân lại máy: hiệu chuẩn rồi **làm GR&R** trước khi trả máy cho sản xuất.
+
+## 9. Bảo dưỡng định kỳ
+
+Lịch dưới đây tóm theo tài liệu của máy tham chiếu, viết lại theo nhóm việc. Chu kỳ là tham khảo; mỗi nhà máy và mỗi hãng có lịch riêng.
+
+| Chu kỳ | Việc chính | Ghi chú |
+|---|---|---|
+| Hằng tuần | Chạy thử một board; vệ sinh vỏ, lọc gió PC; kiểm quạt; thử từng công tắc cửa và từng nút dừng khẩn; ray về gốc và đo song song; chỉnh đồng bộ hai tấm kẹp mỗi lane; kiểm cảm biến băng tải; xem cáp gantry; đẩy tay gantry kiểm tra chạy trơn (sau khi LOTO) | Thử an toàn: tháp đèn phải báo lỗi, rơ le an toàn và contactor phải nhả. Không nhả là có phần máy chưa bị cắt điện đúng cách |
+| Hằng tháng | Việc hằng tuần; lau kính camera và máy chiếu; lau mỡ cũ trên thanh dẫn hướng và vít me rồi bôi lớp mỡ mỏng; bơm mỡ con trượt; kiểm tủ điện, đầu nối bo đèn, PLC; độ căng và độ xoắn đai; kiểm tra đèn bằng thẻ xám và kiểm tra 3D bằng jig | Dùng đúng loại mỡ hãng chỉ định (máy tham chiếu dùng mỡ gốc lithium); bôi cả hai đầu thanh dẫn vì gantry không chạy tới tận cùng |
+| Hằng quý | Việc hằng tháng; hiệu chuẩn 3D | Ghi kết quả trước và sau để thấy xu hướng |
+| Hằng năm | Việc hằng quý; đo điện trở cách điện dây pha, dây trung tính với đất; siết lại đầu cốt, ốc vít, dây tiếp đất; kiểm lại ray, cơ cấu nâng, ổ bi; kiểm tra đèn; hiệu chuẩn 3D | Đo cách điện phải cách ly máy khỏi nguồn và làm theo bản vẽ điện của máy; chỉ người có chuyên môn điện làm |
+
+!!! warning "Những lỗi bảo dưỡng hay gặp"
+    - **Lau vỏ bằng IPA, acetone hay dung môi** làm bong sơn. Vỏ máy chỉ lau bằng khăn khô hoặc chất tẩy rửa nhẹ theo khuyến cáo của hãng.
+    - **Thổi khí nén vào băng tải** đẩy bụi vào trục động cơ. Dùng máy hút bụi.
+    - **Chạm tay trần vào thanh dẫn hướng, vít me** để lại mồ hôi, gây gỉ. Đeo găng, giữ độ ẩm thấp, tránh đọng sương.
+    - **Không LOTO cả điện và khí** trước khi làm việc ở gantry. Khóa cả công tắc nguồn chính và van khí, xả áp về 0.
+    - **Lau thước encoder mạnh tay** làm xước, gây lỗi vị trí. Chỉ lau nhẹ bằng khăn mịn không xơ.
+
+## 10. Đèn tháp và các nhóm alarm
+
+| Đèn tháp | Ý nghĩa |
+|---|---|
+| Xanh | Đang kiểm tra |
+| Vàng | Rảnh: chưa có board, hoặc máy sau đang bận |
+| Đỏ | Có lỗi chờ review, có thể kèm còi |
+| Đỏ + vàng + xanh | Lỗi máy, ví dụ dừng khẩn hoặc cửa mở |
+
+Sau dừng khẩn: kiểm gantry không vướng gì, đóng cửa, nhả nút dừng khẩn, chờ vài giây rồi mới reset mạch an toàn, sau đó xóa lỗi trên phần mềm và PLC. Khi chỉnh độ rộng ray, máy tự chạy băng tải để kiểm tra không còn board; còn board hay vật lạ thì báo lỗi và không chỉnh. Lỗi fiducial thì học lại fiducial; lỗi barcode có thể cho nhập tay nếu nhà máy cho phép.
+
+Bảng các nhóm alarm theo cụm máy (an toàn, băng tải, gantry, đầu đo, vision, quy trình, phần mềm) và cách lần nguyên nhân nằm trong sổ tay [Xử lý lỗi máy SPI](/ghi-chep/xu-ly-loi-spi/#4-cac-nhom-alarm-theo-cum-may), bài này không chép lại.
 
 !!! note "Xử lý sự cố"
     Khi chính máy có vấn đề (số đo trôi, false call tăng, băng tải, alarm), xem sổ tay [Xử lý lỗi máy SPI](/ghi-chep/xu-ly-loi-spi/).
