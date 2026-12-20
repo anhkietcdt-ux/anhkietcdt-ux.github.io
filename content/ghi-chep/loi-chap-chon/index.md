@@ -170,7 +170,7 @@ Cách kiểm tra:
 - Wikipedia, [No fault found](https://en.wikipedia.org/wiki/No_fault_found)
 - J.W.C. Baker, G.M. Huby (HUMS 2019), [No Fault Found or More Correctly, Fault NOT Found; its Causes, its Cost and its Correction (PDF)](https://humsconference.com.au/Papers2019/Peer_Reviewed/HUMS2019_Baker.pdf)
 - PLC Tutor (Đại học Coimbra lưu trữ), [PLC Tutor: thời gian trễ đầu vào và chu kỳ quét](https://home.isr.uc.pt/~lino/AIR/Arquivo/PLC_Tutor/whatmeans.htm)
-- Rockwell Automation, [Configure a latch input](https://www.rockwellautomation.com/en-gb/docs/factorytalk-design-workbench/1-00-00/ftdw-help-ditamap/i-o-condifurations/embedded-i-o/turn-on-latch-inputs.html)
+- Rockwell Automation, [Configure a latch input](https://www.rockwellautomation.com/en-gb/docs/factorytalk-design-workbench/1-01-00/ftdw-help-ditamap/i-o-condifurations/embedded-i-o/turn-on-latch-inputs.html)
 - Applied EE Notebook, [Thermal & Intermittent Faults](https://applied-ee.github.io/ee-notebook/docs/retro-legacy/testing-and-troubleshooting/thermal-and-intermittent-faults/)
 - MicroCare, [How does freeze spray work for identifying faults?](https://www.microcare.com/Resources/Resource-Center/FAQs/How-does-freeze-spray-work-for-identifying-faults)
 - Wikipedia, [Rule of three (statistics)](https://en.wikipedia.org/wiki/Rule_of_three_(statistics))

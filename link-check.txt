@@ -1,0 +1,18 @@
+# Kiểm tra link ngoài (WebFetch). Dòng: YYYY-MM-DD <trạng thái> <url> <ghi chú>
+2026-12-21 OK https://home.isr.uc.pt/~lino/AIR/Arquivo/PLC_Tutor/whatmeans.htm loi-chap-chon
+2026-12-21 OK https://www.gore.com/node/4396/ loi-chap-chon
+2026-12-21 OK https://humsconference.com.au/Papers2019/Peer_Reviewed/HUMS2019_Baker.pdf loi-chap-chon
+2026-12-21 OK https://www.osti.gov/servlets/purl/13968 loi-chap-chon
+2026-12-21 OK https://global.ieice.org/en_transactions/Author/a_name=Morton%20ANTLER loi-chap-chon
+2026-12-21 OK https://pure.coventry.ac.uk/ws/files/4037892/khan2013comb.pdf loi-chap-chon (PDF trả về nhị phân, không đọc được chữ)
+2026-12-21 OK https://core.ac.uk/download/228146155.pdf loi-chap-chon
+2026-12-21 OK https://applied-ee.github.io/ee-notebook/docs/retro-legacy/testing-and-troubleshooting/thermal-and-intermittent-faults/ loi-chap-chon
+2026-12-21 OK https://www.microcare.com/Resources/Resource-Center/FAQs/How-does-freeze-spray-work-for-identifying-faults loi-chap-chon
+2026-12-21 THAY https://www.rockwellautomation.com/en-gb/docs/factorytalk-design-workbench/1-00-00/ftdw-help-ditamap/i-o-condifurations/embedded-i-o/turn-on-latch-inputs.html → bản 1-01-00 (cùng trang, phiên bản hiện hành) loi-chap-chon
+2026-12-21 OK https://www.electronics.org/system/files/technical_resource/E9%26S03_02.pdf pre-aoi
+2026-12-21 OK https://iconnect007.com/article/52461/increased-yield-and-reliability-of-the-flip-chip-process/52464/smt pre-aoi
+2026-12-21 OK https://www.assemblymag.com/articles/82926-get-the-most-from-aoi pre-aoi
+2026-12-21 OK https://www.ipc.org/system/files/technical_resource/E8%26S20_03.pdf pre-aoi (302 chuyển sang electronics.org)
+2026-12-21 OK https://jlcpcb.com/blog/aoi-detection-working-principle pre-aoi
+2026-12-21 OK https://averroes.ai/hub/aoi pre-aoi
+2026-12-21 OK https://sst.semiconductor-digest.com/?p=35636 pre-aoi
