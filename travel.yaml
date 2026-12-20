@@ -4,6 +4,24 @@
 title: "Những nơi mình đã đi qua"
 intro: "Mỗi chuyến đi một màu. Bấm vào ghim để xem ảnh và ghi chú, bấm tên chuyến bên cạnh để bay tới đó."
 trips:
+  - name: "Núi Cấm – Miếu Bà Chúa Xứ"
+    slug: nui-cam-2026
+    emoji: "🙏"
+    color: "#5E6F4A"
+    zh: ["天禁山"]
+    seal: "七山遊記"
+    cover: {photo: "/du-lich/nui-cam-2026/di-lac.jpg", caption: "Tượng Phật Di Lặc trên đỉnh núi Cấm"}
+    headline: "Núi Cấm"
+    subhead: "và Miếu Bà Chúa Xứ"
+    route: true
+    tagline: "Một ngày ở vùng Thất Sơn, An Giang: lên núi Cấm chiêm bái tượng Phật Di Lặc giữa mây, rồi xuống chân núi Sam ở Châu Đốc viếng Miếu Bà Chúa Xứ."
+    cities: ["Tịnh Biên", "Châu Đốc"]
+    days:
+      - title: "Thất Sơn và núi Sam"
+        color: "#5E6F4A"
+        places:
+          - {name: "Tượng Phật Di Lặc núi Cấm", zh: "彌勒", lat: 10.5035, lon: 104.9890, photos: ["/du-lich/nui-cam-2026/di-lac.jpg", "/du-lich/nui-cam-2026/rung-thong.jpg"], quote: "Nụ cười giữa mây Thất Sơn", note: "Núi Cấm (Thiên Cấm Sơn) cao khoảng 705 m, là ngọn cao nhất vùng Thất Sơn và cả đồng bằng sông Cửu Long, khí hậu mát quanh năm, trên núi có nhiều thông. Tượng Phật Di Lặc trên đỉnh cao 33,6 m, bệ 27 x 27 m, được xây từ năm 2004 đến cuối năm 2005. Năm 2013, tượng được công nhận kỷ lục tượng Phật Di Lặc trên đỉnh núi lớn nhất châu Á."}
+          - {name: "Miếu Bà Chúa Xứ núi Sam", zh: "主處聖母", lat: 10.6800, lon: 105.0790, photos: ["/du-lich/nui-cam-2026/mieu-ba-1.jpg", "/du-lich/nui-cam-2026/mieu-ba-2.jpg"], quote: "Chúa Xứ Thánh Mẫu", note: "Ngôi miếu dưới chân núi Sam, Châu Đốc, mái lợp ngói xanh nhiều tầng. Năm 2008 miếu được xác lập kỷ lục ngôi miếu lớn nhất Việt Nam, tượng Bà bằng đá sa thạch xưa và lớn nhất nước. Lễ hội Vía Bà diễn ra từ 22 đến 27 tháng Tư âm lịch, với sự tham gia của cộng đồng Kinh, Khmer, Chăm và Hoa; cuối năm 2024 lễ hội được UNESCO ghi danh là di sản văn hóa phi vật thể đại diện của nhân loại."}
   - name: "Thâm Quyến – Đông Quan"
     slug: tham-quyen-2026
     emoji: "🐘"
