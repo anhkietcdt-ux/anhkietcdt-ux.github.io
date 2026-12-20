@@ -80,9 +80,9 @@ modules:
     name: "Kiểm tra"
     desc: "Kiểm tra ngoại quan và kiểm tra không phá hủy."
     stations:
-      - {name: "Microscope", icon: microscope}
+      - {name: "Microscope", icon: microscope, post: back-end/microscope}
       - {name: "TTT Inspection", icon: ttt, post: back-end/ttt-inspection}
-      - {name: "X-ray", icon: xray}
+      - {name: "X-ray", icon: xray, post: back-end/x-ray}
   - code: "6-DUV"
     name: "Dispense & UV"
     desc: "Line phụ: bơm keo bằng hai máy dispenser, sau đó kiểm tra quang học 2 lane có đèn UV (UVA)."
