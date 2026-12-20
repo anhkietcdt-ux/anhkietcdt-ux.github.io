@@ -1,15 +1,15 @@
 ---
 title: "Advance Dispenser – máy bơm keo chính xác: giọt nhỏ, đúng chỗ, đếm được từng unit"
 date: 2026-12-20
-tags: [back-end, dispenser, jetting, keo UV, huỳnh quang, hiệu chuẩn khối lượng, 6-DUV]
-summary: Máy bơm keo chính xác trong line phụ Dispense & UV - cấu tạo đầu jet, camera, cảm biến độ cao và cân, chu trình tách giọt, keo có chất huỳnh quang để soi UV, recipe căn chỉnh và thông số jet, hiệu chuẩn khối lượng, phối hợp hai máy với UVA, bảo dưỡng van và các lỗi giọt keo hay gặp.
+tags: [back-end, dispenser, jetting, keo UV, hiệu chuẩn khối lượng, 6-DUV]
+summary: Máy bơm keo chính xác trong line phụ Dispense & UV - cấu tạo đầu jet, camera, cảm biến độ cao và cân, chu trình tách giọt, keo đóng rắn bằng UV, recipe căn chỉnh và thông số jet, hiệu chuẩn khối lượng, phối hợp hai máy với UVA, bảo dưỡng van và các lỗi giọt keo hay gặp.
 draft: false
 ---
-Trong line phụ **6-DUV (Dispense & UV)**, carrier đi từ loader qua **hai máy dispenser** nối tiếp, mỗi máy bơm keo lên từng unit theo chương trình. Ngay sau đó máy [UVA](/back-end/uva/) chụp dưới đèn UV, đọc mã 2D từng unit và kiểm tra keo. Hai máy dispenser này thường được gọi là **Advance Dispenser**: máy bơm keo chính xác, giọt nhỏ, có camera căn theo từng unit.
+Trong line phụ **6-DUV (Dispense & UV)**, carrier đi từ loader qua **hai máy dispenser** nối tiếp, mỗi máy bơm keo lên từng unit theo chương trình. Ngay sau đó máy [UVA](/back-end/uva/) đọc mã 2D từng unit và chiếu UV để keo đóng rắn. Hai máy dispenser này thường được gọi là **Advance Dispenser**: máy bơm keo chính xác, giọt nhỏ, có camera căn theo từng unit.
 
 ![Vị trí máy dispenser trong line 6-DUV](h0-vi-tri-line.svg)
 
-Kiến thức chung về các kiểu van (thời gian–áp suất, vít tải, piston, jet), cách keo chảy và cách hiệu chuẩn lượng keo đã có ở bài [Máy bơm underfill](/back-end/underfill-dispenser/). Bài này tập trung vào những gì riêng của máy bơm keo chính xác: **bơm không tiếp xúc (jetting)**, keo có chất huỳnh quang để soi UV, cân hiệu chuẩn từng giọt, và phối hợp với máy soi phía sau. Bài viết theo nguyên lý chung và tài liệu công khai, không theo một hãng máy cụ thể; vai trò hai máy trong line thật (mỗi máy một phần đường keo hay mỗi máy một loại keo) tùy cấu hình của từng nhà máy.
+Kiến thức chung về các kiểu van (thời gian–áp suất, vít tải, piston, jet), cách keo chảy và cách hiệu chuẩn lượng keo đã có ở bài [Máy bơm underfill](/back-end/underfill-dispenser/). Bài này tập trung vào những gì riêng của máy bơm keo chính xác: **bơm không tiếp xúc (jetting)**, keo đóng rắn bằng UV, cân hiệu chuẩn từng giọt, và phối hợp với máy sấy UV phía sau. Bài viết theo nguyên lý chung và tài liệu công khai, không theo một hãng máy cụ thể; vai trò hai máy trong line thật (mỗi máy một phần đường keo hay mỗi máy một loại keo) tùy cấu hình của từng nhà máy.
 
 ## 1. Máy làm gì trong một chu kỳ?
 
@@ -53,14 +53,17 @@ Lợi ích của bơm không tiếp xúc:
 
 Các tài liệu sáng chế về van jet liệt kê nhiều ứng dụng trong đóng gói bán dẫn: underfill, gia cố bi hàn, dam and fill, dán die, dán nắp, bơm keo tản nhiệt.
 
-### 3.2 Keo có chất huỳnh quang: để UVA "nhìn thấy" keo
+### 3.2 Keo đóng rắn bằng UV: vì sao ngay sau là UVA
 
-Nhiều loại keo dùng trong điện tử, kể cả keo đóng rắn bằng UV, được pha thêm chất huỳnh quang. Chất này hấp thụ tia UV-A (khoảng 365 nm) rồi phát ra ánh sáng nhìn thấy được. Theo một chuyên gia về keo, loại phổ biến nhất là chất làm trắng quang học: không màu dưới ánh sáng thường, dưới đèn UV phát ánh sáng xanh dương. Nhờ vậy, máy soi phía sau phân biệt rõ keo với nền và kiểm tra keo có đủ, đúng chỗ, đúng hình dạng không.
+Keo trong line này được đóng rắn bằng tia UV ở máy [UVA](/back-end/uva/) ngay phía sau. Keo UV có chất khơi mào quang: hấp thụ tia UV ở dải bước sóng nhất định rồi khởi động phản ứng đông cứng. Cường độ, thời gian chiếu và cách đo được giải thích ở bài UVA.
+
+Nhiều loại keo dùng trong điện tử, kể cả keo đóng rắn bằng UV, còn được pha thêm chất huỳnh quang. Theo một chuyên gia về keo, loại phổ biến nhất là chất làm trắng quang học: không màu dưới ánh sáng thường, dưới đèn UV phát ánh sáng xanh dương. Nhờ vậy, khi cần soi keo bằng mắt hay bằng máy kiểm tra, keo hiện rõ trên nền.
 
 Hệ quả cho người làm máy:
 
-- Đổi keo sang loại không có chất huỳnh quang, hoặc chất huỳnh quang khác màu, thì UVA phải dạy lại.
-- Keo đóng rắn bằng UV nhạy với ánh sáng môi trường: dùng ống keo chắn sáng, che đầu bơm, không để keo lâu dưới đèn.
+- Keo UV nhạy với ánh sáng môi trường: dùng ống keo chắn sáng, che đầu bơm, không để keo lâu dưới đèn phòng.
+- Keo vừa bơm còn lỏng cho tới khi qua UVA. Carrier phải chờ lâu giữa dispenser và UVA (máy sau dừng, buffer đầy) thì keo có thể chảy lan; thời gian chờ nên ổn định.
+- Đổi loại keo thì kiểm tra lại với nhà cung cấp keo xem bước sóng đèn của UVA còn phù hợp không.
 
 ### 3.3 Từ giọt tới khối lượng
 
@@ -116,18 +119,19 @@ Ví dụ một dòng van jet piezo công khai có các cỡ vòi từ 150 µm t�
 
 !!! note "Quản lý recipe (gợi ý)"
     - Mỗi sản phẩm một chương trình, ghi kèm loại keo, cỡ vòi, nhiệt độ, khối lượng mục tiêu mỗi unit.
-    - Hai máy trong line: ghi rõ máy nào làm phần nào, để khi UVA báo lỗi biết đúng máy cần chỉnh.
+    - Hai máy trong line: ghi rõ máy nào làm phần nào, để khi phát hiện lỗi keo biết đúng máy cần chỉnh.
     - Khóa quyền sửa thông số jet; mỗi lần sửa phải hiệu chuẩn lại khối lượng và lưu kết quả.
 
 ## 5. Phối hợp với UVA và dữ liệu
 
-![Vòng phản hồi từ UVA về hai máy dispenser](h4-phan-hoi.svg)
+![Mã 2D nối mỗi unit với máy và đầu bơm](h4-phan-hoi.svg)
 
-UVA đứng ngay sau hai máy dispenser, nên là "mắt" của chúng. Mỗi unit có mã 2D, nên có thể biết unit nào do máy nào, đầu bơm nào bơm, vào lúc nào.
+UVA đứng ngay sau hai máy dispenser: đọc mã 2D từng unit rồi sấy UV. Nhờ mã 2D, dữ liệu của dispenser và của UVA gắn được vào cùng một unit, nên khi một lỗi keo được phát hiện ở công đoạn sau, có thể lần ngược unit đó do máy nào, đầu bơm nào bơm, sấy ở lane nào, vào lúc nào.
 
 - **Lệch vị trí có xu hướng** (dần dần về một hướng): kiểm tra offset camera–vòi, căn chỉnh fiducial ở đúng máy.
 - **Thiếu keo, keo nhỏ dần theo thời gian:** keo đặc dần hoặc vòi bắt đầu tắc; xem kết quả cân gần nhất.
 - **Lỗi chỉ ở một máy:** nhờ dữ liệu theo mã 2D, khoanh được máy và đầu bơm thay vì chỉnh cả hai.
+- **Keo chưa cứng:** trước khi chỉnh lượng keo, kiểm tra UVA (cường độ UV, thời gian chiếu) theo bài [UVA](/back-end/uva/).
 
 ## 6. Bảo dưỡng
 
@@ -153,7 +157,7 @@ UVA đứng ngay sau hai máy dispenser, nên là "mắt" của chúng. Mỗi un
 | Lệch vị trí | Offset camera–vòi; căn chỉnh sai; khoảng bay xa | Bắn giọt thử, đo lệch | Hiệu chuẩn offset; học lại fiducial |
 | Giọt to nhỏ không đều | Nhiệt độ dao động; áp cấp keo dao động; keo đặc dần | Lịch sử cân | Ổn định nhiệt, áp; rút chu kỳ cân |
 | Keo lan quá rộng | Quá nhiều giọt; bề mặt dễ thấm ướt | Đo khối lượng mỗi unit | Giảm số giọt hoặc khối lượng giọt; báo quy trình nếu bề mặt đổi |
-| UVA báo thiếu keo nhưng keo có đủ | Keo mới không phát huỳnh quang như cũ | Soi dưới đèn UV cầm tay | Dạy lại UVA; xác nhận loại keo |
+| Keo chưa cứng sau UVA | Lớp keo quá dày; keo sai loại hoặc hết hạn; hoặc UVA chiếu thiếu | Đo khối lượng keo; đo cường độ UV ở UVA | Chỉnh lượng keo; xác nhận loại keo; xử lý UVA theo bài của nó |
 
 ## Tài liệu tham khảo
 

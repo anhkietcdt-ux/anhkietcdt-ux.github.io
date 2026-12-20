@@ -85,10 +85,10 @@ modules:
       - {name: "X-ray", icon: xray, post: back-end/x-ray}
   - code: "6-DUV"
     name: "Dispense & UV"
-    desc: "Line phụ: bơm keo bằng hai máy dispenser, sau đó kiểm tra quang học 2 lane có đèn UV (UVA)."
+    desc: "Line phụ: bơm keo bằng hai máy dispenser, sau đó máy UVA hai lane đọc mã 2D và sấy UV cho keo đóng rắn."
     stations:
       - {name: "Loader", icon: loader, post: back-end/loader}
       - {name: "Advance Dispenser 1", icon: dispenser, in: "keo", post: back-end/advance-dispenser}
       - {name: "Advance Dispenser 2", icon: dispenser, in: "keo", post: back-end/advance-dispenser}
-      - {name: "UVA (UV AOI)", icon: aoi, post: back-end/uva}
+      - {name: "UVA (đọc mã + sấy UV)", icon: cure, post: back-end/uva}
       - {name: "Unloader", icon: unloader, post: back-end/unloader}

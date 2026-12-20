@@ -190,5 +190,5 @@ Chu kỳ dưới đây là tham khảo; lịch chính thức theo tài liệu c�
 - Sandia National Laboratories, [Transducer and System Dependency of Scanning Acoustic Microscope Images for Plastic Encapsulated Microelectronics](https://www.osti.gov/servlets/purl/1115026)
 - Engineering ToolBox, [Water - Speed of Sound vs. Temperature](https://www.engineeringtoolbox.com/sound-speed-water-d_598.html)
 - NIST (Greenspan, Tschiegg), [Speed of Sound in Water by a Direct Method](https://nvlpubs.nist.gov/nistpubs/jres/59/jresv59n4p249_A1b.pdf)
-- US Patent 10466208, [US 10466208 B2](https://patents.google.com/patent/US10466208B2/en) (bọt khí trên mặt đầu dò và trong cột nước)
+- US Patent 10466208, [US 10466208 B2](https://patents.google.com/patent/US10466208) (bọt khí trên mặt đầu dò và trong cột nước)
 - Wikipedia, [Scanning acoustic microscope](https://en.wikipedia.org/wiki/Scanning_acoustic_microscope)
