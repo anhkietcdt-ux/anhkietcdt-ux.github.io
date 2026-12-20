@@ -14,18 +14,18 @@ trips:
     headline: "Bắc Ninh"
     subhead: "đất Kinh Bắc"
     route: true
-    tagline: "Về Kinh Bắc: viếng đền thờ Thái úy Lý Thường Kiệt bên phòng tuyến sông Như Nguyệt, ghé nhà hát Quan họ mang dáng mái đình đương đại và ngồi chờ hoàng hôn trên bãi sông."
+    tagline: "Về Kinh Bắc: viếng đền thờ Thái úy Lý Thường Kiệt bên phòng tuyến sông Như Nguyệt, ghé nhà hát Quan họ mang dáng mái đình đương đại và ngồi chờ hoàng hôn dưới cây cô đơn đê Hữu Chấp."
     cities: ["Bắc Ninh"]
     days:
       - title: "Phòng tuyến Như Nguyệt"
         color: "#8B4A2B"
         places:
           - {name: "Đền thờ Thái úy Lý Thường Kiệt", zh: "李常傑", lat: 21.2330, lon: 105.9930, photos: ["/du-lich/bac-ninh-2026/tuong-ly-thuong-kiet.jpg", "/du-lich/bac-ninh-2026/den-tho.jpg"], quote: "Nam quốc sơn hà Nam đế cư", note: "Khu đền ở thôn Như Nguyệt, xã Tam Giang (Yên Phong cũ), sát đê sông Cầu, khởi công đầu năm 2017 nhân kỷ niệm 940 năm chiến thắng Như Nguyệt. Năm 1077, Lý Thường Kiệt lập phòng tuyến dọc bờ nam sông Như Nguyệt (đoạn sông Cầu này) chặn quân Tống; bài thơ Nam quốc sơn hà gắn với trận đánh được xem là bản tuyên ngôn độc lập đầu tiên. Tượng đồng Thái úy đứng trên bệ cao trước sân, phía sau là tòa đền gỗ mái ngói đỏ, nóc trang trí rồng chầu mặt trời."}
-      - title: "Quan họ và bãi sông"
+      - title: "Quan họ và cây cô đơn"
         color: "#C27C3A"
         places:
           - {name: "Nhà hát Dân ca Quan họ Bắc Ninh", zh: "官賀", lat: 21.1905, lon: 106.0595, photo: "/du-lich/bac-ninh-2026/nha-hat-quan-ho.jpg", quote: "Mái đình đương đại", note: "Công trình khởi công tháng 9/2016, mái cong vươn rộng gợi dáng mái đình, mặt ngoài phủ lớp hoa văn đục lỗ. Sân khấu chính cách điệu từ cổng làng, ghế khán giả bằng gỗ có bàn trà nhỏ ở giữa. Nhà hát đoạt giải Bạc Giải thưởng Kiến trúc quốc gia 2022–2023. Dân ca Quan họ Bắc Ninh được UNESCO ghi danh là di sản văn hóa phi vật thể đại diện của nhân loại năm 2009."}
-          - {name: "Hoàng hôn trên bãi sông", zh: "江堤", lat: 21.2050, lon: 106.0750, photo: "/du-lich/bac-ninh-2026/bo-song.jpg", note: "Chiều muộn trên con đường dọc bãi sông, dưới gốc cây lớn tán xòe rộng. Người dân dựng xe ra hóng gió và chờ mặt trời lặn bên mặt nước."}
+          - {name: "Cây cô đơn đê Hữu Chấp", zh: "孤樹", lat: 21.2150, lon: 106.0560, photo: "/du-lich/bac-ninh-2026/bo-song.jpg", quote: "Một cây giữa trời đê", note: "Cây cổ thụ cao hơn 20 m, tán xòe rộng, đứng một mình bên triền đê Hữu Chấp (phường Hòa Long cũ, nay là phường Kinh Bắc), cách trung tâm Bắc Ninh chừng 10–15 phút. Cây nổi tiếng sau khi xuất hiện trong MV Bắc Bling và phim Những nẻo đường gần xa; chiều chiều người dân và khách dựng xe trên đê, chờ hoàng hôn xuống bên mặt nước."}
   - name: "Thái Lan"
     slug: thai-lan-2026
     emoji: "🌴"
