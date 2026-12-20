@@ -11,7 +11,7 @@ Sau khi rửa flux, die đã được hàn lên substrate nhưng mối hàn còn
 
 Với underfill mao dẫn (capillary underfill), máy không "ép" keo vào khe. Máy chỉ đặt một đường keo dọc mép die trên substrate đang được gia nhiệt. Lực mao dẫn tự kéo keo chảy vào khe hẹp, luồn qua hàng nghìn bump rồi lộ ra ở mép đối diện thành **fillet** (gờ keo quanh die). Việc của máy là đặt đúng lượng, đúng chỗ, đúng lúc và giữ nhiệt độ ổn định để keo chảy đều.
 
-Bài này viết theo nguyên lý chung của **máy bơm keo tự động dùng cho đóng gói bán dẫn** (không theo một hãng cụ thể). Phần sấy đóng rắn underfill diễn ra ở lò Epoxy Cure Oven phía sau và chỉ được nhắc tới khi liên quan.
+Bài này viết theo nguyên lý chung của **máy bơm keo tự động dùng cho đóng gói bán dẫn** (không theo một hãng cụ thể). Phần sấy đóng rắn underfill diễn ra ở lò Epoxy Cure Oven phía sau, xem bài [Epoxy Cure Oven](/back-end/epoxy-cure-oven/).
 
 ## 1. Máy bơm underfill làm gì trong một chu kỳ?
 
