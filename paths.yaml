@@ -60,7 +60,7 @@ sections:
         icon: "🔩"
         color: "#2f7d4f"
         desc: "Kem hàn, flux nhúng, flux gắn bi, bi hàn: chọn loại, bảo quản, thời gian sống."
-        posts: []
+        posts: [kem-han-flux]
       - key: cat-tach
         name: "Vật tư cắt tách"
         icon: "💿"

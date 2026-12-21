@@ -50,7 +50,7 @@ Hơi ẩm trong substrate là nguồn gây void và bong lớp ở reflow, under
 |---|---|---|
 | Vật tư tiêu hao | Kem hàn đúng hợp kim và cỡ hạt; giấy lau stencil; dung môi lau | Cỡ hạt chọn theo độ mở nhỏ nhất của stencil |
 | Thay theo chu kỳ | Stencil (theo số lần in, kiểm tra căng lưới); lưỡi gạt; giấy lau dạng cuộn | Lưỡi gạt mẻ, cong gây in thiếu theo vệt |
-| Bảo quản | Tủ lạnh, thường dưới 10 °C (một datasheet ghi 3–8 °C); rã đông tự nhiên ít nhất 2 giờ, hũ lớn 4 giờ trở lên, không mở nắp khi còn lạnh | Xem chi tiết ở [Printer](/back-end/printer/) |
+| Bảo quản | Tủ lạnh, thường dưới 10 °C (một datasheet ghi 3–8 °C); rã đông tự nhiên ít nhất 2 giờ, hũ lớn 4 giờ trở lên, không mở nắp khi còn lạnh | Xem [Kem hàn và flux](/material/kem-han-flux/) và [Printer](/back-end/printer/) |
 | Môi trường | Nhiệt độ và độ ẩm phòng ổn định | Một datasheet ghi thời gian sống trên stencil hơn 8 giờ ở 30–45% RH, nhưng chỉ khoảng 4 giờ ở 45–75% RH |
 | Facility | CDA cho kẹp, xi lanh; chân không bàn giữ strip | CDA có hơi nước, dầu làm bẩn stencil và bề mặt in |
 
@@ -184,6 +184,7 @@ Nguồn N2 thường được ghi theo độ tinh khiết. Một nhà sản xu�
 
 !!! note "Đọc thêm"
     - [Underfill epoxy: từ tủ đông -40 °C tới lò cure](/material/underfill-epoxy/)
+    - [Kem hàn và flux trên line flip chip](/material/kem-han-flux/)
     - [Back-end Process Map](/back-end/)
     - [Chi phí trọn đời của máy](/kinh-te/tco-bao-tri/)
 
