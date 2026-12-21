@@ -1,29 +1,29 @@
 # Bản đồ quy trình back-end — hiện ở trang "Back-end Process"
 # Mỗi máy (station): name, icon (tên icon trong assets/icons.svg), group (tùy chọn),
 # post (tùy chọn): đường dẫn bài viết, vd back-end/printer → thẻ bấm được
-title: "Bản đồ quy trình back-end (flip chip)"
+title: "Back-end Process Map (flip chip)"
 intro: "Đây là chặng đóng gói trong [vòng đời một con chip](/vong-doi/). Mỗi thẻ là một máy trong line. Thẻ có nhãn **Đọc bài** là đã có bài viết chi tiết; các thẻ khác sẽ được bổ sung dần."
 # flow: đường đi của sản phẩm qua line — mỗi bước là trạng thái sản phẩm sau công đoạn đó.
 # layers: các lớp vẽ trên mặt cắt minh họa (sub, paste, die, joint, flux, uf, mold, balls, mark, tape, cut, done)
 # in: vật tư đưa vào ở bước đó; check: máy kiểm tra ngay sau bước đó; mod: module trên bản đồ bên dưới
-flow_title: "Đường đi của sản phẩm"
+flow_title: "Product Flow"
 flow_intro: "Mặt cắt minh họa (không theo tỉ lệ) của một unit qua từng công đoạn. Nhãn **＋** là vật tư được đưa vào; bấm vào thẻ để xuống module tương ứng."
 flow:
-  - {name: "Substrate trần", mod: "1-CAM", desc: "Strip substrate có pad đồng, nạp vào Loader.", in: ["Substrate (strip)"], layers: [sub]}
-  - {name: "In kem hàn", mod: "1-CAM", desc: "Kem hàn được in qua stencil lên từng pad.", in: ["Kem hàn"], check: "SPI", layers: [sub, paste]}
-  - {name: "Úp chip", mod: "1-CAM", desc: "Die lấy từ wafer đã cắt, lật úp cho bump chạm kem hàn.", in: ["Wafer / die có bump"], check: "Pre-AOI", layers: [sub, paste, die]}
+  - {name: "Bare Substrate", mod: "1-CAM", desc: "Strip substrate có pad đồng, nạp vào Loader.", in: ["Substrate (strip)"], layers: [sub]}
+  - {name: "Solder Paste Printing", mod: "1-CAM", desc: "Kem hàn được in qua stencil lên từng pad.", in: ["Kem hàn"], check: "SPI", layers: [sub, paste]}
+  - {name: "Flip Chip Attach", mod: "1-CAM", desc: "Die lấy từ wafer đã cắt, lật úp cho bump chạm kem hàn.", in: ["Wafer / die có bump"], check: "Pre-AOI", layers: [sub, paste, die]}
   - {name: "Reflow", mod: "1-CAM", desc: "Kem và bump chảy thành mối hàn; còn lại cặn flux.", check: "Post-AOI", layers: [sub, joint, flux, die]}
-  - {name: "Rửa flux", mod: "2-CUF", desc: "Rửa sạch cặn flux trong khe dưới die.", in: ["Hóa chất rửa", "Nước DI"], layers: [sub, joint, die]}
-  - {name: "Underfill + sấy", mod: "2-CUF", desc: "Keo chảy mao dẫn lấp khe dưới die, sấy cho đóng rắn.", in: ["Keo underfill"], check: "CSAM", layers: [sub, joint, uf, die]}
-  - {name: "Đúc khuôn", mod: "2-CUF", desc: "Bọc die bằng keo EMC, sấy sau đúc (PMC).", in: ["EMC"], layers: [sub, joint, uf, die, mold]}
-  - {name: "Gắn bi", mod: "3-BAM", desc: "Chấm flux, đặt bi hàn ở mặt dưới rồi reflow.", in: ["Bi hàn", "Flux"], layers: [sub, joint, uf, die, mold, balls]}
-  - {name: "Khắc laser", mod: "4-FIN", desc: "Khắc mã nhận dạng lên mặt mold.", layers: [sub, joint, uf, die, mold, balls, mark]}
-  - {name: "Dán lên khung", mod: "4-FIN", desc: "Strip được dán lên tape căng trên ring frame.", in: ["Tape", "Ring frame"], layers: [tape, sub, joint, uf, die, mold, balls, mark]}
-  - {name: "Cắt tách", mod: "4-FIN", desc: "Dao cắt tách strip thành từng unit, tưới nước DI.", in: ["Nước DI (+CO2)"], layers: [tape, sub, joint, uf, die, mold, balls, mark, cut]}
-  - {name: "Kiểm tra", mod: "5-INS", desc: "Soi ngoại quan, kiểm tra không phá hủy, ra thành phẩm.", check: "Microscope · TTT · X-ray", layers: [sub, joint, uf, die, mold, balls, mark, cut, done]}
+  - {name: "Deflux", mod: "2-CUF", desc: "Rửa sạch cặn flux trong khe dưới die.", in: ["Hóa chất rửa", "Nước DI"], layers: [sub, joint, die]}
+  - {name: "Underfill & Cure", mod: "2-CUF", desc: "Keo chảy mao dẫn lấp khe dưới die, sấy cho đóng rắn.", in: ["Keo underfill"], check: "CSAM", layers: [sub, joint, uf, die]}
+  - {name: "Molding", mod: "2-CUF", desc: "Bọc die bằng keo EMC, sấy sau đúc (PMC).", in: ["EMC"], layers: [sub, joint, uf, die, mold]}
+  - {name: "Ball Attach", mod: "3-BAM", desc: "Chấm flux, đặt bi hàn ở mặt dưới rồi reflow.", in: ["Bi hàn", "Flux"], layers: [sub, joint, uf, die, mold, balls]}
+  - {name: "Laser Marking", mod: "4-FIN", desc: "Khắc mã nhận dạng lên mặt mold.", layers: [sub, joint, uf, die, mold, balls, mark]}
+  - {name: "Tape Mount", mod: "4-FIN", desc: "Strip được dán lên tape căng trên ring frame.", in: ["Tape", "Ring frame"], layers: [tape, sub, joint, uf, die, mold, balls, mark]}
+  - {name: "Dicing", mod: "4-FIN", desc: "Dao cắt tách strip thành từng unit, tưới nước DI.", in: ["Nước DI (+CO2)"], layers: [tape, sub, joint, uf, die, mold, balls, mark, cut]}
+  - {name: "Final Inspection", mod: "5-INS", desc: "Soi ngoại quan, kiểm tra không phá hủy, ra thành phẩm.", check: "Microscope · TTT · X-ray", layers: [sub, joint, uf, die, mold, balls, mark, cut, done]}
 modules:
   - code: "1-CAM"
-    name: "Gắn chip"
+    name: "Chip Attach"
     desc: "In kem, gắn flip chip lên substrate, reflow và kiểm tra AOI trước/sau lò."
     stations:
       - {name: "Loader 1", icon: loader, post: back-end/loader, group: G1, in: "substrate"}
@@ -43,7 +43,7 @@ modules:
       - {name: "Buffer 2", icon: buffer, post: back-end/buffer, group: G1}
       - {name: "Unloader", icon: unloader, post: back-end/unloader, group: G1}
   - code: "2-CUF"
-    name: "Underfill & molding"
+    name: "Underfill & Molding"
     desc: "Rửa flux, bơm underfill, sấy, kiểm tra CSAM, đúc và sấy khuôn."
     stations:
       - {name: "Loader 2", icon: loader, post: back-end/loader, group: G2}
@@ -58,7 +58,7 @@ modules:
       - {name: "Molding", icon: molding, group: G4, post: back-end/molding, in: "EMC"}
       - {name: "Mold Cure Oven", icon: cure, group: G4, post: back-end/molding}
   - code: "3-BAM"
-    name: "Gắn bi"
+    name: "Ball Attach"
     desc: "Gắn bi hàn lên substrate rồi reflow."
     stations:
       - {name: "Loader 3", icon: loader, post: back-end/loader, group: G3}
@@ -68,7 +68,7 @@ modules:
       - {name: "Conveyor 9", icon: conveyor, post: back-end/conveyor, group: G3}
       - {name: "Unloader 4", icon: unloader, post: back-end/unloader, group: G3}
   - code: "4-FIN"
-    name: "Hoàn thiện"
+    name: "Finishing"
     desc: "Khắc laser, dán package lên khung, cắt tách và các hệ thống phụ trợ."
     stations:
       - {name: "Laser Mark Machine", icon: laser, group: G4, post: back-end/laser-mark}
@@ -77,7 +77,7 @@ modules:
       - {name: "Water Recycling System", icon: water, group: G4, post: back-end/tien-ich}
       - {name: "CO2 Injector", icon: co2, group: G4, post: back-end/tien-ich}
   - code: "5-INS"
-    name: "Kiểm tra"
+    name: "Inspection"
     desc: "Kiểm tra ngoại quan và kiểm tra không phá hủy."
     stations:
       - {name: "Microscope", icon: microscope, post: back-end/microscope}

@@ -602,3 +602,25 @@ box-shadow:0 0 0 4px var(--card)}
 @keyframes pop{from{opacity:0;transform:translateX(-14px)}}
 @media(max-width:860px){.start{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.tree::before,.lbr::before,.ovb::before,.ma,.spane.on li,.spane.on .ssteps::before{animation:none}}
+/* ===== ẩm thực theo chuyến đi ===== */
+.edit-only{display:none!important}.edit-on .edit-only{display:inline-flex!important}
+.tripl{display:flex;flex-wrap:wrap;gap:6px;margin-left:14px}.tripl .tripgo{margin-left:0}
+.tripfood{font-size:12.5px;font-weight:600;color:var(--mute);padding:3px 10px;border-radius:99px;border:1px dashed var(--line);transition:border-color .2s,color .2s}
+.tripfood:hover{color:var(--org);border-color:var(--org);text-decoration:none}
+.food{margin:clamp(40px,6vw,80px) auto;max-width:980px;text-align:center;scroll-margin-top:110px}
+.food h2{margin:0;font-size:clamp(30px,3.4vw,42px)}
+.food-sub{margin:.2em 0 1.4em;font-family:var(--serif);font-style:italic;font-size:18px;color:var(--soft)}
+.food-empty{display:inline-block;margin:0;padding:14px 26px;border:1px dashed rgba(184,149,90,.6);color:var(--soft);font-size:15px}
+.flist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,320px));justify-content:center;gap:18px;text-align:left}
+.fcard{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:start;padding:14px;background:var(--paper);
+box-shadow:0 0 0 1px rgba(184,149,90,.45);transition:transform .25s,box-shadow .25s}
+.fcard:hover{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(184,149,90,.8),0 10px 24px rgba(30,36,51,.08)}
+.fcard img{width:84px;height:84px;object-fit:cover}
+.food-ico{width:84px;height:84px;display:grid;place-items:center;font-size:34px;background:var(--mist)}
+.fcard h3{margin:0 0 2px;font-family:var(--serif);font-size:22px;font-weight:600;line-height:1.15}
+.fdish{margin:0;font-weight:600;font-size:14.5px}.fmeta{margin:2px 0 0;font-size:13px;color:var(--soft)}
+.fnote{margin:6px 0 0;font-size:14px;line-height:1.55}
+.fmap{display:inline-block;margin-top:8px;font-size:13px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--celadon);text-underline-offset:3px}
+.food-edit{margin-top:18px;align-items:center;gap:6px;font:600 14px "Be Vietnam Pro",sans-serif;color:#fff;background:var(--cinnabar,#B8323C);padding:8px 18px;border-radius:99px}
+.food-edit:hover{text-decoration:none;filter:brightness(1.08)}
+@media(max-width:600px){.fcard{grid-template-columns:64px 1fr}.fcard img,.food-ico{width:64px;height:64px;font-size:26px}}

@@ -1,7 +1,7 @@
 # Bản đồ du lịch — trang /du-lich/ và mỗi chuyến có "days" sẽ có trang hành trình riêng /du-lich/<slug>/
 # Mỗi điểm: name, zh (tên tiếng Trung, tùy chọn), lat, lon, time (tùy chọn), note, photo
 # Ảnh: bỏ vào content/du-lich/<slug>/ rồi ghi photo: /du-lich/<slug>/ten-anh.jpg (photos: [...] để có nhiều ảnh)
-title: "Những nơi mình đã đi qua"
+title: "Hành trình khám phá"
 intro: "Mỗi chuyến đi một màu. Bấm vào ghim để xem ảnh và ghi chú, bấm tên chuyến bên cạnh để bay tới đó."
 trips:
   - name: "Malaysia"

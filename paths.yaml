@@ -21,7 +21,7 @@ sections:
         desc: "Sổ tay mang theo khi đi site, xếp theo thứ tự máy trên line back-end."
         line: true
         posts:
-          - {post: xu-ly-loi-van-chuyen, label: "Vận chuyển", icon: conveyor}
+          - {post: xu-ly-loi-van-chuyen, label: "Handling", icon: conveyor}
           - {post: xu-ly-loi-printer, label: "Printer", icon: printer}
           - {post: xu-ly-loi-spi, label: "SPI", icon: spi}
           - {post: xu-ly-loi-flip-chip-mounter, label: "Mounter", icon: flipchip}

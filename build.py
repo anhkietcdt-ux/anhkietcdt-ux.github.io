@@ -6,6 +6,7 @@
 """
 import datetime as dt, html, json, re, shutil, sys, unicodedata
 from pathlib import Path
+from urllib.parse import quote
 
 import markdown
 import yaml
@@ -104,19 +105,18 @@ def fmt(d):
 
 
 def nav(active):
-    items = [(BASE, "Trang chủ", "home")]
+    items = []
     items += [(f"{BASE}{s['dir']}/", s["name"], s["dir"]) for s in CFG["sections"]]
     if (CONTENT / "gioi-thieu.md").exists():
         items.append((f"{BASE}gioi-thieu/", "Giới thiệu", "gioi-thieu"))
     if (ROOT / "lifecycle.yaml").exists():
         items.append((f"{BASE}vong-doi/", "Vòng đời chip", "vong-doi"))
     if (ROOT / "travel.yaml").exists():
-        items.append((f"{BASE}du-lich/", "Du lịch", "du-lich"))
+        items.append((f"{BASE}du-lich/", "Hành trình khám phá", "du-lich"))
     if (ROOT / "books.yaml").exists():
         items.append((f"{BASE}tu-sach/", "Tủ sách", "tu-sach"))
     if (CONTENT / "cv.md").exists():
-        items.append((f"{BASE}cv/", "CV", "cv"))
-    items.append((f"{BASE}tags/", "Tag", "tags"))
+        items.append((f"{BASE}cv/", "Đôi nét về bản thân", "cv"))
     return "".join(f'<a href="{u}"{" class=on" if k == active else ""}>{e(n)}</a>' for u, n, k in items)
 
 
@@ -134,7 +134,7 @@ def write(path: Path, title, body, active, description=None, head=""):
 <div class="search"><input id="q" type="search" placeholder="Tìm bài…" autocomplete="off" aria-label="Tìm bài"><div id="results"></div></div>
 <nav>{nav(active)}</nav></div></header>
 <main><div class="wrap">{body}</div></main>
-<footer><div class="wrap">© {dt.date.today().year} {e(CFG.get('author', ''))} · <a href="{BASE}bao-cao-ngay/">Báo cáo ngày</a></div></footer>
+<footer><div class="wrap">© {dt.date.today().year} {e(CFG.get('author', ''))} · <a href="{BASE}tags/">Chủ đề</a> · <a href="{BASE}bao-cao-ngay/">Báo cáo ngày</a></div></footer>
 <script src="{BASE}assets/search.js" defer></script><script src="{BASE}assets/fx.js" defer></script></body></html>"""
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(doc, encoding="utf-8")
@@ -186,6 +186,37 @@ def _photos(pl):
     return [str(x) for x in ph if x]
 
 
+FOOD_EDIT = "https://github.com/anhkietcdt-ux/anhkietcdt-ux.github.io/edit/main/food.yaml"
+
+
+def load_food():
+    f = ROOT / "food.yaml"
+    if not f.exists():
+        return {}
+    d = yaml.safe_load(f.read_text(encoding="utf-8")) or {}
+    return {k: [x for x in (v or []) if isinstance(x, dict) and x.get("name")] for k, v in d.items()}
+
+
+def food_section(slug, items):
+    edit = (f'<a class="food-edit edit-only" href="{FOOD_EDIT}" target="_blank" rel="noopener">✏️ Cập nhật quán</a>')
+    if not items:
+        return (f'<section class="food" id="am-thuc"><h2>Ẩm thực</h2><p class="food-sub">Quán đã ghé và món đã ăn trong chuyến đi.</p>'
+                f'<p class="food-empty">Danh sách quán đang được cập nhật.</p>{edit}</section>')
+    cards = []
+    for x in items:
+        q = f'{x["lat"]},{x["lon"]}' if x.get("lat") and x.get("lon") else f'{x["name"]} {x.get("area", "")}'.strip()
+        maps = "https://www.google.com/maps/search/?api=1&query=" + quote(str(q))
+        ph = f'<img src="{e(x["photo"])}" alt="{e(x["name"])}" loading="lazy">' if x.get("photo") else '<span class="food-ico" aria-hidden="true">🍜</span>'
+        meta = " · ".join(e(str(v)) for v in (x.get("area"), x.get("price")) if v)
+        cards.append(f'<li class="fcard">{ph}<div><h3>{e(x["name"])}</h3>'
+                     + (f'<p class="fdish">{e(x["dish"])}</p>' if x.get("dish") else "")
+                     + (f'<p class="fmeta">{meta}</p>' if meta else "")
+                     + (f'<p class="fnote">{e(x["note"])}</p>' if x.get("note") else "")
+                     + f'<a class="fmap" href="{e(maps)}" target="_blank" rel="noopener">Xem trên bản đồ</a></div></li>')
+    return (f'<section class="food" id="am-thuc"><h2>Ẩm thực</h2><p class="food-sub">{len(items)} quán đã ghé trong chuyến đi.</p>'
+            f'<ul class="flist">{"".join(cards)}</ul>{edit}</section>')
+
+
 def travel_page():
     f = ROOT / "travel.yaml"
     if not f.exists():
@@ -193,6 +224,7 @@ def travel_page():
     T = yaml.safe_load(f.read_text(encoding="utf-8")) or {}
     trips = T.get("trips") or []
     data = []
+    FOOD = load_food()
     for t in trips:
         places = [{"n": str(pl.get("name", "")), "lat": float(pl["lat"]), "lon": float(pl["lon"]),
                    "d": str(pl.get("date", "") or ""), "note": str(pl.get("note", "") or ""),
@@ -200,12 +232,14 @@ def travel_page():
         url = f'{BASE}du-lich/{t["slug"]}/' if t.get("slug") and t.get("days") else ""
         data.append({"name": str(t.get("name", "")), "color": str(t.get("color", "#e8731a")),
                      "emoji": str(t.get("emoji", "📍")), "date": str(t.get("date", "") or ""),
-                     "note": str(t.get("note", "") or ""), "route": bool(t.get("route", True)), "places": places, "url": url})
+                     "note": str(t.get("note", "") or ""), "route": bool(t.get("route", True)), "places": places, "url": url,
+                     "food": len(FOOD.get(t.get("slug"), []))})
     n_places = sum(len(t["places"]) for t in data)
     lst = "".join(
         f'<div class="tripw reveal"><button class="trip" data-i="{i}" style="--c:{e(t["color"])}"><span class="te">{e(t["emoji"])}</span>'
         f'<span><b>{e(t["name"])}</b><small>{(e(t["date"]) + " · ") if t["date"] else ""}{len(t["places"])} điểm</small></span></button>'
-        + (f'<a class="tripgo" style="--c:{e(t["color"])}" href="{t["url"]}">Xem nhật ký hành trình →</a>' if t["url"] else "") + "</div>"
+        + ((f'<span class="tripl"><a class="tripgo" style="--c:{e(t["color"])}" href="{t["url"]}">Xem nhật ký hành trình →</a>'
+            f'<a class="tripfood" href="{t["url"]}#am-thuc">🍜 Ẩm thực' + (f' · {t["food"]} quán' if t["food"] else " · sắp cập nhật") + '</a></span>') if t["url"] else "") + "</div>"
         for i, t in enumerate(data)) or '<p class="empty">Chưa có chuyến đi nào — sắp cập nhật ✈️</p>'
     intro = markdown.markdown(T.get("intro", ""))
     body = (f'<section class="travel"><div class="th reveal"><h1>{e(T.get("title", "Hành trình"))} <span class="wave">🗺️</span></h1>'
@@ -218,7 +252,7 @@ def travel_page():
             f'<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>'
             f'<script src="{BASE}assets/travel.js" defer></script>')
     head = '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">'
-    stories = [trip_story(t) for t in trips if t.get("slug") and t.get("days")]
+    stories = [trip_story(t, FOOD.get(t["slug"], [])) for t in trips if t.get("slug") and t.get("days")]
     return body, head, stories
 
 
@@ -277,7 +311,7 @@ def _ribbon(rb, days):
     return '<figure class="route">' + one(H, 1200, 300, "h", True) + one(V, 340, 740, "v", False) + "</figure>"
 
 
-def trip_story(t):
+def trip_story(t, food=()):
     color = str(t.get("color", "#B8323C"))
     days = t["days"]
     flights = t.get("flights") or []
@@ -342,6 +376,7 @@ def trip_story(t):
                     + "".join(f'<li><span>{e(x)}</span></li>' for x in t["food"]) + '</ol>'
                     + ('<div class="menu-ph">' + "".join(f'<img src="{e(u)}" alt="Món ăn trong chuyến đi" loading="lazy">' for u in t.get("food_photos", [])) + '</div>' if t.get("food_photos") else '')
                     + '</section>')
+    tail.append(food_section(t["slug"], list(food)))
     chips = "".join(f'<button type="button" class="chip-d" data-day="{i}" style="--dc:{e(d.get("color", color))}">Ngày {i + 1}</button>'
                     for i, d in enumerate(days) if d.get("places"))
     tail.append(f'<section class="wholemap"><h2>Cả hành trình trên bản đồ</h2><div class="chips"><button type="button" class="chip-d on" data-day="-1">Tất cả</button>{chips}</div>'
@@ -353,7 +388,7 @@ def trip_story(t):
     facts = (f'{_vn(len(days)).capitalize()} ngày, {_vn(len(cities))} thành phố, {_vn(places_n)} điểm dừng'
              + (f', {_vn(len(flights))} chuyến bay.' if flights else "."))
     body = (f'<div class="jn">'
-            f'<div class="jn-hero"><a class="jn-back" href="{BASE}du-lich/">Về bản đồ du lịch</a>'
+            f'<div class="jn-hero"><a class="jn-back" href="{BASE}du-lich/">Về bản đồ hành trình</a>'
             f'<div class="jn-cover"><div class="jn-title">' + (f'<p class="jn-date">{e(t.get("date_long") or t.get("date"))}</p>' if (t.get("date_long") or t.get("date")) else "") +
             f'<h1><span class="h-main">{e(t.get("headline", t["name"]))}</span><span class="h-sub">{e(t.get("subhead", ""))}</span></h1>'
             f'<p class="jn-lede">{e(t.get("tagline", ""))}</p><p class="jn-facts">{e(facts)}</p></div>'
@@ -802,7 +837,7 @@ def build():
     tag_items = sorted(tags.items(), key=lambda kv: fold(kv[0]))
     cloud = "".join(f'<a class="tag" href="#{slugify(t)}">#{e(t)} ({len(ps)})</a>' for t, ps in tag_items)
     sections = "".join(f'<h2 id="{slugify(t)}">#{e(t)}</h2>{post_list(ps, True)}' for t, ps in tag_items)
-    write(OUT / "tags" / "index.html", "Tag", f"<h1>Tag</h1><p>{cloud or 'Chưa có tag.'}</p>{sections}", "tags")
+    write(OUT / "tags" / "index.html", "Chủ đề", f"<h1>Chủ đề</h1><p>{cloud or 'Chưa có tag.'}</p>{sections}", "tags")
 
     intro = read_md(CONTENT / "_index.md")[1] if (CONTENT / "_index.md").exists() else ""
     H = CFG.get("hero", {}) or {}
@@ -817,8 +852,8 @@ def build():
         f'<a class="sec reveal" href="{BASE}{s["dir"]}/"><span class="si">{e(s.get("icon", "📂"))}</span>'
         f'<b>{e(s["name"])}</b><span>{e(s.get("desc", ""))}</span><small>{len(by_sec[s["dir"]])} bài</small></a>'
         for s in CFG["sections"])
-    travel_card = (f'<a class="sec reveal travel-card" href="{BASE}du-lich/"><span class="si">🗺️</span><b>Du lịch</b>'
-                   f'<span>Bản đồ những nơi mình đã đi qua.</span><small>xem bản đồ →</small></a>') if (ROOT / "travel.yaml").exists() else ""
+    travel_card = (f'<a class="sec reveal travel-card" href="{BASE}du-lich/"><span class="si">🗺️</span><b>Hành trình khám phá</b>'
+                   f'<span>Những chuyến đi, nơi đã qua và món đã ăn.</span><small>xem bản đồ →</small></a>') if (ROOT / "travel.yaml").exists() else ""
     life_card = (f'<a class="sec reveal life-card" href="{BASE}vong-doi/"><span class="si">🔁</span><b>Vòng đời một con chip</b>'
                  f'<span>Từ ý tưởng, thiết kế, chế tạo, đóng gói tới điện thoại và tái chế — Việt Nam đã có gì.</span><small>xem hành trình →</small></a>') if (ROOT / "lifecycle.yaml").exists() else ""
     book_card = (f'<a class="sec reveal book-card" href="{BASE}tu-sach/"><span class="si">📚</span><b>Tủ sách</b>'
@@ -834,7 +869,7 @@ def build():
               "Vòng đời một con chip từ thiết kế, chế tạo, đóng gói tới người dùng và tái chế, và Việt Nam đang ở đâu trong chuỗi.")
     tp = travel_page()
     if tp:
-        write(OUT / "du-lich" / "index.html", "Du lịch", tp[0], "du-lich", "Bản đồ những nơi mình đã đi qua.", head=tp[1])
+        write(OUT / "du-lich" / "index.html", "Hành trình khám phá", tp[0], "du-lich", "Những chuyến đi, nơi đã qua và món đã ăn.", head=tp[1])
         for slug, name, body in tp[2]:
             write(OUT / "du-lich" / slug / "index.html", name, body, "du-lich", f"Nhật ký hành trình {name}.", head=tp[1] + STORY_HEAD)
     bp = books_page()

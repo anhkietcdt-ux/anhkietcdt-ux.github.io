@@ -1,0 +1,37 @@
+# Ẩm thực theo từng chuyến đi: hiện ở mục "Ẩm thực" cuối mỗi trang hành trình và tag nhỏ ở trang /du-lich/.
+# Cách thêm một quán: bỏ dấu # ở dòng mẫu, đổi nội dung, rồi bấm Commit. Khoảng 1 phút sau web tự cập nhật.
+# Các trường: name (tên quán, bắt buộc), dish (món đã ăn), area (khu vực/địa chỉ ngắn), note (cảm nhận),
+#             price (giá tham khảo), photo (ảnh: /du-lich/<slug>/ten-anh.jpg), lat, lon (tọa độ, nếu có thì link bản đồ chính xác hơn).
+
+malaysia-2026:   # Malaysia
+  # - {name: "Tên quán", dish: "Món đã ăn", area: "Khu vực", note: "Cảm nhận ngắn"}
+
+bac-ninh-2026:   # Bắc Ninh
+  # - {name: "Tên quán", dish: "Món đã ăn", area: "Khu vực", note: "Cảm nhận ngắn"}
+
+thai-lan-2026:   # Thái Lan
+  # - {name: "Tên quán", dish: "Món đã ăn", area: "Khu vực", note: "Cảm nhận ngắn"}
+
+tam-dao-2026:   # Tam Đảo
+  # - {name: "Tên quán", dish: "Món đã ăn", area: "Khu vực", note: "Cảm nhận ngắn"}
+
+nui-cam-2026:   # Núi Cấm – Miếu Bà Chúa Xứ
+  # - {name: "Tên quán", dish: "Món đã ăn", area: "Khu vực", note: "Cảm nhận ngắn"}
+
+tham-quyen-2026:   # Thâm Quyến – Đông Quan
+  # - {name: "Tên quán", dish: "Món đã ăn", area: "Khu vực", note: "Cảm nhận ngắn"}
+
+seoul-2026:   # Seoul
+  # - {name: "Tên quán", dish: "Món đã ăn", area: "Khu vực", note: "Cảm nhận ngắn"}
+
+nui-ba-den-2026:   # Núi Bà Đen – chùa Hang
+  # - {name: "Tên quán", dish: "Món đã ăn", area: "Khu vực", note: "Cảm nhận ngắn"}
+
+da-nang-hoi-an-2026:   # Đà Nẵng – Hội An
+  # - {name: "Tên quán", dish: "Món đã ăn", area: "Khu vực", note: "Cảm nhận ngắn"}
+
+hue-2026:   # Huế qua đèo Hải Vân
+  # - {name: "Tên quán", dish: "Món đã ăn", area: "Khu vực", note: "Cảm nhận ngắn"}
+
+thuong-hai-o-tran-hang-chau-2026:   # Thượng Hải – Ô Trấn – Hàng Châu
+  # - {name: "Tên quán", dish: "Món đã ăn", area: "Khu vực", note: "Cảm nhận ngắn"}

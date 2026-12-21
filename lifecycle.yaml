@@ -22,7 +22,7 @@ goal_src: {t: "Tiền Phong, 12/2026", u: "https://tienphong.vn/nganh-ban-dan-vi
 stages:
   - key: spec
     phase: "Thiết kế"
-    name: "Định nghĩa sản phẩm"
+    name: "Product Definition"
     art: spec
     vn: forming
     do:
@@ -37,7 +37,7 @@ stages:
       - {t: "Vietcetera, 2026", u: "https://vietcetera.com/en/where-does-vietnam-stand-in-the-global-chip-race"}
   - key: design
     phase: "Thiết kế"
-    name: "Thiết kế vi mạch"
+    name: "IC Design"
     art: design
     vn: strong
     do:
@@ -55,7 +55,7 @@ stages:
       - {t: "Vietcetera, 2026", u: "https://vietcetera.com/en/where-does-vietnam-stand-in-the-global-chip-race"}
   - key: tapeout
     phase: "Thiết kế"
-    name: "Tape-out & photomask"
+    name: "Tape-out & Photomask"
     art: mask
     vn: forming
     do:
@@ -70,7 +70,7 @@ stages:
       - {t: "VietnamPlus, 06/2026", u: "https://www.vietnamplus.vn/viet-nam-lan-dau-co-trung-tam-ho-tro-san-xuat-thu-chip-ban-dan-post1120604.vnp"}
   - key: material
     phase: "Chế tạo"
-    name: "Vật liệu cho fab"
+    name: "Fab Materials"
     art: material
     vn: forming
     do:
@@ -84,7 +84,7 @@ stages:
       - {t: "VietNamNet, 12/2026", u: "https://vietnamnet.vn/en/vietnam-s-semiconductor-revenue-projected-to-exceed-23-billion-usd-in-2026-2582019.html"}
   - key: fab
     phase: "Chế tạo"
-    name: "Chế tạo wafer (front-end)"
+    name: "Wafer Fabrication (Front-end)"
     art: fab
     vn: build
     do:
@@ -101,7 +101,7 @@ stages:
       - {t: "VCCI, 01/2026", u: "https://vcci.com.vn/tin-tuc/khoi-cong-nha-may-che-tao-chip-ban-dan-dau-tien-tai-viet-nam"}
   - key: substrate
     phase: "Chế tạo"
-    name: "Đế package (substrate)"
+    name: "Package Substrate"
     art: substrate
     vn: build
     do:
@@ -115,7 +115,7 @@ stages:
       - {t: "ECNS, 07/2026", u: "https://www.ecns.cn/m/cns-wire/2026-07-09/detail-ihfhemcv3614920.shtml"}
   - key: assembly
     phase: "Đóng gói & kiểm thử"
-    name: "Đóng gói (back-end)"
+    name: "Assembly & Packaging (Back-end)"
     art: package
     vn: strong
     link: {t: "Xem 12 bước chi tiết trên bản đồ quy trình →", u: "back-end/#ban-do"}
@@ -131,7 +131,7 @@ stages:
       - {t: "Tiền Phong, 12/2026", u: "https://tienphong.vn/nganh-ban-dan-viet-nam-huong-den-muc-tieu-thu-25-ty-usd-vao-nam-2030-post1899831.tpo"}
   - key: test
     phase: "Đóng gói & kiểm thử"
-    name: "Kiểm thử cuối (final test)"
+    name: "Final Test"
     art: test
     vn: have
     do:
@@ -146,7 +146,7 @@ stages:
       - {t: "Báo Đầu tư, 2026", u: "https://baodautu.vn/intech-ec-vinh-du-dong-hanh-trien-khai-nha-may-kiem-thu-va-dong-goi-chip-ban-dan-dau-tien-do-nguoi-viet-lam-chu-d534241.html"}
   - key: pcba
     phase: "Lên thiết bị"
-    name: "Lắp lên bo mạch (SMT)"
+    name: "Board Assembly (SMT)"
     art: pcba
     vn: strong
     do:
@@ -159,7 +159,7 @@ stages:
       - {t: "VnEconomy, 06/2026", u: "https://en.vneconomy.vn/computers-electronic-products-phones-account-for-38-of-vietnams-exports-in-5m.htm"}
   - key: device
     phase: "Lên thiết bị"
-    name: "Lắp ráp điện thoại (box build)"
+    name: "Box Build"
     art: phone
     vn: strong
     do:
@@ -173,7 +173,7 @@ stages:
       - {t: "Việt Nam News, 10/2026", u: "https://vietnamnews.vn/economy/1801889/mobile-phone-exports-rise-20-to-51-8-billion-in-first-nine-months.html"}
   - key: user
     phase: "Sử dụng"
-    name: "Đến tay người dùng"
+    name: "End Use"
     art: user
     vn: have
     do:
@@ -185,7 +185,7 @@ stages:
     src: []
   - key: eol
     phase: "Hết vòng đời"
-    name: "Thu hồi & tái chế"
+    name: "Recycling"
     art: recycle
     vn: forming
     do:

@@ -1,5 +1,5 @@
 ---
-title: "Hệ thống phụ trợ cho dicing: bộ bơm CO2 và hệ tái chế nước"
+title: "Dicing Utilities – bộ bơm CO2 và hệ tái chế nước"
 date: 2026-12-18
 tags: [back-end, tiện ích, CO2 injector, DI water, tái chế nước, dicing]
 summary: Hai trạm phụ trợ đứng cạnh máy dicing - bộ bơm CO2 giữ điện trở nước cắt ổn định để chống tĩnh điện, và hệ tái chế nước lọc nước thải để dùng lại. Nguyên lý, cấu tạo, thông số, bảo dưỡng và lỗi thường gặp.

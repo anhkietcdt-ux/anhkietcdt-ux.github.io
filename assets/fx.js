@@ -45,6 +45,12 @@
     let k = 0; const step = () => { k += Math.max(1, Math.ceil(n / 30)); c.textContent = Math.min(k, n); if (k < n) requestAnimationFrame(step); };
     setTimeout(step, 300);
   });
+  // chế độ cập nhật: mở web với ?sua một lần (thoát bằng ?thoat)
+  try {
+    if (/[?&]sua\b/.test(location.search)) localStorage.setItem('chris-edit', '1');
+    if (/[?&]thoat\b/.test(location.search)) localStorage.removeItem('chris-edit');
+    if (localStorage.getItem('chris-edit') === '1') document.documentElement.classList.add('edit-on');
+  } catch (e) {}
   // chọn luồng ở trang chủ
   document.querySelectorAll('.sopt').forEach(btn => btn.addEventListener('click', () => {
     document.querySelectorAll('.sopt').forEach(x => { x.classList.toggle('on', x === btn); x.setAttribute('aria-selected', x === btn); });
