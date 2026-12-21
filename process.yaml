@@ -92,3 +92,22 @@ modules:
       - {name: "Advance Dispenser 2", icon: dispenser, in: "keo", post: back-end/advance-dispenser}
       - {name: "UVA (đọc mã + sấy UV)", icon: cure, post: back-end/uva}
       - {name: "Unloader", icon: unloader, post: back-end/unloader}
+  - code: "7-SIP"
+    name: "SiP Assembly (lắp bằng keo)"
+    desc: "Line riêng lắp SiP bằng keo: bơm keo dẫn điện, gắn linh kiện thụ động từ tape and reel, bơm keo gắn die, kiểm tra, gắn die từ wafer, sấy và kiểm tra sau sấy. Không có reflow, không rửa flux."
+    stations:
+      - {name: "Loader", icon: loader, post: back-end/loader, in: "substrate"}
+      - {name: "Dispenser 1", icon: dispenser, in: "keo dẫn điện", post: back-end/sip-die-attach}
+      - {name: "Dispenser 2", icon: dispenser, in: "keo dẫn điện", post: back-end/sip-die-attach}
+      - {name: "Dispenser 3", icon: dispenser, in: "keo dẫn điện", post: back-end/sip-die-attach}
+      - {name: "Dispenser 4", icon: dispenser, in: "keo dẫn điện", post: back-end/sip-die-attach}
+      - {name: "Passive Placement (pick-and-place)", icon: flipchip, in: "tape and reel", post: back-end/sip-die-attach}
+      - {name: "Dispenser 5 (keo gắn die)", icon: dispenser, in: "keo gắn die", post: back-end/sip-die-attach}
+      - {name: "Pre-bond Inspection", icon: aoi, post: back-end/sip-die-attach}
+      - {name: "Transfer Module", icon: conveyor, post: back-end/conveyor}
+      - {name: "Die Bonder", icon: flipchip, in: "wafer", post: back-end/sip-die-attach}
+      - {name: "Transfer Module", icon: conveyor, post: back-end/conveyor}
+      - {name: "Cure Oven", icon: cure, post: back-end/sip-die-attach}
+      - {name: "Conveyor", icon: conveyor, post: back-end/conveyor}
+      - {name: "Post-cure Inspection", icon: aoi, post: back-end/sip-die-attach}
+      - {name: "Unloader", icon: unloader, post: back-end/unloader}

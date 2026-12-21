@@ -58,7 +58,12 @@
   }));
   // mở bản đồ chi tiết khi vào bằng #ban-do
   const det = document.getElementById('ban-do');
-  if (det && det.tagName === 'DETAILS' && location.hash === '#ban-do') det.open = true;
+  const openMap = () => {
+    if (!det || det.tagName !== 'DETAILS' || !location.hash) return;
+    let t = null; try { t = document.querySelector(decodeURIComponent(location.hash)); } catch (e) {}
+    if (location.hash === '#ban-do' || (t && det.contains(t))) { det.open = true; if (t && t !== det) setTimeout(() => t.scrollIntoView({block: 'start'}), 60); }
+  };
+  openMap(); window.addEventListener('hashchange', openMap);
   // mục lục: tô mục đang đọc
   const tl = [...document.querySelectorAll('.toc a[href^="#"]')];
   if (tl.length && 'IntersectionObserver' in window) {

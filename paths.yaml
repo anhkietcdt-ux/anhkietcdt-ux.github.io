@@ -49,12 +49,6 @@ sections:
         color: "#8a5cc2"
         desc: "Wafer trước khi tới line: bumping, mài mỏng, cắt die."
         posts: [bumping]
-      - key: sip
-        name: "SiP & Die Attach"
-        icon: "🧩"
-        color: "#2f7d4f"
-        desc: "Line lắp SiP bằng keo: bơm keo, gắn linh kiện thụ động, gắn die, sấy, kiểm tra."
-        posts: [sip-die-attach]
       - key: test
         name: "Test"
         icon: "🧪"

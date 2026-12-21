@@ -624,3 +624,6 @@ box-shadow:0 0 0 1px rgba(184,149,90,.45);transition:transform .25s,box-shadow .
 .food-edit{margin-top:18px;align-items:center;gap:6px;font:600 14px "Be Vietnam Pro",sans-serif;color:#fff;background:var(--cinnabar,#B8323C);padding:8px 18px;border-radius:99px}
 .food-edit:hover{text-decoration:none;filter:brightness(1.08)}
 @media(max-width:600px){.fcard{grid-template-columns:64px 1fr}.fcard img,.food-ico{width:64px;height:64px;font-size:26px}}
+
+/* neo tới module trên bản đồ: không bị header che */
+.mod{scroll-margin-top:96px}

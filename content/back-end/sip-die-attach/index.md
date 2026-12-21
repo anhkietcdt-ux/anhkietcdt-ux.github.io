@@ -9,7 +9,7 @@ draft: false
 
 Có hai cách nối linh kiện và die lên substrate: **bằng hàn** (kem hàn, reflow) như line flip chip ở mục [Back-end Process](/back-end/), hoặc **bằng keo** (keo dẫn điện cho linh kiện, keo gắn die cho chip, rồi sấy). Bài này nói về line lắp bằng keo, chạy nối tiếp từ đầu tới cuối.
 
-Bài viết theo nguyên lý chung của loại line này, **không theo một hãng máy hay một nhà máy cụ thể**. Thứ tự và số máy trong bài là minh họa.
+Trên [bản đồ quy trình](/back-end/#m-7-SIP), line này là module **7-SIP**, đặt riêng với line flip chip. Bài viết theo nguyên lý chung của loại line này, **không theo một hãng máy cụ thể**.
 
 ## 1. Lắp bằng hàn và lắp bằng keo
 
