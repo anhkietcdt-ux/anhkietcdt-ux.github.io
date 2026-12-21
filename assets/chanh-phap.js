@@ -194,8 +194,240 @@ const LESSONS = [
    {q:"Ngũ giới nên được hiểu là:",o:["Luật cấm có hình phạt","Cam kết tự nguyện bảo vệ mình và người","Chỉ dành cho tu sĩ","Điều kiện để được thần linh che chở"],a:1,w:"Giới là tự nguyện, xuất phát từ hiểu biết và từ bi."},
    {q:"Vui với thành công của người khác là tâm:",o:["Từ","Bi","Hỷ","Xả"],a:2,w:"Hỷ (muditā) — đối trị lòng ganh tị."},
    {q:"Khi ngồi thiền mà tâm chạy đi, nên:",o:["Tự trách mình","Bỏ cuộc","Nhận ra và nhẹ nhàng đưa về hơi thở","Cố gắng ép tâm trống rỗng"],a:2,w:"Khoảnh khắc nhận ra chính là chánh niệm đang có mặt."}
+  ]},
+{ id:"kalama", part:1, title:"Kinh Kalama: tự mình kiểm chứng", sub:"Trước khi tin một điều gì, kể cả lời Phật dạy, hãy tự mình xem xét.",
+  body:`
+<p>Dân làng Kesaputta (bộ tộc Kālāma) hỏi Đức Phật: có quá nhiều thầy đến đây, ai cũng khen giáo lý mình và chê người khác, biết tin ai? Câu trả lời của Ngài (Tăng Chi Bộ, AN 3.65) thường được xem là "hiến chương tự do tư tưởng" của đạo Phật.</p>
+<h3>Mười điều đừng vội dựa vào</h3>
+<div class="tbl-wrap"><table>
+<tr><th>Đừng tin chỉ vì…</th><th>Trong đời sống hôm nay</th></tr>
+<tr><td>Nghe truyền miệng nhiều lần</td><td>"Ai cũng nói vậy"</td></tr>
+<tr><td>Truyền thống lâu đời</td><td>"Xưa giờ vẫn làm thế"</td></tr>
+<tr><td>Tin đồn</td><td>Tin chuyển tiếp trên mạng xã hội</td></tr>
+<tr><td>Có trong kinh sách</td><td>"Sách ghi vậy mà"</td></tr>
+<tr><td>Hợp lý luận</td><td>Lập luận nghe trơn tru</td></tr>
+<tr><td>Suy diễn</td><td>"Nếu A thì chắc chắn B"</td></tr>
+<tr><td>Vẻ bề ngoài hợp lý</td><td>Trình bày đẹp, số liệu nhiều</td></tr>
+<tr><td>Hợp với quan điểm sẵn có</td><td>Thấy đúng ý mình nên tin</td></tr>
+<tr><td>Người nói có vẻ đáng tin</td><td>Chức danh, danh tiếng</td></tr>
+<tr><td>"Vị ấy là thầy ta"</td><td>Nể người dạy mình</td></tr>
+</table></div>
+<h3>Vậy dựa vào đâu?</h3>
+<p>Khi <b>tự mình biết rõ</b>: điều này là bất thiện, bị người trí chê trách, nếu làm theo sẽ đưa đến tổn hại và khổ đau — thì hãy từ bỏ. Ngược lại, điều gì là thiện, được người trí tán thán, làm theo đem lại lợi ích và an lạc — thì hãy thực hành.</p>
+<p>Đức Phật hỏi lại dân làng: khi tham, sân, si khởi lên trong một người, điều đó có lợi hay có hại? Họ tự trả lời được. Tiêu chuẩn kiểm chứng nằm ngay trong kinh nghiệm của mỗi người.</p>
+<div class="note"><b>Lưu ý:</b> Kinh Kalama không dạy "nghi ngờ tất cả" hay "tin gì cũng được". Nó dạy <i>kiểm chứng bằng kết quả</i>, có tham khảo ý kiến người trí. Đó cũng là tinh thần của người làm kỹ thuật: giả thuyết phải được thử, không phải được tin.</div>`,
+  reflect:"Một niềm tin của bạn mà bạn chưa từng kiểm chứng là gì? Nếu thử xét nó theo tiêu chuẩn Kalama (có lợi hay có hại, người trí khen hay chê), kết quả ra sao?",
+  quiz:[
+   {q:"Theo Kinh Kalama, tiêu chuẩn cuối cùng để chấp nhận một điều là:",o:["Có ghi trong kinh sách","Do thầy mình dạy","Tự mình thấy rõ nó thiện, có lợi, được người trí tán thán","Được nhiều người tin"],a:2,w:"Kinh dạy kiểm chứng bằng kinh nghiệm và kết quả, có tham khảo người trí."},
+   {q:"Kinh Kalama có dạy 'không tin vào bất cứ điều gì' không?",o:["Có, phải nghi ngờ mọi thứ","Không — dạy kiểm chứng rồi thực hành điều thiện","Có, trừ lời Phật","Kinh không nói về niềm tin"],a:1,w:"Nghi ngờ là bước đầu; mục đích là thấy rõ để từ bỏ điều ác, làm điều lành."},
+   {q:"'Đừng tin vì người nói có vẻ đáng tin' nhắc ta tránh:",o:["Tôn trọng người khác","Dựa vào uy tín thay cho kiểm chứng","Học hỏi từ chuyên gia","Đặt câu hỏi"],a:1,w:"Uy tín là gợi ý tốt để lắng nghe, nhưng không thay được việc tự xem xét."}
+  ]},
+{ id:"muiten", part:1, title:"Mũi tên thứ hai", sub:"Khi gặp chuyện khó: nỗi đau thì khó tránh, nhưng phần khổ thêm vào là do mình.",
+  body:`
+<p>Trong Kinh Mũi Tên (Tương Ưng Bộ, SN 36.6), Đức Phật so sánh: một người bị bắn trúng một mũi tên, rồi ngay sau đó lại bị bắn thêm mũi thứ hai. Người ấy chịu đau hai lần.</p>
+<div class="tbl-wrap"><table>
+<tr><th></th><th>Mũi tên thứ nhất</th><th>Mũi tên thứ hai</th></tr>
+<tr><td><b>Là gì</b></td><td>Cảm thọ khó chịu thật sự: đau, mất mát, thất bại, bị chê</td><td>Phản ứng của tâm: lo âu, tự trách, oán giận, nhai đi nhai lại</td></tr>
+<tr><td><b>Tránh được không?</b></td><td>Thường là không</td><td><b>Có thể</b></td></tr>
+<tr><td><b>Ví dụ</b></td><td>Máy hỏng giữa ca, khách phàn nàn</td><td>"Sao lúc nào cũng là mình", mất ngủ cả đêm vì nghĩ mãi</td></tr>
+</table></div>
+<h3>Người không hiểu và người hiểu</h3>
+<p>Theo kinh, người chưa học khi gặp cảm thọ khổ thì sầu muộn, than van, rối loạn — chịu cả thọ trên thân lẫn thọ trong tâm. Người đã học vẫn cảm nhận nỗi đau trên thân, nhưng <b>không để tâm bị cuốn theo</b> — chỉ chịu một mũi tên.</p>
+<p>Kinh còn chỉ ra một điểm tinh tế: vì không biết cách thoát khổ nào khác, người ta thường chạy tìm dục lạc để quên — và vòng lặp thèm muốn – chán chường lại tiếp tục.</p>
+<h3>Ba bước thực tế</h3>
+<ol>
+<li><b>Gọi tên mũi tên thứ nhất</b>: "Đây là chuyện đã xảy ra." Không thêm bình luận.</li>
+<li><b>Nhận ra mũi tên thứ hai đang tới</b>: câu chuyện mình kể thêm, cơn giận, nỗi sợ về tương lai.</li>
+<li><b>Quay về việc cần làm</b>: bước tiếp theo cụ thể là gì? Làm bước đó.</li>
+</ol>
+<div class="note"><b>Không phải dửng dưng.</b> Không bắn mũi tên thứ hai không có nghĩa là không quan tâm. Tâm không rối thì xử lý chuyện thật tốt hơn — như người sửa máy bình tĩnh tìm lỗi nhanh hơn người hoảng hốt.</div>`,
+  reflect:"Nhớ lại một chuyện gần đây khiến bạn khó chịu. Đâu là mũi tên thứ nhất, và bạn đã tự bắn thêm những mũi tên nào?",
+  quiz:[
+   {q:"'Mũi tên thứ hai' tượng trưng cho:",o:["Một tai họa khác ập đến","Phản ứng sầu muộn, oán giận của tâm","Nghiệp của kiếp trước","Lời chê của người khác"],a:1,w:"Mũi thứ nhất là cảm thọ khổ; mũi thứ hai là phản ứng tâm lý mình tự thêm vào."},
+   {q:"Người đã học Pháp khi gặp đau đớn trên thân thì:",o:["Không còn cảm thấy đau","Vẫn đau trên thân nhưng tâm không bị cuốn theo","Tìm dục lạc để quên đi","Chịu đau gấp đôi"],a:1,w:"Thân vẫn cảm nhận; khác biệt nằm ở chỗ tâm không thêm khổ."},
+   {q:"Không bắn mũi tên thứ hai có nghĩa là:",o:["Mặc kệ mọi chuyện","Giả vờ như không có gì","Thấy rõ sự việc, không thêm khổ, rồi làm việc cần làm","Đổ lỗi cho người khác"],a:2,w:"Đó là sự tỉnh táo, không phải sự thờ ơ."}
+  ]},
+{ id:"batphong", part:1, title:"Tám ngọn gió đời", sub:"Được – mất, khen – chê: thứ ai cũng gặp, và cách đứng vững giữa chúng.",
+  body:`
+<p>Đức Phật dạy có tám pháp thế gian (<span class="pali">lokadhamma</span>, Tăng Chi Bộ AN 8.6) luôn xoay vần quanh mỗi người. Người Việt hay gọi là <b>Bát phong</b> — tám ngọn gió.</p>
+<div class="tbl-wrap"><table>
+<tr><th>Gió thuận</th><th>Gió nghịch</th></tr>
+<tr><td>Được <span class="pali">lābha</span></td><td>Mất <span class="pali">alābha</span></td></tr>
+<tr><td>Danh tiếng <span class="pali">yasa</span></td><td>Không danh tiếng <span class="pali">ayasa</span></td></tr>
+<tr><td>Khen <span class="pali">pasaṃsā</span></td><td>Chê <span class="pali">nindā</span></td></tr>
+<tr><td>Vui <span class="pali">sukha</span></td><td>Khổ <span class="pali">dukkha</span></td></tr>
+</table></div>
+<h3>Điều kinh nhấn mạnh</h3>
+<p>Cả người chưa học lẫn người đã học đều gặp tám ngọn gió này — không ai được miễn. Khác nhau ở chỗ: người đã học <b>quán sát rằng chúng vô thường, có rồi mất, luôn biến đổi</b>. Vì vậy được thì không say, mất thì không sụp; khen không làm tâm phồng lên, chê không làm tâm xẹp xuống.</p>
+<h3>Vì sao gió thuận cũng nguy hiểm?</h3>
+<p>Ta thường chỉ đề phòng gió nghịch. Nhưng lời khen, thăng chức, tiền thưởng cũng làm tâm chao đảo: sinh tự mãn, sợ mất, và khiến lần bị chê sau đau hơn. Ai càng bám vào lời khen thì càng dễ bị lời chê làm tổn thương.</p>
+<div class="note"><b>Áp dụng:</b> Khi được khen hay bị chê, thử tự hỏi: "Đây là ngọn gió nào?" Chỉ cần gọi tên, ngọn gió đã bớt sức đẩy. Sau đó hỏi tiếp: "Trong lời này có gì đúng để mình học?" — tiếp nhận nội dung, không ôm cảm xúc.</div>
+<div class="quote">Như tảng đá kiên cố không bị gió lay động, người trí không dao động trước khen và chê.<small>Kinh Pháp Cú, kệ 81 (diễn ý)</small></div>`,
+  reflect:"Trong tám ngọn gió, ngọn nào thổi bạn chao đảo nhiều nhất? Lần gần nhất nó thổi tới, bạn đã phản ứng thế nào?",
+  quiz:[
+   {q:"Tám pháp thế gian gồm bốn cặp:",o:["Sinh–tử, già–trẻ, giàu–nghèo, khỏe–bệnh","Được–mất, danh–vô danh, khen–chê, vui–khổ","Tham–sân, si–mạn, nghi–kiến, ái–thủ","Thân–khẩu, ý–nghiệp, giới–định, tuệ–xả"],a:1,w:"Đó là bốn cặp gió thuận và gió nghịch trong AN 8.6."},
+   {q:"Theo kinh, người đã học Pháp khác người chưa học ở chỗ:",o:["Không bao giờ gặp gió nghịch","Chỉ gặp gió thuận","Thấy rõ chúng vô thường nên tâm không bị cuốn theo","Tránh xa xã hội"],a:2,w:"Ai cũng gặp tám pháp này; khác nhau ở cách nhìn và phản ứng."},
+   {q:"Vì sao gió thuận (khen, được) cũng cần cẩn thận?",o:["Vì nó là nghiệp xấu","Vì bám vào nó sinh tự mãn và sợ mất","Vì không được phép vui","Vì nó không có thật"],a:1,w:"Bám vào lời khen làm ta dễ tổn thương hơn khi bị chê."}
+  ]},
+{ id:"loinoi", part:1, title:"Nói lời chân chánh", sub:"Năm câu hỏi trước khi nói — trong gia đình, với đồng nghiệp, trên mạng.",
+  body:`
+<p>Chánh ngữ không chỉ là "đừng nói dối". Kinh điển (Tăng Chi Bộ AN 5.198; Trung Bộ MN 21) nêu năm đặc điểm của lời nói khéo:</p>
+<div class="tbl-wrap"><table>
+<tr><th>Tiêu chí</th><th>Câu hỏi tự kiểm</th></tr>
+<tr><td><b>1. Đúng thời</b> <span class="pali">kālena</span></td><td>Bây giờ có phải lúc thích hợp để nói không?</td></tr>
+<tr><td><b>2. Đúng sự thật</b> <span class="pali">sacca</span></td><td>Mình đã kiểm tra chưa, hay chỉ đoán?</td></tr>
+<tr><td><b>3. Nhẹ nhàng</b> <span class="pali">saṇha</span></td><td>Có cách nói nào dịu hơn mà vẫn đủ ý?</td></tr>
+<tr><td><b>4. Có lợi ích</b> <span class="pali">attha</span></td><td>Nói ra giúp được gì cho ai?</td></tr>
+<tr><td><b>5. Với tâm từ</b> <span class="pali">mettacitta</span></td><td>Mình đang nói vì muốn giúp hay vì muốn thắng?</td></tr>
+</table></div>
+<h3>Khi sự thật khó nghe</h3>
+<p>Kinh Vương tử Vô Úy (Trung Bộ, MN 58) cho thấy cách Đức Phật chọn lời: Ngài không nói điều sai hay vô ích; với điều đúng và có ích nhưng người nghe không thích, Ngài vẫn nói — nhưng <b>biết chọn đúng thời điểm</b>. Ngài ví như người cha thấy con nhỏ ngậm hòn sỏi trong miệng: dù con khóc, vẫn phải móc ra, vì thương.</p>
+<h3>Bốn lỗi của lời nói</h3>
+<ul>
+<li><b>Nói dối</b> — kể cả "nói dối vô hại" vì ngại.</li>
+<li><b>Nói hai lưỡi</b> — đem chuyện bên này kể bên kia để chia rẽ.</li>
+<li><b>Nói thô ác</b> — mắng nhiếc, mỉa mai, hạ nhục.</li>
+<li><b>Nói vô ích</b> — tán gẫu, thêu dệt, nói chuyện người vắng mặt.</li>
+</ul>
+<div class="note"><b>Áp dụng khi góp ý công việc:</b> nói về sự việc, không nói về con người ("bản báo cáo thiếu số liệu ca đêm", không phải "anh làm ẩu"); chọn lúc riêng, không trước đám đông; kèm đề xuất cách sửa. Đủ cả năm tiêu chí.</div>`,
+  reflect:"Hôm nay, trước khi gửi một tin nhắn hay email quan trọng, hãy đọc lại một lần với năm câu hỏi. Bạn sẽ sửa gì?",
+  quiz:[
+   {q:"Tiêu chí nào KHÔNG nằm trong năm đặc điểm của lời nói khéo?",o:["Đúng thời","Đúng sự thật","Làm người nghe hài lòng","Với tâm từ"],a:2,w:"Lời đúng và có ích đôi khi khó nghe; điều quan trọng là đúng thời và với tâm từ."},
+   {q:"Với một sự thật có ích nhưng khó nghe, Đức Phật:",o:["Không bao giờ nói","Nói ngay bất kể hoàn cảnh","Nói, nhưng chọn đúng thời điểm","Nhờ người khác nói"],a:2,w:"Theo MN 58, Ngài biết thời để nói những điều như vậy."},
+   {q:"Đem chuyện người này kể cho người kia để gây chia rẽ là:",o:["Nói dối","Nói hai lưỡi","Nói vô ích","Chánh ngữ"],a:1,w:"Nói hai lưỡi (lưỡng thiệt) là một trong bốn lỗi của lời nói."}
+  ]},
+{ id:"sanhan", part:1, title:"Chuyển hóa sân hận", sub:"Năm cách gỡ cơn giận và mối hận theo lời Đức Phật.",
+  body:`
+<div class="quote">Hận thù không bao giờ dập tắt được hận thù. Chỉ có không hận thù mới dập tắt được hận thù — đó là quy luật muôn đời.<small>Kinh Pháp Cú, kệ 5 (diễn ý)</small></div>
+<p>Sân (<span class="pali">dosa</span>) là một trong ba gốc rễ bất thiện. Cơn giận đốt người giận trước tiên: tim đập nhanh, ngủ không yên, nói điều sau này hối tiếc.</p>
+<h3>Năm cách gỡ bỏ hiềm hận (Tăng Chi Bộ, AN 5.161)</h3>
+<div class="tbl-wrap"><table>
+<tr><th>Cách</th><th>Làm cụ thể</th></tr>
+<tr><td><b>1. Tu tâm từ</b></td><td>Mong người ấy được bình an — dù chỉ thử nghĩ trong một phút</td></tr>
+<tr><td><b>2. Tu tâm bi</b></td><td>Thấy người ấy cũng đang khổ, đang bị cơn giận của họ hành hạ</td></tr>
+<tr><td><b>3. Tu tâm xả</b></td><td>Bình thản, không để chuyện của họ chiếm hết tâm mình</td></tr>
+<tr><td><b>4. Không để tâm tới</b></td><td>Chủ động không nhai lại chuyện cũ; chuyển sự chú ý sang việc khác</td></tr>
+<tr><td><b>5. Quán nghiệp</b></td><td>"Người ấy là chủ nhân của hành động mình, sẽ nhận kết quả của nó" — mình không cần làm thay việc trả đũa</td></tr>
+</table></div>
+<h3>Ví dụ cái cưa</h3>
+<p>Trong Kinh Ví Dụ Cái Cưa (Trung Bộ, MN 21), Đức Phật dùng một hình ảnh cực đoan có chủ ý: dù bị kẻ cướp dùng cưa cắt từng phần thân thể, ai khởi tâm sân với chúng thì chưa làm theo lời Ngài dạy. Mục đích không phải để ta chịu đựng bạo lực, mà để thấy rõ: <b>không có lý do nào đủ lớn để nuôi lòng thù hận</b> — vì người chịu hại trước tiên là chính mình.</p>
+<div class="note"><b>Tha thứ ≠ chấp nhận sai.</b> Buông hận không có nghĩa là để người khác tiếp tục làm hại mình. Bạn vẫn có thể nói rõ, đặt ranh giới, báo cáo sự việc — nhưng làm với tâm sáng suốt thay vì tâm muốn trả thù.</div>`,
+  reflect:"Có ai mà bạn vẫn còn khó chịu khi nghĩ đến? Trong năm cách trên, cách nào bạn thấy có thể thử với người đó ngay tuần này?",
+  quiz:[
+   {q:"Theo Kinh Pháp Cú, điều gì dập tắt được hận thù?",o:["Trả đũa cho công bằng","Không hận thù","Thời gian","Lãng quên"],a:1,w:"Kệ 5: chỉ có không hận thù mới dập tắt được hận thù."},
+   {q:"'Không để tâm tới' trong AN 5.161 nghĩa là:",o:["Giả vờ không biết","Chủ động thôi nhai lại chuyện cũ, chuyển sự chú ý","Cắt đứt mọi quan hệ","Nén cơn giận xuống"],a:1,w:"Không nuôi dưỡng ý nghĩ về chuyện đó là một cách tháo gỡ."},
+   {q:"Buông bỏ hận thù có nghĩa là phải:",o:["Để người khác tiếp tục làm hại mình","Im lặng chịu đựng mọi chuyện","Hành động sáng suốt, có thể đặt ranh giới, nhưng không mang tâm trả thù","Coi như chuyện chưa từng xảy ra"],a:2,w:"Tha thứ và bảo vệ bản thân không mâu thuẫn nhau."}
+  ]},
+{ id:"trienca", part:1, title:"Năm chướng ngại của tâm", sub:"Vì sao khó tập trung khi làm việc, học hành — và cách gỡ từng thứ.",
+  body:`
+<p>Ngũ triền cái (<span class="pali">pañca nīvaraṇa</span>) là năm thứ "che lấp" tâm, làm tâm không thấy rõ. Trong Tương Ưng Bộ (SN 46.55), Đức Phật dùng hình ảnh <b>chậu nước soi mặt</b>: nước trong và yên thì soi rõ mặt; nước bị làm đục theo năm cách thì không thấy gì.</p>
+<div class="tbl-wrap"><table>
+<tr><th>Chướng ngại</th><th>Chậu nước</th><th>Khi làm việc</th><th>Đối trị</th></tr>
+<tr><td><b>Tham dục</b> <span class="pali">kāmacchanda</span></td><td>Nước pha màu</td><td>Muốn lướt điện thoại, nghĩ chuyện ăn chơi</td><td>Thấy rõ cái lợi ngắn, cái hại dài; để điện thoại xa</td></tr>
+<tr><td><b>Sân</b> <span class="pali">byāpāda</span></td><td>Nước đun sôi</td><td>Bực đồng nghiệp, khó chịu với việc</td><td>Tâm từ; tách sự việc khỏi con người</td></tr>
+<tr><td><b>Hôn trầm, thụy miên</b> <span class="pali">thīna-middha</span></td><td>Nước phủ rêu</td><td>Uể oải, buồn ngủ, trì hoãn</td><td>Đứng dậy, ra ánh sáng, đi bộ; ngủ đủ</td></tr>
+<tr><td><b>Trạo cử, hối quá</b> <span class="pali">uddhacca-kukkucca</span></td><td>Nước gợn sóng vì gió</td><td>Bồn chồn, nhảy việc liên tục, áy náy chuyện cũ</td><td>Theo dõi hơi thở; làm từng việc một</td></tr>
+<tr><td><b>Nghi</b> <span class="pali">vicikicchā</span></td><td>Nước đục để trong bóng tối</td><td>Lưỡng lự mãi không bắt tay vào làm</td><td>Hỏi người hiểu biết; làm thử một bước nhỏ</td></tr>
+</table></div>
+<h3>Bước đầu tiên luôn là nhận ra</h3>
+<p>Trong Kinh Niệm Xứ, việc đầu tiên không phải là đuổi chướng ngại đi, mà là <b>biết rõ</b>: "Trong tôi đang có buồn ngủ" — "Trong tôi đang có bực bội". Chỉ riêng việc gọi đúng tên đã làm chướng ngại yếu đi, vì ta không còn bị nó điều khiển mà không biết.</p>
+<div class="note"><b>Áp dụng:</b> Khi ngồi vào bàn mà không làm được gì, đừng chỉ trách mình lười. Hỏi: "Nước đang bị làm đục kiểu nào?" Mỗi loại cần một cách xử lý khác — uể oải cần vận động, bồn chồn cần dừng lại thở, lưỡng lự cần làm thử một bước nhỏ.</div>`,
+  reflect:"Trong năm chướng ngại, cái nào ghé thăm bạn thường xuyên nhất khi làm việc hoặc học? Bạn sẽ thử cách đối trị nào?",
+  quiz:[
+   {q:"Trong ví dụ chậu nước, 'nước gợn sóng vì gió' tượng trưng cho:",o:["Sân hận","Trạo cử, hối quá (bồn chồn, áy náy)","Nghi ngờ","Tham dục"],a:1,w:"Tâm bồn chồn, không yên như mặt nước bị gió thổi."},
+   {q:"Hôn trầm thụy miên là:",o:["Giận dữ","Uể oải, buồn ngủ, lười biếng","Nghi ngờ","Thèm muốn"],a:1,w:"Như rêu phủ mặt nước, làm tâm nặng nề, mờ tối."},
+   {q:"Bước đầu tiên để đối trị một chướng ngại là:",o:["Ép nó biến mất","Nhận biết rõ nó đang có mặt","Trách bản thân","Bỏ việc đang làm"],a:1,w:"Gọi đúng tên giúp ta không còn bị nó điều khiển một cách vô thức."}
+  ]},
+{ id:"tienbac", part:1, title:"Tiền bạc và Chánh mạng", sub:"Kiếm tiền chân chính, tiêu xài có chừng mực — lời Phật dạy cho người tại gia.",
+  body:`
+<p>Đức Phật không dạy người tại gia phải nghèo. Ngài dạy cách <b>làm ra, giữ gìn và sử dụng</b> tài sản một cách đúng đắn.</p>
+<h3>Bốn niềm vui của người tại gia (Tăng Chi Bộ, AN 4.62)</h3>
+<ol>
+<li><b>Vui vì có tài sản</b> — do sức lao động chân chính làm ra.</li>
+<li><b>Vui vì được hưởng dụng</b> — dùng cho mình, gia đình và làm việc tốt.</li>
+<li><b>Vui vì không mắc nợ</b>.</li>
+<li><b>Vui vì không bị chê trách</b> — sống và làm ăn không lỗi lầm. Kinh nói niềm vui này lớn nhất.</li>
+</ol>
+<h3>Cách chia tài sản (Kinh Thiện Sinh, Trường Bộ DN 31)</h3>
+<p>Kinh khuyên chia thu nhập làm bốn phần: <b>một phần</b> để chi dùng, <b>hai phần</b> để làm ăn, <b>một phần</b> để dành phòng khi khó khăn. Con số không phải công thức cứng, nhưng tinh thần rất rõ: chi tiêu có kế hoạch, đầu tư cho sinh kế, luôn có quỹ dự phòng.</p>
+<h3>Sáu đường làm hao tài sản (DN 31)</h3>
+<ul>
+<li>Nghiện rượu và chất gây say</li>
+<li>La cà đường phố phi thời (về đêm)</li>
+<li>Mải mê hội hè, tiệc tùng</li>
+<li>Cờ bạc</li>
+<li>Kết bạn với người xấu</li>
+<li>Lười biếng — "trời nóng quá, lạnh quá, sớm quá, muộn quá" nên không làm</li>
+</ul>
+<h3>Chánh mạng</h3>
+<p>Kinh (AN 5.177) nêu năm nghề người tại gia không nên làm: buôn bán vũ khí, buôn người, buôn thú vật để giết thịt, buôn rượu và chất say, buôn thuốc độc. Nguyên tắc chung: kiếm sống bằng việc <b>không gây hại</b> cho người khác và chúng sinh.</p>
+<div class="note"><b>Áp dụng:</b> Mỗi cuối tháng, nhìn lại sổ chi tiêu với hai câu hỏi: khoản nào thuộc "sáu đường hao tài"? Quỹ dự phòng đã có chưa? Biết đủ (<span class="pali">santuṭṭhi</span>) không phải là không muốn gì, mà là không để lòng muốn kéo mình đi.</div>`,
+  reflect:"Trong sáu đường làm hao tài sản, có đường nào đang 'rò rỉ' trong chi tiêu của bạn? Bạn có thể bắt đầu thay đổi điều gì?",
+  quiz:[
+   {q:"Theo AN 4.62, niềm vui nào được xem là lớn nhất?",o:["Có nhiều tài sản","Được hưởng dụng","Không mắc nợ","Không bị chê trách (sống không lỗi lầm)"],a:3,w:"Ba niềm vui đầu không bằng niềm vui của một đời sống trong sạch."},
+   {q:"Kinh Thiện Sinh khuyên chia tài sản thế nào?",o:["Tiêu hết, không cần để dành","1 phần chi dùng, 2 phần làm ăn, 1 phần dự phòng","Cúng dường toàn bộ","Chỉ để dành, không chi tiêu"],a:1,w:"Cân bằng giữa chi dùng, sinh kế và dự phòng."},
+   {q:"Nghề nào thuộc năm nghề không nên làm (AN 5.177)?",o:["Buôn bán gạo","Sửa chữa máy móc","Buôn bán vũ khí","Dạy học"],a:2,w:"Năm nghề: vũ khí, buôn người, thú vật để giết thịt, chất say, thuốc độc."}
+  ]},
+{ id:"quanhe", part:1, title:"Gia đình, bạn bè, nơi làm việc", sub:"Kinh Thiện Sinh: các mối quan hệ là trách nhiệm hai chiều.",
+  body:`
+<p>Chàng thanh niên Thiện Sinh (<span class="pali">Sigāla</span>) mỗi sáng lạy sáu phương theo lời cha dặn mà không hiểu vì sao. Đức Phật giải thích lại (Trường Bộ, DN 31): lạy sáu phương thật sự là <b>chăm sóc sáu mối quan hệ</b> trong đời.</p>
+<div class="tbl-wrap"><table>
+<tr><th>Phương</th><th>Mối quan hệ</th><th>Ví dụ trách nhiệm</th></tr>
+<tr><td>Đông</td><td>Cha mẹ – con cái</td><td>Con phụng dưỡng cha mẹ, giữ gìn gia đình; cha mẹ dạy con điều lành, lo cho con học nghề</td></tr>
+<tr><td>Nam</td><td>Thầy – trò</td><td>Trò chăm chỉ, tôn kính; thầy dạy tận tình, không giấu nghề</td></tr>
+<tr><td>Tây</td><td>Vợ – chồng</td><td>Tôn trọng, chung thủy, tin tưởng giao việc nhà, chia sẻ</td></tr>
+<tr><td>Bắc</td><td>Bạn bè</td><td>Rộng lượng, nói lời ái ngữ, giúp đỡ, giữ chữ tín</td></tr>
+<tr><td>Dưới</td><td>Người làm chủ – người làm công</td><td>Chủ giao việc vừa sức, trả lương đủ, chăm sóc khi ốm, cho nghỉ đúng lúc; người làm việc tận tâm, trung thực</td></tr>
+<tr><td>Trên</td><td>Người tu – người tại gia</td><td>Tôn trọng, hỗ trợ; người tu chỉ dạy điều lành</td></tr>
+</table></div>
+<h3>Bạn thật và bạn giả</h3>
+<p>Cũng trong kinh này, Đức Phật chỉ ra bốn loại bạn giả: <b>người chỉ biết lấy</b>, <b>người chỉ giỏi nói</b>, <b>người nịnh hót</b> và <b>người rủ rê ăn chơi</b>. Và bốn loại bạn thật: <b>người giúp đỡ</b> lúc mình sa sút, <b>người chia vui sẻ khổ</b>, <b>người khuyên điều lợi ích</b> (kể cả khi khó nghe), và <b>người có lòng thương</b>, vui khi mình tốt lên.</p>
+<h3>Tứ nhiếp pháp — bốn cách gắn kết lòng người</h3>
+<ul>
+<li><b>Bố thí</b> — cho đi: vật chất, thời gian, hiểu biết.</li>
+<li><b>Ái ngữ</b> — nói lời dễ thương, chân thật.</li>
+<li><b>Lợi hành</b> — làm việc có ích cho người.</li>
+<li><b>Đồng sự</b> — cùng làm, cùng chịu, không đứng ngoài.</li>
+</ul>
+<div class="note"><b>Điểm đặc biệt:</b> Hơn 2.500 năm trước, kinh đã nói trách nhiệm của người chủ đối với người làm công — không chỉ chiều ngược lại. Mọi mối quan hệ bền vững đều đi hai chiều.</div>`,
+  reflect:"Trong sáu phương, mối quan hệ nào bạn đang chăm sóc chưa đủ? Một hành động cụ thể bạn có thể làm tuần này là gì?",
+  quiz:[
+   {q:"Theo Kinh Thiện Sinh, 'lạy sáu phương' thực chất là:",o:["Cúng các vị thần sáu hướng","Chăm sóc sáu mối quan hệ trong đời","Nghi lễ buổi sáng","Thiền định"],a:1,w:"Đức Phật chuyển một nghi lễ thành bài học về trách nhiệm trong các mối quan hệ."},
+   {q:"Người nào là bạn thật theo DN 31?",o:["Người chỉ biết nịnh","Người rủ đi chơi khắp nơi","Người khuyên điều lợi ích kể cả khi khó nghe","Người hứa nhiều nhưng không làm"],a:2,w:"Bạn khuyên điều lợi ích là một trong bốn loại bạn thật."},
+   {q:"Tứ nhiếp pháp gồm:",o:["Từ, bi, hỷ, xả","Bố thí, ái ngữ, lợi hành, đồng sự","Giới, định, tuệ, giải thoát","Khổ, tập, diệt, đạo"],a:1,w:"Bốn cách để gắn kết và nâng đỡ người khác."}
+  ]},
+{ id:"hanhphuc", part:1, title:"Hạnh phúc ở đâu", sub:"Kinh Điềm Lành: 38 điều làm nên một đời sống tốt đẹp.",
+  body:`
+<p>Chư thiên và loài người đã suy nghĩ mãi mà chưa rõ: điều gì mới thật là điềm lành, là phúc lớn nhất? Câu trả lời của Đức Phật là Kinh Điềm Lành (<span class="pali">Maṅgala Sutta</span>, Kinh Tập Sn 2.4) — một danh sách đi từ việc rất đời thường tới mức cao nhất của tâm.</p>
+<h3>Đi từ gần tới xa</h3>
+<div class="tbl-wrap"><table>
+<tr><th>Nhóm</th><th>Một số điềm lành trong kinh</th></tr>
+<tr><td><b>Môi trường sống</b></td><td>Không gần kẻ ác, thân cận người trí; sống nơi thích hợp; hướng tâm đúng đắn</td></tr>
+<tr><td><b>Năng lực</b></td><td>Học rộng; có nghề nghiệp giỏi; biết giữ kỷ luật; nói lời khéo léo</td></tr>
+<tr><td><b>Gia đình, công việc</b></td><td>Phụng dưỡng cha mẹ; chăm lo vợ con; công việc không rối ren</td></tr>
+<tr><td><b>Sống cho người</b></td><td>Bố thí; sống đúng đạo lý; giúp đỡ bà con; làm việc không lỗi lầm</td></tr>
+<tr><td><b>Rèn tâm</b></td><td>Tránh điều ác; không dùng chất say; không buông lung</td></tr>
+<tr><td><b>Phẩm chất</b></td><td>Tôn kính; khiêm nhường; <b>biết đủ</b>; <b>biết ơn</b>; nghe Pháp đúng lúc</td></tr>
+<tr><td><b>Tu tập</b></td><td>Nhẫn nại; dễ nghe lời khuyên; gặp người tu; đàm luận đạo lý</td></tr>
+<tr><td><b>Cao nhất</b></td><td>Thấy Thánh đế; chứng Niết-bàn; <b>tâm không dao động trước tám ngọn gió đời</b>, không sầu, an ổn</td></tr>
+</table></div>
+<h3>Ba điều đáng để ý</h3>
+<ul>
+<li>Danh sách <b>bắt đầu bằng việc chọn người để gần</b> — môi trường quyết định rất nhiều.</li>
+<li><b>Nghề nghiệp giỏi</b> và <b>công việc không rối ren</b> được tính là phúc — làm việc tốt cũng là tu.</li>
+<li>Đích đến là một tâm vững trước được–mất, khen–chê (bài "Tám ngọn gió đời"). Hạnh phúc không nằm ở việc gió ngừng thổi, mà ở chỗ mình không bị thổi bay.</li>
+</ul>
+<div class="note"><b>Áp dụng:</b> Biết ơn (<span class="pali">kataññutā</span>) là điềm lành dễ thực hành nhất. Mỗi tối thử ghi ba điều mình biết ơn trong ngày — một người đã giúp, một việc suôn sẻ, một điều nhỏ dễ chịu.</div>`,
+  reflect:"Trong các điềm lành trên, điều nào bạn đã có (và có thể biết ơn), điều nào bạn muốn vun trồng thêm trong năm tới?",
+  quiz:[
+   {q:"Kinh Điềm Lành mở đầu bằng điềm lành nào?",o:["Chứng Niết-bàn","Không gần kẻ ác, thân cận người trí","Có nhiều tài sản","Thờ cúng thần linh"],a:1,w:"Môi trường và người mình gần gũi là nền tảng đầu tiên."},
+   {q:"Nghề nghiệp giỏi và công việc không rối ren được kinh xem là:",o:["Trở ngại cho việc tu","Một điềm lành","Việc không liên quan đến đạo","Chỉ dành cho người xuất gia"],a:1,w:"Đời sống tại gia làm tốt cũng là một phần của con đường."},
+   {q:"Điềm lành cao nhất liên quan đến tám ngọn gió đời là:",o:["Chỉ gặp gió thuận","Tránh xa xã hội","Tâm không dao động khi tiếp xúc với các pháp thế gian","Được mọi người khen"],a:2,w:"Hạnh phúc không ở chỗ gió ngừng thổi, mà ở tâm vững vàng."}
   ]}
 ];
+
+const PARTS = ["Phần I · Căn bản", "Phần II · Phật pháp trong đời sống"];
+const partOf = l => l.part || 0;
 
 const CARDS = [
  ["Phật","Buddha","Người đã tỉnh thức"],["Pháp","Dhamma","Giáo lý và chân lý Đức Phật chỉ ra"],["Tăng","Saṅgha","Cộng đồng người tu tập"],
@@ -205,6 +437,10 @@ const CARDS = [
  ["Vô thường","Anicca","Mọi thứ đều thay đổi"],["Vô ngã","Anattā","Không có cái tôi cố định, độc lập"],["Uẩn","Khandha","Năm nhóm cấu thành con người: sắc, thọ, tưởng, hành, thức"],
  ["Thọ","Vedanā","Cảm giác dễ chịu, khó chịu hoặc trung tính"],["Nghiệp","Kamma","Hành động có tác ý"],["Tác ý","Cetanā","Ý định đằng sau hành động"],
  ["Luân hồi","Saṃsāra","Vòng sinh tử tiếp nối"],["Duyên khởi","Paṭicca-samuppāda","Mọi thứ nương vào nhau mà sinh khởi"],["Vô minh","Avijjā","Không thấy rõ bản chất sự vật"],
+ ["Bát phong","Lokadhamma","Tám pháp thế gian: được–mất, danh–vô danh, khen–chê, vui–khổ"],["Triền cái","Nīvaraṇa","Năm chướng ngại che lấp tâm"],
+ ["Biết đủ","Santuṭṭhi","Bằng lòng với những gì chân chính mình có"],["Biết ơn","Kataññutā","Nhận ra và ghi nhớ điều tốt người khác đã làm cho mình"],
+ ["Nhẫn nại","Khanti","Kiên nhẫn chịu đựng mà không sinh tâm sân"],["Không buông lung","Appamāda","Tỉnh giác, cẩn trọng, không lơ là"],
+ ["Thiện tri thức","Kalyāṇamitta","Bạn lành, người dẫn dắt mình theo điều tốt"],["Tứ nhiếp pháp","Saṅgahavatthu","Bố thí, ái ngữ, lợi hành, đồng sự"],
  ["Từ","Mettā","Mong người khác được an vui"],["Bi","Karuṇā","Mong người khác bớt khổ"],["Hỷ","Muditā","Vui với niềm vui của người khác"],["Xả","Upekkhā","Tâm bình thản, không thiên vị"]
 ];
 
@@ -218,20 +454,26 @@ function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch
 
 function drawWheel(){
   let s = "", k = "";
-  for (let i = 0; i < 8; i++) {
-    const a = (i*45-90)*Math.PI/180, x1 = 100+18*Math.cos(a), y1 = 100+18*Math.sin(a), x2 = 100+78*Math.cos(a), y2 = 100+78*Math.sin(a), x3 = 100+90*Math.cos(a), y3 = 100+90*Math.sin(a);
+  const N = LESSONS.length, step = 360/N;
+  for (let i = 0; i < N; i++) {
+    const a = (i*step-90)*Math.PI/180, x1 = 100+18*Math.cos(a), y1 = 100+18*Math.sin(a), x2 = 100+78*Math.cos(a), y2 = 100+78*Math.sin(a), x3 = 100+90*Math.cos(a), y3 = 100+90*Math.sin(a);
     const on = state.done[LESSONS[i].id] ? " on" : "";
     s += `<line class="spoke${on}" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`;
     k += `<circle class="knob" cx="${x3.toFixed(1)}" cy="${y3.toFixed(1)}" r="5"/>`;
   }
   $("spokes").innerHTML = s; $("knobs").innerHTML = k;
   $("doneCount").textContent = LESSONS.filter(l => state.done[l.id]).length;
+  $("totalCount").textContent = N;
 }
 
 function drawNav(){
   const nav = $("cpNav");
-  nav.innerHTML = LESSONS.map((l,i) => `<button class="lnk${state.done[l.id]?" done":""}" data-i="${i}" aria-current="${state.cur===i}"><span class="dot"></span>${l.title}</button>`).join("")
+  nav.innerHTML = LESSONS.map((l,i) => (i === 0 || partOf(l) !== partOf(LESSONS[i-1]) ? `<div class="navhd">${PARTS[partOf(l)]}</div>` : "") + `<button class="lnk${state.done[l.id]?" done":""}" data-i="${i}" aria-current="${state.cur===i}"><span class="dot"></span>${l.title}</button>`).join("")
    + `<div class="navsep"></div><button class="lnk" data-i="fc" aria-current="${state.cur==="fc"}"><span class="dot" style="border-style:dashed"></span>Thẻ thuật ngữ</button>`;
+  const cur = nav.querySelector('.lnk[aria-current="true"]');
+  if (cur) { const side = nav.closest(".cp-side"), horiz = getComputedStyle(nav).flexDirection === "row";
+    if (horiz) nav.scrollLeft = cur.offsetLeft - nav.offsetLeft - 8;
+    else if (side && side.scrollHeight > side.clientHeight) { const r = cur.getBoundingClientRect(), sr = side.getBoundingClientRect(); if (r.bottom > sr.bottom || r.top < sr.top) side.scrollTop += r.top - sr.top - sr.height/2; } }
   nav.querySelectorAll(".lnk").forEach(b => b.onclick = () => { state.cur = b.dataset.i === "fc" ? "fc" : +b.dataset.i; save(); render(); toTop(); });
 }
 
@@ -240,7 +482,7 @@ function render(){ stopBreath(); if (state.cur !== "fc" && !LESSONS[state.cur]) 
 function renderLesson(i){
   const L = LESSONS[i], m = $("cpMain");
   m.innerHTML = `
-  <div class="lesson-head"><div class="eyebrow">Bài ${i+1} / ${LESSONS.length}</div><h2>${L.title}</h2><p class="sub">${L.sub}</p></div>
+  <div class="lesson-head"><div class="eyebrow">${PARTS[partOf(L)]} · Bài ${i+1} / ${LESSONS.length}</div><h2>${L.title}</h2><p class="sub">${L.sub}</p></div>
   <article class="prose">${L.body}</article>
   <section class="block"><h3>Suy ngẫm</h3><p class="hint">${L.reflect}</p>
     <label for="note-${L.id}" style="position:absolute;left:-9999px">Ghi chú suy ngẫm</label>
