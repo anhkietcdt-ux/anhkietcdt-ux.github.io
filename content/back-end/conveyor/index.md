@@ -27,7 +27,7 @@ Có dòng conveyor còn làm thêm việc khác: dừng strip ở giữa cho ng�
 
 | Cụm | Vai trò | FSE cần để ý |
 |---|---|---|
-| Hai ray (một cố định, một di động) | Đỡ hai mép strip, dẫn đai | Hai ray phải song song trên toàn chiều dài |
+| Hai ray (một cố định, một di động) | Đỡ hai mép strip, dẫn đai | Hai ray phải song song trên toàn chiều dài; ray cố định phải thẳng hàng với ray cố định của máy kề bên (theo SMEMA, ray cố định thường là ray phía trước) |
 | Đai dẹt chống tĩnh điện (ESD) | Chở strip bằng ma sát | Đai mòn, trùng, chạy lệch khỏi puly; điện trở bề mặt phải nằm trong dải ESD |
 | Motor băng tải + puly | Motor bước kéo cả hai đai qua một trục chung | Motor nóng, kêu; puly lệch tâm |
 | Cơ cấu chỉnh độ rộng | Hai vít me nối với nhau bằng một đai đồng bộ, một motor kéo cả hai | Đai đồng bộ trượt một răng là ray di động bị xiên |
@@ -44,7 +44,7 @@ Có dòng conveyor còn làm thêm việc khác: dừng strip ở giữa cho ng�
 
 ![Bắt tay SMEMA](h-smema.svg)
 
-Conveyor là máy "nói chuyện hai phía". Phía vào, nó nhận Board Available từ máy trước và trả Machine Ready. Phía ra, nó gửi Board Available cho máy sau và chờ Machine Ready. Màn hình chính của dòng tham chiếu vẽ sẵn bốn đèn này. Khi cả line dừng cùng lúc mà không máy nào báo lỗi rõ ràng, xem bốn đèn của từng conveyor là cách nhanh nhất để tìm máy đang giữ line.
+Conveyor là máy "nói chuyện hai phía". Phía vào, nó nhận Board Available từ máy trước và trả Machine Ready. Phía ra, nó gửi Board Available cho máy sau và chờ Machine Ready. Chuẩn SMEMA còn có tín hiệu tùy chọn *Failed Board Available* để báo board NG cho máy sau. Màn hình chính của dòng tham chiếu vẽ sẵn bốn đèn này. Khi cả line dừng cùng lúc mà không máy nào báo lỗi rõ ràng, xem bốn đèn của từng conveyor là cách nhanh nhất để tìm máy đang giữ line.
 
 ### 3.2 Chỉnh độ rộng bằng hai vít me
 
@@ -63,14 +63,16 @@ Dòng tham chiếu lưu được 8 model, mỗi model gồm **tên, độ rộng
 | Thông số | Điểm khởi đầu tham khảo | Lưu ý thực tế |
 |---|---|---|
 | Độ rộng | Bề rộng strip + 0,5–1 mm, **bằng đúng** máy trước và máy sau | Các máy trong line lệch độ rộng nhau là kẹt ở chỗ giao |
-| Tốc độ | Khoảng 5–15 m/min (~80–250 mm/s), thường đặt bằng tốc độ máy kề bên | Tốc độ hai máy chênh nhiều thì strip bị giật hoặc trượt ở chỗ giao |
+| Tốc độ | Thường đặt bằng tốc độ máy kề bên, ví dụ 5–15 m/min (~80–250 mm/s, ví dụ minh họa). Băng tải bán sẵn công bố dải chỉnh như 0,5–20 m/min, có dòng chạy cố định 10 m/min | Tốc độ hai máy chênh nhiều thì strip bị giật hoặc trượt ở chỗ giao |
 | Dải độ rộng của máy | Thường cỡ 50–320 mm cho dòng này | Đo lại min/max thực tế khi nghiệm thu, vì giới hạn cơ khí có thể khác một chút so với spec |
-| Chiều cao mặt băng tải | Theo chuẩn line (thường quanh 900 mm từ sàn) | Chỉnh bằng chân máy; lệch vài mm với máy kề bên là strip vấp |
+| Chiều cao mặt băng tải | Theo chuẩn line. SMEMA khuyến nghị chỉnh được trong khoảng 940–965 mm (từ sàn tới mặt dưới board); máy bán sẵn hay ghi 900 ±20 mm hoặc 950 mm | Chỉnh bằng chân máy, đo theo máy kề bên chứ không theo con số mặc định; lệch vài mm là strip vấp |
 
 !!! note "Quản lý recipe (gợi ý)"
     Với cả line, giữ một bảng chung: mỗi model một dòng, mỗi máy một cột độ rộng và tốc độ. Khi đổi model, đi một lượt từ loader tới unloader và kiểm tất cả conveyor đã Apply đúng model chưa. Line có sáu conveyor thì chỉ cần sót một chiếc là kẹt.
 
 ## 5. Vận hành
+
+Đổi model, hoặc chạy lại sau khi xử lý lỗi:
 
 1. Bấm **STOP**.
 2. Kiểm tên model trên màn hình chính. Sai thì vào màn hình model chọn lại và bấm **Apply**.
@@ -91,7 +93,7 @@ Bảo dưỡng conveyor xoay quanh hai cơ cấu: đai băng tải và cơ cấu
 | Hằng tuần | Kiểm độ căng đai; lau puly và đai bằng vải khô; kiểm ốc giá motor | Kiểm hai vít me song song; đai đồng bộ có mòn, nứt không; bôi trơn ray trượt |
 | Hằng tháng | Bôi trơn ổ bi motor; đo điện trở cuộn dây và dòng chạy, so với datasheet motor; thay đai khi mòn khoảng một phần ba độ dày | Đo độ song song hai ray; kiểm ổ bi đầu trục và khớp nối motor |
 
-**Căng đai băng tải:** tắt nguồn, nới hai ốc ở con lăn căng (không tháo hẳn), dịch con lăn để kéo căng, ấn ngón tay vào giữa đai thấy võng vài mm là đạt, siết lại ốc, chạy thử ở tốc độ thấp. Sau khi căng, chạy nhiều vòng và nhìn **đai có nằm giữa puly không** (tracking). Đai bò dần ra mép là puly không thẳng hàng hoặc hai bên căng không đều.
+**Căng đai băng tải:** tắt nguồn và khóa nguồn theo quy trình LOTO của nhà máy, nới hai ốc ở con lăn căng (không tháo hẳn), dịch con lăn để kéo căng, ấn ngón tay vào giữa đai thấy võng vài mm là đạt, siết lại ốc, chạy thử ở tốc độ thấp. Sau khi căng, chạy nhiều vòng và nhìn **đai có nằm giữa puly không** (tracking). Đai bò dần ra mép là puly không thẳng hàng hoặc hai bên căng không đều.
 
 **Cơ cấu độ rộng:** chỉ chỉnh khi máy dừng và không có strip trên băng tải. Không thò tay vào vùng hai vít me khi máy đang chạy.
 
@@ -99,7 +101,7 @@ Bảo dưỡng conveyor xoay quanh hai cơ cấu: đai băng tải và cơ cấu
 
 | Lỗi | Nguyên nhân hay gặp | Hướng xử lý |
 |---|---|---|
-| Lỗi cảm biến đầu/cuối | Cáp tín hiệu lỏng, đứt; cảm biến bẩn hoặc lệch; strip kẹt ngay vị trí cảm biến | Lấy strip kẹt ra; lau và chỉnh cảm biến; xem đèn cảm biến trên màn hình chạy tay khi đưa tay che |
+| Lỗi cảm biến đầu/cuối | Cáp tín hiệu lỏng, đứt; cảm biến bẩn hoặc lệch; strip kẹt ngay vị trí cảm biến | Bấm dừng rồi mới lấy strip kẹt ra; lau và chỉnh cảm biến; xem đèn cảm biến trên màn hình chạy tay khi đưa tay che |
 | Chạm giới hạn + hoặc − | Độ rộng vượt hành trình; mất gốc | Màn hình chạy tay: mở hoặc đóng ray cho ra khỏi giới hạn, về gốc độ rộng, Apply lại model |
 | Bấm START không chạy | Model sai; còn lỗi chưa RESET; chưa đủ nguồn | Xem khung lỗi trên màn hình chính; RESET; kiểm model |
 | Độ rộng, tốc độ không đúng model | Chọn model nhưng chưa Apply; chọn nhầm model | Vào màn hình model, chọn đúng và Apply |
@@ -116,7 +118,7 @@ Bảo dưỡng conveyor xoay quanh hai cơ cấu: đai băng tải và cơ cấu
 
 Các mục đáng kiểm khi nghiệm thu một băng tải trung chuyển:
 
-- Đai chống tĩnh điện, không rách; điện trở bề mặt trong dải ESD (khoảng 10⁶–10⁹ Ω).
+- Đai chống tĩnh điện, không rách; điện trở bề mặt đúng dải ghi trên datasheet của đai (ví dụ một nhà cung cấp đai dẹt cho linh kiện điện tử ghi 10⁶–10⁹ Ω, đo ở 23 °C, 50% RH).
 - Đai chạy giữa puly sau vài trăm vòng.
 - Tốc độ thực tế ở mức thấp, giữa, cao khớp với cài đặt (sai số vài phần trăm).
 - Độ rộng nhỏ nhất và lớn nhất; chỉnh độ rộng ở chế độ tự động và chạy tay đều mượt.
@@ -136,3 +138,6 @@ Các mục đáng kiểm khi nghiệm thu một băng tải trung chuyển:
 - Wikipedia, [SMEMA](https://en.wikipedia.org/wiki/SMEMA)
 - PCBSync, [IPC-9851 Explained: SMEMA Machine Interface for SMT Lines](https://pcbsync.com/ipc-9851/)
 - IPC, [IPC-HERMES-9852: chuẩn kế thừa SMEMA](https://webstore.ansi.org/standards/ipc/ipchermes98522019)
+- Manncorp, [Pass-Through / Inspection Conveyor - CT Series](https://www.manncorp.com/products/pass-through-inspection-conveyor-ct-series) (ví dụ thông số: 10 m/min, cao 950 mm, đai dẹt ESD)
+- Grove Sales, [IS 500mm SMT Conveyor](https://grovesales.co.uk/cdn/shop/files/IS-500mm_SMT_Conveyor.pdf) (ví dụ thông số: 0,5–20 m/min, cao 900 ±20 mm)
+- MISUMI, [Flat Belt For Electronic Parts Transfer](https://my.misumi-ec.com/vona2/detail/110310398249/) (điện trở bề mặt đai 10⁶–10⁹ Ω)
