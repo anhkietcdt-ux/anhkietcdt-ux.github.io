@@ -5,8 +5,9 @@ Website: https://anhkietcdt-ux.github.io
 ## Viết bài mới
 1. Vào thư mục nhóm cần viết trong `content/`:
    - `content/back-end/`: quy trình back-end (packaging & test)
-   - `content/co-dien-tu/`: cơ điện tử
-   - `content/ghi-chep/`: ghi chép hiện trường
+   - `content/ghi-chep/`: kỹ năng thực chiến
+   - `content/chat-luong/`: chất lượng & sản xuất
+   - `content/kinh-te/`: kinh tế & MBA
 2. Chọn **Add file → Create new file**. Đặt tên file không dấu, ngăn cách bằng gạch nối, ví dụ `wire-bond-co-ban.md`. Tên file chính là đường link của bài.
 3. Copy khung từ `mau/bai-moi.md` vào, rồi viết.
 4. **Soạn nháp:** giữ `draft: true` thì bài chưa được đăng. Bấm tab **Preview** trên GitHub để xem trước.

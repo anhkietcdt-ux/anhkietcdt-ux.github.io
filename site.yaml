@@ -10,14 +10,14 @@ sections:
     icon: "🔬"
     name: "Back-end Process"
     desc: "Quy trình đóng gói flip chip: in kem, gắn chip, underfill, molding, gắn bi, cắt tách và kiểm tra."
-  - dir: co-dien-tu
-    icon: "⚙️"
-    name: "Cơ điện tử"
-    desc: "Nền tảng cơ khí, điện, điều khiển, cảm biến dùng trong thiết bị bán dẫn."
   - dir: ghi-chep
     icon: "🧭"
     name: "Kỹ năng thực chiến"
     desc: "Sổ tay của kỹ sư hiện trường: tư duy xử lý sự cố, xử lý lỗi từng máy trên line, và làm việc với khách hàng, kỹ sư hãng."
+  - dir: chat-luong
+    icon: "📊"
+    name: "Chất lượng & Sản xuất"
+    desc: "Ngôn ngữ chung của nhà máy: thống kê, Cpk, tiêu chuẩn ngành bán dẫn, hệ thống chất lượng, lean và quản lý sản xuất, nhìn từ phía người làm máy."
   - dir: kinh-te
     icon: "📈"
     name: "Kinh tế & MBA"

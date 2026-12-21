@@ -68,6 +68,40 @@ sections:
         desc: "Vòng đời công nghệ, chuyển giao công nghệ, ra quyết định đầu tư, ghi chép sách."
         posts: []
 
+  chat-luong:
+    root: "Chất lượng & Sản xuất"
+    branches:
+      - key: thong-ke
+        name: "Thống kê cho kỹ sư hiện trường"
+        icon: "📈"
+        color: "#0b6e99"
+        desc: "Biến động, SPC, Cp/Cpk, hệ thống đo: đọc đúng con số khách yêu cầu."
+        posts: [cpk-buyoff-may]
+      - key: tieu-chuan
+        name: "Tiêu chuẩn ngành bán dẫn"
+        icon: "📐"
+        color: "#e8731a"
+        desc: "SEMI, JEDEC, IPC, ESD, phòng sạch: ý chính và chỗ FSE gặp chúng."
+        posts: []
+      - key: he-thong-chat-luong
+        name: "Hệ thống chất lượng"
+        icon: "🗂️"
+        color: "#2f7d4f"
+        desc: "ISO 9001, IATF 16949, PFMEA, Control Plan, quản lý thay đổi."
+        posts: []
+      - key: lean
+        name: "Lean và cải tiến"
+        icon: "♻️"
+        color: "#8a5cc2"
+        desc: "5S, TPM, SMED, poka-yoke, Kaizen."
+        posts: []
+      - key: quan-ly-san-xuat
+        name: "Quản lý sản xuất"
+        icon: "🏭"
+        color: "#c2477a"
+        desc: "Yield, cycle time, WIP, takt time, MES và truy xuất."
+        posts: []
+
 # Khối "Bắt đầu từ đâu?" ở trang chủ
 start:
   - key: moi-vao-nghe
