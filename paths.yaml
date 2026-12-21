@@ -48,7 +48,7 @@ sections:
         icon: "⚙️"
         color: "#e8731a"
         desc: "Nhìn máy bằng con mắt của người trả tiền: OEE, chi phí dừng máy, chi phí trọn đời, phụ tùng."
-        posts: [gio-dung-may]
+        posts: [gio-dung-may, tco-bao-tri]
       - key: dich-vu-ky-thuat
         name: "Kinh doanh dịch vụ kỹ thuật"
         icon: "🤝"

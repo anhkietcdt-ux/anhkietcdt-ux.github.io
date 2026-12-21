@@ -148,6 +148,7 @@ So với fab tiên tiến (nét vài chục nm), quang khắc ở đóng gói l�
 !!! note "Đọc thêm"
     - [Vòng đời một con chip – Việt Nam đang ở đâu](/vong-doi/)
     - [Kính hiển vi trên line](/back-end/microscope/) – soi ngoại quan, cùng họ kiến thức quang học (độ phóng đại, NA, độ sâu trường ảnh)
+    - [Wafer Bumping](/back-end/bumping/) – các bước tạo bump trên wafer, dùng quang khắc resist dày
     - [Flip Chip Mounter](/back-end/flip-chip-mounter/) – nơi die có bump được gắn lên substrate
 
 ## Tài liệu tham khảo
