@@ -627,3 +627,4 @@ box-shadow:0 0 0 1px rgba(184,149,90,.45);transition:transform .25s,box-shadow .
 
 /* neo tới module trên bản đồ: không bị header che */
 .mod{scroll-margin-top:96px}
+.mov{font-weight:700;color:var(--org);white-space:nowrap}

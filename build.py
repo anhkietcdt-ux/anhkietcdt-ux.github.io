@@ -470,8 +470,13 @@ def process_map(published_urls):
                      f'<use href="{BASE}assets/icons.svg#i-{e(st.get("icon", "conveyor"))}"/></svg></span>'
                      f'<span class="nm">{e(st["name"])}</span>{mat}{badge}')
             cards.append(f'<a class="st live" href="{url}">{inner}</a>' if live else f'<div class="st">{inner}</div>')
+        ov = ""
+        if m.get("post"):
+            ou = f'{BASE}{m["post"].strip("/")}/'
+            if ou in published_urls:
+                ov = f' <a class="mov" href="{ou}">Tổng quan line →</a>'
         out.append(f'<div class="mod" id="m-{e(m["code"])}"><div class="mh"><span class="code">{e(m["code"])}</span>'
-                   f'<b>{e(m["name"])}</b><span class="md">{e(m.get("desc", ""))}</span></div>'
+                   f'<b>{e(m["name"])}</b><span class="md">{e(m.get("desc", ""))}{ov}</span></div>'
                    f'<div class="grid">{"".join(cards)}</div></div>')
     return head, "".join(out)
 
@@ -495,6 +500,10 @@ def build_branches(sec, ps):
         P = yaml.safe_load((ROOT / "process.yaml").read_text(encoding="utf-8"))
         for i, m in enumerate(P.get("modules", [])):
             items = []
+            ms = (m.get("post") or "").strip("/").split("/")[-1]
+            if ms in by_slug and ms not in used:
+                used.add(ms)
+                items.append({"post": by_slug[ms]})
             for st in m["stations"]:
                 sl = (st.get("post") or "").strip("/").split("/")[-1]
                 if sl in by_slug and sl not in used:

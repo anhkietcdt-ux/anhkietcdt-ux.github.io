@@ -57,6 +57,8 @@ Thứ tự **linh kiện thụ động trước, die sau** là cách thường g
 
 ### 3.1 Bơm keo cho linh kiện thụ động
 
+Máy bơm: xem [Advance Dispenser](/back-end/advance-dispenser/).
+
 - Máy bơm đặt một chấm keo dẫn điện lên mỗi pad. **Lượng keo là thông số quan trọng nhất**:
   - Thiếu keo thì mối nối hở hoặc yếu.
   - Thừa keo thì keo tràn sang pad bên cạnh. Vì keo có hạt bạc, **keo tràn nối hai đầu linh kiện là ngắn mạch**.
@@ -66,6 +68,8 @@ Thứ tự **linh kiện thụ động trước, die sau** là cách thường g
 ![Linh kiện thụ động trên keo dẫn điện: đạt và ba lỗi thường gặp](s5-linh-kien-tren-keo.svg)
 
 ### 3.2 Gắn linh kiện thụ động từ tape and reel
+
+Bài chi tiết: [Passive Placement](/back-end/passive-placement/).
 
 - Linh kiện thụ động được cấp bằng **cuộn băng** (tape and reel): băng có các ô chứa linh kiện, được bộ cấp (feeder) kéo từng bước tới vị trí gắp. Mỗi cỡ băng cần đúng loại feeder.
 - Đầu gắp (nozzle) hút linh kiện bằng chân không, camera đo vị trí linh kiện trên nozzle, máy bù lệch rồi đặt xuống keo.
@@ -83,6 +87,8 @@ Theo một sáng chế về đế đỡ die, keo gắn die thường được b�
 
 ### 3.4 Kiểm tra trước khi gắn die
 
+Bài chi tiết: [Pre-bond Inspection](/back-end/pre-bond-inspection/).
+
 Đây là trạm kiểm tra rẻ nhất trên line, vì **lúc này chưa gắn die đắt tiền**. Những gì nên bắt ở đây:
 
 - Linh kiện thụ động thiếu, lệch, xoay, ngược hướng.
@@ -93,6 +99,8 @@ Strip có lỗi ở trạm này có thể được đánh dấu để máy gắn
 
 ### 3.5 Gắn die
 
+Bài chi tiết: [Die Bonder](/back-end/die-bonder/).
+
 - Máy gắn die lấy die từ **wafer đã cắt dán trên tape và khung**: kim đẩy (ejector) đẩy die từ dưới tape lên, collet hút die từ trên. Máy chỉ lấy die đạt theo **wafer map** (xem [Wafer Bumping](/back-end/bumping/) về wafer map).
 - Die được ép xuống lớp keo với **lực và thời gian** theo recipe. Thông số này quyết định **bond line thickness** (BLT, độ dày lớp keo dưới die) và fillet.
 - Die nhỏ và mỏng dễ nứt khi tách khỏi tape hoặc khi ép. Lực ejector, chiều cao kim, lực ép là các thông số cần kiểm soát khi đổi loại wafer.
@@ -101,6 +109,8 @@ Strip có lỗi ở trạm này có thể được đánh dấu để máy gắn
 
 ### 3.6 Sấy (cure)
 
+Lò sấy: xem [Epoxy Cure Oven](/back-end/epoxy-cure-oven/).
+
 - Lò sấy làm cả keo linh kiện lẫn keo die đóng rắn cùng một lần. Có thể là **lò inline** (sấy nhanh, snap cure) hoặc **lò batch** đặt ngoài line.
 - Profile sấy theo datasheet của keo. Thiếu nhiệt hoặc thiếu thời gian thì keo chưa đóng rắn hết: bám yếu, dễ bong ở các bước sau. Cách kiểm soát lò và đo nhiệt độ thật trên strip giống bài [Epoxy Cure Oven](/back-end/epoxy-cure-oven/).
 - **Resin bleed-out** thường xảy ra lúc này. Một sáng chế mô tả: nhiệt và áp lực khi sấy làm nhựa trong keo chảy loang ra khỏi vùng gắn die, lan sang các vùng cần nối điện sau này.
@@ -108,6 +118,8 @@ Strip có lỗi ở trạm này có thể được đánh dấu để máy gắn
 ![Void dưới die và resin bleed-out](s3-void-bleed.svg)
 
 ### 3.7 Kiểm tra sau sấy
+
+Bài chi tiết: [Post-cure Inspection](/back-end/post-cure-inspection/).
 
 Đo vị trí die (X, Y, góc xoay), độ nghiêng, fillet, keo tràn, linh kiện thụ động có xê dịch trong lúc sấy không. Void dưới die không thấy được bằng camera; muốn đánh giá phải dùng [X-ray](/back-end/x-ray/) hoặc [CSAM](/back-end/csam/) theo mẫu.
 
