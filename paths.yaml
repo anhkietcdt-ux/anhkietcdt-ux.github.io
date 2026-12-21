@@ -40,6 +40,40 @@ sections:
         desc: "Giao tiếp với khách hàng và kỹ sư hãng, báo cáo, phối hợp khi đi site."
         posts: [lam-viec-voi-ky-su-nuoc-ngoai]
 
+  material:
+    root: "Material"
+    branches:
+      - key: tong-quan
+        name: "Tổng quan theo công đoạn"
+        icon: "🗺️"
+        color: "#0b6e99"
+        desc: "Mỗi công đoạn cần vật tư gì, thay gì theo chu kỳ, facility gì, bảo quản thế nào."
+        posts: [ban-do-vat-tu]
+      - key: keo-polymer
+        name: "Keo và polymer"
+        icon: "🧴"
+        color: "#e8731a"
+        desc: "Underfill, EMC, keo UV: chuỗi lạnh, rã đông, hạn dùng, cure."
+        posts: [underfill-epoxy]
+      - key: han-flux
+        name: "Vật liệu hàn và flux"
+        icon: "🔩"
+        color: "#2f7d4f"
+        desc: "Kem hàn, flux nhúng, flux gắn bi, bi hàn: chọn loại, bảo quản, thời gian sống."
+        posts: []
+      - key: cat-tach
+        name: "Vật tư cắt tách"
+        icon: "💿"
+        color: "#8a5cc2"
+        desc: "Tape, ring frame, lưỡi cắt, nước cắt và CO2."
+        posts: []
+      - key: facility
+        name: "Facility"
+        icon: "🏭"
+        color: "#c0392b"
+        desc: "N2, CDA, nước DI, khí thải, phòng sạch, độ ẩm, ESD, điện."
+        posts: []
+
   kinh-te:
     root: "Kinh tế & MBA"
     branches:

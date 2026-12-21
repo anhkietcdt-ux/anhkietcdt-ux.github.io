@@ -10,6 +10,10 @@ sections:
     icon: "🔬"
     name: "Back-end Process"
     desc: "Quy trình đóng gói flip chip: in kem, gắn chip, underfill, molding, gắn bi, cắt tách và kiểm tra."
+  - dir: material
+    icon: "🧪"
+    name: "Material"
+    desc: "Vật tư tiêu hao, phụ tùng thay theo chu kỳ và yêu cầu facility của từng công đoạn back-end: bảo quản, rã đông, hạn dùng, khí, nước, môi trường."
   - dir: ghi-chep
     icon: "🧭"
     name: "Kỹ năng thực chiến"
