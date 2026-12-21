@@ -40,6 +40,34 @@ sections:
         desc: "Giao tiếp với khách hàng và kỹ sư hãng, báo cáo, phối hợp khi đi site."
         posts: [lam-viec-voi-ky-su-nuoc-ngoai]
 
+  kinh-te:
+    root: "Kinh tế & MBA"
+    branches:
+      - key: kinh-te-may-moc
+        name: "Kinh tế của máy móc"
+        icon: "⚙️"
+        color: "#e8731a"
+        desc: "Nhìn máy bằng con mắt của người trả tiền: OEE, chi phí dừng máy, chi phí trọn đời, phụ tùng."
+        posts: [gio-dung-may]
+      - key: dich-vu-ky-thuat
+        name: "Kinh doanh dịch vụ kỹ thuật"
+        icon: "🤝"
+        color: "#0b6e99"
+        desc: "Công ty dịch vụ sau bán hàng kiếm tiền từ đâu, hợp đồng bảo trì, SLA."
+        posts: []
+      - key: nganh-ban-dan
+        name: "Kinh tế ngành bán dẫn"
+        icon: "🌏"
+        color: "#2f7d4f"
+        desc: "Chuỗi giá trị, chu kỳ ngành, và vị trí của Việt Nam."
+        posts: []
+      - key: quan-tri-cong-nghe
+        name: "Quản trị công nghệ"
+        icon: "🧠"
+        color: "#8a5cc2"
+        desc: "Vòng đời công nghệ, chuyển giao công nghệ, ra quyết định đầu tư, ghi chép sách."
+        posts: []
+
 # Khối "Bắt đầu từ đâu?" ở trang chủ
 start:
   - key: moi-vao-nghe
