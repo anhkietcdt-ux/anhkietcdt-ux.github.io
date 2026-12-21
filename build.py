@@ -503,20 +503,20 @@ def build_branches(sec, ps):
             if items:
                 out.append({"key": "nhanh-" + slugify(m["code"]), "name": m["name"], "code": m["code"],
                             "color": BR_COLORS[i % len(BR_COLORS)], "desc": m.get("desc", ""), "items": items})
-    else:
-        conf = ((PATHS.get("sections") or {}).get(sec["dir"]) or {})
-        for b in conf.get("branches") or []:
-            items = []
-            for it in b.get("posts") or []:
-                it = dict(it) if isinstance(it, dict) else {"post": it}
-                p = by_slug.get(it.get("post"))
-                if p:
-                    used.add(p["slug"])
-                    items.append({**it, "post": p})
-                elif it.get("soon"):
-                    items.append({**it, "post": None})
-            if any(x["post"] for x in items):
-                out.append({**b, "items": items})
+    # Nhánh khai báo trong paths.yaml (với back-end: các nhánh bổ sung ngoài bản đồ line, vd Wafer, Test)
+    conf = ((PATHS.get("sections") or {}).get(sec["dir"]) or {})
+    for b in conf.get("branches") or []:
+        items = []
+        for it in b.get("posts") or []:
+            it = dict(it) if isinstance(it, dict) else {"post": it}
+            p = by_slug.get(it.get("post"))
+            if p and p["slug"] not in used:
+                used.add(p["slug"])
+                items.append({**it, "post": p})
+            elif it.get("soon"):
+                items.append({**it, "post": None})
+        if any(x["post"] for x in items):
+            out.append({**b, "items": items})
     rest = [p for p in ps if p["slug"] not in used]
     if rest:
         out.append({"key": "khac", "name": "Kiến thức mở rộng" if sec["dir"] == "back-end" else "Bài khác",

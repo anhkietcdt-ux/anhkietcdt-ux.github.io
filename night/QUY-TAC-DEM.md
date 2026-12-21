@@ -40,11 +40,21 @@ Mỗi lượt chạy trên cloud, KHÔNG có quyền vào máy tính hay thư m�
 - Đổi mục trong hàng đợi thành `status: xong` và `ngay: YYYY-MM-DD`. Ghi `night/write-log.txt`: `YYYY-MM-DD <nhóm>/<slug> <tóm tắt 1 dòng>`.
 - Commit: "Bai moi: <slug>".
 
+### 2.1 Bài process (back-end/...: wafer, test)
+
+- Trọng tâm bài mới: Material, Chất lượng & Sản xuất, và process wafer / test.
+- Bài process phải đáng tin hơn mức thường:
+  - Ít nhất 10 nguồn đã mở được, ưu tiên: mục lục/trang xem trước của SEMI, JEDEC, IPC; giáo trình và tài liệu môn học của đại học; bài báo có phản biện (IEEE, ECTC, IMAPS, Chip Scale Review); white paper và application note kỹ thuật của nhà sản xuất thiết bị/vật liệu; sáng chế (cho mô tả cấu tạo). Không dùng blog bán hàng chung chung, diễn đàn, AI-generated content làm nguồn chính.
+  - Mỗi khẳng định kỹ thuật quan trọng phải có ít nhất một nguồn ở trên; con số chỉ có một nguồn thì ghi "theo một nguồn" hoặc "ví dụ đã công bố".
+  - Mô tả nguyên lý chung của loại máy, không theo một hãng; không bịa thông số máy cụ thể.
+  - Cấu trúc như các bài máy đã có trong content/back-end (ví dụ printer, dicing, csam): vị trí trong chuỗi, chu kỳ máy, cấu tạo, nguyên lý, thông số quan trọng, lỗi thường gặp và cách khoanh vùng, bảo dưỡng, liên hệ với các công đoạn khác.
+- Bài process mới KHÔNG thêm vào `process.yaml` (file đó là bản đồ line thực tế). Đặt bài vào nhánh `wafer-prep`, `test` hoặc `nen-tang` của `sections.back-end` trong `paths.yaml`.
+
 ## 3. Phần (B): review và chỉnh sửa bài (lượt Đêm 2, thêm ở Đêm 3)
 
 - Theo dõi bằng `review-log.txt`, mỗi dòng: `YYYY-MM-DD <slug> <tóm tắt thay đổi>`.
 - (B1) Bài có `date` mới nhất trong content/back-end, material, ghi-chep, chat-luong, kinh-te mà chưa có trong review-log (thường là bài lượt Đêm 1 vừa viết hoặc bài ban ngày). Không còn thì bỏ B1.
-- (B2) Bài tiếp theo chưa có trong review-log theo thứ tự: printer, spi, pre-aoi, post-aoi, uva, csam, deflux, rồi các bài còn lại theo ngày cũ nhất. Khi tất cả đã review một lần, quay lại bài có ngày review cũ nhất.
+- (B2) Ưu tiên review các bài process: bài back-end chưa có trong review-log theo thứ tự station trong `process.yaml` (module 1-CAM → 6-DUV, bài trùng chỉ tính một lần), rồi các bài back-end ngoài bản đồ (nhánh wafer-prep, test, nen-tang). Hết bài process mới tới các mục khác theo ngày cũ nhất. Khi tất cả đã review một lần, quay lại bài process có ngày review cũ nhất. Với bài process: soát kỹ cấu tạo, nguyên lý, thông số và cách xử lý lỗi với nguồn đáng tin theo mục 2.1.
 - Cách review (vai trò người phản biện kỹ thuật):
   1. Đọc toàn bài và các hình SVG (render PNG bằng Playwright rồi Read để xem).
   2. Kiểm tra từng con số và khẳng định kỹ thuật bằng nguồn công khai. Sai thì sửa và thêm nguồn. Không kiểm chứng được thì viết mềm lại hoặc ghi "ví dụ minh họa". Bài thống kê, kinh tế: tự tính lại bằng Python.

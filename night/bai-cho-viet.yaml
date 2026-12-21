@@ -1,7 +1,9 @@
 # Hàng đợi bài cho lượt chạy đêm 00:17 (mỗi đêm 1 bài, lấy mục đầu tiên có status: cho).
+# Trọng tâm: Material, Chất lượng & Sản xuất, process wafer / test.
 # Chris có thể sửa thứ tự, thêm mục, hoặc đổi status thành bo-qua.
 # status: cho | xong | bo-qua | de-xuat (đề xuất, chỉ viết khi Chris đổi thành cho)
-# branch: key của nhánh trong paths.yaml của mục tương ứng.
+# branch: key của nhánh trong paths.yaml của mục tương ứng (back-end: wafer-prep, test, nen-tang).
+# Bài process (back-end/...) theo mục 2.1 của QUY-TAC-DEM.md: nguồn chặt hơn, KHÔNG thêm vào process.yaml.
 
 - slug: material/emc
   branch: keo-polymer
@@ -9,16 +11,10 @@
   ghi_chu: "Bổ sung cho bài Molding; tập trung vật liệu và quản lý, không lặp phần máy."
   status: cho
 
-- slug: material/vat-tu-cat-tach
-  branch: cat-tach
-  title: "Vật tư cắt tách: tape, ring frame, lưỡi cắt, nước cắt và CO2"
-  ghi_chu: "Chọn lưỡi theo chất kết dính và cỡ hạt kim cương, quản lý theo chiều dài cắt; tape UV; liên kết Dicing, Package mount, Dicing Utilities."
-  status: cho
-
-- slug: material/n2-cda
-  branch: facility
-  title: "Facility: nitơ và khí nén sạch khô (CDA) cho line back-end"
-  ghi_chu: "Độ tinh khiết N2 và ppm O2, nguồn N2 (bình, bồn lỏng, máy tạo PSA/màng), ISO 8573-1, điểm sương, đo tại đầu vào máy, lỗi do khí."
+- slug: back-end/wafer-sort
+  branch: test
+  title: "Wafer Sort (probe test): kiểm từng die trên wafer trước khi đóng gói"
+  ghi_chu: "Prober, probe card (cantilever, vertical, MEMS), tester, wafer map và bin, KGD, vết kim trên pad/bump, làm sạch kim. Liên kết Wafer Bumping và Flip Chip Mounter (mounter lấy die theo wafer map)."
   status: cho
 
 - slug: chat-luong/quan-ly-thay-doi
@@ -27,10 +23,16 @@
   ghi_chu: "Change control, PCN, 4M change, khi nào cần đánh giá lại; góc nhìn kỹ sư dịch vụ."
   status: cho
 
-- slug: material/nuoc-di
-  branch: facility
-  title: "Facility: nước DI, điện trở suất và các điểm dùng nước trên line"
-  ghi_chu: "Deflux, rửa sau ball attach, dicing; đo điện trở suất, nhiệt độ bù, hạt nhựa trao đổi ion, lọc."
+- slug: material/vat-tu-cat-tach
+  branch: cat-tach
+  title: "Vật tư cắt tách: tape, ring frame, lưỡi cắt, nước cắt và CO2"
+  ghi_chu: "Chọn lưỡi theo chất kết dính và cỡ hạt kim cương, quản lý theo chiều dài cắt; tape UV; liên kết Dicing, Package mount, Dicing Utilities."
+  status: cho
+
+- slug: back-end/back-grinding
+  branch: wafer-prep
+  title: "Back Grinding: mài mỏng wafer, dán tape bảo vệ và giảm ứng suất"
+  ghi_chu: "Tape bảo vệ mặt trước, mài thô/mài tinh, stress relief, đo độ dày, cong vênh wafer mỏng, DBG (dicing before grinding) ở mức tổng quan."
   status: cho
 
 - slug: chat-luong/5s-tpm
@@ -39,16 +41,58 @@
   ghi_chu: "Bảo trì tự quản, 6 tổn thất lớn, nối với bài OEE và TCO."
   status: cho
 
-- slug: material/bi-han
-  branch: han-flux
-  title: "Bi hàn (solder sphere): hợp kim, cỡ bi, bảo quản và đánh giá lại khi quá hạn"
-  ghi_chu: "Liên kết Ball Mounter và bài Kem hàn và flux."
+- slug: material/n2-cda
+  branch: facility
+  title: "Facility: nitơ và khí nén sạch khô (CDA) cho line back-end"
+  ghi_chu: "Độ tinh khiết N2 và ppm O2, nguồn N2 (bình, bồn lỏng, máy tạo PSA/màng), ISO 8573-1, điểm sương, đo tại đầu vào máy, lỗi do khí."
+  status: cho
+
+- slug: back-end/wafer-dicing
+  branch: wafer-prep
+  title: "Wafer Dicing: cắt wafer thành die bằng lưỡi, laser và stealth dicing"
+  ghi_chu: "Khác bài Dicing (cắt strip package). Chipping, kerf, low-k, so sánh các phương pháp, tape và frame, nước DI."
   status: cho
 
 - slug: chat-luong/pfmea-thiet-bi
   branch: he-thong-chat-luong
   title: "PFMEA đọc từ phía thiết bị: FSE góp gì vào bảng rủi ro của khách"
   ghi_chu: "Không chép AIAG-VDA; tóm ý, ví dụ minh họa trên một công đoạn."
+  status: cho
+
+- slug: material/nuoc-di
+  branch: facility
+  title: "Facility: nước DI, điện trở suất và các điểm dùng nước trên line"
+  ghi_chu: "Deflux, rửa sau ball attach, dicing; đo điện trở suất, nhiệt độ bù, hạt nhựa trao đổi ion, lọc."
+  status: cho
+
+- slug: back-end/final-test
+  branch: test
+  title: "Final Test: handler, socket, tester và phân bin sau đóng gói"
+  ghi_chu: "Pick-and-place / gravity / turret handler ở mức nguyên lý, test nhiệt độ (nóng, lạnh, phòng), socket và pogo pin, yield, retest, kiểm soát lỗi do socket."
+  status: cho
+
+- slug: chat-luong/spc-tren-may
+  branch: thong-ke
+  title: "SPC trên máy: biểu đồ kiểm soát cho dữ liệu máy đo (SPI, AOI, cân keo)"
+  ghi_chu: "Chọn loại biểu đồ, quy tắc tín hiệu, giới hạn kiểm soát khác giới hạn spec; nối bài Cpk khi buyoff."
+  status: cho
+
+- slug: material/bi-han
+  branch: han-flux
+  title: "Bi hàn (solder sphere): hợp kim, cỡ bi, bảo quản và đánh giá lại khi quá hạn"
+  ghi_chu: "Liên kết Ball Mounter và bài Kem hàn và flux."
+  status: cho
+
+- slug: back-end/burn-in
+  branch: test
+  title: "Burn-in và sàng lọc độ tin cậy: vì sao chip phải chịu nóng trước khi xuất"
+  ghi_chu: "Đường cong bồn tắm, burn-in board và lò, HTOL/ELFR ở mức tổng quan theo JEDEC (chỉ tóm ý, dẫn link)."
+  status: cho
+
+- slug: chat-luong/msa-cho-may-do
+  branch: thong-ke
+  title: "MSA cho máy đo trên line: Gauge R&R khi máy là thiết bị đo"
+  ghi_chu: "SPI, AOI, X-ray, cân: repeatability, reproducibility, %GRR; liên kết Cpk và SPC."
   status: cho
 
 - slug: material/phong-sach-esd
@@ -60,5 +104,5 @@
 - slug: kinh-te/hop-dong-dich-vu
   branch: dich-vu-ky-thuat
   title: "Hợp đồng dịch vụ kỹ thuật: bảo hành, bảo trì, SLA và uptime cam kết"
-  ghi_chu: "Nối bài SEMI E10 và TCO; số liệu là ví dụ minh họa."
-  status: cho
+  ghi_chu: "Ngoài trọng tâm hiện tại; chỉ viết khi Chris đổi thành cho."
+  status: de-xuat

@@ -40,6 +40,28 @@ sections:
         desc: "Giao tiếp với khách hàng và kỹ sư hãng, báo cáo, phối hợp khi đi site."
         posts: [lam-viec-voi-ky-su-nuoc-ngoai]
 
+  back-end:
+    # Nhánh bổ sung ngoài bản đồ line (process.yaml chỉ mô tả line thực tế; không thêm máy wafer/test vào đó)
+    branches:
+      - key: wafer-prep
+        name: "Wafer Prep & Bumping"
+        icon: "💿"
+        color: "#8a5cc2"
+        desc: "Wafer trước khi tới line: bumping, mài mỏng, cắt die."
+        posts: [bumping]
+      - key: test
+        name: "Test"
+        icon: "🧪"
+        color: "#c0392b"
+        desc: "Wafer sort, final test, burn-in: kiểm chip tốt xấu trước và sau đóng gói."
+        posts: []
+      - key: nen-tang
+        name: "Nền tảng front-end"
+        icon: "🔬"
+        color: "#66727f"
+        desc: "Kiến thức nền từ phía fab giúp hiểu đầu vào của back-end."
+        posts: [quang-khac]
+
   material:
     root: "Material"
     branches:
