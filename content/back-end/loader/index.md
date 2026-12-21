@@ -23,7 +23,7 @@ Bài này lấy một dòng **loader 2 magazine do một nhà sản xuất trong
 6. **Chuyển strip đi:** băng tải chạy, strip qua cảm biến cuối, bộ đếm tăng 1, trục Z chuyển sang tầng kế tiếp.
 7. **Hết magazine:** chuyển sang magazine thứ hai hoặc báo cho người vận hành thay hộp.
 
-Một chu kỳ mất khoảng 5–15 giây tùy tầng đang lấy (tầng xa thì trục Z chạy lâu hơn). Con số này thường vẫn nhanh hơn nhịp của printer hay mounter, nên loader hiếm khi là nút cổ chai về tốc độ. Loader chỉ làm line chậm khi nó **dừng**.
+Ở dòng tham chiếu, một chu kỳ mất khoảng 5–15 giây tùy tầng đang lấy (tầng xa thì trục Z chạy lâu hơn); một loader magazine thương mại công bố chu kỳ 6–21 giây. Con số này thường vẫn nhanh hơn nhịp của printer hay mounter, nên loader hiếm khi là nút cổ chai về tốc độ. Loader chỉ làm line chậm khi nó **dừng**.
 
 ## 2. Cấu tạo máy
 
@@ -61,7 +61,7 @@ Tầng thứ *n* nằm ở *Vị trí 1 + (n − 1) × bước nhảy*. Nếu st
 
 ![Bắt tay SMEMA](h-smema.svg)
 
-SMEMA (chuẩn IPC-SMEMA-9851) là cách các máy trong line "bắt tay" bằng tín hiệu điện đơn giản. Hai tín hiệu chính: máy trước báo **Board Available** khi có board sẵn sàng giao, máy sau báo **Machine Ready** khi sẵn sàng nhận. Board chỉ đi khi cả hai cùng bật. Một số máy dùng thêm tín hiệu báo board lỗi.
+SMEMA (chuẩn IPC-SMEMA-9851) là cách các máy trong line "bắt tay" bằng tín hiệu điện đơn giản. Hai tín hiệu chính: máy trước báo **Board Available** khi có board sẵn sàng giao, máy sau báo **Machine Ready** khi sẵn sàng nhận. Board chỉ đi khi cả hai cùng bật. Chuẩn còn có tín hiệu tùy chọn **Failed Board Available** để máy trước báo board đang giao là board lỗi; không phải máy nào cũng đấu tín hiệu này.
 
 Với loader, phía trước không có máy nào, nên loader chỉ cần nói chuyện với máy sau. Trên HMI thường có đèn hiển thị trạng thái từng tín hiệu. Khi line đứng mà không máy nào báo lỗi, nhìn đèn SMEMA ở hai đầu là cách nhanh nhất để biết máy nào đang chờ máy nào.
 
@@ -135,7 +135,7 @@ Theo tài liệu của dòng tham chiếu, các mục bôi trơn và căng đai 
 | Kẹt strip trên băng tải | Độ rộng sai; strip cong; tay kéo lệch tâm; magazine đặt ngược | Dừng, mở cửa, lấy strip ra; kiểm độ rộng và tay kéo; xóa lỗi, về gốc, chạy |
 | Chạm giới hạn trục Z | Jog quá hành trình; vị trí dạy sai; đai trục Z trượt | Xóa lỗi, về gốc. Không về được thì dùng nút lên/xuống ở màn hình thủ công đưa trục ra khỏi vùng giới hạn rồi về gốc lại. Vẫn lỗi thì kiểm công tắc giới hạn và đai trục Z |
 | Chạm giới hạn độ rộng | Độ rộng nhập vượt hành trình; chưa về gốc độ rộng | Dùng nút mở/đóng ở màn hình thủ công đưa ray ra khỏi giới hạn, về gốc rồi chạy lại |
-| Dừng khẩn cấp (EMG) | Một nút EMG còn bị nhấn | Nhả hết các nút EMG, xóa lỗi, về gốc, chạy. Máy đúng chuẩn không tự chạy lại sau khi nhả EMG |
+| Dừng khẩn cấp (EMG) | Một nút EMG còn bị nhấn | Nhả hết các nút EMG, xóa lỗi, về gốc, chạy. Theo yêu cầu an toàn máy (Chỉ thị Máy EU, ISO 13850), reset EMG chỉ chuẩn bị cho máy khởi động lại, không được tự chạy lại; máy tự chạy sau khi nhả EMG là lỗi an toàn cần báo |
 | Không thấy dữ liệu strip | Người vận hành lấy strip ra mà không xác nhận; cảm biến chập chờn | Kiểm thực tế trên băng tải, chọn gán OK, gán NG hoặc yêu cầu đẩy ra |
 | Hết magazine | Cả hai magazine đã lấy hết | Thay magazine đầy, xóa dữ liệu hộp tương ứng |
 | Strip không rời được băng tải (timeout) | Máy sau chưa sẵn sàng; cáp SMEMA lỏng; cảm biến cuối bẩn | Nhìn đèn SMEMA; kiểm máy sau có đang báo lỗi; lau cảm biến cuối |
@@ -149,7 +149,7 @@ Theo tài liệu của dòng tham chiếu, các mục bôi trơn và căng đai 
 Khi lắp loader tại nhà máy khách, trình tự hợp lý là:
 
 1. Nhận máy, kiểm ngoại quan, chụp ảnh trước khi tháo kiện.
-2. Đặt máy đúng vị trí layout, chỉnh chiều cao mặt băng tải khớp máy sau, cân bằng máy.
+2. Đặt máy đúng vị trí layout, chỉnh chiều cao mặt băng tải khớp máy sau, cân bằng máy. SMEMA khuyến nghị băng tải chỉnh được trong khoảng 940–965 mm (từ sàn tới mặt dưới board) và lấy ray trước làm ray cố định; line thực tế có thể khác, nên đo theo máy sau chứ không theo con số mặc định.
 3. **Tháo các bracket cố định vận chuyển** ở trục Z và cụm trượt. Giữ lại để dùng khi chuyển máy sau này.
 4. Đấu điện, khí; đo điện áp, áp khí, điện trở nối đất và điện trở bề mặt đai (ESD).
 5. Kiểm an toàn: từng nút EMG, khóa cửa, đèn tháp.
@@ -159,14 +159,14 @@ Khi lắp loader tại nhà máy khách, trình tự hợp lý là:
 9. Chạy strip thật nhiều chu kỳ liên tiếp không lỗi, chạy liên tục vài giờ, kiểm bộ đếm không sai số.
 10. Đào tạo người vận hành, bàn giao tài liệu và bản sao lưu thông số.
 
-
 !!! note "Xử lý sự cố"
     Các lỗi cấp line khi các máy vận chuyển chạy cùng nhau (line đứng không rõ máy nào giữ, kẹt ở chỗ nối, đổi model, dữ liệu OK/NG lệch): [Xử lý lỗi vận chuyển cả line](/ghi-chep/xu-ly-loi-van-chuyen/).
 
 ## Tài liệu tham khảo
 
 - IPC, [IPC-SMEMA-9851 Mechanical Equipment Interface Standard](https://webstore.ansi.org/standards/ipc/ipcsmema98512007)
-- Wikipedia, [SMEMA](https://en.wikipedia.org/wiki/SMEMA)
+- Wikipedia, [SMEMA](https://en.wikipedia.org/wiki/SMEMA) (tín hiệu bắt buộc và tùy chọn, chiều cao băng tải, ray cố định)
+- Pilz, [When the emergency stop is operated on a machine, does it have to be acknowledged on each individual machine?](https://www.pilz.com/en-INT/support/faq/standards/articles/180045) (reset EMG không được tự khởi động lại máy)
 - PCBSync, [IPC-9851 Explained: SMEMA Machine Interface for SMT Lines](https://pcbsync.com/ipc-9851/)
-- Conveyor Technologies, [MAG-ALL FIFO/LIFO Buffer, Loader, Unloader – thông số tham khảo](https://www.manualsdir.com/manuals/334458/conveyor-technologies-mag-all.html)
+- Conveyor Technologies, [MAG-ALL FIFO/LIFO Buffer, Loader, Unloader – thông số tham khảo](https://www.manualsdir.com/manuals/334458/conveyor-technologies-mag-all.html) (chu kỳ 6–21 giây)
 - FlexLink, [Smart PCB handling system – loader/unloader catalog](https://pdf.directindustry.com/pdf/flexlink/smart-pcb-handling-system/14951-645263.html)
