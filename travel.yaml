@@ -4,6 +4,13 @@
 title: "Hành trình khám phá"
 intro: "Mỗi chuyến đi một màu. Bấm vào ghim để xem ảnh và ghi chú, bấm tên chuyến bên cạnh để bay tới đó."
 trips:
+  - name: "Tiền Giang – quê nhà"
+    emoji: "🏡"
+    color: "#3F7D4E"
+    note: "Quê nhà: tỉnh Tiền Giang cũ, từ 2025 sáp nhập vào tỉnh Đồng Tháp."
+    route: false
+    places:
+      - {name: "Tiền Giang (nay thuộc Đồng Tháp)", lat: 10.40, lon: 106.30, note: "Quê nhà, nơi mình sinh ra và lớn lên. Tỉnh Tiền Giang cũ nay thuộc tỉnh Đồng Tháp."}
   - name: "Malaysia"
     slug: malaysia-2026
     emoji: "🇲🇾"
