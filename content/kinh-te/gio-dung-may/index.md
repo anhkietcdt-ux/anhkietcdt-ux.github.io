@@ -135,6 +135,7 @@ Một cuộc gọi đầu tốt, hỏi đủ alarm, ảnh màn hình, lần thay
 | Sản lượng mất khi nút cổ chai dừng | Công suất nút cổ chai mỗi giờ × số giờ dừng × biên đóng góp mỗi sản phẩm |
 
 !!! note "Đọc thêm"
+    - [SEMI E10: sáu trạng thái của máy và cách tính uptime](/chat-luong/semi-e10/)
     - [Chi phí trọn đời của máy: sửa khi hỏng, PM hay bảo trì theo tình trạng](/kinh-te/tco-bao-tri/)
     - [Quy trình xử lý sự cố cho FSE](/ghi-chep/quy-trinh-xu-ly-su-co/)
     - [Tư duy 8D cho Service Engineer](/ghi-chep/tu-duy-8d/)

@@ -82,7 +82,7 @@ sections:
         icon: "📐"
         color: "#e8731a"
         desc: "SEMI, JEDEC, IPC, ESD, phòng sạch: ý chính và chỗ FSE gặp chúng."
-        posts: []
+        posts: [semi-e10]
       - key: he-thong-chat-luong
         name: "Hệ thống chất lượng"
         icon: "🗂️"

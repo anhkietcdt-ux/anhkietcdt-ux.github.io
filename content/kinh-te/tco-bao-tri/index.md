@@ -149,6 +149,7 @@ Cách tính chi phí một giờ dừng theo vị trí máy có trong bài [Mộ
 | Chi phí giữ phụ tùng mỗi năm | Giá phụ tùng × Tỉ lệ chi phí tồn kho |
 
 !!! note "Đọc thêm"
+    - [SEMI E10: sáu trạng thái của máy và cách tính uptime](/chat-luong/semi-e10/)
     - [Một giờ dừng máy tốn bao nhiêu? OEE và cái giá của downtime](/kinh-te/gio-dung-may/)
     - [Cp, Cpk khi buyoff máy](/chat-luong/cpk-buyoff-may/)
     - [Lỗi chập chờn](/ghi-chep/loi-chap-chon/) – loại hỏng ngẫu nhiên khó nhất để sửa nhanh
