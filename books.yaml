@@ -9,4 +9,8 @@
 #   note: 1–3 câu cảm nhận ngắn, hiện ở thẻ sách
 #   review: bài cảm nhận dài (markdown, tùy chọn) — có thì sách có trang riêng
 #   tags: [..] (tùy chọn)
-books: []
+books:
+  - title: "Muôn kiếp nhân sinh"
+    author: "Nguyên Phong"
+    status: doc-xong
+    category: "Tâm linh – Triết lý"
