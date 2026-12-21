@@ -16,3 +16,4 @@ Trả lời người dùng bằng tiếng Việt.
 3. Sau mỗi thay đổi: chạy `python build.py`, mở trang để kiểm tra trước khi báo xong.
 4. Bài mới trong `content/ghi-chep/`, `content/material/`, `content/chat-luong/`, `content/kinh-te/`: thêm slug vào đúng nhánh trong `paths.yaml` (luồng đọc). Bài back-end tự xếp theo `process.yaml`.
 5. Khi giúp viết nội dung: không đưa thông tin thuộc NDA của khách hàng hay hãng thiết bị (thông số và recipe riêng, layout nhà máy, ảnh trong fab, trích manual).
+6. Lượt chạy đêm: quy tắc chung ở `night/QUY-TAC-DEM.md`; hàng đợi bài viết đêm ở `night/bai-cho-viet.yaml`. Bài viết ban ngày trùng chủ đề trong hàng đợi thì đổi mục đó sang `status: bo-qua`.
