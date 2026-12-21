@@ -750,7 +750,7 @@ def books_page():
                  + (_stars(b.get("rating")) if b["status"] == "doc-xong" and b.get("rating") else "")
                  + (f'<small>Đọc xong {e(b["finished"])}</small>' if b.get("finished") else "")
                  + (f'<p>{e(b["note"])}</p>' if b.get("note") else "")
-                 + ('<span class="bmore">Đọc cảm nhận →</span>' if link else "") + '</div>')
+                 + ('<span class="bmore">Xem giới thiệu →</span>' if link else "") + '</div>')
         tag = f'a href="{BASE}tu-sach/{b["slug"]}/"' if link else "div"
         return f'<{tag} class="book" data-cat="{e(b["category"])}">{inner}</{tag.split()[0]}>'
 
