@@ -74,6 +74,20 @@
     }), { rootMargin: '-110px 0px -70% 0px' });
     document.querySelectorAll('article h2[id], article h3[id]').forEach(h => io2.observe(h));
   }
+  // menu một hàng: mép mờ khi còn mục bị khuất, đưa mục đang mở vào tầm nhìn
+  const nv = document.querySelector('header nav');
+  if (nv) {
+    const edge = () => {
+      const max = nv.scrollWidth - nv.clientWidth;
+      nv.classList.toggle('nv-l', max > 2 && nv.scrollLeft > 2);
+      nv.classList.toggle('nv-r', max > 2 && nv.scrollLeft < max - 2);
+    };
+    const on = nv.querySelector('a.on');
+    if (on && nv.scrollWidth > nv.clientWidth) nv.scrollLeft += on.getBoundingClientRect().left - nv.getBoundingClientRect().left - (nv.clientWidth - on.offsetWidth) / 2;
+    edge();
+    nv.addEventListener('scroll', edge, { passive: true });
+    addEventListener('resize', edge, { passive: true });
+  }
   // header co lại khi cuộn
   const h = document.querySelector('header');
   addEventListener('scroll', () => h && h.classList.toggle('small', scrollY > 30), { passive: true });
