@@ -1,0 +1,1 @@
+2026-12-22 material/emc EMC: thanh phan va dang, doc datasheet (gel time, spiral flow), chuoi lanh, ra dong, floor life, am, khoanh vung loi duc, checklist FSE

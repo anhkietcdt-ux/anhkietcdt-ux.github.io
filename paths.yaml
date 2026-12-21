@@ -76,7 +76,7 @@ sections:
         icon: "🧴"
         color: "#e8731a"
         desc: "Underfill, EMC, keo UV: chuỗi lạnh, rã đông, hạn dùng, cure."
-        posts: [underfill-epoxy]
+        posts: [underfill-epoxy, emc]
       - key: han-flux
         name: "Vật liệu hàn và flux"
         icon: "🔩"

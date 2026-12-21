@@ -9,7 +9,8 @@
   branch: keo-polymer
   title: "EMC (epoxy mold compound): bảo quản lạnh, rã đông, floor life, gel time và spiral flow"
   ghi_chu: "Bổ sung cho bài Molding; tập trung vật liệu và quản lý, không lặp phần máy."
-  status: cho
+  status: xong
+  ngay: 2026-12-22
 
 - slug: back-end/wafer-sort
   branch: test

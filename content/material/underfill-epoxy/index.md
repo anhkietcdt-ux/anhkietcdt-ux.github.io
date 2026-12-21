@@ -139,6 +139,7 @@ Cách tách lỗi giống như với mọi vật tư: **lỗi đi theo lô hay t
     - [Underfill Dispenser](/back-end/underfill-dispenser/)
     - [Epoxy Cure Oven](/back-end/epoxy-cure-oven/)
     - [CSAM](/back-end/csam/)
+    - [EMC: bảo quản lạnh, rã đông, floor life, gel time và spiral flow](/material/emc/)
 
 ## Tài liệu tham khảo
 

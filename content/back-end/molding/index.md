@@ -216,6 +216,11 @@ Chất tách khuôn nội (thường là sáp carnauba) có sẵn trong EMC tho�
 !!! warning "Trước khi sửa recipe đúc"
     Lỗi xuất hiện đột ngột trên mọi sản phẩm thường do **keo hoặc khuôn**, không phải do recipe: lô keo mới, keo rã đông quá hạn, khuôn tới hạn làm sạch, chân không yếu. Kiểm tra bốn thứ này và so đường cong plunger với đường cong chuẩn trước. Tăng áp hay đổi tốc độ để che lỗi thường đẩy sang lỗi khác (bavia, rỗ) và làm hỏng cửa sổ quy trình cho các lô sau.
 
+!!! note "Đọc thêm"
+    - [EMC: bảo quản lạnh, rã đông, floor life, gel time và spiral flow](/material/emc/) – vật liệu đúc từ kho lạnh tới pot
+    - [Bản đồ vật tư và facility theo từng công đoạn](/material/ban-do-vat-tu/)
+    - [CSAM](/back-end/csam/)
+
 ## Tài liệu tham khảo
 
 - Othman và cộng sự, The International Journal of Advanced Manufacturing Technology (2026), [Epoxy molding compound encapsulation process in IC packaging: a review at wafer and component levels](https://link.springer.com/10.1007/s00170-025-17196-x) (các bước đúc transfer, nguồn gây cong vênh, CTE điển hình, các lỗi đúc)
