@@ -39,7 +39,7 @@ Ví dụ từ trang thông số của hai loại EMC viên thương mại (gọi
 | Bảo quản, shelf life | 183 ngày ở 5 °C | 365 ngày ở 5 °C | Đồng hồ thứ nhất, theo ngày, chỉ đúng khi kho giữ đúng nhiệt độ |
 | Hạt độn | 88% | 74% | Hạt độn cao thì CTE thấp, keo đặc hơn |
 | Hút ẩm | 0,2% | 0,52% | Keo hút ẩm nhiều hơn thì nhạy hơn với độ ẩm phòng và thời gian để mở túi |
-| Viên | 16 mm, 7,3 g | (không ghi trên trang) | Phải khớp pot và lượng keo mỗi shot trong recipe |
+| Viên | 16 mm, 7,3 g | 35 mm, 40 g | Phải khớp pot và lượng keo mỗi shot trong recipe |
 
 Hai điều cần để ý khi đọc:
 
@@ -68,7 +68,7 @@ Kết quả gel time phụ thuộc người đo (khi nào gọi là "hết kéo 
 
 Một nhà phân phối EMC ghi rõ: để keo ở nhiệt độ cao hơn mức bảo quản sẽ làm **giảm spiral flow và giảm gel time**. Nói cách khác, keo chảy ngắn hơn và gel sớm hơn, cửa sổ chảy hẹp lại từ cả hai phía.
 
-Ngay cả trong kho lạnh, keo vẫn già đi, chỉ chậm hơn nhiều. Một sáng chế về xúc tác cho EMC đưa ví dụ: sau 70 ngày ở 5 °C, mẫu dùng xúc tác thông thường giảm spiral flow từ 39,5 xuống 33 inch, tức khoảng 16%; các mẫu dùng xúc tác "ẩn" (chỉ hoạt động khi nóng) chỉ giảm khoảng 3–5%. Đây là lý do mỗi mã EMC có shelf life riêng, và lý do không nên kéo dài shelf life bằng cảm tính.
+Ngay cả trong kho lạnh, keo vẫn già đi, chỉ chậm hơn nhiều. Một sáng chế về xúc tác cho EMC đưa ví dụ: sau 70 ngày ở 5 °C, mẫu dùng xúc tác thông thường giảm spiral flow từ 39,5 xuống 33 inch, tức khoảng 16%; các mẫu dùng xúc tác "ẩn" (chỉ hoạt động khi nóng) chỉ giảm 1–1,5 inch, khoảng 3–5%. Đây là lý do mỗi mã EMC có shelf life riêng, và lý do không nên kéo dài shelf life bằng cảm tính.
 
 Ở nhiệt độ phòng, quá trình này nhanh hơn nhiều, nên floor life tính bằng **giờ**. Một nghiên cứu trình bày tại Siam Physics Congress 2016 để EMC ở nhiệt độ phòng từ 0 đến 60 giờ trước khi đúc package QFN 5 × 5 mm, theo dõi spiral flow, gel time, độ nhớt, và thấy floor life ảnh hưởng rõ tới trôi dây, thiếu keo và tách lớp. Package flip chip không có dây bond, nhưng thiếu keo và tách lớp vẫn là rủi ro như vậy.
 
@@ -87,7 +87,7 @@ EMC có hai đồng hồ. **Shelf life** tính bằng ngày, chạy trong kho l�
 ### 4.2 Kho lạnh
 
 - Nhiệt độ **bằng hoặc thấp hơn** mức ghi trên datasheet. Các nguồn trong bài cho thấy mức thường gặp với EMC viên là khoảng 5 °C (hai datasheet), 4–6 °C (một sáng chế mô tả mức bảo quản lạnh điển hình), và một nghiên cứu giữ ở 2 °C. EMC viên không cần tủ đông sâu như underfill, nhưng LMC thì có thể cần (ví dụ -40 °C).
-- **Độ ẩm kho không quá 50%**, theo khuyến cáo của một nhà phân phối: hơi nước ngưng tụ hoặc ẩm cao có thể làm keo đóng rắn chậm hơn.
+- **Giữ độ ẩm thấp.** Một nhà phân phối cảnh báo hơi nước ngưng tụ hoặc độ ẩm trên 50% có thể làm keo đóng rắn chậm, gây lỗi đúc và làm giảm tính chất của keo. Nên lấy mức này làm trần cho kho và khu rã đông.
 - Có báo động nhiệt độ và ghi log; sắp xếp FIFO theo hạn dùng.
 
 ### 4.3 Rã đông
@@ -136,7 +136,7 @@ Vì vậy, quản lý EMC đi cùng quản lý ẩm của substrate (xem [bản 
 | Hạng mục | Yêu cầu | Lý do |
 |---|---|---|
 | Kho lạnh | Bằng hoặc thấp hơn nhiệt độ trên datasheet (ví dụ 5 °C cho EMC viên), báo động, ghi log | Shelf life chỉ đúng ở nhiệt độ đó |
-| Độ ẩm kho | Không quá 50% (theo một nhà phân phối) | Ẩm và ngưng tụ làm keo đóng rắn chậm |
+| Độ ẩm kho | Dưới 50% (một nhà phân phối cảnh báo ẩm trên 50% gây lỗi) | Ẩm và ngưng tụ làm keo đóng rắn chậm |
 | Tủ đông sâu | Chỉ khi dùng LMC (ví dụ -40 °C) | LMC có chuỗi lạnh giống underfill |
 | Nguồn dự phòng | UPS hoặc máy phát cho kho lạnh | Mất điện lâu là phải đánh giá lại cả lô |
 | Khu rã đông | Kệ thoáng, đồng hồ, nhãn; tránh nguồn nhiệt và luồng gió | Rã đông đều, có kiểm soát thời gian |
@@ -181,7 +181,7 @@ Khi lắp máy và buyoff:
 
 ## 10. Checklist nhanh
 
-- Kho lạnh đúng nhiệt độ datasheet, độ ẩm không quá 50%, có báo động, log, nguồn dự phòng
+- Kho lạnh đúng nhiệt độ datasheet, độ ẩm dưới 50%, có báo động, log, nguồn dự phòng
 - FIFO theo hạn dùng; không có thùng quá shelf life trong kho
 - Rã đông trong túi kín, đủ thời gian theo cỡ thùng; không làm ấm nhanh
 - Nhãn có giờ ra kho, giờ rã đông, giờ hết floor life viết sẵn
