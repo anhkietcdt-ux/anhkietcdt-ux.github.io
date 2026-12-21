@@ -115,6 +115,8 @@ def nav(active):
         items.append((f"{BASE}du-lich/", "Hành trình khám phá", "du-lich"))
     if (ROOT / "books.yaml").exists():
         items.append((f"{BASE}tu-sach/", "Tủ sách", "tu-sach"))
+    if (ASSETS / "chanh-phap.js").exists():
+        items.append((f"{BASE}chanh-phap/", "Chánh Pháp", "chanh-phap"))
     if (CONTENT / "cv.md").exists():
         items.append((f"{BASE}cv/", "Đôi nét về bản thân", "cv"))
     return "".join(f'<a href="{u}"{" class=on" if k == active else ""}>{e(n)}</a>' for u, n, k in items)
@@ -784,6 +786,15 @@ document.querySelectorAll('.shelf').forEach(function(s){s.hidden=!s.querySelecto
         pages.append((b["slug"], b["title"], pb, b.get("note")))
     return body, pages, len(books)
 
+CP_BODY = """<section class="cp"><div class="cp-wrap">
+<aside class="cp-side"><div class="brand-cp"><h1>Lối Vào Chánh Pháp</h1><p>Tám bài căn bản cho người mới bắt đầu — học, suy ngẫm, tự kiểm tra.</p></div>
+<svg class="wheel" viewBox="0 0 200 200" role="img" aria-label="Bánh xe Pháp — tiến độ học"><g id="spokes"></g><circle class="rim" cx="100" cy="100" r="78"/><g id="knobs"></g><circle class="hub" cx="100" cy="100" r="18"/></svg>
+<p class="wheel-cap">Mỗi bài hoàn thành thắp một nan hoa · <b id="doneCount">0</b>/8</p>
+<div class="lessons" id="cpNav" role="navigation" aria-label="Danh sách bài học"></div></aside>
+<div class="cp-main" id="cpMain"></div></div></section>"""
+CP_HEAD = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,500&display=swap">'
+           '<link rel="stylesheet" href="{b}assets/chanh-phap.css"><script src="{b}assets/chanh-phap.js" defer></script>')
+
 
 def build():
     if OUT.exists():
@@ -867,7 +878,9 @@ def build():
                  f'<span>Từ ý tưởng, thiết kế, chế tạo, đóng gói tới điện thoại và tái chế — Việt Nam đã có gì.</span><small>xem hành trình →</small></a>') if (ROOT / "lifecycle.yaml").exists() else ""
     book_card = (f'<a class="sec reveal book-card" href="{BASE}tu-sach/"><span class="si">📚</span><b>Tủ sách</b>'
                  f'<span>Sách đã đọc, đang đọc và muốn đọc, kèm cảm nhận.</span><small>mở tủ sách →</small></a>') if (ROOT / "books.yaml").exists() else ""
-    home = (f'{hero}{start_block(posts, branches_by_sec)}<h2 class="hd reveal">Khám phá</h2><div class="secs">{life_card}{blocks}{travel_card}{book_card}</div>'
+    cp_card = (f'<a class="sec reveal" href="{BASE}chanh-phap/"><span class="si">☸️</span><b>Lối Vào Chánh Pháp</b>'
+               f'<span>Tám bài căn bản về Phật pháp: học, suy ngẫm, tự kiểm tra.</span><small>bắt đầu học →</small></a>') if (ASSETS / "chanh-phap.js").exists() else ""
+    home = (f'{hero}{start_block(posts, branches_by_sec)}<h2 class="hd reveal">Khám phá</h2><div class="secs">{life_card}{blocks}{travel_card}{book_card}{cp_card}</div>'
             f'<h2 class="hd reveal">Bài mới nhất ✨</h2>{post_cards(latest)}')
     write(OUT / "index.html", CFG["title"], home, "home")
     rb, rh = report_page()
@@ -886,6 +899,10 @@ def build():
         write(OUT / "tu-sach" / "index.html", "Tủ sách", bp[0], "tu-sach", "Tủ sách của Chris: sách đã đọc, đang đọc và muốn đọc.")
         for slug, name, body, note in bp[1]:
             write(OUT / "tu-sach" / slug / "index.html", name, body, "tu-sach", note or f"Cảm nhận về cuốn {name}.")
+    if (ASSETS / "chanh-phap.js").exists():
+        write(OUT / "chanh-phap" / "index.html", "Lối Vào Chánh Pháp", CP_BODY, "chanh-phap",
+              "Tám bài căn bản về Phật pháp cho người mới bắt đầu: học, suy ngẫm, tự kiểm tra và thẻ thuật ngữ Việt – Pali.",
+              head=CP_HEAD.format(b=BASE))
     write(OUT / "404.html", "Không tìm thấy", f'<h1>Không tìm thấy trang</h1><p><a href="{BASE}">Về trang chủ</a></p>', "")
 
     index = [{"t": p["title"], "u": p["url"], "s": p["section"]["name"], "g": p["tags"],
@@ -894,7 +911,7 @@ def build():
 
     site_url = CFG.get("url", "").rstrip("/")
     urls = [BASE] + [f"{BASE}{s['dir']}/" for s in CFG["sections"]] + [p["url"] for p in posts]
-    urls += [f"{BASE}{x}/" for x in ("vong-doi", "du-lich", "tu-sach", "cv", "cv-en") if (OUT / x / "index.html").exists()]
+    urls += [f"{BASE}{x}/" for x in ("vong-doi", "du-lich", "tu-sach", "chanh-phap", "cv", "cv-en") if (OUT / x / "index.html").exists()]
     urls += [f"{BASE}tu-sach/{d.name}/" for d in sorted((OUT / "tu-sach").glob("*")) if (d / "index.html").exists()] if (OUT / "tu-sach").exists() else []
     urls += [f"{BASE}du-lich/{d.name}/" for d in sorted((OUT / "du-lich").glob("*")) if (d / "index.html").exists()] if (OUT / "du-lich").exists() else []
     (OUT / "sitemap.xml").write_text(
