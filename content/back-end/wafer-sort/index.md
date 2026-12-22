@@ -1,7 +1,7 @@
 ---
 title: "Wafer Sort – kiểm từng die trên wafer trước khi đóng gói"
 date: 2026-12-23
-tags: [wafer sort, probe test, prober, probe card, wafer map, bin, KGD, back-end]
+tags: [wafer sort, prober, probe card, wafer map, bin, KGD, back-end]
 summary: Wafer sort (probe test) kiểm điện từng die khi còn nằm trên wafer, ghi kết quả thành wafer map để line đóng gói chỉ lấy die tốt. Bài này đi qua chu kỳ của prober, ba họ probe card, overdrive và vết kim, cách đọc wafer map và bin, các lỗi hay gặp và những gì FSE ở line chip attach cần kiểm khi nhận wafer.
 draft: false
 ---
@@ -55,7 +55,7 @@ Theo tài liệu năm 1998 nói trên, giao tiếp tester – probe card không 
 
 **Vertical.** Kim thẳng đứng xuyên qua hai tấm dẫn hướng, khi bị nén thì cong nhẹ như lò xo (buckling beam). Kim đứng nên xếp được nhiều hàng pad và cả mảng bump trên toàn mặt die. Theo chương sách nói trên, kim vertical thường được dập từ hợp kim Paliney 7 hoặc BeCu, và bố trí ba hàng pad trở lên là phải dùng kim vertical. Trong bảng so sánh của bài tổng quan năm 2026 (bối cảnh linh kiện công suất), card vertical đạt mật độ tới khoảng 20.000 kim, còn cantilever dưới 500.
 
-**MEMS.** Lò xo kim được chế tạo bằng quang khắc và mạ, giống cách làm vi cơ. Vị trí kim rất chính xác (một nhà sản xuất probe card nêu độ chính xác đặt kim dưới micron), lực nhỏ, nên dùng cho pitch mịn: bài tổng quan nêu pitch dưới 50 µm và lực dưới 5 g. Chương sách mở cho biết probe copper pillar hay microbump ở pitch mảng 40 µm cần tới kim kiểu MEMS, và card MEMS cho bộ nhớ có thể mang tới khoảng 60.000 kim để test cả wafer 300 mm chỉ trong 1–4 lần chạm. Đổi lại, chi phí ban đầu cao.
+**MEMS.** Lò xo kim được chế tạo bằng [quang khắc](/back-end/quang-khac/) và mạ, giống cách làm vi cơ. Vị trí kim rất chính xác (một nhà sản xuất probe card nêu độ chính xác đặt kim dưới micron), lực nhỏ, nên dùng cho pitch mịn: bài tổng quan nêu pitch dưới 50 µm và lực dưới 5 g. Chương sách mở cho biết probe copper pillar hay microbump ở pitch mảng 40 µm cần tới kim kiểu MEMS, và card MEMS cho bộ nhớ có thể mang tới khoảng 60.000 kim để test cả wafer 300 mm chỉ trong 1–4 lần chạm. Đổi lại, chi phí ban đầu cao.
 
 | | Cantilever | Vertical | MEMS |
 |---|---|---|---|

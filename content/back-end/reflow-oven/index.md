@@ -1,7 +1,7 @@
 ---
 title: "Reflow Oven – lò hàn và profile nhiệt cho flip chip"
 date: 2026-12-15
-tags: [reflow, profile nhiệt, TAL, nitơ, flip chip, recipe, cong vênh]
+tags: [reflow, profile nhiệt, TAL, N2, flip chip, recipe, cong vênh]
 summary: Lò reflow làm gì, cấu tạo lò đối lưu nhiều vùng, bốn vùng của profile, cách đo profile, recipe chi tiết, cong vênh substrate và các lỗi hàn hay gặp.
 draft: false
 ---
@@ -24,7 +24,7 @@ Strip đi qua lò trên băng tải, lần lượt qua các vùng có nhiệt đ
 3. **Reflow:** vượt nhiệt độ nóng chảy của hàn (liquidus), lên tới đỉnh rồi hạ xuống. Thời gian nằm trên liquidus gọi là **TAL**. Đây là lúc hàn ướt pad, die tự căn chỉnh và lớp liên kim (IMC) hình thành.
 4. **Cooling (làm nguội):** hạ nhiệt có kiểm soát để mối hàn đông đặc với cấu trúc tốt mà không gây ứng suất quá lớn.
 
-Với hàn không chì SAC305, nhiệt độ liquidus khoảng 217 °C. Một nguồn tham khảo SMT đưa ra đỉnh khoảng 235–250 °C và TAL khoảng 45–90 giây cho SAC305. Profile thật cho flip chip phải lấy theo khuyến cáo của nhà sản xuất vật liệu hàn, flux và giới hạn chịu nhiệt của die, substrate.
+Với hàn không chì SAC305, nhiệt độ liquidus khoảng 217 °C. Một nguồn tham khảo SMT đưa ra đỉnh khoảng 235–250 °C và TAL khoảng 45–90 giây cho SAC305. Profile thật cho flip chip phải lấy theo khuyến cáo của nhà sản xuất [vật liệu hàn, flux](/material/kem-han-flux/) và giới hạn chịu nhiệt của die, substrate.
 
 !!! note "Thông số profile ảnh hưởng thẳng tới mối hàn flip chip"
     Một nghiên cứu về die bump trụ đồng phủ SAC305 trên FCCSP đã thay đổi tốc độ tăng nhiệt, thời gian soak và TAL, rồi đánh giá bằng mặt cắt và X-ray. Mục tiêu là tìm khoảng khuyến nghị cho từng thông số với đúng loại bump đó. Bài học cho hiện trường: profile cho flip chip cần được xác nhận riêng, không chép nguyên từ line SMT.

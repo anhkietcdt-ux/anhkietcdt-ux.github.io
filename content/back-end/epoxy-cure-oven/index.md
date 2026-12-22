@@ -1,7 +1,7 @@
 ---
 title: "Epoxy Cure Oven – lò sấy đóng rắn underfill: đủ nhiệt, đủ thời gian, đều khắp magazine"
 date: 2026-12-20
-tags: [back-end, underfill, cure oven, epoxy, đóng rắn, profile nhiệt, void, cong vênh]
+tags: [back-end, underfill, cure oven, epoxy, cure, profile nhiệt, void, cong vênh]
 summary: Lò sấy đóng rắn underfill sau máy bơm keo - cấu tạo lò theo mẻ, đóng rắn là phản ứng hóa học cần đủ thời gian ở nhiệt độ, vì sao nhiệt trên strip trễ hơn nhiệt không khí, mức độ đóng rắn và Tg, void và thoát khí, recipe profile và nạp tải, đo đồng đều nhiệt, kiểm tra sau sấy, bảo dưỡng và lỗi thường gặp.
 draft: false
 ---
@@ -43,7 +43,7 @@ Cách bơm keo, kiểu van và đường bơm đã có ở bài [Máy bơm under
 
 ### 3.1 Đóng rắn là phản ứng hóa học: cần đủ thời gian ở nhiệt độ
 
-Underfill là epoxy có chất độn. Khi nóng lên, các phân tử phản ứng với nhau thành mạng lưới, keo từ lỏng thành rắn. Phản ứng cần **cả nhiệt độ và thời gian**: nhiệt cao hơn thì nhanh hơn. Ví dụ một datasheet underfill công khai ghi sấy 30 phút ở 150 °C, hoặc 15 phút ở 165 °C. Một datasheet underfill khác cũng ghi 15 phút ở 165 °C.
+Underfill là epoxy có chất độn. Khi nóng lên, các phân tử phản ứng với nhau thành mạng lưới, keo từ lỏng thành rắn. Phản ứng cần **cả nhiệt độ và thời gian**: nhiệt cao hơn thì nhanh hơn. Ví dụ một datasheet underfill công khai ghi sấy 30 phút ở 150 °C, hoặc 15 phút ở 165 °C. Một datasheet underfill khác cũng ghi 15 phút ở 165 °C. Cách đọc các dòng khác của datasheet (Tg, work life, bảo quản): [Underfill epoxy](/material/underfill-epoxy/).
 
 Con số trên datasheet là thời gian **vật liệu đã ở nhiệt độ đó**, không phải thời gian lò đã chạy. Có datasheet ghi rõ phải cộng thêm thời gian cho tốc độ tăng nhiệt của lò và cho chi tiết có khối nhiệt lớn.
 

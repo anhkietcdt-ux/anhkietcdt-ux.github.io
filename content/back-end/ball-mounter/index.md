@@ -1,7 +1,7 @@
 ---
 title: "Ball Mounter – gắn bi hàn lên substrate và reflow bi"
 date: 2026-12-17
-tags: [ball mount, ball attach, bi hàn, BGA, flux, reflow, flip chip, recipe]
+tags: [ball mount, bi hàn, BGA, flux, reflow, flip chip, recipe]
 summary: Máy gắn bi làm gì sau khi đúc khuôn, cấu tạo các trạm căn chỉnh, flux, cấp bi và kiểm tra, pad BGA và cách chấm flux, bi thay đổi thế nào qua lò, recipe chi tiết, kiểm tra sau gắn bi (đồng phẳng, ball shear) và các lỗi hay gặp.
 draft: false
 ---
@@ -19,7 +19,7 @@ Bài này viết theo nguyên lý chung của **máy gắn bi kiểu đầu hút
 
 1. **Nạp strip:** loader đưa strip lên băng tải, **mặt có pad BGA hướng lên**, mặt keo đúc tựa trên bàn đỡ. Bàn đỡ hút chân không để ép strip phẳng.
 2. **Căn chỉnh:** camera chụp các dấu fiducial trên strip, tính độ lệch X, Y, góc xoay và độ giãn của strip so với dữ liệu thiết kế. Mọi vị trí chấm flux và đặt bi sau đó đều được bù theo kết quả này.
-3. **Chấm flux:** đầu pin (pin tool) nhúng vào khay flux rồi chạm lên pad, để lại một chấm flux trên mỗi pad. Một số máy in flux qua stencil thay cho pin.
+3. **Chấm flux:** đầu pin (pin tool) nhúng vào khay flux rồi chạm lên pad, để lại một chấm flux trên mỗi pad. Một số máy in flux qua stencil thay cho pin. Flux gắn bi khác flux nhúng và kem hàn ở đâu: [Kem hàn và flux](/material/kem-han-flux/).
 4. **Hút bi:** đầu hút bi (ball tool) có các lỗ hút đúng vị trí pad, hạ xuống bể chứa bi, hút mỗi lỗ một viên. Bể bi thường được rung hoặc thổi khí để bi rời nhau.
 5. **Kiểm tra đầu hút:** camera soi đầu hút xem lỗ nào thiếu bi, lỗ nào dính hai bi. Nếu chưa đạt, máy rũ bi và hút lại.
 6. **Đặt bi:** đầu hút hạ xuống, nhả chân không (thường có thổi nhẹ), bi rơi vào chấm flux và được flux giữ lại.

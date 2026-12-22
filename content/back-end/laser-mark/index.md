@@ -1,7 +1,7 @@
 ---
 title: "Laser mark – khắc mã lên mặt mold: nông vừa đủ, rõ vừa đủ"
 date: 2026-12-17
-tags: [back-end, laser mark, EMC, galvo, f-theta, 2D code, truy vết]
+tags: [back-end, laser mark, EMC, galvo, f-theta, 2DID, truy vết]
 summary: Máy khắc laser trên line back-end làm gì, cấu tạo nguồn laser, gương galvo và thấu kính f-theta, cơ chế khắc trên EMC, chọn bước sóng theo độ dày mold, recipe, kiểm mã 2D, an toàn laser, bảo dưỡng và lỗi thường gặp.
 draft: false
 ---

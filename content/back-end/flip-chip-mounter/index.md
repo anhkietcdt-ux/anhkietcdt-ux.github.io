@@ -24,7 +24,7 @@ Bài này lấy một dòng **máy gắn flip chip tốc độ cao dùng cho mas
 5. **Nhúng flux:** bond head hạ die xuống một lớp flux mỏng, đều, để mỗi bump dính một lượng flux.
 6. **Đặt:** camera nhìn xuống đọc fiducial trên substrate, máy bù sai lệch rồi đặt die xuống với lực và tốc độ đã cài.
 
-Một số máy chạy song song nhiều đầu, hoặc cho bộ nhúng flux làm việc độc lập trong lúc gantry chính làm việc khác, để không mất thời gian chờ flux. Theo một tài liệu ngành, nhúng flux ngay trên máy cộng thêm khoảng 1–2 giây cho mỗi lần đặt die, nên làm song song có ý nghĩa lớn với năng suất.
+Một số máy chạy song song nhiều đầu, hoặc cho bộ nhúng flux làm việc độc lập trong lúc gantry chính làm việc khác, để không mất thời gian chờ flux. Theo một tài liệu ngành, nhúng flux ngay trên máy cộng thêm khoảng 1–2 giây cho mỗi lần đặt die, nên làm song song có ý nghĩa lớn với năng suất. Loại flux nhúng, vai trò giữ die và cách bảo quản: [Kem hàn và flux trên line flip chip](/material/kem-han-flux/).
 
 ## 2. Cấu tạo máy
 

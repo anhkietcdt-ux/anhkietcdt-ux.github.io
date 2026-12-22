@@ -1,7 +1,7 @@
 ---
 title: "Bản đồ vật tư và facility theo từng công đoạn back-end"
 date: 2026-12-21
-tags: [material, vật tư tiêu hao, facility, N2, CDA, nước DI, bảo quản, flip chip, back-end]
+tags: [material, vật tư tiêu hao, facility, N2, CDA, DI water, bảo quản, flip chip, back-end]
 summary: Mỗi công đoạn của line flip chip cần gì ngoài cái máy - vật tư tiêu hao, phụ tùng thay theo chu kỳ, khí, nước, khí thải, tủ đông, tủ khô. Bài đi lần lượt 12 công đoạn theo Product Flow, mỗi công đoạn một bảng, kèm các yêu cầu facility chung của cả line.
 draft: false
 order: 1

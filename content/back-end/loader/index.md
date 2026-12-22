@@ -1,7 +1,7 @@
 ---
 title: "Loader – máy cấp strip đầu line: nhỏ nhưng dừng là cả line đứng"
 date: 2026-12-17
-tags: [back-end, loader, magazine, SMEMA, vận chuyển, handling]
+tags: [back-end, loader, magazine, SMEMA, handling]
 summary: Loader làm gì trong một chu kỳ, cấu tạo cụm nâng hạ magazine, tay kéo, băng tải và chỉnh độ rộng, giao tiếp SMEMA, cài đặt vị trí tầng, bảo dưỡng và xử lý các lỗi hay gặp.
 draft: false
 ---

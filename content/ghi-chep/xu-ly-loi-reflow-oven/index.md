@@ -1,7 +1,7 @@
 ---
 title: "Xử lý lỗi lò reflow: profile trôi, O₂ cao, flux nhỏ giọt và non-wet"
 date: 2026-12-20
-tags: [reflow, profile nhiệt, nitơ, thermocouple, cong vênh, troubleshooting]
+tags: [reflow, profile nhiệt, N2, thermocouple, cong vênh, troubleshooting]
 summary: Sổ tay xử lý lỗi cho lò reflow ở line flip chip - cách tách lỗi do lò khỏi lỗi do máy gắn hay vật liệu, kiểm thermocouple trước khi sửa profile, tìm vùng thiếu nitơ, cặn flux ở vùng nguội, non-wet do mất cân bằng nhiệt, các nhóm alarm, PM liên quan và checklist sau khi xử lý.
 draft: false
 ---

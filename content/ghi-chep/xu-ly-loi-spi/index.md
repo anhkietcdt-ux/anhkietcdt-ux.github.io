@@ -1,7 +1,7 @@
 ---
 title: "Xử lý lỗi máy SPI: sổ tay mang theo khi đi site"
 date: 2026-12-20
-tags: [SPI, troubleshooting, hiệu chuẩn, false call, băng tải, FSE]
+tags: [SPI, troubleshooting, hiệu chuẩn, false call, conveyor, FSE]
 summary: Sổ tay xử lý sự cố cho chính máy SPI và phép đo của nó - cách tách "máy đo sai" khỏi "kem in sai", bảng tra nhanh theo cụm máy, phân tích 4 lỗi điển hình (số đo trôi, đo lại không lặp, fiducial, băng tải), các nhóm alarm, PM và hiệu chuẩn liên quan, checklist sau khi xử lý.
 draft: false
 ---

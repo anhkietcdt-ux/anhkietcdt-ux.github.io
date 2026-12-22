@@ -1,7 +1,7 @@
 ---
 title: "UVA – đọc mã 2D và sấy UV sau máy bơm keo"
 date: 2026-12-16
-tags: [UV curing, UV LED, 2DID, SECS/GEM, dispenser, radiometer, băng tải]
+tags: [UV curing, UV LED, 2DID, SECS/GEM, dispenser, radiometer, conveyor]
 summary: Máy UVA trong line phụ 6-DUV làm gì - hai lane, mỗi lane đọc mã 2D từng unit rồi chiếu UV LED để keo vừa bơm đóng rắn. Cấu tạo, nguyên lý cường độ và liều UV, đầu LED nóng và kính bẩn, rail và việc đọc mã, recipe, đo radiometer và các lỗi hay gặp.
 draft: false
 ---

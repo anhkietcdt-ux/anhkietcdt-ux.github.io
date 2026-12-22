@@ -198,6 +198,8 @@ Bị thiếu kem kéo dài ở một vị trí cố định thì kiểm tra area
 - **Lượng kem trên stencil:** cuộn kem đường kính cỡ 1–1,5 cm, chạy hết chiều dài vùng in. Châm thêm ít một và thường xuyên, đừng đổ một lần thật nhiều.
 - **Độ ẩm quan trọng ở Việt Nam:** một datasheet ghi thời gian sống trên stencil hơn 8 giờ ở độ ẩm 30–45%, nhưng chỉ khoảng 4 giờ ở độ ẩm 45–75%. Xưởng không kiểm soát ẩm tốt thì phải thay kem sớm hơn.
 
+Thành phần kem, cỡ hạt, mã flux và cách bảo quản chi tiết hơn: [Kem hàn và flux trên line flip chip](/material/kem-han-flux/).
+
 ## 7. Đọc SPI và xử lý lỗi in
 
 ![SPI đo gì](h12-spi.svg)

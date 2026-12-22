@@ -1,7 +1,7 @@
 ---
 title: "Unloader – máy nhận strip cuối line: nơi dữ liệu OK/NG phải khớp với thực tế"
 date: 2026-12-17
-tags: [back-end, unloader, magazine, SMEMA, vận chuyển, handling]
+tags: [back-end, unloader, magazine, SMEMA, handling]
 summary: Unloader nhận strip từ máy trước và xếp vào magazine. Bài đi qua chu kỳ, cấu tạo, chế độ OK và OK/NG, tự đổi magazine, giao tiếp SMEMA, bảo dưỡng và xử lý lỗi.
 draft: false
 ---

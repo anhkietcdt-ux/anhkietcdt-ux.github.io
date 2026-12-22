@@ -1,7 +1,7 @@
 ---
 title: "Conveyor – băng tải trung chuyển: máy đơn giản nhất line nhưng xuất hiện nhiều nhất"
 date: 2026-12-17
-tags: [back-end, conveyor, băng tải, SMEMA, vận chuyển, handling]
+tags: [back-end, conveyor, SMEMA, handling]
 summary: Băng tải trung chuyển nối các máy trong line. Bài nói về cấu tạo, cơ cấu chỉnh độ rộng hai vít me, giao tiếp SMEMA, recipe độ rộng và tốc độ, căng đai, bảo dưỡng và xử lý lỗi.
 draft: false
 ---

@@ -1,7 +1,7 @@
 ---
 title: "Buffer – máy đệm strip: để một máy chậm không kéo cả line dừng theo"
 date: 2026-12-17
-tags: [back-end, buffer, FIFO, LIFO, SMEMA, vận chuyển, handling]
+tags: [back-end, buffer, FIFO, LIFO, SMEMA, handling]
 summary: Buffer cất tạm strip khi máy sau chưa nhận kịp và trả lại khi máy sau rảnh. Bài nói về cấu tạo, FIFO và LIFO, logic đầy và gần đầy, dữ liệu OK/NG, recipe, bảo dưỡng và xử lý lỗi.
 draft: false
 ---

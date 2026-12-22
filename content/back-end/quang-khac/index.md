@@ -1,7 +1,7 @@
 ---
 title: "Photolithography – in hình mạch lên wafer"
 date: 2026-12-20
-tags: [quang khắc, photolithography, front-end, resist, overlay, bumping]
+tags: [quang khắc, front-end, resist, overlay, bumping]
 summary: Quang khắc làm gì trong vòng lặp chế tạo wafer, trình tự một lượt phủ resist - phơi sáng - tráng rửa, độ phân giải theo công thức Rayleigh, các thế hệ nguồn sáng, stepper và scanner, các lỗi CD, lệch tiêu cự, overlay và chỗ quang khắc xuất hiện lại ở back-end (bumping, RDL).
 draft: false
 ---

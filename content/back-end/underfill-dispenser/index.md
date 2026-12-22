@@ -104,6 +104,8 @@ Những điểm cần nắm ở hiện trường:
 - **Quá thời gian sống:** keo đặc dần do đã bắt đầu phản ứng; chảy chậm, rỗ nhiều hơn dù mọi thông số máy vẫn đúng.
 - **Bọt khí trong syringe hoặc trong van:** bơm ra đường keo đứt đoạn, lượng thiếu, hoặc bọt đi thẳng vào khe dưới die.
 
+Chuỗi lạnh từ lúc nhận hàng, nhãn theo dõi và lỗi bắt nguồn từ vật liệu: [Underfill epoxy: từ tủ đông -40 °C tới lò cure](/material/underfill-epoxy/).
+
 ## 4. Recipe máy bơm underfill
 
 Recipe lưu cài đặt cho **một tổ hợp sản phẩm (die, substrate) + loại underfill + kiểu van**. Recipe được xác nhận bằng kết quả CSAM sau cure (không rỗ, lấp đầy), fillet đạt và vùng keo lan nằm trong vùng cấm.

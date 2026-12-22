@@ -1,7 +1,7 @@
 ---
 title: "Kem hàn và flux trên line flip chip: đọc mã, chọn loại, bảo quản"
 date: 2026-12-21
-tags: [material, kem hàn, solder paste, flux, J-STD-004, J-STD-005, no-clean, flux rửa nước, flip chip]
+tags: [material, kem hàn, flux, J-STD-004, J-STD-005, no-clean, flux rửa nước, flip chip]
 summary: Line flip chip dùng ba thứ có flux - kem hàn ở printer, flux nhúng ở flip chip attach và flux gắn bi. Bài giải thích kem hàn gồm gì, cỡ hạt Type 3 tới Type 8 và quy tắc 5 hạt, cách đọc mã flux kiểu ORL0, chọn no-clean hay rửa nước, cách bảo quản từng loại và các lỗi trên line bắt nguồn từ chúng.
 draft: false
 order: 3
@@ -37,7 +37,7 @@ Phần flux trong kem gồm:
 - **Dung môi:** chỉnh độ nhớt, bay hơi trong giai đoạn gia nhiệt của reflow.
 - **Chất tạo lưu biến** (thixotropic agent): làm kem loãng ra khi bị gạt và đặc lại khi đứng yên, giúp kem lọt vào lỗ stencil rồi giữ nguyên hình, không chảy sệ.
 
-Hợp kim phổ biến cho hàn không chì là **SAC305** (thiếc, 3% bạc, 0,5% đồng), nóng chảy quanh 217–220 °C. Hợp kim quyết định profile reflow; flux quyết định hàn có thấm ướt tốt và cặn để lại ra sao.
+Hợp kim phổ biến cho hàn không chì là **SAC305** (thiếc, 3% bạc, 0,5% đồng), nóng chảy quanh 217–220 °C. Hợp kim quyết định [profile reflow](/back-end/reflow-oven/); flux quyết định hàn có thấm ướt tốt và cặn để lại ra sao.
 
 ## 3. Cỡ hạt: Type 3 tới Type 8
 

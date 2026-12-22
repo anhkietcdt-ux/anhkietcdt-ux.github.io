@@ -1,7 +1,7 @@
 ---
 title: "Deflux – rửa flux dưới die trước khi bơm underfill"
 date: 2026-12-16
-tags: [deflux, rửa flux, flip chip, underfill, DI water, recipe, độ sạch]
+tags: [deflux, flip chip, underfill, DI water, recipe, độ sạch]
 summary: Máy deflux làm gì sau lò reflow, cấu tạo máy rửa inline dạng phun, vì sao rửa dưới die khó, recipe chi tiết từng vùng, cách kiểm tra độ sạch và các lỗi hay gặp.
 draft: false
 ---
@@ -11,7 +11,7 @@ Sau lò reflow, mối hàn đã hình thành nhưng **flux vẫn còn lại**: q
 
 Cặn flux dưới die là thứ không ai nhìn thấy cho tới khi quá muộn. Underfill phải chảy kín khe dưới die và bám chặt vào cả die lẫn substrate. Cặn flux cản đường chảy, tạo rỗ, làm underfill bám kém rồi tách lớp khi gặp ẩm và chu kỳ nhiệt. Cặn có ion còn gây ăn mòn và rò điện giữa các bump.
 
-Một nghiên cứu trên flip chip pitch nhỏ, bump hàn và bump trụ đồng, cho thấy mẫu dùng flux no-clean bị tách lớp nặng giữa underfill và solder mask sau thử nghiệm độ nhạy ẩm, và nứt bump sớm trong chu kỳ nhiệt. Mẫu đối chứng dùng flux tan trong nước chạy tới 2000 chu kỳ chưa hỏng. Vì vậy nhiều line flip chip chọn flux tan trong nước kèm một bước rửa bắt buộc.
+Một nghiên cứu trên flip chip pitch nhỏ, bump hàn và bump trụ đồng, cho thấy mẫu dùng flux no-clean bị tách lớp nặng giữa underfill và solder mask sau thử nghiệm độ nhạy ẩm, và nứt bump sớm trong chu kỳ nhiệt. Mẫu đối chứng dùng flux tan trong nước chạy tới 2000 chu kỳ chưa hỏng. Vì vậy nhiều line flip chip chọn flux tan trong nước kèm một bước rửa bắt buộc. So sánh flux no-clean và flux rửa nước, cách đọc mã flux: [Kem hàn và flux](/material/kem-han-flux/).
 
 Bài này viết theo nguyên lý chung của **máy rửa inline dạng phun trong không khí (spray-in-air)** dùng cho strip trong đóng gói bán dẫn (không theo một hãng cụ thể). Máy rửa bo mạch SMT cũng có cấu trúc tương tự, nhưng khe dưới die flip chip hẹp hơn và dày đặc bump hơn nhiều.
 
