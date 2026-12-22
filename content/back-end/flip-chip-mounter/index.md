@@ -24,7 +24,7 @@ Bài này lấy một dòng **máy gắn flip chip tốc độ cao dùng cho mas
 5. **Nhúng flux:** bond head hạ die xuống một lớp flux mỏng, đều, để mỗi bump dính một lượng flux.
 6. **Đặt:** camera nhìn xuống đọc fiducial trên substrate, máy bù sai lệch rồi đặt die xuống với lực và tốc độ đã cài.
 
-Một số máy chạy song song nhiều đầu, hoặc cho bộ nhúng flux làm việc độc lập trong lúc gantry chính làm việc khác, để không mất thời gian chờ flux.
+Một số máy chạy song song nhiều đầu, hoặc cho bộ nhúng flux làm việc độc lập trong lúc gantry chính làm việc khác, để không mất thời gian chờ flux. Theo một tài liệu ngành, nhúng flux ngay trên máy cộng thêm khoảng 1–2 giây cho mỗi lần đặt die, nên làm song song có ý nghĩa lớn với năng suất.
 
 ## 2. Cấu tạo máy
 
@@ -44,8 +44,8 @@ Một số máy chạy song song nhiều đầu, hoặc cho bộ nhúng flux là
 
 - **Kiểu hàn:** máy mass reflow chỉ đặt die rồi để lò hàn cả loạt. Máy *thermocompression* (TCB) vừa ép vừa gia nhiệt từng die ngay trên đầu bond, dùng cho bump pitch rất nhỏ, nhưng chậm hơn nhiều.
 - **Cách cấp die:** từ vòng wafer (phổ biến nhất cho sản lượng lớn), từ khay waffle hoặc từ băng tape. Khay và băng cần một bước chọn die riêng ở phía trước.
-- **Cách cấp flux:** nhúng bump vào lớp flux, in flux lên substrate qua stencil, hoặc bơm flux. Nhúng là cách hay dùng nhất trên máy gắn flip chip.
-- **Độ chính xác và tốc độ:** máy càng chính xác thì thường càng phải chạy chậm lại để trục ổn định trước khi đặt. Ví dụ đã công bố: một máy đạt khoảng 15.000 die/giờ ở độ chính xác 5 µm.
+- **Cách cấp flux:** nhúng bump vào lớp flux, in flux lên substrate qua stencil, hoặc bơm flux. Máy gắn flip chip cho mass reflow thường có bộ nhúng flux tích hợp (quy trình *tacky flux*), vì in kem qua stencil khó làm ở pitch nhỏ: một bài tại IPC APEX 2002 nêu mốc khoảng 300 µm pitch.
+- **Độ chính xác và tốc độ:** máy càng chính xác thì thường càng phải chạy chậm lại để trục ổn định trước khi đặt. Ví dụ đã công bố: một máy đạt khoảng 15.000 die/giờ ở độ chính xác 5 µm (3σ), và 3 µm khi giảm tốc.
 
 ## 3. Bên trong ba bước quan trọng nhất
 
@@ -63,7 +63,7 @@ Kim nhọn có thể chọc thủng băng và làm mẻ mặt sau die. Vì vậy
 
 Bộ nhúng flux là một khay quay hoặc trượt, có dao gạt để tạo lớp flux phẳng với độ dày cài trước. Bump chạm đáy lớp flux, dừng một khoảng ngắn rồi nhấc lên. Lượng flux trên mỗi bump phụ thuộc chủ yếu vào **độ dày lớp flux so với chiều cao bump**.
 
-Một nghiên cứu trên die 88 I/O đã thử ba độ sâu nhúng 25, 45 và 65 µm. Tăng từ 25 lên 45 µm cải thiện hiệu suất khoảng 15%, và 45 µm cho kết quả tốt nhất. Tính ra, độ sâu nhúng tối ưu khoảng 35–45% chiều cao bump, với thời gian nhúng khoảng 1 giây. Đây là kết quả cho một tổ hợp die, flux và quy trình cụ thể, không phải con số dùng chung.
+Một nghiên cứu trên die 88 I/O đã thử ba độ sâu nhúng 25, 45 và 65 µm. Tăng từ 25 lên 45 hoặc 65 µm làm yield tăng khoảng 15%, và 45 µm cho kết quả tốt nhất (yield chip 98%). Tính ra, độ sâu nhúng tối ưu khoảng 35–45% chiều cao bump, với thời gian nhúng khoảng 1 giây; thời gian dừng thử từ 0,3 đến 2 giây gần như không ảnh hưởng tới yield. Bài tại IPC APEX 2002 nói trên lại đặt lớp flux bằng 50% chiều cao bump. Đây là kết quả cho từng tổ hợp die, flux và quy trình cụ thể, không phải con số dùng chung.
 
 !!! note "Flux imprint test"
     Cách kiểm tra nhanh lớp flux: cho máy nhúng một die rồi đặt lên một tấm kính hoặc tấm thử, sau đó xem dấu flux mà từng bump để lại. Dấu không đều giữa các vùng của die cho thấy lớp flux không phẳng hoặc nozzle không song song với khay.
@@ -74,8 +74,8 @@ Một nghiên cứu trên die 88 I/O đã thử ba độ sâu nhúng 25, 45 và 
 
 Khi hàn nóng chảy, sức căng bề mặt của hàn lỏng kéo die về giữa các pad. Nhờ vậy, máy gắn không cần đặt hoàn hảo tuyệt đối.
 
-- Một tài liệu ngành nêu độ lệch khi đặt có thể lên tới **25% kích thước pad** mà vẫn tự căn chỉnh được. Máy đạt độ lặp lại khoảng ±10 µm hoặc tốt hơn.
-- Một thí nghiệm khác dùng spec lệch **20% so với tâm pad**, và thấy die vẫn tự căn chỉnh tốt khi lệch tới khoảng 40%.
+- Một tài liệu ngành nêu bump có thể lệch tới **25% so với kích thước pad** mà vẫn tự căn chỉnh được; giá trị tuyệt đối tùy đường kính pad và bump. Phần lớn máy gắn flip chip đạt độ lặp lại khoảng ±10 µm hoặc tốt hơn.
+- Một bài khác nêu hướng dẫn chung là lệch **không quá 20% so với tâm pad** (nhiều nơi nhắm 10%). Thí nghiệm của bài cho lệch tới 55% và thấy tự căn chỉnh vẫn bù được tới khoảng 40% mà yield chưa giảm.
 
 Không nên dựa vào tự căn chỉnh để che cho máy gắn đang trôi vị trí. Die lớn, nặng, ít bump, flux thiếu hoặc pad bẩn đều làm khả năng tự kéo về kém đi.
 
@@ -128,8 +128,8 @@ Recipe của máy gắn flip chip lưu toàn bộ cài đặt cho **một tổ h
 
 | Thông số | Điểm khởi đầu tham khảo | Lưu ý thực tế |
 |---|---|---|
-| Độ dày lớp flux | Một tỉ lệ của chiều cao bump, xác định bằng thử nghiệm | Ví dụ đã công bố: khoảng 35–45% chiều cao bump |
-| Thời gian nhúng, thời gian dừng | Khoảng 1 giây trong ví dụ đã công bố | Dừng lâu không cải thiện nhiều mà làm chậm máy |
+| Độ dày lớp flux | Một tỉ lệ của chiều cao bump, xác định bằng thử nghiệm | Ví dụ đã công bố: khoảng 35–45% chiều cao bump; một bài khác dùng 50% |
+| Thời gian nhúng, thời gian dừng | Nhúng khoảng 1 giây trong ví dụ đã công bố | Dừng 0,3–2 giây gần như không đổi yield; dừng lâu chỉ làm chậm máy |
 | Chu kỳ gạt lại flux | Theo số lần nhúng | Flux bị bump lấy đi để lại vết lõm, cần gạt lại |
 | Thời gian sử dụng flux trên khay | Theo khuyến cáo của nhà sản xuất flux | Flux khô dần làm thay đổi lượng flux lấy lên |
 | Loại flux | Đúng loại cho vật liệu bump và quy trình làm sạch | Flux "no-clean" vẫn có thể để lại cặn nếu dùng quá nhiều |
@@ -138,7 +138,7 @@ Recipe của máy gắn flip chip lưu toàn bộ cài đặt cho **một tổ h
 
 | Thông số | Điểm khởi đầu tham khảo | Lưu ý thực tế |
 |---|---|---|
-| Lực đặt | Đủ để bump chạm flux trên pad, không ép bẹp bump | Ví dụ đã công bố thử 100–500 g cho die 88 I/O; die nhiều I/O có thể cần lực lớn hơn |
+| Lực đặt | Đủ để bump chạm flux trên pad, không ép bẹp bump | Ví dụ đã công bố thử 100–500 g cho die 88 I/O: lực ít ảnh hưởng tới yield, khoảng 500 g là tốt nhất; die nhiều I/O có thể cần lực lớn hơn |
 | Tốc độ hạ cuối | Chậm khi gần chạm | Hạ nhanh dễ làm die trượt hoặc nảy |
 | Thời gian giữ sau khi chạm | Ngắn | Đủ để flux giữ die trước khi nhả chân không |
 | Bù vị trí X/Y/θ | Theo kết quả kiểm tra Pre-AOI | Chỉ bù khi xu hướng lệch đã ổn định, không bù theo từng điểm lẻ |
@@ -184,7 +184,6 @@ Recipe của máy gắn flip chip lưu toàn bộ cài đặt cho **một tổ h
 !!! warning "Trước khi chỉnh offset"
     Pre-AOI báo lệch chưa chắc là máy gắn lệch. Hãy kiểm tra Pre-AOI đo đúng chưa (ánh sáng, điểm tham chiếu), và substrate có bị cong hoặc giãn bất thường không. Chỉnh offset máy gắn theo một phép đo sai sẽ làm cả lô lệch theo.
 
-
 !!! note "Xử lý sự cố"
     Cách đọc kiểu lệch, khoanh vùng nứt die, kiểm flux và tách non-wet do máy hay do substrate: [Xử lý lỗi máy gắn flip chip](/ghi-chep/xu-ly-loi-flip-chip-mounter/).
 
@@ -195,7 +194,7 @@ Recipe của máy gắn flip chip lưu toàn bộ cài đặt cho **một tổ h
 
 - Semiconductor Digest, [The Back-end Process: Step 2 – Die Placement](https://sst.semiconductor-digest.com/?p=35636) (cách cấp die, tách die, cấp flux, tự căn chỉnh)
 - B. J. Lewis, I-Connect007, [Increased Yield and Reliability of the Flip Chip Process](https://iconnect007.com/article/52461/increased-yield-and-reliability-of-the-flip-chip-process/52464/smt) (độ sâu nhúng flux, lực đặt, độ lệch)
-- IPC, [tài liệu kỹ thuật về quy trình tacky flux và độ chính xác đặt linh kiện pitch nhỏ](https://www.ipc.org/system/files/technical_resource/E20%2600010.pdf)
-- Chip Scale Review, [bài về máy gắn flip chip tốc độ cao và flux imprint test, số Jul–Aug 2020](https://chipscalereview.com/wp-content/uploads/flipbook/5/files/basic-html/page42.html)
+- IPC APEX 2002, M. Nikeschina, H. Emmen, [Chip Scale Package and Flip Chip Assembly Using Tacky Flux](https://www.electronics.org/system/files/technical_resource/E20%2600010.pdf)
+- Chip Scale Review, số Jul–Aug 2020, [trang 42](https://chipscalereview.com/wp-content/uploads/flipbook/5/files/basic-html/page42.html) (máy gắn flip chip tốc độ cao, flux imprint test)
 - Justia Patents, [Flip chip device assembly machine (US 2005/0045914)](https://patents.justia.com/patent/20050045914) (bộ nhúng flux độc lập, độ phẳng bàn giữ)
-- Averroes, [Flip Chip Bonding: How Bumps Fail and How They Are Inspected](https://averroes.ai/blog/flip-chip-bonding)
+- Averroes, [Flip Chip Bonding: How Flip Chips Are Bonded, How Bumps Fail and How They Are Inspected](https://averroes.ai/blog/flip-chip-bonding)
