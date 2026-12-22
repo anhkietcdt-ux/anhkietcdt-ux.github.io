@@ -12,9 +12,9 @@
 <path d="M0 258 C60 230 110 185 150 170 C190 160 260 146 300 134 C320 126 336 122 360 110 C374 103 392 103 404 110 C420 118 432 122 450 134 C500 180 560 220 640 240" fill="none" stroke="#d9822b" stroke-width="3.5"/>
 <path d="M326 122 V232 M440 122 V232" stroke="#c0392b"/><path d="M326 226 H440" stroke="#c0392b" stroke-width="2"/><text x="386" y="246" text-anchor="middle" font-size="11.5" fill="#c0392b">TAL (thời gian trên liquidus)</text>
 <circle cx="383" cy="104" r="5" fill="#c0392b"/><text x="396" y="92" font-size="11.5" fill="#c0392b">đỉnh (peak)</text>
-<text x="60" y="210" font-size="11.5" fill="#0b6e99" transform="rotate(-30 60 210)">ramp ≤ 3 °C/s</text>
+<text x="52" y="196" font-size="11.5" fill="#0b6e99" transform="rotate(-30 52 196)">ramp-up vừa phải</text>
 <text x="225" y="200" text-anchor="middle" font-size="11.5" fill="#d9822b">soak 150–200 °C</text>
-<text x="500" y="210" font-size="11.5" fill="#2f7d4f" transform="rotate(25 500 210)">ramp-down có kiểm soát</text>
+<text x="548" y="150" font-size="11.5" fill="#2f7d4f" transform="rotate(25 548 150)">ramp-down có kiểm soát</text>
 <text x="320" y="282" text-anchor="middle" font-size="12" fill="#1c2530">thời gian →   (trục nhiệt độ tính bằng °C, hình minh họa không theo tỉ lệ)</text>
 </g>
 <rect x="40" y="342" width="680" height="28" rx="8" fill="#fff4e8" stroke="#e8b27a"/>

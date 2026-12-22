@@ -24,10 +24,10 @@ Strip đi qua lò trên băng tải, lần lượt qua các vùng có nhiệt đ
 3. **Reflow:** vượt nhiệt độ nóng chảy của hàn (liquidus), lên tới đỉnh rồi hạ xuống. Thời gian nằm trên liquidus gọi là **TAL**. Đây là lúc hàn ướt pad, die tự căn chỉnh và lớp liên kim (IMC) hình thành.
 4. **Cooling (làm nguội):** hạ nhiệt có kiểm soát để mối hàn đông đặc với cấu trúc tốt mà không gây ứng suất quá lớn.
 
-Với hàn không chì SAC305, nhiệt độ liquidus khoảng 217 °C. Một nguồn tham khảo SMT đưa ra đỉnh khoảng 235–250 °C và TAL khoảng 45–90 giây cho SAC305. Profile thật cho flip chip phải lấy theo khuyến cáo của nhà sản xuất [vật liệu hàn, flux](/material/kem-han-flux/) và giới hạn chịu nhiệt của die, substrate.
+Hàn không chì SAC305 nóng chảy trong khoảng 217–220 °C; các bảng profile theo J-STD-020 lấy mốc liquidus 217 °C. Một nguồn tham khảo SMT đưa ra đỉnh khoảng 235–250 °C và TAL khoảng 45–90 giây cho SAC305 (cùng nguồn gọi 60–90 giây là khoảng đẹp). Profile thật cho flip chip phải lấy theo khuyến cáo của nhà sản xuất [vật liệu hàn, flux](/material/kem-han-flux/) và giới hạn chịu nhiệt của die, substrate.
 
 !!! note "Thông số profile ảnh hưởng thẳng tới mối hàn flip chip"
-    Một nghiên cứu về die bump trụ đồng phủ SAC305 trên FCCSP đã thay đổi tốc độ tăng nhiệt, thời gian soak và TAL, rồi đánh giá bằng mặt cắt và X-ray. Mục tiêu là tìm khoảng khuyến nghị cho từng thông số với đúng loại bump đó. Bài học cho hiện trường: profile cho flip chip cần được xác nhận riêng, không chép nguyên từ line SMT.
+    Một nghiên cứu về die bump trụ đồng phủ SAC305 trên FCCSP đã thay đổi tốc độ tăng nhiệt, thời gian soak và TAL, rồi xem ảnh hưởng tới rỗ khí bằng mặt cắt và X-ray. Mục tiêu là tìm khoảng khuyến nghị cho từng thông số với đúng loại bump đó. Bài học cho hiện trường: profile cho flip chip cần được xác nhận riêng, không chép nguyên từ line SMT.
 
 ## 2. Cấu tạo lò
 
@@ -68,17 +68,17 @@ Profile được đo bằng một **strip mẫu** gắn thermocouple ở những
 - **Cách gắn:** keo nhiệt độ cao, băng dính chịu nhiệt, hàn nhiệt độ cao hoặc gắn cơ khí. Đầu đo bong ra là profile sai mà không ai biết.
 - **Đọc kết quả:** so tốc độ tăng nhiệt, thời gian soak, TAL, đỉnh, tốc độ hạ nhiệt với cửa sổ quy trình. Chênh lệch nhiệt độ (ΔT) giữa các điểm đo cho biết strip có được nung đều không.
 
-Một cách tóm tắt profile thành một con số là **PWI** (Process Window Index). Giá trị được quy đổi theo phần trăm của cửa sổ quy trình, với tâm cửa sổ là 0 và hai mép là ±99%. PWI từ 100% trở lên nghĩa là profile đã ra ngoài giới hạn.
+Một cách tóm tắt profile thành một con số là **PWI** (Process Window Index). Mỗi thông số (đỉnh, TAL, tốc độ tăng nhiệt…) được quy đổi theo phần trăm của cửa sổ quy trình, với tâm cửa sổ là 0 và hai mép là ±99%; PWI là giá trị xấu nhất trong các thông số đó. PWI từ 100% trở lên nghĩa là profile đã ra ngoài giới hạn. PWI càng thấp thì profile càng có dư địa.
 
-IPC có hai tài liệu chuyên cho việc này: IPC-7530 hướng dẫn đo profile, và IPC-7801 về kiểm soát quy trình lò reflow, gồm cả thiết kế strip mẫu, cách gắn thermocouple và tính độ ổn định của lò.
+IPC có hai tài liệu chuyên cho việc này. IPC-7530 hướng dẫn đo profile trên sản phẩm. IPC-7801 thì kiểm tra chính cái lò: đo ban đầu và định kỳ bằng một board chuẩn (golden board), có mục về thiết kế board chuẩn, cách gắn thermocouple và tính độ lặp lại của lò; tiêu chuẩn này nói rõ không dùng để lập profile cho sản phẩm.
 
 ### 3.3 Nitơ và nồng độ oxy
 
 Oxy làm bump và pad bị oxy hóa khi nóng, cản trở hàn ướt. Lò cho đóng gói thường chạy nitơ và theo dõi nồng độ O₂ bằng ppm. Một số con số đã công bố:
 
-- Một bằng sáng chế về hàn bump trụ đồng nêu nồng độ oxy thấp, **dưới 50 ppm**, là điều kiện quan trọng.
+- Một bằng sáng chế về hệ thống phủ flux, reflow và rửa cho đóng gói nêu nồng độ oxy thấp, **dưới 50 ppm**, là điều kiện quan trọng để reflow thành công, vì oxy hóa làm giảm độ tin cậy mối hàn.
 - Một bằng sáng chế khác về quy trình reflow nêu ví dụ ngưỡng **40 ppm** trước khi bắt đầu hàn.
-- Một công bố kỹ thuật gần đây đề xuất thổi thêm nitơ vào **vùng làm nguội** để giữ O₂ thấp, nhằm giảm lỗi head-in-pillow ở linh kiện bị cong.
+- Một công bố kỹ thuật năm 2026 đề xuất thổi thêm nitơ vào **vùng làm nguội** để giữ O₂ thấp (không nêu con số), nhằm giảm lỗi head-in-pillow ở linh kiện bị cong.
 
 Ngưỡng O₂ cụ thể cho sản phẩm do quy trình và vật liệu quyết định.
 
@@ -116,7 +116,7 @@ Recipe lò lưu cài đặt cho **một tổ hợp sản phẩm + carrier + vậ
 | Thông số | Điểm khởi đầu tham khảo | Lưu ý thực tế |
 |---|---|---|
 | Nitơ | Bật cho flip chip | Kiểm tra lưu lượng và áp nguồn nitơ |
-| Giới hạn O₂ | Theo quy trình; ví dụ đã công bố dưới 40–50 ppm cho bump trụ đồng | Báo động khi vượt ngưỡng; ghi lại theo strip |
+| Giới hạn O₂ | Theo quy trình; ví dụ trong sáng chế: dưới 50 ppm, hoặc chờ dưới 40 ppm mới bắt đầu hàn | Báo động khi vượt ngưỡng; ghi lại theo strip |
 | Rèm khí cửa vào/ra | Bật | Mở cửa bảo dưỡng xong phải chờ O₂ về ngưỡng |
 
 ### 4.4 Băng tải và cách đặt sản phẩm
@@ -146,7 +146,7 @@ Bảng dưới là profile **phân loại** không chì theo IPC/JEDEC J-STD-020
 |---|---|
 | Preheat: nhiệt độ thấp nhất – cao nhất | 150 °C – 200 °C |
 | Thời gian preheat | 60–120 giây |
-| Tốc độ tăng nhiệt trung bình (tới đỉnh) | tối đa 3 °C/giây |
+| Tốc độ tăng nhiệt trung bình (từ Tsmax tới đỉnh) | tối đa 3 °C/giây |
 | Nhiệt độ liquidus (TL) | 217 °C |
 | Thời gian trên TL | 60–150 giây |
 | Tốc độ hạ nhiệt (từ đỉnh tới TL) | tối đa 6 °C/giây |
@@ -160,6 +160,9 @@ Bảng dưới là profile **phân loại** không chì theo IPC/JEDEC J-STD-020
     - Lưu số liệu theo dõi hằng ngày (nhiệt độ vùng, tốc độ băng tải, O₂) để thấy lò trôi dần.
 
 ## 5. Bảo dưỡng những chỗ hay gây lỗi
+
+!!! warning "An toàn khi mở lò"
+    Hạ nhiệt và chờ lò nguội theo hướng dẫn của hãng, ngắt nguồn và khóa thẻ (LOTO) trước khi mở buồng, vệ sinh quạt hay thay lọc. Cặn flux và bề mặt buồng có thể còn nóng; không bypass công tắc cửa để quan sát lúc lò đang chạy.
 
 | Bộ phận | Dấu hiệu cần xử lý | Hướng xử lý |
 |---|---|---|
@@ -180,7 +183,7 @@ Bảng dưới là profile **phân loại** không chì theo IPC/JEDEC J-STD-020
 | Bắc cầu | Hai bump dính nhau | Lệch vị trí lớn, die bị ép xuống, hàn quá nhiều | Kiểm tra Pre-AOI, lực đặt, lượng hàn |
 | Rỗ khí (void) | Lỗ trong mối hàn trên X-ray | Flux bay hơi không thoát hết, profile tăng nhiệt quá nhanh | Chỉnh soak, cân nhắc lò chân không |
 | Die nghiêng, lệch sau lò | Post-AOI báo nghiêng hoặc lệch | Cong vênh, đối lưu quá mạnh, lệch lớn từ trước lò | So dữ liệu Pre-AOI và Post-AOI |
-| Cặn flux | Cặn quanh die, ảnh hưởng underfill | Lượng flux lớn, profile không đủ để flux bay hơi; độ ẩm trong lò có thể làm flux no-clean đóng rắn thành cặn | Kiểm tra lượng flux, profile, khâu deflux |
+| Cặn flux | Cặn quanh die, ảnh hưởng underfill | Lượng flux lớn, profile không đủ để flux bay hơi; theo một sáng chế, hơi ẩm trong khí lò làm polymer của flux no-clean liên kết ngang, khó phân hủy khi nung nên để lại cặn | Kiểm tra lượng flux, profile, khâu deflux |
 
 !!! warning "Trước khi sửa profile"
     Lỗi hàn thấy sau lò chưa chắc do lò. Hãy loại trừ ba thứ trước: profile đo được có còn trong cửa sổ không, nồng độ O₂ lúc chạy lô đó bao nhiêu, và dữ liệu Pre-AOI của lô đó có bất thường không. Sửa nhiệt độ lò để bù cho lỗi ở máy gắn sẽ làm hỏng cửa sổ quy trình cho các lô sau.
@@ -195,11 +198,11 @@ Bảng dưới là profile **phân loại** không chì theo IPC/JEDEC J-STD-020
 - Infineon, [Recommended Reflow (theo J-STD-020D.1)](https://community.infineon.com:443/t5/Knowledge-Base-Articles/Recommended-Reflow-for-Cypress-Parts-Information/ta-p/248767)
 - Nexperia, [Reflow soldering và nhiệt độ phân loại theo J-STD-020F](https://assets.nexperia.com/documents/other-type/REFLOW_BG-BD-1.pdf)
 - JLCPCB, [Reflow Soldering: Everything You Need to Know](https://jlcpcb.com/blog/reflow-soldering) (vùng profile, đỉnh và TAL cho SAC305)
-- Universiti Malaya, [Optimization of reflow profile for copper pillar with SAC305 solder cap FCCSP](https://knova.um.edu.my/research_publications_2021_2025/2290)
+- Journal of Materials Science: Materials in Electronics 34(3), 2023 (Universiti Malaya), [Optimization of reflow profile for copper pillar with SAC305 solder cap FCCSP](https://eprints.um.edu.my/39145/)
 - I-Connect007, [How to Profile a PCB](https://iconnect007.com//article/52182/how-to-profile-a-pcb/52185/smt) (tốc độ băng tải, vị trí đặt thermocouple)
 - Wikipedia, [Thermal profiling](https://en.wikipedia.org/wiki/Thermal_profiling) (Process Window Index)
 - USPTO, [System and method for flux coat, reflow and clean (US 9694436)](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/9694436) (O₂ dưới 50 ppm)
 - USPTO, [Reflow process and tool (US 9373603)](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/9373603) (ví dụ ngưỡng 40 ppm)
-- USPTO, [Minimizing flux residue by controlling amount of moisture during reflow (US 6409070)](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6409070)
-- Technical Disclosure Commons, [Reducing HIP Joints by Limiting O₂ ppm in Cooling Zones](https://www.tdcommons.org/dpubs_series/10886)
-- IPC, [Understanding and Reducing the Head-in-Pillow Defect](https://www.electronics.org/system/files/technical_resource/E6%26S10_01.pdf)
+- USPTO, [Minimizing flux residue by controlling amount of moisture during reflow (US 6409070)](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6409070) (hơi ẩm làm flux no-clean liên kết ngang, để lại cặn)
+- Technical Disclosure Commons (07/2026), [Reducing HIP Joints by Limiting O2 ppm in Cooling Zones of SMT Reflow Oven by Adding N2 Flow and Control](https://www.tdcommons.org/dpubs_series/10886)
+- IPC Workshop on Head-in-Pillow Defects (2010), [Introduction to Head-in-Pillow Defects](https://www.electronics.org/system/files/technical_resource/E6%26S05_01.pdf) (cong vênh, flux cạn, oxy hóa, vai trò của nitơ)
