@@ -188,6 +188,9 @@ Recipe của máy gắn flip chip lưu toàn bộ cài đặt cho **một tổ h
 !!! note "Xử lý sự cố"
     Cách đọc kiểu lệch, khoanh vùng nứt die, kiểm flux và tách non-wet do máy hay do substrate: [Xử lý lỗi máy gắn flip chip](/ghi-chep/xu-ly-loi-flip-chip-mounter/).
 
+!!! note "Đọc thêm"
+    - [Wafer Sort – kiểm từng die trên wafer](/back-end/wafer-sort/) – wafer map và bin được tạo ra thế nào, cái gì phải khớp khi nạp map
+
 ## Tài liệu tham khảo
 
 - Semiconductor Digest, [The Back-end Process: Step 2 – Die Placement](https://sst.semiconductor-digest.com/?p=35636) (cách cấp die, tách die, cấp flux, tự căn chỉnh)

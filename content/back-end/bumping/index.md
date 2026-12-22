@@ -96,6 +96,7 @@ Cách tách nguyên nhân kiểu này được nói kỹ hơn ở bài [Quy trì
 
 !!! note "Đọc thêm"
     - [Photolithography – in hình mạch lên wafer](/back-end/quang-khac/) – nền tảng của bước tạo khuôn resist
+    - [Wafer Sort – kiểm từng die trên wafer](/back-end/wafer-sort/) – chặng probe test ngay sau bumping, nơi tạo wafer map
     - [Flip Chip Mounter](/back-end/flip-chip-mounter/) – nơi die có bump được gắn lên substrate
     - [Reflow Oven](/back-end/reflow-oven/) – nơi mũ hàn và kem hàn chảy thành mối nối
     - [Vòng đời một con chip](/vong-doi/)

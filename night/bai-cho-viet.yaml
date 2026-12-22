@@ -16,7 +16,8 @@
   branch: test
   title: "Wafer Sort (probe test): kiểm từng die trên wafer trước khi đóng gói"
   ghi_chu: "Prober, probe card (cantilever, vertical, MEMS), tester, wafer map và bin, KGD, vết kim trên pad/bump, làm sạch kim. Liên kết Wafer Bumping và Flip Chip Mounter (mounter lấy die theo wafer map)."
-  status: cho
+  status: xong
+  ngay: 2026-12-23
 
 - slug: chat-luong/quan-ly-thay-doi
   branch: he-thong-chat-luong
