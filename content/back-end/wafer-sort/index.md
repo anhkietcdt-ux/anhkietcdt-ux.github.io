@@ -79,13 +79,13 @@ Tài liệu năm 1998 nêu khi căn tay, overdrive thường đặt 1–4 mil (k
 
 ### 4.2 Điện trở tiếp xúc và làm sạch kim
 
-Đầu kim dần bám oxit nhôm, mạt kim loại và cặn hữu cơ. Điện trở tiếp xúc tăng, die tốt bắt đầu rớt bin open hoặc rớt các bài test đo dòng, áp. Theo tài liệu năm 1998, điện trở tiếp xúc điển hình là 300–500 mΩ với kim vonfram và 100–300 mΩ với BeCu. Bài tổng quan năm 2026 cho rằng dưới 1 Ω là mong muốn, ghi nhận điện trở có thể tăng 2–5 lần sau 10⁵–10⁶ lần chạm, và nêu một ví dụ làm sạch kim sau 30.000 lần chạm.
+Đầu kim dần bám oxit nhôm, mạt kim loại và cặn hữu cơ. Điện trở tiếp xúc tăng, die tốt bắt đầu rớt bin open hoặc rớt các bài test đo dòng, áp. Theo tài liệu năm 1998, điện trở tiếp xúc điển hình là 300–500 mΩ với kim vonfram và 100–300 mΩ với BeCu. Bài tổng quan năm 2026 cho rằng dưới 1 Ω là mong muốn, ghi nhận điện trở có thể tăng 2–5 lần sau 10⁵–10⁶ lần chạm, và nêu một ví dụ làm sạch kim sau khoảng 30.000 lần chạm để giữ điện trở dưới 1 Ω. Vật liệu kim cũng ảnh hưởng: một bài trên Electronic Design giới thiệu hợp kim kim ít bị oxy hóa khi probe nóng, nhờ đó phải làm sạch thưa hơn so với kim vonfram thường.
 
 Cách làm phổ biến là **làm sạch trực tuyến**: prober đưa kim chạm xuống một tấm mài hoặc tấm đàn hồi có hạt mài theo chu kỳ. Một nhà sản xuất probe card khuyến cáo đây là cách hiệu quả nhất để giữ điện trở tiếp xúc, nhưng cũng cảnh báo vật liệu làm sạch sai loại (tấm gốm cứng, phim có đế mềm, phim có hạt gốm lớn) có thể mài mòn đầu kim không đều, làm mất độ phẳng của kim, thậm chí hỏng kim. Bài học chung: **tấm làm sạch, chu kỳ làm sạch và overdrive khi làm sạch phải theo khuyến cáo của nhà sản xuất card**, không tự thay bằng loại khác.
 
 ### 4.3 Nhiệt độ làm kim dịch vị trí
 
-Khi test nóng hoặc lạnh, probe card nhận nhiệt từ chuck và giãn nở, nên vị trí đầu kim trôi dần. Một nghiên cứu tại SW Test 2019 về độ ổn định vết kim ở 150 °C ghi nhận vết kim bắt đầu dịch ngay khi probe, lệch vài micron sau khoảng 380 lần chạm, và chỉ về lại gần 0 sau mỗi lần căn lại. Căn lại cố định 20 phút một lần giữ độ lệch trong 9 µm, nhưng phải căn nhiều lần hơn. Nếu không căn lại đúng lúc, vết kim chạm mép pad. Đây là lý do khi đổi sang test nóng, máy thường cần thời gian ổn định nhiệt và chu kỳ căn kim dày hơn.
+Khi test nóng hoặc lạnh, probe card nhận nhiệt từ chuck và giãn nở, nên vị trí đầu kim trôi dần. Một nghiên cứu tại SW Test 2019 về độ ổn định vết kim ở 150 °C ghi nhận vết kim bắt đầu dịch ngay khi probe, lệch tới khoảng 7 µm sau khoảng 380 lần chạm, và chỉ về lại gần 0 sau mỗi lần căn lại. Căn lại cố định 20 phút một lần giữ độ lệch tối đa 9 µm; sau khoảng 30 phút đầu, lượng bù ở mỗi lần căn nhỏ dần. Nếu không căn lại đúng lúc, vết kim chạm mép pad. Đây là lý do khi đổi sang test nóng, máy thường cần thời gian ổn định nhiệt và chu kỳ căn kim dày hơn.
 
 ## 5. Vết kim và chuyện của các chặng sau
 
@@ -119,7 +119,7 @@ Một bản nháp của nhóm IEEE 1450.4 về ngôn ngữ test mô tả cách g
 
 Cách cũ là **chấm mực** lên die hỏng; máy gắn die nhìn thấy chấm mực và bỏ qua. Cách hiện nay là **map điện tử**: máy gắn đọc file kết quả theo tọa độ, không cần mực. Wikipedia ghi rằng bước chấm mực có thể bỏ nếu máy đóng gói đọc được map do thiết bị test tạo ra.
 
-Chuẩn **SEMI E142** (Substrate Mapping) định nghĩa dữ liệu map cho wafer, frame, strip và tray, truyền qua giao tiếp SECS/GEM. Theo SEMI, năm 2026 đang có đề xuất bổ sung cách quy đổi hệ tọa độ XY của prober sang hệ tọa độ của E142, để theo dõi từng die từ wafer qua đóng gói tới test cuối. Điều này cho thấy việc **lệch hệ tọa độ giữa máy test và máy đóng gói** là vấn đề có thật, đủ để cần chuẩn.
+Chuẩn **SEMI E142** (Substrate Mapping) định nghĩa dữ liệu map cho wafer, frame, strip và tray, truyền qua giao tiếp SECS/GEM. Theo SEMI, năm 2026 đang có đề xuất bổ sung cách quy đổi hệ tọa độ XY của prober sang hệ tọa độ của E142, vì máy đóng gói chỉ hiểu hệ tọa độ E142, và việc khớp hai hệ là điều kiện để theo dõi từng die từ wafer qua đóng gói tới test cuối. Điều này cho thấy việc **lệch hệ tọa độ giữa máy test và máy đóng gói** là vấn đề có thật, đủ để cần chuẩn.
 
 ### 6.3 Cái gì phải khớp giữa map và wafer
 
