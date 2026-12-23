@@ -2,7 +2,7 @@
 <defs><marker id="a" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7z" fill="#0b6e99"/></marker>
 <marker id="r" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7z" fill="#c0392b"/></marker></defs>
 <rect width="760" height="300" rx="14" fill="#f2f7fa"/>
-<text x="380" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2530">Nối dữ liệu trước và sau lò của cùng một die</text>
+<text x="380" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2530">Nối dữ liệu trước và sau lò theo từng die</text>
 <g transform="translate(60,52)">
 <rect x="0" y="0" width="300" height="200" fill="#fff" stroke="#c9d6df"/><path d="M150 0 V200 M0 100 H300" stroke="#c9d6df"/>
 <circle cx="150" cy="100" r="40" fill="none" stroke="#2f7d4f" stroke-dasharray="4 3"/>

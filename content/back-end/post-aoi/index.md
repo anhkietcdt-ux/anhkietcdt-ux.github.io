@@ -28,7 +28,7 @@ Bài này lấy một dòng **AOI 2D/3D dùng cho đóng gói bán dẫn** làm 
 
 ![Cấu tạo AOI](h2-cau-tao.svg)
 
-Về phần cứng, Post-AOI giống Pre-AOI (xem bài Pre-AOI): camera, đèn nhiều góc, có thể có đo 3D, gantry, băng tải, PC và trạm review. Khác biệt nằm ở **đối tượng sau lò** và **recipe**:
+Về phần cứng, Post-AOI giống Pre-AOI (xem bài [Pre-AOI](/back-end/pre-aoi/)): camera, đèn nhiều góc, có thể có đo 3D, gantry, băng tải, PC và trạm review. Khác biệt nằm ở **đối tượng sau lò** và **recipe**:
 
 | Cụm | Vai trò ở Post-AOI | FSE cần để ý |
 |---|---|---|
@@ -41,9 +41,9 @@ Về phần cứng, Post-AOI giống Pre-AOI (xem bài Pre-AOI): camera, đèn n
 
 ![Trước và sau lò](h3-truoc-sau.svg)
 
-Qua lò, die thay đổi ba thứ mà Post-AOI đo được:
+Qua [lò reflow](/back-end/reflow-oven/), die thay đổi ba thứ mà Post-AOI đo được:
 
-- **Vị trí:** khi hàn lỏng, sức căng bề mặt kéo die về giữa các pad. Die lệch vừa phải trước lò thường về gần tâm hơn sau lò. Một tài liệu ngành nêu độ lệch khi đặt có thể lên tới khoảng 25% kích thước pad mà vẫn tự căn chỉnh được.
+- **Vị trí:** khi hàn lỏng, sức căng bề mặt kéo die về giữa các pad. Die lệch vừa phải trước lò thường về gần tâm hơn sau lò. Một bài kỹ thuật nêu bump có thể lệch tới khoảng 25% kích thước pad so với tâm pad mà vẫn tự căn chỉnh được; dung sai tuyệt đối phụ thuộc đường kính pad và bump.
 - **Độ cao:** bump chảy và sụp xuống, die hạ thấp so với trước lò. Die hạ không đều giữa các góc là dấu hiệu có vùng bump không hàn được.
 - **Bề mặt:** một phần flux bay hơi, phần còn lại thành cặn quanh die. Có thể có bi hàn bắn ra và vết đổi màu nếu quá nhiệt hoặc oxy hóa.
 
@@ -51,7 +51,7 @@ Qua lò, die thay đổi ba thứ mà Post-AOI đo được:
 
 ![Đo độ nghiêng die](h4-do-nghieng.svg)
 
-Nếu một vùng bump không ướt pad, die ở vùng đó không hạ xuống như các vùng khác, và die nằm nghiêng. Máy 3D đo độ cao mặt die ở nhiều điểm, nên phát hiện được độ nghiêng này mà không cần X-ray từng bump. Một bằng sáng chế đã mô tả đúng cách tiếp cận này: tính độ nghiêng của linh kiện từ ánh sáng phản xạ, rồi dùng nó để chỉ ra lỗi kết nối mà không phải kiểm từng bump.
+Nếu một vùng bump không ướt pad, die ở vùng đó không hạ xuống như các vùng khác, và die nằm nghiêng. Máy 3D đo độ cao mặt die ở nhiều điểm, nên phát hiện được độ nghiêng này mà không cần X-ray từng bump. Một bằng sáng chế đã mô tả đúng cách tiếp cận này: đo không tiếp xúc độ cao mặt linh kiện ở nhiều điểm so với mặt phẳng chuẩn lấy trên substrate, lấy chênh cao lớn nhất làm độ nghiêng, và coi linh kiện vượt ngưỡng là nghi lỗi kết nối mà không phải kiểm từng bump. Lập luận trong bằng sáng chế: bump không ướt pad đứng cao hơn bump đã hàn, nên linh kiện nghiêng; ngưỡng được đặt từ dữ liệu mẫu và kết quả được xác nhận bằng X-ray.
 
 Đây vẫn chỉ là **dấu hiệu**. Die nghiêng có thể do substrate cong, bump cao không đều từ đầu, hay cặn dưới một góc die. Unit bị nghi ngờ phải được xác nhận bằng X-ray hoặc cắt mặt cắt.
 
@@ -62,10 +62,11 @@ Nếu một vùng bump không ướt pad, die ở vùng đó không hạ xuống
 | Die lệch, xoay sau lò | Thấy trực tiếp | – |
 | Die nghiêng, hạ không đều | Thấy nếu có 3D | X-ray xác nhận nguyên nhân |
 | Cặn flux, bi hàn bắn, dị vật | Thấy trực tiếp | – |
-| Nứt, mẻ die | Thấy nếu lộ ra bề mặt | Siêu âm (C-SAM) cho vết nứt bên trong |
-| Bump hở, bắc cầu, rỗ khí | Không thấy | X-ray, nên có góc nghiêng |
+| Nứt, mẻ die | Thấy nếu lộ ra bề mặt | Siêu âm ([C-SAM](/back-end/csam/)) cho vết nứt bên trong |
+| Bump hở, bắc cầu, rỗ khí | Không thấy | [X-ray](/back-end/x-ray/), nên có góc nghiêng |
+| Bump chạm pad nhưng không ướt (mối hàn nguội) | Không thấy | X-ray thường cũng khó bắt chắc chắn; cần test điện, mặt cắt |
 
-Với X-ray flip chip, một bài kỹ thuật khuyên dùng góc nghiêng khoảng **55–70°** và xoay đầu thu quanh mối hàn để thấy rõ lỗi. Bài cũng lưu ý vết nứt trong bump nhỏ hơn khoảng 1 mil (25 µm) rất khó phát hiện bằng X-ray.
+Với X-ray flip chip, một bài kỹ thuật khuyên dùng góc nghiêng khoảng **55–70°** và xoay đầu thu quanh mối hàn để thấy rõ lỗi. Bài cũng lưu ý vết nứt trong bump nhỏ hơn khoảng 1 mil (25 µm) rất khó phát hiện bằng X-ray. Một bằng sáng chế khác ghi nhận X-ray bắt dễ thiếu bump và bắc cầu, nhưng mối hàn mà solder chưa thật sự ướt pad thì X-ray thông thường không bắt chắc chắn.
 
 ## 4. Recipe: chương trình kiểm tra
 
@@ -173,8 +174,8 @@ Nối thêm dữ liệu X-ray cho các unit nghi ngờ sẽ cho biết dấu hi�
 
 - Semiconductor Digest, [X-Ray Inspection Identifies Flip Chip Defects](https://sst.semiconductor-digest.com/?p=35342) (góc nghiêng X-ray, giới hạn phát hiện nứt)
 - Semiconductor Digest, [The Back-end Process: Step 2 – Die Placement](https://sst.semiconductor-digest.com/?p=35636) (tự căn chỉnh khi reflow)
-- USPTO, [Non-destructive tilt data measurement to detect defective bumps (US 8860456)](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/8860456)
-- Averroes, [Flip Chip Bonding: How Bumps Fail and How They Are Inspected](https://averroes.ai/blog/flip-chip-bonding) (lỗi bump và phương pháp phát hiện)
-- USPTO, [Method for connecting electronic components to a substrate, and a method for checking such a connection (US 6678948)](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6678948) (X-ray phát hiện thiếu bump, bắc cầu)
+- USPTO, [Non-destructive tilt data measurement to detect defective bumps (US 8860456)](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/8860456) (đo chênh cao, ngưỡng nghiêng, xác nhận bằng X-ray)
+- Averroes, [Flip Chip Bonding: How Flip Chips Are Bonded, How Bumps Fail and How They Are Inspected](https://averroes.ai/blog/flip-chip-bonding) (lỗi bump và phương pháp phát hiện)
+- USPTO, [Method for connecting electronic components to a substrate, and a method for checking such a connection (US 6678948)](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6678948) (X-ray phát hiện thiếu bump, bắc cầu; giới hạn với mối hàn không ướt)
 - L. Sherwood, P. Lipson, [To be or not to be (before reflow): That is the question (in AOI)](https://www.electronics.org/system/files/technical_resource/E9%26S03_02.pdf), IPC APEX (vai trò AOI trước và sau lò)
 - I-Connect007, [A "Closer" Look at Area-array Components](https://iconnect007.com/index.php/article/51256/articlefiles/68092-th_70476.gif) (cặn flux, lỗi bề mặt mà AOI và X-ray có thể bỏ sót)
