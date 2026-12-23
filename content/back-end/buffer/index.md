@@ -45,7 +45,7 @@ Màn hình chính của dòng tham chiếu cho thấy ngay từng tầng đang t
 
 ![FIFO và LIFO](h3-fifo-lifo.svg)
 
-- **FIFO (vào trước, ra trước):** strip nào cất trước thì lấy ra trước. Thứ tự strip đi ra giống hệt thứ tự đi vào. Đây là chế độ mặc định cho sản xuất, vì giữ đúng thứ tự trong lot và không để strip nào nằm trong buffer quá lâu.
+- **FIFO (vào trước, ra trước):** strip nào cất trước thì lấy ra trước. Thứ tự strip đi ra giống hệt thứ tự đi vào. Đây là chế độ mặc định cho sản xuất, vì giữ đúng thứ tự trong lot và không để strip nào nằm trong buffer quá lâu. Có dòng buffer FIFO còn cho đặt **thời gian lưu tối thiểu** để mọi sản phẩm nằm trong hộp ít nhất một khoảng định trước (ví dụ để nguội).
 - **LIFO (vào sau, ra trước):** strip cất sau cùng lấy ra trước. Hộp chạy ít hơn nên nhanh hơn một chút, nhưng strip cất đầu tiên có thể nằm rất lâu. Chỉ dùng khi khách đồng ý và không có yêu cầu truy vết theo thứ tự.
 
 !!! warning "Đổi FIFO/LIFO giữa lot"
@@ -101,7 +101,12 @@ Căng đai ba tháng một lần:
 - **Đai cụm mở rộng:** nới hai ốc, kéo trục để căng, chỉnh đều hai ốc để trục không nghiêng.
 - **Đai nối hai vít me nâng hạ:** nếu chùng, hai bên hộp lên xuống không đều và hộp bị nghiêng.
 
-Đai đạt khi ấn nhẹ giữa đai thấy võng khoảng 5–10 mm (theo tài liệu dòng tham chiếu). Tắt nguồn và đeo găng, kính trước khi bảo dưỡng.
+Đai đạt khi ấn nhẹ giữa đai thấy võng khoảng 5–10 mm (theo tài liệu dòng tham chiếu).
+
+!!! warning "An toàn khi bảo dưỡng"
+    - Tắt nguồn, khóa và treo thẻ (LOTO) theo quy trình của nhà máy, xả khí nén; đeo găng, kính.
+    - Trước khi nới đai servo nâng hạ hoặc đai nối hai vít me: hạ hộp xuống thấp nhất hoặc kê chặn hộp. Phanh nằm ở servo; đai đã nới thì phanh không còn giữ được hộp.
+    - Lấy hết strip ra khỏi hộp trước khi chạy lên xuống thử.
 
 ## 7. Xử lý lỗi thường gặp
 
@@ -111,7 +116,7 @@ Căng đai ba tháng một lần:
 |---|---|---|
 | Lỗi xy lanh vào/ra | Chưa cấp khí; van tổng phía sau máy chưa mở; cảm biến xy lanh hỏng | Kiểm khí và van; xem tín hiệu cảm biến trên màn hình I/O; chạy thử xy lanh ở chế độ thủ công |
 | Đầy magazine buffer | Máy sau (unloader) đang dừng, thường là hết hộp | Xem máy sau báo lỗi gì; thay magazine ở máy sau. Nếu máy sau đã chạy lại mà buffer vẫn báo đầy, chờ buffer xả bớt, thông báo sẽ tự hết |
-| Kẹt strip trên băng tải | Strip kẹt ở cửa vào hộp hoặc đầu ra | Dừng, mở cửa lấy strip ra, xóa lỗi, về gốc, chạy. Nếu máy báo không thấy strip mà thực tế đã lấy ra rồi, dùng nút xóa dữ liệu băng tải |
+| Kẹt strip trên băng tải | Strip kẹt ở cửa vào hộp hoặc đầu ra | Dừng, mở cửa (không bypass công tắc cửa, không thò tay vào vùng hộp nâng hạ) lấy strip ra, xóa lỗi, về gốc, chạy. Nếu máy báo không thấy strip mà thực tế đã lấy ra rồi, dùng nút xóa dữ liệu băng tải |
 | Chạm giới hạn nâng hạ | Hộp chạy quá hành trình; đai trục Z trượt | Xóa lỗi, về gốc. Không về được thì dùng nút lên/xuống ở màn hình thủ công đưa hộp ra khỏi giới hạn. Kiểm thêm đai trục Z khi có thông báo kiểm đai |
 | Chạm giới hạn độ rộng | Độ rộng vượt hành trình | Màn hình thủ công: mở hoặc đóng độ rộng ra khỏi giới hạn, về gốc lại |
 | Dừng khẩn cấp (EMG) | Còn nút EMG bị nhấn | Nhả hết EMG, dừng, xóa lỗi, về gốc, chạy |
@@ -125,7 +130,7 @@ Căng đai ba tháng một lần:
 
 Ngoài các mục chung (ngoại quan, an toàn, điện, khí, ESD), buffer cần kiểm thêm:
 
-- Hộp lên xuống êm, độ lệch giữa ray băng tải và rãnh từng tầng trong khoảng ±0,5 mm.
+- Hộp lên xuống êm, rãnh từng tầng thẳng hàng với ray băng tải trong dung sai của hãng (ví dụ minh họa: ±0,5 mm).
 - Pitch các tầng đều theo bản vẽ.
 - Chứa đầy tất cả các tầng cùng lúc, không strip nào chạm strip tầng kế bên.
 - FIFO ra đúng thứ tự vào; LIFO ra ngược thứ tự vào.
@@ -139,7 +144,8 @@ Ngoài các mục chung (ngoại quan, an toàn, điện, khí, ESD), buffer c�
 ## Tài liệu tham khảo
 
 - IPTE, [PCB buffer system MBU – mô tả nguyên lý buffer nhiều tầng](https://www.directindustry.com/prod/ipte-factory-automation-nv/product-4595839-2645782.html)
-- ASYS, [Buffer kết hợp loader và unloader – các chế độ FIFO, LIFO, đi thẳng](https://www.directindustry.com/prod/asys/product-14201-1001947.html)
+- ASYS, [PCB Buffering Systems – các chế độ FIFO, LIFO, đi thẳng, dùng làm loader/unloader](https://www.asys-group.com/en/smt-solutions/handling/pcb-handling/buffering)
+- IPTE, [FBU – FIFO Buffer Unit (giữ thứ tự, thời gian lưu tối thiểu)](https://www.ipte.com/smt/conveying/detail/fbu-fifo-buffer-unit)
 - Conveyor Technologies, [MAG-ALL FIFO/LIFO Buffer – thông số tham khảo](https://www.manualsdir.com/manuals/334458/conveyor-technologies-mag-all.html)
 - IPC, [IPC-SMEMA-9851 Mechanical Equipment Interface Standard](https://webstore.ansi.org/standards/ipc/ipcsmema98512007)
 - Wikipedia, [SMEMA](https://en.wikipedia.org/wiki/SMEMA)
