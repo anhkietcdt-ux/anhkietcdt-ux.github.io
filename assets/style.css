@@ -221,6 +221,7 @@ border-radius:18px;padding:12px;color:var(--fg);box-shadow:var(--sh);transition:
 .ls .fn{position:absolute;right:12px;top:10px;font-weight:800;color:var(--org);font-size:14px}
 .ls b{font-size:15px;line-height:1.3}
 .lph{font-size:11.5px;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;min-height:1.2em}
+.ls .lph{padding-right:28px;line-height:1.25}
 .lst{display:grid;grid-template-columns:400px minmax(0,1fr);gap:24px;background:var(--card);border:1px solid var(--line);border-radius:22px;
 padding:20px;margin:18px 0;box-shadow:var(--sh);scroll-margin-top:120px}
 .la{display:flex;flex-direction:column;gap:10px;position:sticky;top:130px;align-self:start}
@@ -235,7 +236,7 @@ padding:20px;margin:18px 0;box-shadow:var(--sh);scroll-margin-top:120px}
 .life-card{background:linear-gradient(135deg,var(--card),color-mix(in srgb,#ffd9b8 40%,var(--card)))}
 @media(prefers-color-scheme:dark){.lchips .in{background:#1d3326;color:#7fd19c}}
 @media(max-width:800px){.lst{grid-template-columns:1fr;padding:14px}.la{position:static;max-width:440px}.lchips{grid-template-columns:1fr}
-.vbar{gap:2px}.vbar small{font-size:9px}.ls{flex-basis:165px}}
+.vbar{gap:2px}.vbar small{font-size:9px}.ls{flex-basis:165px}.ls .lph{min-height:2.5em}.ls .vb{font-size:11px;padding:1px 7px}}
 /* bản đồ du lịch: link nhật ký */
 .tripw{display:flex;flex-direction:column;gap:6px}
 .tripgo{align-self:flex-start;margin-left:14px;font-size:13px;font-weight:700;color:var(--c);padding:3px 12px;border-radius:99px;background:color-mix(in srgb,var(--c) 12%,transparent);transition:transform .2s}
