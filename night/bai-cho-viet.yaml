@@ -23,7 +23,8 @@
   branch: he-thong-chat-luong
   title: "Quản lý thay đổi: FSE được đổi gì trên máy và phải báo ai"
   ghi_chu: "Change control, PCN, 4M change, khi nào cần đánh giá lại; góc nhìn kỹ sư dịch vụ."
-  status: cho
+  status: xong
+  ngay: 2026-12-24
 
 - slug: material/vat-tu-cat-tach
   branch: cat-tach

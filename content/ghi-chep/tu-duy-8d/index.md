@@ -174,6 +174,7 @@ Dùng làm bản nháp nội bộ trước khi chép vào mẫu của khách:
     - [Quy trình xử lý sự cố cho FSE](/ghi-chep/quy-trinh-xu-ly-su-co/)
     - [Lỗi chập chờn: cách săn một lỗi không chịu lặp lại](/ghi-chep/loi-chap-chon/)
     - [Làm việc với kỹ sư nước ngoài](/ghi-chep/lam-viec-voi-ky-su-nuoc-ngoai/)
+    - [Quản lý thay đổi: FSE được đổi gì trên máy và phải báo ai](/chat-luong/quan-ly-thay-doi/)
 
 ## Tài liệu tham khảo
 

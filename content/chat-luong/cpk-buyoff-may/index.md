@@ -141,6 +141,7 @@ Cpk tính từ mẫu chỉ là **ước lượng**. Mẫu càng nhỏ, con số 
     - [Máy gắn chip (Flip Chip Mounter)](/back-end/flip-chip-mounter/)
     - [Một giờ dừng máy tốn bao nhiêu? OEE và cái giá của downtime](/kinh-te/gio-dung-may/)
     - [Tư duy 8D cho Service Engineer](/ghi-chep/tu-duy-8d/)
+    - [Quản lý thay đổi: FSE được đổi gì trên máy và phải báo ai](/chat-luong/quan-ly-thay-doi/)
 
 ## Tài liệu tham khảo
 

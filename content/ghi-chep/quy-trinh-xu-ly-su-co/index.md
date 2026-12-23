@@ -135,6 +135,9 @@ Cuối cùng là service report. Tối thiểu cần có:
 8. Có hành động triệt để (PM, SOP, quyền sửa recipe) chứ không chỉ hành động tạm thời?
 9. Service report có đủ dữ liệu trước và sau chưa?
 
+!!! note "Đọc thêm"
+    - [Quản lý thay đổi: FSE được đổi gì trên máy và phải báo ai](/chat-luong/quan-ly-thay-doi/)
+
 ## Tài liệu tham khảo
 
 - OSHA, [29 CFR 1910.147 – The control of hazardous energy (lockout/tagout)](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147)

@@ -144,7 +144,7 @@ sections:
         icon: "🗂️"
         color: "#2f7d4f"
         desc: "ISO 9001, IATF 16949, PFMEA, Control Plan, quản lý thay đổi."
-        posts: []
+        posts: [quan-ly-thay-doi]
       - key: lean
         name: "Lean và cải tiến"
         icon: "♻️"

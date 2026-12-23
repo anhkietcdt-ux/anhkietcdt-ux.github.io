@@ -1,2 +1,3 @@
 2026-12-22 material/emc EMC: thanh phan va dang, doc datasheet (gel time, spiral flow), chuoi lanh, ra dong, floor life, am, khoanh vung loi duc, checklist FSE
 2026-12-23 back-end/wafer-sort Wafer sort: chu ky prober, cau tao, 3 ho probe card, overdrive/scrub/vet kim, lam sach kim, troi nhiet, wafer map va bin, E142, khoanh vung loi, checklist FSE nap map
+2026-12-24 chat-luong/quan-ly-thay-doi Quan ly thay doi: 3 tang (nha may, khach cua khach, hang), 4M/henkaten, sua hay doi (replacement in kind), 7 buoc, PCN va moc thoi gian (ZVEI, 90/30 ngay), thay doi tam thoi IATF 8.5.6.1.1, recipe/GEM/E170, checklist FSE
