@@ -83,7 +83,7 @@ Mỗi nhà máy có biểu mẫu riêng, nhưng nội dung gần giống nhau. Q
 
 1. **Đề xuất.** Đổi cái gì, từ đâu sang đâu, vì sao. Ghi giá trị cũ và mới, mã cũ và mới, phiên bản phần mềm cũ và mới.
 2. **Đánh giá.** Ảnh hưởng tới đặc tính sản phẩm nào? Có nằm trong PFMEA, Control Plan không? Có ảnh hưởng an toàn, interlock không? Có cần báo khách hàng của nhà máy không (mục 5)?
-3. **Duyệt.** Đúng người duyệt theo quy định của nhà máy. Một số nhà sản xuất linh kiện công bố cách phân loại thay đổi của họ: ví dụ một hãng chia ba cấp, cấp cao nhất cần khách hàng chấp nhận qua PCN, cấp thấp nhất xử lý trong nội bộ nhà máy.
+3. **Duyệt.** Đúng người duyệt theo quy định của nhà máy. Một số nhà sản xuất linh kiện công bố cách phân loại thay đổi của họ. Ví dụ, một hãng chia ba cấp: cấp cao nhất cần khách hàng chấp nhận qua PCN, cấp giữa trao đổi rồi mới quyết định có PCN hay không, cấp thấp nhất xử lý trong nội bộ.
 4. **Thực hiện.** Sao lưu recipe, thông số, phần mềm trước khi đổi. Làm trong thời gian đã thống nhất. Chụp ảnh trước và sau.
 5. **Xác nhận.** Chạy thử, đo, so với tiêu chí đã thống nhất trước. Đây có thể là kiểm sản phẩm đầu tiên, so dữ liệu trước và sau, hay một bài [đo năng lực máy](/chat-luong/cpk-buyoff-may/). Không đạt thì **trả về bản cũ** đã sao lưu, không thử tiếp trên máy sản xuất.
 6. **Tài liệu.** Cập nhật WI, checklist PM, danh mục phụ tùng, Control Plan nếu cần. Đào tạo người liên quan.
@@ -109,16 +109,16 @@ Nhà máy back-end bán chip cho người khác. Khi quy trình làm ra chip tha
 
 ### Thay đổi thiết bị có cần PCN không?
 
-Theo ma trận của hướng dẫn ZVEI (bản 5.1, 2024):
+Hướng dẫn ZVEI (bản 5.1, 2024) có một ma trận riêng cho từng nhóm linh kiện. Bảng dành cho linh kiện bán dẫn không có dòng riêng về thiết bị (chỉ có dòng chuyển sản xuất sang fab khác: cần PCN); các dòng về thiết bị dưới đây lấy từ bảng của **linh kiện thụ động**. Hướng dẫn cũng ghi rõ ma trận chỉ là ví dụ, không liệt kê hết; nguyên tắc chung là cần PCN khi đánh giá thấy có ảnh hưởng tiềm năng. Các dòng này vẫn cho thấy cách nghĩ:
 
-| Thay đổi thiết bị | Cần PCN? |
+| Thay đổi thiết bị (bảng linh kiện thụ động) | Cần PCN? |
 |---|---|
 | Đưa vào thiết bị dùng **công nghệ khác** | Có, bất kể ảnh hưởng |
 | Thay thế hoặc thêm thiết bị **cùng công nghệ cơ bản** | Chỉ khi có ảnh hưởng tiềm năng, đánh giá dựa trên FMEA |
 | Đổi thiết bị final test sang công nghệ khác | Có |
 | Chuyển sản xuất sang địa điểm khác | Có |
 
-Nghĩa là: thêm một máy cùng loại vào line thường không cần PCN, **nếu** đánh giá rủi ro cho thấy không ảnh hưởng. Nhưng đánh giá đó phải có, và chất lượng của nó phụ thuộc vào thông tin FSE cung cấp: máy mới khác máy cũ ở đâu.
+Theo cách nghĩ đó, thêm một máy cùng loại vào line thường không cần PCN, **nếu** đánh giá rủi ro cho thấy không ảnh hưởng. Nhưng đánh giá đó phải có, và chất lượng của nó phụ thuộc vào thông tin FSE cung cấp: máy mới khác máy cũ ở đâu.
 
 ### Một PCN đi mất bao lâu
 
@@ -127,12 +127,12 @@ Nghĩa là: thêm một máy cùng loại vào line thường không cần PCN, 
 Các mốc công bố:
 
 - Tài liệu của ECIA (hiệp hội ngành linh kiện điện tử Mỹ) nêu khách hàng được báo **tối thiểu 90 ngày** trước ngày giao hàng đầu tiên theo thay đổi; giao sớm hơn cần khách đồng ý hoặc hợp đồng cho phép.
-- Một nhà sản xuất linh kiện công bố họ gửi PCN 90 ngày trước khi áp dụng, và nếu khách không phản hồi trong **30 ngày** thì coi như chấp nhận.
-- Hướng dẫn ZVEI đặt mốc: khách xác nhận đã nhận trong **2 tuần**, quá 3 tuần thì nhà cung cấp leo thang; hai lần phản hồi không quá 6 tuần; tổng thời gian dự kiến khoảng **10 tới 20 tuần** tùy mức ảnh hưởng, ứng dụng quan trọng nhất thì tùy trường hợp.
+- Một nhà sản xuất linh kiện công bố họ gửi PCN 90 ngày trước khi áp dụng, và dẫn J-STD-046: khách không xác nhận đã nhận PCN trong **30 ngày** thì coi như chấp nhận thay đổi.
+- Hướng dẫn ZVEI đặt mốc: khách xác nhận đã nhận trong **2 tuần**, quá 3 tuần chưa có phản hồi thì nhà cung cấp leo thang; tổng hai lần phản hồi không quá 6 tuần kể từ khi nhận PCN; đồng ý được thì khách duyệt trong 2 tuần; tổng thời gian dự kiến khoảng **10 tới 20 tuần** tùy mức đánh giá, mức cao nhất thì tùy ứng dụng.
 
 Đây là chính sách của từng tổ chức, không phải một con số chung cho mọi nhà máy. Nhưng nó giải thích một chuyện FSE hay gặp: hãng có bản nâng cấp sẵn sàng, FSE có thể lắp trong một ngày, mà nhà máy hẹn **vài tháng** sau. Họ đang chờ khách hàng của họ đánh giá. Đừng hứa ngày lắp với ai trước khi nhà máy xác nhận.
 
-Ngược lại, nhà sản xuất linh kiện được đổi mà không thông báo khi thay đổi không ảnh hưởng tới form, fit, function (hình dạng, lắp lẫn, chức năng) theo định nghĩa trong JESD46. Một số chính sách PCN công khai ghi rõ điều này. Phần "không ảnh hưởng" phải được chứng minh, không phải giả định.
+Ngược lại, PCN chỉ bắt buộc với thay đổi có thể ảnh hưởng tới form, fit, function (hình dạng, lắp lẫn, chức năng), chất lượng hoặc độ tin cậy; đó là phạm vi mà một nhà sản xuất linh kiện mô tả khi dẫn chuẩn JEDEC. Có chính sách PCN công khai chỉ ghi gọn: được đổi mà không thông báo khi form, fit, function không bị ảnh hưởng. Phần "không ảnh hưởng" phải được chứng minh, không phải giả định.
 
 ## 6. Thay đổi tạm thời: chỗ dễ sai nhất
 
