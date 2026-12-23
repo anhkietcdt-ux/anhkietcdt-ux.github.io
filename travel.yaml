@@ -11,6 +11,37 @@ trips:
     route: false
     places:
       - {name: "Tiền Giang (nay thuộc Đồng Tháp)", lat: 10.40, lon: 106.30, note: "Quê nhà, nơi mình sinh ra và lớn lên. Tỉnh Tiền Giang cũ nay thuộc tỉnh Đồng Tháp."}
+  - name: "Sa Pa – Hà Khẩu – Phú Thọ"
+    slug: tay-bac-2026
+    emoji: "🏔️"
+    color: "#3E6B52"
+    zh: ["沙壩", "河口", "富壽"]
+    seal: "西北遊記"
+    cover: {photo: "/du-lich/tay-bac-2026/thac-tien-sa.jpg", caption: "Trên cầu treo trước thác Tiên Sa, bản Cát Cát"}
+    headline: "Sa Pa"
+    subhead: "Hà Khẩu và đất Tổ"
+    route: true
+    tagline: "Một vòng Tây Bắc: lên nóc nhà Đông Dương giữa mưa mù, xuống bản Cát Cát nghe thác đổ, đứng ở cột mốc biên giới nhìn sang Hà Khẩu, rồi về Phú Thọ viếng Đền Hùng."
+    cities: ["Sa Pa", "Lào Cai", "Hà Khẩu", "Phú Thọ"]
+    days:
+      - title: "Sa Pa và nóc nhà Đông Dương"
+        color: "#3E6B52"
+        places:
+          - {name: "Sun Plaza và ga Sa Pa", zh: "沙壩", lat: 22.3352, lon: 103.8424, photo: "/du-lich/tay-bac-2026/sun-plaza.jpg", quote: "Tháp đồng hồ giữa phố núi", note: "Tòa nhà kiến trúc cổ điển châu Âu ngay trung tâm Sa Pa, gần quảng trường và nhà thờ đá, hoàn thành cuối năm 2018. Tầng một là ga Sa Pa, nơi xuất phát tàu hỏa leo núi Mường Hoa: đoàn tàu chạy khoảng 2 km trong chừng 6 phút xuống ga Mường Hoa, rồi đi bộ sang ga Hoàng Liên để lên cáp treo Fansipan. Buổi tối tháp đồng hồ và mặt tiền vàng lên đèn rực rỡ."}
+          - {name: "Thanh Vân Đắc Lộ", zh: "青雲得路", lat: 22.3045, lon: 103.7758, photo: "/du-lich/tay-bac-2026/thanh-van-dac-lo.jpg", quote: "Cổng vào cõi mây", note: "Cổng tam quan bằng đá xanh ngay khi ra khỏi ga cáp treo trên đỉnh, mở đầu quần thể tâm linh Fansipan, kiến trúc theo phong cách thời Lý. Ngày sương mù dày, cả khu gần như chìm trong màu trắng, dòng người mặc áo mưa đủ màu lần lượt leo bậc đá lên phía chùa và đỉnh núi."}
+          - {name: "Đỉnh Fansipan", zh: "番西邦", lat: 22.3033, lon: 103.7750, photo: "/du-lich/tay-bac-2026/fansipan.jpg", quote: "Nóc nhà Đông Dương", note: "Đỉnh cao nhất Việt Nam và cả ba nước Đông Dương, thuộc dãy Hoàng Liên Sơn, cách trung tâm Sa Pa khoảng 9 km về phía tây nam. Chóp inox trên đỉnh khắc 3.143 m; một số phép đo sau này ghi độ cao khoảng 3.147 m. Từ năm 2016 có tuyến cáp treo đưa khách lên gần đỉnh, chặng cuối đi bộ theo bậc đá hoặc đi tàu leo núi. Trời mưa mù là chuyện thường ở độ cao này, nên áo mưa và bọc giày gần như là đồ bắt buộc."}
+          - {name: "Thác Tiên Sa, bản Cát Cát", zh: "瀑布", lat: 22.3245, lon: 103.8305, photo: "/du-lich/tay-bac-2026/thac-tien-sa.jpg", quote: "Nước trắng xóa quanh năm", note: "Bản của người Mông cách trung tâm Sa Pa chừng 2–3 km, có lịch sử hơn 150 năm, nằm ở đầu thung lũng Mường Hoa. Thác Cát Cát, còn gọi là thác Tiên Sa, đổ xuống quanh năm; hai cây cầu treo bắc qua dòng suối là góc chụp ảnh quen thuộc. Một cách giải thích tên bản: người Pháp gọi thác nước là cascade, đọc trại thành Cát Cát."}
+          - {name: "Ruộng bậc thang Sa Pa", zh: "梯田", lat: 22.3275, lon: 103.8290, photo: "/du-lich/tay-bac-2026/ruong-bac-thang.jpg", note: "Những thửa ruộng bậc thang còn xanh mướt men theo sườn thung lũng, mây trắng phủ trên các dãy núi phía xa. Lúa ở Sa Pa thường chín vàng vào khoảng tháng 9 – 10."}
+      - title: "Biên giới Lào Cai – Hà Khẩu"
+        color: "#B0503A"
+        places:
+          - {name: "Cửa khẩu quốc tế Lào Cai", zh: "口岸", lat: 22.5040, lon: 103.9642, photo: "/du-lich/tay-bac-2026/cua-khau-lao-cai.jpg", quote: "Nước Cộng hòa Xã hội Chủ nghĩa Việt Nam", note: "Cổng cửa khẩu đường bộ ở ngã ba sông Hồng và sông Nậm Thi, đối diện thị trấn Hà Khẩu (Vân Nam, Trung Quốc). Cầu Hồ Kiều II nối hai bờ hoàn thành năm 2001, giúp người dân và du khách qua lại thuận tiện hơn; khách du lịch có thể sang Hà Khẩu trong ngày bằng giấy thông hành."}
+          - {name: "Cột mốc 102 (2)", zh: "界碑", lat: 22.5047, lon: 103.9652, photo: "/du-lich/tay-bac-2026/cot-moc-102.jpg", quote: "Mốc chủ quyền bên bờ Nậm Thi", note: "Cột mốc bằng đá hoa cương mang quốc huy, khắc chữ VIỆT NAM, số 102 (2) và năm 2001, nằm ngay khu cửa khẩu Lào Cai. Phía sau, bên kia sông là tòa nhà cửa khẩu Hà Khẩu với dòng chữ Hán đỏ và những tòa chung cư cao tầng."}
+          - {name: "Ga Hà Khẩu", zh: "河口站", lat: 22.5110, lon: 103.9585, photo: "/du-lich/tay-bac-2026/ga-ha-khau.jpg", quote: "Đường sắt Vân Nam – Hải Phòng", note: "Nhà ga cũ bên phía Trung Quốc của tuyến đường sắt Vân Nam – Hải Phòng dài 855 km do người Pháp xây từ năm 1904 đến 1910, khổ 1 m vì địa hình núi non. Đoạn Côn Minh – Hà Khẩu dài 466 km; đoạn Hà Nội – Lào Cai bên Việt Nam dài 389 km. Sân ga mái tôn vòm, đường ray uốn cong giữa hai sườn núi xanh."}
+      - title: "Về đất Tổ Phú Thọ"
+        color: "#8B4A2B"
+        places:
+          - {name: "Khu di tích Đền Hùng", zh: "高山景行", lat: 21.3715, lon: 105.3285, photo: "/du-lich/tay-bac-2026/den-hung.jpg", quote: "Cao sơn cảnh hành", note: "Cổng đền (Đại Môn) xây năm 1917, kiểu vòm cuốn cao 8,5 m, hai tầng tám mái; hai bên đắp phù điêu hai võ sĩ cầm giáo và rìu. Bức đại tự Cao sơn cảnh hành thường được dịch là lên núi cao nhìn xa rộng. Từ cổng, bậc đá dẫn lên các đền trên núi Nghĩa Lĩnh. Tín ngưỡng thờ cúng Hùng Vương được UNESCO ghi danh là di sản văn hóa phi vật thể đại diện của nhân loại năm 2012."}
   - name: "Malaysia"
     slug: malaysia-2026
     emoji: "🇲🇾"
