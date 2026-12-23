@@ -68,9 +68,7 @@ blockquote{margin:1em 0;padding:4px 18px;border-left:3px solid var(--org);color:
 code{background:var(--code);padding:1px 6px;border-radius:6px;font-size:.9em}
 pre{background:var(--code);padding:12px 14px;border-radius:12px;overflow:auto}pre code{padding:0}
 .admonition{border:1px solid var(--line);border-left:5px solid var(--acc);background:var(--card);padding:6px 18px;border-radius:14px;margin:1.2em 0;box-shadow:var(--sh)}
-.admonition.note .admonition-title::before{content:"💡 "}
 .admonition.warning,.admonition.danger{border-left-color:var(--org);background:color-mix(in srgb,#fff4e8 70%,var(--card))}
-.admonition.warning .admonition-title::before{content:"⚠️ "}
 @media(prefers-color-scheme:dark){.admonition.warning{background:#2a2219}}
 .admonition-title{font-weight:700;margin:8px 0 4px}
 .pager{display:flex;justify-content:space-between;gap:16px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
@@ -645,3 +643,15 @@ article h4{font-size:1em;margin:1.5em 0 .4em}
 article li>:is(ul,ol){margin:.2em 0 .3em}
 article li>p{margin:.2em 0}
 @media(max-width:600px){article .tbx,article>.tbl,article>.admonition,article>blockquote,article>pre,article img{margin-top:22px;margin-bottom:22px}article :is(h2,h3,h4)+:is(.tbx,.tbl,.admonition){margin-top:0}article :is(h2,h3,h4)+p>img:first-child{margin-top:4px}}
+/* ===== hộp ghi chú: một khung, màu và icon theo loại ===== */
+.admonition{--ad:var(--acc);border-left-color:var(--ad)!important;background:color-mix(in srgb,var(--ad) 7%,var(--card))!important}
+.admonition.tip{--ad:#2f7d4f}
+.admonition.warning,.admonition.caution{--ad:var(--org)}
+.admonition.danger,.admonition.error{--ad:#d9534f}
+@media(prefers-color-scheme:dark){.admonition.tip{--ad:#5cc48a}.admonition.danger,.admonition.error{--ad:#ef7b77}.admonition{background:color-mix(in srgb,var(--ad) 11%,var(--card))!important}}
+.admonition .admonition-title{display:flex;align-items:center;gap:9px;color:color-mix(in srgb,var(--ad) 55%,var(--fg));line-height:1.45}
+.admonition .admonition-title::before{content:"";flex:none;width:20px;height:20px;background:var(--ad);
+-webkit-mask:var(--adi) center/contain no-repeat;mask:var(--adi) center/contain no-repeat}
+.admonition{--adi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 4.2a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6zM8.6 9h2.8v6.2H8.6z'/%3E%3C/svg%3E")}
+.admonition.tip{--adi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1a6.3 6.3 0 0 0-3.8 11.3c.6.5 1 1.1 1 1.8V15h5.6v-.9c0-.7.4-1.3 1-1.8A6.3 6.3 0 0 0 10 1zM7.3 16.3h5.4v1.1a1.6 1.6 0 0 1-1.6 1.6H8.9a1.6 1.6 0 0 1-1.6-1.6z'/%3E%3C/svg%3E")}
+.admonition:is(.warning,.caution,.danger,.error){--adi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.2c.6 0 1.1.3 1.4.8l7.9 14a1.6 1.6 0 0 1-1.4 2.4H2.1a1.6 1.6 0 0 1-1.4-2.4l7.9-14c.3-.5.8-.8 1.4-.8zM8.7 6.5l.4 6.2h1.8l.4-6.2zM10 13.6a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6z'/%3E%3C/svg%3E")}
