@@ -23,7 +23,7 @@ Unloader ít khi hỏng nặng, nhưng hai thứ ở đây ảnh hưởng thẳn
 6. **Đẩy strip vào magazine,** tay đẩy rút về, bộ đếm tăng 1.
 7. **Magazine đầy:** tự chuyển sang magazine thứ hai; cả hai đầy thì báo lỗi và ngừng nhận.
 
-Ở dòng tham chiếu, một chu kỳ nhận, căn và xếp mất khoảng 5–15 giây tùy tầng.
+Ở dòng tham chiếu, một chu kỳ nhận, căn và xếp mất khoảng 5–15 giây tùy tầng. Để so sánh, một máy magazine loader/unloader bán sẵn công bố chu kỳ 7–23 giây (bản tốc độ cao 4–16 giây) và khoảng 30 giây cho một lần đổi magazine.
 
 ## 2. Cấu tạo máy
 
@@ -45,7 +45,7 @@ Unloader ít khi hỏng nặng, nhưng hai thứ ở đây ảnh hưởng thẳn
 
 ![Bắt tay SMEMA](h-smema.svg)
 
-Với unloader thì chiều ngược lại so với loader: unloader chỉ nói chuyện với **máy trước**. Nó bật Machine Ready khi có chỗ trống và tay đẩy đã sẵn sàng, rồi chờ máy trước bật Board Available. Khi cả hai magazine đều đầy, unloader giữ Machine Ready tắt. Máy trước (thường là buffer) sẽ giữ strip lại hoặc cất vào bộ đệm, và nếu không ai thay hộp thì cả line dừng dần từ cuối lên đầu.
+Với unloader thì chiều ngược lại so với loader: unloader chỉ nói chuyện với **máy trước**. Nó bật Machine Ready khi có chỗ trống và tay đẩy đã sẵn sàng, rồi chờ máy trước bật Board Available. Chuẩn SMEMA còn có tín hiệu tùy chọn **Failed Board Available** để máy trước báo tấm sắp chuyển sang là tấm lỗi; line nào dùng tín hiệu này hay chỉ truyền kết quả OK/NG bằng dữ liệu thì cần hỏi rõ khi bàn giao. Khi cả hai magazine đều đầy, unloader giữ Machine Ready tắt. Máy trước (thường là buffer) sẽ giữ strip lại hoặc cất vào bộ đệm, và nếu không ai thay hộp thì cả line dừng dần từ cuối lên đầu.
 
 !!! note "Line đứng mà không máy nào báo lỗi"
     Đi từ cuối line lên và nhìn đèn SMEMA của từng máy. Máy đầu tiên đang tắt Machine Ready là máy đang giữ cả line. Rất hay gặp trường hợp unloader đầy hộp nhưng còi bị tắt, người vận hành không để ý.
@@ -89,6 +89,9 @@ Thứ tự vận hành giống loader: dừng, kiểm model, kiểm và xóa d�
 
 Bảo dưỡng giống hệt loader vì cơ khí giống nhau: dầu cho trục dẫn hướng, mỡ cho vít me nâng hạ, căng đai băng tải, đai cụm độ rộng và tay đẩy, đai cụm đưa strip vào magazine, hằng tháng. Sau khi căng đai tay đẩy, căn tay đẩy lại vào chính giữa hai băng tải rồi mới siết ốc.
 
+!!! warning "An toàn khi bảo dưỡng"
+    Tắt máy, khóa và treo thẻ (LOTO) nguồn điện, đóng van và xả khí nén trước khi căng đai hay bôi trơn. Trước khi nới đai trục Z, hạ cụm nâng xuống thấp nhất hoặc kê chặn: phanh thường nằm ở motor, nới đai thì phanh không còn giữ được cụm nâng và magazine. Không bypass công tắc cửa để chạy thử khi cửa mở.
+
 ## 6. Xử lý lỗi thường gặp
 
 ![Cây xử lý lỗi](h6-xu-ly-loi.svg)
@@ -98,8 +101,8 @@ Bảo dưỡng giống hệt loader vì cơ khí giống nhau: dầu cho trục 
 | Đã nhận strip nhưng không đẩy vào hộp được (timeout) | Tầng magazine chưa ngang băng tải; tay đẩy kẹt; magazine sai loại | Kiểm vị trí tầng và tay đẩy ở chế độ thủ công; kiểm đai trục Z |
 | Tay đẩy chưa rút về mà cụm trượt muốn chạy | Cảm biến tay đẩy lệch; tay bị vướng strip | Rút tay đẩy về bằng tay ở màn hình thủ công, kiểm cảm biến |
 | Lỗi xy lanh | Thiếu khí, van tổng chưa mở, cảm biến xy lanh | Như loader |
-| Kẹt strip ở chỗ giao với máy trước | Chiều cao hoặc độ rộng hai máy lệch nhau; strip cong | Đo chiều cao mặt băng tải hai máy; đặt cùng độ rộng |
-| Chạm giới hạn trục Z hoặc độ rộng | Như loader | Thủ công đưa trục ra khỏi giới hạn, về gốc lại; kiểm công tắc |
+| Kẹt strip ở chỗ giao với máy trước | Chiều cao hoặc độ rộng hai máy lệch nhau; strip cong | Đo chiều cao mặt băng tải hai máy (SMEMA quy định băng tải chỉnh được trong 940–965 mm tính từ sàn tới mặt dưới tấm, ray trước cố định); đặt cùng độ rộng |
+| Chạm giới hạn trục Z hoặc độ rộng | Như loader | Jog tay đưa trục ra khỏi giới hạn, về gốc lại; kiểm công tắc |
 | Magazine đầy | Cả hai hộp đã đầy | Thay hộp, xóa dữ liệu hộp vừa thay |
 | Báo đầy dù hộp trống | Chưa xóa dữ liệu sau khi thay hộp | Xóa dữ liệu hộp tương ứng trên HMI |
 | Không thấy dữ liệu strip | Strip bị lấy tay ra; cảm biến chập chờn | Kiểm thực tế, gán OK, NG hoặc yêu cầu đẩy ra |
@@ -107,6 +110,9 @@ Bảo dưỡng giống hệt loader vì cơ khí giống nhau: dầu cho trục 
 
 !!! warning "Strip trầy hoặc cấn mép trong magazine"
     Đây là lỗi chất lượng, không chỉ là lỗi máy. Khi khách báo strip trầy, kiểm lần lượt: cụm căn strip có làm việc không, tay đẩy có vào giữa rãnh không, mép strip có lòi ra khỏi rãnh khi trục Z chạy không, vật liệu rãnh magazine có còn tốt không.
+
+!!! warning "Lấy strip kẹt"
+    Bấm dừng (hoặc EMG) trước khi thò tay vào vùng tay đẩy và cụm nâng; trục Z và tay đẩy có thể chạy tiếp khi cảm biến thấy strip được lấy ra. Không bypass công tắc cửa. Strip lấy tay ra phải được ghi lại để bộ đếm OK/NG còn khớp.
 
 
 !!! note "Xử lý sự cố"
@@ -118,4 +124,4 @@ Bảo dưỡng giống hệt loader vì cơ khí giống nhau: dầu cho trục 
 - Wikipedia, [SMEMA](https://en.wikipedia.org/wiki/SMEMA)
 - PCBSync, [IPC-9851 Explained: SMEMA Machine Interface for SMT Lines](https://pcbsync.com/ipc-9851/)
 - FlexLink, [Smart PCB handling system – loader/unloader catalog](https://pdf.directindustry.com/pdf/flexlink/smart-pcb-handling-system/14951-645263.html)
-- Conveyor Technologies, [MMAG-ALL buffer/loader/unloader – thông số tham khảo](https://www.manualsdir.com/manuals/334459/conveyor-technologies-mmag-all.html)
+- Conveyor Technologies, [MMAG-ALL buffer/loader/unloader – thông số tham khảo](https://www.manualsdir.com/manuals/334459/conveyor-technologies-mmag-all.html) (chu kỳ 7–23 s, đổi magazine 30 s, cửa có khóa liên động)
