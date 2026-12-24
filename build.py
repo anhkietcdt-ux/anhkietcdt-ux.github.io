@@ -559,7 +559,7 @@ def tree_html(sec, branches, root=None):
         return '<p class="empty">Chưa có bài viết.</p>'
     root = root or ((PATHS.get("sections") or {}).get(sec["dir"]) or {}).get("root") or sec["name"]
     pills = "".join(
-        f'<a class="ovn" href="#{e(b["key"])}" style="--c:{b["color"]}"><span>{e(b.get("icon") or b.get("code", ""))}</span>'
+        f'<a class="ovn" href="#{e(b["key"])}" style="--c:{b["color"]}"><span{"" if b.get("icon") else " class=ovc"}>{e(b.get("icon") or b.get("code", ""))}</span>'
         f'<b>{e(b["name"])}</b><small>{sum(1 for x in b["items"] if x["post"])} bài</small></a>' for b in branches)
     ov = (f'<div class="ov reveal"><span class="ovr">{e(root)}</span><div class="ovb" style="--n:{len(branches)}">{pills}</div></div>'
           if len(branches) > 1 else "")
