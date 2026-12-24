@@ -186,6 +186,7 @@ Nguồn N2 thường được ghi theo độ tinh khiết. Một nhà sản xu�
     - [Underfill epoxy: từ tủ đông -40 °C tới lò cure](/material/underfill-epoxy/)
     - [Kem hàn và flux trên line flip chip](/material/kem-han-flux/)
     - [EMC: bảo quản lạnh, rã đông, floor life, gel time và spiral flow](/material/emc/)
+    - [Vật tư cắt tách: tape, ring frame, lưỡi cắt, nước cắt và CO2](/material/vat-tu-cat-tach/)
     - [Back-end Process Map](/back-end/)
     - [Chi phí trọn đời của máy](/kinh-te/tco-bao-tri/)
 

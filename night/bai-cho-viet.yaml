@@ -30,7 +30,8 @@
   branch: cat-tach
   title: "Vật tư cắt tách: tape, ring frame, lưỡi cắt, nước cắt và CO2"
   ghi_chu: "Chọn lưỡi theo chất kết dính và cỡ hạt kim cương, quản lý theo chiều dài cắt; tape UV; liên kết Dicing, Package mount, Dicing Utilities."
-  status: cho
+  status: xong
+  ngay: 2026-12-25
 
 - slug: back-end/back-grinding
   branch: wafer-prep

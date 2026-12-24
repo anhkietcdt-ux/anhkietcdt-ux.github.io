@@ -88,7 +88,7 @@ sections:
         icon: "💿"
         color: "#8a5cc2"
         desc: "Tape, ring frame, lưỡi cắt, nước cắt và CO2."
-        posts: []
+        posts: [vat-tu-cat-tach]
       - key: facility
         name: "Facility"
         icon: "🏭"

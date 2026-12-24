@@ -105,6 +105,9 @@ Với package có bi hàn, mặt tiếp xúc với tape không phẳng. Chọn l
 
 Ngoài các mục trong hình, ring frame tái sử dụng cần được làm sạch keo tape cũ và kiểm cong vênh trước khi dùng lại. Khung cong là nguyên nhân phổ biến của tape chùng và kẹt cassette.
 
+!!! note "Đọc thêm"
+    - [Vật tư cắt tách: tape, ring frame, lưỡi cắt, nước cắt và CO2](/material/vat-tu-cat-tach/)
+
 ## Tài liệu tham khảo
 
 - Chip Scale Review / ADT, [Singulation of QFN/MLP Packages](https://www.adt-co.com/wp-content/uploads/2023/06/QFN-Singulation-CSR.pdf) (tape và cách giữ strip khi cắt)

@@ -137,6 +137,9 @@ Lưỡi mới hoặc lưỡi bị đóng cạnh cần được **mài sửa (dre
 
 Hai trạm phụ trợ cũng cần được bảo dưỡng cùng máy cắt: bộ CO2 (bình khí, cảm biến điện trở) và hệ thu hồi nước (lọc, chất lượng nước tái sử dụng). Điện trở nước trôi hay chất lượng nước giảm thường biểu hiện ở máy cắt trước tiên.
 
+!!! note "Đọc thêm"
+    - [Vật tư cắt tách: tape, ring frame, lưỡi cắt, nước cắt và CO2](/material/vat-tu-cat-tach/)
+
 ## Tài liệu tham khảo
 
 - Chip Scale Review / ADT, [Singulation of QFN/MLP Packages](https://www.adt-co.com/wp-content/uploads/2023/06/QFN-Singulation-CSR.pdf)
