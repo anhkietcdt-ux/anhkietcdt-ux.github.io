@@ -11,7 +11,7 @@ Sau lò reflow, mối hàn đã hình thành nhưng **flux vẫn còn lại**: q
 
 Cặn flux dưới die là thứ không ai nhìn thấy cho tới khi quá muộn. Underfill phải chảy kín khe dưới die và bám chặt vào cả die lẫn substrate. Cặn flux cản đường chảy, tạo rỗ, làm underfill bám kém rồi tách lớp khi gặp ẩm và chu kỳ nhiệt. Cặn có ion còn gây ăn mòn và rò điện giữa các bump.
 
-Một nghiên cứu trên flip chip pitch nhỏ, bump hàn và bump trụ đồng, cho thấy mẫu dùng flux no-clean bị tách lớp nặng giữa underfill và solder mask sau thử nghiệm độ nhạy ẩm, và nứt bump sớm trong chu kỳ nhiệt. Mẫu đối chứng dùng flux tan trong nước chạy tới 2000 chu kỳ chưa hỏng. Vì vậy nhiều line flip chip chọn flux tan trong nước kèm một bước rửa bắt buộc. So sánh flux no-clean và flux rửa nước, cách đọc mã flux: [Kem hàn và flux](/material/kem-han-flux/).
+Một nghiên cứu trên flip chip pitch nhỏ, bump hàn và bump trụ đồng, cho thấy mẫu dùng hai loại flux no-clean thương mại bị tách lớp nặng giữa underfill và solder mask sau thử nghiệm độ nhạy ẩm, và nứt bump sớm trong chu kỳ nhiệt (dưới 500 và dưới 1500 chu kỳ). Mẫu đối chứng dùng flux tan trong nước chạy tới 2000 chu kỳ chưa hỏng. Vì vậy nhiều line flip chip chọn flux tan trong nước kèm một bước rửa bắt buộc. So sánh flux no-clean và flux rửa nước, cách đọc mã flux: [Kem hàn và flux](/material/kem-han-flux/).
 
 Bài này viết theo nguyên lý chung của **máy rửa inline dạng phun trong không khí (spray-in-air)** dùng cho strip trong đóng gói bán dẫn (không theo một hãng cụ thể). Máy rửa bo mạch SMT cũng có cấu trúc tương tự, nhưng khe dưới die flip chip hẹp hơn và dày đặc bump hơn nhiều.
 
@@ -32,7 +32,7 @@ Strip nằm trên băng tải và đi liên tục qua các vùng. Không có "ch
 Nước trong máy thường chảy **ngược chiều** với strip: nước sạch nhất vào ở final rinse, tràn dần về phía rinse rồi pre-wash và xả. Nhờ vậy, strip càng đi về cuối càng gặp nước sạch hơn.
 
 !!! note "Thời gian chờ giữa reflow và deflux"
-    Thời gian strip nằm chờ sau lò trước khi rửa là một biến số của quy trình. Nghiên cứu về rửa flip chip bump trụ đồng nêu trong phần tham khảo đã ghi rõ thời gian chờ 24 giờ cho mẫu thử. Line sản xuất nên quy định thời gian chờ tối đa và ghi lại theo lô, vì kết quả rửa được xác nhận ở một thời gian chờ nhất định.
+    Thời gian strip nằm chờ sau lò trước khi rửa là một biến số của quy trình. Nghiên cứu về rửa flip chip bump trụ đồng nêu trong phần tham khảo cho mẫu chờ 24 giờ, coi đó là trường hợp xấu nhất, và khuyên rửa trong vòng một giờ sau reflow. Line sản xuất nên quy định thời gian chờ tối đa và ghi lại theo lô, vì kết quả rửa được xác nhận ở một thời gian chờ nhất định.
 
 ## 2. Cấu tạo máy
 
@@ -53,7 +53,7 @@ Nước trong máy thường chảy **ngược chiều** với strip: nước s�
 
 **Các dòng máy khác nhau ở đâu?**
 
-- **Inline hay batch:** máy inline chạy liên tục theo băng tải, hợp với line tự động. Máy batch (kiểu "máy rửa bát", giá đỡ đứng yên, cánh phun quay) rẻ và gọn hơn nhưng dễ bị che khuất tia phun ở khe hẹp.
+- **Inline hay batch:** máy inline chạy liên tục theo băng tải, phun áp cao, có hướng, ở khoảng cách ngắn, hợp với line tự động nhưng đắt và chiếm chỗ. Máy batch (kiểu "máy rửa bát", sản phẩm xếp đứng yên trên giá, cánh phun quay ngược chiều) gọn hơn nhưng tia phun năng lượng thấp, thiên về làm ngập, khó đẩy dung dịch vào khe hẹp; phải nạp tay và làm gián đoạn dòng line.
 - **Chỉ dùng nước DI hay dùng dung dịch rửa:** flux tan trong nước có thể rửa bằng DI nóng. Dung dịch rửa gốc nước có chất hoạt động bề mặt và chất hòa tan giúp làm mềm cặn và đi vào khe hẹp tốt hơn, đổi lại phải quản lý nồng độ và tráng kỹ hơn.
 - **Thiết kế thanh phun:** có máy tăng dần năng lượng tia phun ở các thanh phía sau, có máy dùng tia hội tụ, tia dao động hoặc kết hợp phun dưới mặt chất lỏng. Mục đích đều là tạo dòng chảy đi xuyên qua khe dưới die.
 - **Vật liệu bể và đường ống:** quyết định nhiệt độ tối đa của dung dịch. Một nghiên cứu nêu giới hạn thường gặp của bể nhựa polypropylene khoảng 71 °C, trong khi máy dùng polymer chịu nhiệt hơn có thể chạy khoảng 82 °C.
@@ -71,7 +71,7 @@ Rửa bề mặt trên die thì dễ. Phần khó nằm ở khe giữa die và s
 2. **Mở đường chảy:** tia phun có đủ năng lượng thì tạo ra các kênh chảy, đưa dung dịch mới vào sâu trong khe và kéo cặn ra.
 3. **Tráng và sấy:** nước DI phải đi vào chính khe đó để kéo hết dung dịch và ion ra, rồi vùng sấy phải đẩy được nước ra.
 
-Một bài báo kỹ thuật về rửa linh kiện có khe thấp nêu rằng với khe khoảng 25 µm (1 mil) đã thấm ướt, cần chênh áp hơn khoảng 0,07 bar (1 psi) để bắt đầu có dòng chảy. Khe hẹp hơn hoặc bề mặt khó thấm ướt có thể cần 0,7 bar (10 psi) trở lên. Áp tại thanh phun trong các thử nghiệm đó khoảng 2,8–6,9 bar (40–100 psi), vì áp giảm rất nhiều trên đường từ béc tới khe.
+Một bài báo kỹ thuật về rửa linh kiện có khe thấp nêu rằng với khe khoảng 25 µm (1 mil) trở xuống, khi đã đầy dung dịch và thấm ướt được, cần chênh áp hơn khoảng 0,07 bar (1 psi) để bắt đầu có dòng chảy. Khe hẹp hơn hoặc bề mặt khó thấm ướt có thể cần 0,7 bar (10 psi) trở lên. Bài báo cũng nêu áp ở ống góp của bơm thường được thiết kế khoảng 2,8–6,9 bar (40–100 psi) tùy loại béc; các thử nghiệm trong bài chạy khoảng 3,4–3,8 bar (49–55 psi).
 
 ### 3.2 Bốn yếu tố: hóa chất, nhiệt độ, thời gian, năng lượng tia phun
 
@@ -90,7 +90,7 @@ Con số cụ thể chỉ đúng cho bo, flux và dung dịch trong thử nghi�
 
 Dung dịch rửa có tính ion cao. Nếu tráng không hết, chính dung dịch rửa trở thành cặn. Final rinse dùng nước DI, và **điện trở suất** của nước là chỉ số theo dõi dễ nhất: nước càng ít ion thì điện trở suất càng cao.
 
-Không có một tiêu chuẩn chung về điện trở suất nước tráng cho rửa flux. Các ý kiến chuyên gia trên một diễn đàn ngành dao động từ khoảng 1 MΩ·cm là mức tối thiểu cho rửa chính xác, tới khoảng 18 MΩ·cm (gần nước tinh khiết lý thuyết) với hệ thống mới. Có người đổi hạt nhựa trao đổi ion khi điện trở suất tuần hoàn tụt về khoảng 10 MΩ·cm, có người ở 1–2 MΩ·cm. Ngưỡng cụ thể cho line do quy trình và kết quả kiểm tra độ sạch quyết định.
+Không có một tiêu chuẩn chung về điện trở suất nước tráng cho rửa flux. Các ý kiến chuyên gia trên một diễn đàn ngành (đăng 2009–2017) khác nhau khá xa: một người coi khoảng 1 MΩ·cm là mức tối thiểu cho rửa chính xác, một người khác cho rằng 0,1–1 MΩ·cm vẫn dùng được cho rửa flux và không nên xuống dưới 0,1 MΩ·cm; hệ thống mới cho nước khoảng 18 MΩ·cm (gần nước tinh khiết lý thuyết). Có người đổi hạt nhựa trao đổi ion khi điện trở suất tuần hoàn tụt về khoảng 10 MΩ·cm, có người ở 1–2 MΩ·cm. Ngưỡng cụ thể cho line do quy trình và kết quả kiểm tra độ sạch quyết định.
 
 ### 3.4 Sấy
 
@@ -146,7 +146,7 @@ Recipe máy deflux lưu cài đặt cho **một tổ hợp sản phẩm + flux +
 | Bổ sung hóa chất / nước DI | Theo kết quả đo | Ghi lại mỗi lần bổ sung |
 | Thay bể | Theo lượng cặn flux tích tụ hoặc theo lịch | Bể cũ đầy cặn rửa kém dù nồng độ đo được vẫn "đạt" |
 
-Một bài báo về theo dõi nồng độ cho thấy: với dung dịch thật 15% đã nhiễm nhựa thông (rosin), khúc xạ kế đọc ra từ 14% tới 28%. Trong một ví dụ thực tế, khúc xạ kế đọc gần 38% với cửa sổ quy trình 12,5–20%. Bài báo cũng nêu lượng flux tích tụ thường khoảng 1,5%, trường hợp xấu khoảng 3%. Bài học: số đo khúc xạ kế tăng dần không có nghĩa dung dịch đặc hơn, có thể là bể đã bẩn.
+Một bài báo về theo dõi nồng độ cho thấy: với dung dịch thật 15% nhiễm 1,8% nhựa thông (rosin), khúc xạ kế đọc ra từ 14% tới 28%. Trong một ví dụ thực tế, khúc xạ kế đọc gần 38% với cửa sổ quy trình 12,5–20%. Bài báo cũng nêu lượng flux tích tụ trung bình thường khoảng 1,5% (nhất là máy inline), trường hợp xấu khoảng 3%. Bài học: số đo khúc xạ kế tăng dần không có nghĩa dung dịch đặc hơn, có thể là bể đã bẩn.
 
 ### Recipe mẫu từ các nghiên cứu đã công bố
 
@@ -154,15 +154,15 @@ Hai ví dụ dưới đây lấy từ bài báo kỹ thuật, để thấy các 
 
 | Hạng mục | Rửa flip chip bump trụ đồng | Rửa linh kiện khe thấp trên bo SMT |
 |---|---|---|
-| Sản phẩm | Die 10 × 10 mm, 3721 bump, pitch 150 µm, bump trụ đồng 30 µm + SnAg 15 µm, substrate hữu cơ | Tụ chip 0402–1210 và một linh kiện QFN/MLF |
-| Flux | Flux dính tan trong nước, không chì | Kem hàn |
-| Reflow trước khi rửa | Đỉnh 250 °C, nitơ dưới 200 ppm, chờ 24 giờ trước khi rửa | — |
+| Sản phẩm | Die 10 × 10 mm, 3721 bump, pitch 150 µm, bump trụ đồng 30 µm + SnAg 15 µm, substrate hữu cơ | 104 linh kiện khe thấp: chip cỡ 0402 tới 6032, SOT-23 và một MLF-68 |
+| Flux | Flux dính tan trong nước, không chì | Flux trong kem hàn |
+| Reflow trước khi rửa | Đỉnh 250 °C, trong nitơ (O2 dưới 200 ppm), chờ 24 giờ trước khi rửa | — |
 | Máy rửa | Inline phun trong không khí | Inline |
 | Dung dịch | Nước DI (10 MΩ) so với dung dịch gốc nước 5% | Dung dịch gốc nước 15% trong DI |
 | Nhiệt độ rửa | (trong bảng ảnh của bài báo) | 62 °C, 72 °C, 82 °C |
 | Áp phun trên / dưới | (trong bảng ảnh của bài báo) | Pre-wash 3,4 / 2,1 bar; wash 5,5 / 4,1 bar; cách ly 1,7 / 1,7 bar; rinse 5,5 / 4,1 bar |
 | Tốc độ băng tải | 0,61 và 0,91 m/phút (2 và 3 fpm) | 0,15; 0,30 và 0,46 m/phút (0,5; 1 và 1,5 fpm) |
-| Kết quả chính | Nước DI để lại cặn hữu cơ và ion ở cả hai tốc độ; ở 0,91 m/phút mẫu rửa bằng DI hỏng các thử nghiệm độ tin cậy. Dung dịch 5% đạt ở cả hai tốc độ | Độ sạch dưới linh kiện giảm mạnh khi tăng tốc độ; tăng nhiệt độ bù được một phần |
+| Kết quả chính | Nước DI để lại cặn hữu cơ ở cả hai tốc độ; ở 0,91 m/phút mẫu rửa bằng DI không đạt sắc ký ion (acetate, formate, chloride) và hỏng chu kỳ nhiệt, HTSL, MSL-3. Dung dịch 5% đạt sắc ký ion và độ tin cậy ở cả hai tốc độ (ở 0,91 m/phút còn vết cặn rất nhỏ trên pad Au) | Độ sạch dưới linh kiện giảm mạnh khi tăng tốc độ; tăng nhiệt độ bù được một phần |
 
 !!! note "Quản lý recipe (gợi ý)"
     - Đặt tên recipe theo *sản phẩm – flux – dung dịch rửa*.
@@ -187,9 +187,14 @@ Strip ra khỏi máy trông sạch không có nghĩa là khe dưới die sạch.
 | ROSE, IPC-TM-650 2.3.25 | Tổng lượng ion quy đổi NaCl, nhanh | Không phân biệt loại ion, kém nhạy với nhiều loại flux mới |
 | CSAM sau underfill | Rỗ và tách lớp của underfill, hệ quả của rửa kém | Phát hiện muộn, sau khi đã bơm underfill |
 
-Trong nhiều năm, ngành SMT dùng giới hạn **1,56 µg/cm² NaCl tương đương** đo bằng ROSE. Bản J-STD-001G đã bỏ cách làm này và yêu cầu nhà sản xuất có **bằng chứng khách quan** rằng quy trình rửa đủ sạch, ví dụ thử nghiệm điện trở cách điện bề mặt (SIR), sắc ký ion hoặc dữ liệu thực tế. Tài liệu IPC-WP-019 giải thích cách áp dụng. Với flip chip, bằng chứng mạnh nhất vẫn là kết hợp phân tích dưới die và kết quả độ tin cậy của package đã có underfill.
+Trong nhiều năm, ngành SMT dùng giới hạn **1,56 µg/cm² NaCl tương đương** đo bằng ROSE, phương pháp được đánh giá là không còn phù hợp với phần lớn flux mới. Bản sửa đổi J-STD-001G Amendment 1 đưa ra yêu cầu độ sạch mới: nhà sản xuất phải có **bằng chứng khách quan** rằng quy trình rửa đủ sạch, tức dữ liệu thử nghiệm cho thấy sản phẩm không bị ảnh hưởng xấu khi sử dụng, ví dụ thử nghiệm điện trở cách điện bề mặt (SIR), có thể kết hợp sắc ký ion. Tài liệu IPC-WP-019 giải thích cách áp dụng. Với flip chip, bằng chứng mạnh nhất vẫn là kết hợp phân tích dưới die và kết quả độ tin cậy của package đã có underfill.
 
 ## 6. Bảo dưỡng những chỗ hay gây lỗi
+
+!!! warning "An toàn trước khi mở máy"
+    - Dừng máy, ngắt và khóa nguồn điện (LOTO) trước khi tháo béc, thay lọc hay thò tay vào vùng băng tải, dao gió, quạt. Không bypass công tắc nắp để quan sát tia phun khi máy đang chạy.
+    - Dung dịch rửa có thể nóng tới khoảng 80 °C (nghiên cứu ở mục 3.2 chạy 62–82 °C): chờ nguội hoặc xả bể theo quy trình trước khi chạm vào bể, ống, điện trở gia nhiệt.
+    - Đeo PPE (kính, găng chịu hóa chất) theo SDS của dung dịch rửa khi đo nồng độ, bổ sung hóa chất hoặc vệ sinh bể. Xả áp bơm trước khi tháo đường ống.
 
 | Bộ phận | Dấu hiệu cần xử lý | Hướng xử lý |
 |---|---|---|
@@ -220,7 +225,7 @@ Trong nhiều năm, ngành SMT dùng giới hạn **1,56 µg/cm² NaCl tương �
     Rỗ underfill thấy trên CSAM chưa chắc do máy rửa. Hãy kiểm ba thứ trước: lô đó chờ sau lò bao lâu, nhật ký nồng độ và điện trở suất ca đó có bình thường không, và áp thực của từng thanh phun có đúng không. Giảm tốc độ băng tải để "chắc ăn" mà không tìm nguyên nhân sẽ che lỗi đi một thời gian rồi lỗi quay lại khi line cần tăng năng suất.
 
 !!! note "Phối hợp với hai máy trước và sau"
-    Máy rửa nhận đầu vào từ máy gắn (lượng flux nhúng) và lò reflow (flux bị nung thế nào), và giao đầu ra cho máy bơm underfill. Lượng flux tăng ở máy gắn hoặc profile lò nóng hơn đều làm cặn khó rửa hơn. Khi điều tra lỗi rửa, nên xem cả dữ liệu của hai máy này.
+    Máy rửa nhận đầu vào từ [máy gắn flip chip](/back-end/flip-chip-mounter/) (lượng flux nhúng) và [lò reflow](/back-end/reflow-oven/) (flux bị nung thế nào), và giao đầu ra cho [máy bơm underfill](/back-end/underfill-dispenser/); rửa kém thường lộ ra ở [CSAM](/back-end/csam/). Lượng flux tăng ở máy gắn hoặc profile lò nóng hơn đều làm cặn khó rửa hơn. Khi điều tra lỗi rửa, nên xem cả dữ liệu của hai máy này.
 
 ## Tài liệu tham khảo
 
@@ -230,7 +235,7 @@ Trong nhiều năm, ngành SMT dùng giới hạn **1,56 µg/cm² NaCl tương �
 - SMTnet, [Fluid Flow Mechanics: Key to Low Standoff Cleaning](https://www.smtnet.com/library/files/upload/Fluid-Flow-Mechanics-Key-To-Low-Standoff-Cleaning.pdf)
 - Circuits Assembly, [Advances in Concentration Monitoring and Closed-Loop Control](https://circuitsassembly.com/ca/magazine/23769-advances-in-concentration-monitoring-and-closed-loop-control.html)
 - Indium Corporation, [Introduction to Aqueous Cleaning Equipment](https://documents.indium.com/qdynamo/download.php?docid=3380)
-- Circuitnet, [Expert panel: điện trở suất nước DI khi rửa bo mạch](https://www.circuitnet.com/experts/59891.html)
+- Circuitnet Experts Panel, [What is the Proper DI Water Resistivity?](https://www.circuitnet.com/experts/59891.html)
 - I-Connect007, [IPC-WP-019: The How-To Behind the Cleanliness Requirements in IPC J-STD-001G](https://iconnect007.com/article/128162/ipcwp019-the-howto-behind-the-cleanliness-requirements-in-ipc-jstd001g/128165/smt)
 - ZESTRON, [Advanced Package Cleaning](https://zestron.com/usa/en/applications/semiconductor/advanced-package-cleaning) (vì sao phải rửa flux trước underfill)
 - I-Connect007, [Process Considerations for Defluxing Ultra-Fine Pitch Die on CoWs](https://iconnect007.com/article/134533/zestron-to-present-on-defluxing-ultrafine-pitch-die-on-cows-at-ipc-apex-2023/134536/smt) (giới thiệu nghiên cứu, pitch dưới 25 µm)
