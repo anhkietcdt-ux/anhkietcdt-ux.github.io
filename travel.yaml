@@ -42,6 +42,33 @@ trips:
         color: "#8B4A2B"
         places:
           - {name: "Khu di tích Đền Hùng", zh: "高山景行", lat: 21.3715, lon: 105.3285, photo: "/du-lich/tay-bac-2026/den-hung.jpg", quote: "Cao sơn cảnh hành", note: "Cổng đền (Đại Môn) xây năm 1917, kiểu vòm cuốn cao 8,5 m, hai tầng tám mái; hai bên đắp phù điêu hai võ sĩ cầm giáo và rìu. Bức đại tự Cao sơn cảnh hành thường được dịch là lên núi cao nhìn xa rộng. Từ cổng, bậc đá dẫn lên các đền trên núi Nghĩa Lĩnh. Tín ngưỡng thờ cúng Hùng Vương được UNESCO ghi danh là di sản văn hóa phi vật thể đại diện của nhân loại năm 2012."}
+  - name: "Hà Nội – Ninh Bình – Hạ Long"
+    slug: ha-noi-ninh-binh-ha-long-2026
+    emoji: "⛰️"
+    color: "#2F6E73"
+    zh: ["河內", "寧平", "下龍"]
+    seal: "北圻遊記"
+    cover: {photo: "/du-lich/ha-noi-ninh-binh-ha-long-2026/vinh-ha-long.jpg", caption: "Trên tàu giữa những đảo đá vịnh Hạ Long"}
+    headline: "Hạ Long"
+    subhead: "Hà Nội và Tràng An"
+    route: true
+    tagline: "Từ nhà hát kiểu Pháp ở đầu phố Tràng Tiền xuống vùng non nước Tràng An, rồi ra vịnh Hạ Long đi tàu giữa đảo đá, chui vào hang và lên đồi Ba Đèo ngắm vòng quay Mặt Trời."
+    cities: ["Hà Nội", "Ninh Bình", "Hạ Long"]
+    days:
+      - title: "Hà Nội"
+        color: "#B8862E"
+        places:
+          - {name: "Nhà hát Lớn Hà Nội", zh: "河內大劇院", lat: 21.0243, lon: 105.8575, photo: "/du-lich/ha-noi-ninh-binh-ha-long-2026/nha-hat-lon.jpg", quote: "Một phiên bản thu nhỏ của Opéra Garnier", note: "Nhà hát ở số 1 Tràng Tiền, khởi công năm 1901 và hoàn thành năm 1911, do người Pháp xây theo mẫu nhà hát Opéra Garnier ở Paris nhưng nhỏ hơn và dùng vật liệu hợp khí hậu địa phương. Nền đất vốn là vũng lầy nên móng được gia cố bằng khoảng 35.000 cọc tre và lớp bê tông dày. Mặt tiền trắng vàng với hàng cột, ban công lan can gỗ và dòng chữ Nhà hát Lớn Hà Nội trên diềm mái; trước cửa là quảng trường Cách mạng Tháng Tám."}
+      - title: "Non nước Tràng An"
+        color: "#3F7D4E"
+        places:
+          - {name: "Thủy đình giữa núi đá Tràng An", zh: "長安", lat: 20.2545, lon: 105.9150, photo: "/du-lich/ha-noi-ninh-binh-ha-long-2026/trang-an.jpg", quote: "Sơn thủy hữu tình", note: "Một tòa thủy đình hai tầng mái đứng giữa mặt hồ phẳng lặng, phía sau là vách đá vôi dựng đứng phủ cây xanh. Quần thể danh thắng Tràng An cách Hà Nội khoảng 100 km về phía nam, được UNESCO ghi danh năm 2014 là di sản thế giới hỗn hợp đầu tiên của Việt Nam, vừa vì cảnh quan karst và hang động ngập nước, vừa vì dấu tích người tiền sử và cố đô Hoa Lư thế kỷ X – XI."}
+      - title: "Vịnh Hạ Long"
+        color: "#2F6E73"
+        places:
+          - {name: "Đi tàu trên vịnh Hạ Long", zh: "下龍灣", lat: 20.8700, lon: 107.0850, photo: "/du-lich/ha-noi-ninh-binh-ha-long-2026/vinh-ha-long.jpg", quote: "Bảo tàng địa chất giữa biển", note: "Những đảo đá vôi vách trắng xám, chân đảo khoét hàm ếch vì sóng biển, nước xanh ngọc. Vịnh Hạ Long được UNESCO công nhận di sản thiên nhiên thế giới năm 1994 và 2000; đến tháng 9/2023 được ghi danh mới cùng quần đảo Cát Bà (Hải Phòng) thành di sản Vịnh Hạ Long – quần đảo Cát Bà, di sản thế giới liên tỉnh đầu tiên của Việt Nam."}
+          - {name: "Hang động trên vịnh", zh: "洞", lat: 20.8560, lon: 107.0920, photo: "/du-lich/ha-noi-ninh-binh-ha-long-2026/hang-dong.jpg", note: "Bên trong một hang đá vôi trên đảo: nhũ đá rủ từ trần, những khối đá xếp lớp do nước nhỏ giọt bồi qua hàng nghìn năm, ánh sáng lọt vào qua các cửa hang nhỏ phía trên. Lối đi có dây chắn để khách không chạm vào nhũ đá."}
+          - {name: "Vòng quay Mặt Trời, đồi Ba Đèo", zh: "摩天輪", lat: 20.9590, lon: 107.0420, photo: "/du-lich/ha-noi-ninh-binh-ha-long-2026/sun-wheel.jpg", quote: "Nhìn vịnh từ đỉnh đồi", note: "Vòng quay Sun Wheel đặt trên đỉnh đồi Ba Đèo (phường Bãi Cháy) ở độ cao khoảng 215 m so với mực nước biển, có 64 cabin. Khu đồi còn có Vườn Nhật, cầu Koi sơn đỏ và chùa Bảo Hải Linh Thông; khách lên đây bằng cáp treo Nữ Hoàng từ bờ biển. Từ cầu nhìn ra được mặt vịnh và dãy núi phía xa."}
   - name: "Malaysia"
     slug: malaysia-2026
     emoji: "🇲🇾"
