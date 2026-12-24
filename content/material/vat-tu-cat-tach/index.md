@@ -42,7 +42,7 @@ Mức thay đổi rất lớn. Hai ví dụ đã công bố:
 | Tape | Trước UV | Sau UV | Nguồn |
 |---|---|---|---|
 | Tape A | 4,36 N/20 mm | 0,03 N/20 mm | Một trang sản phẩm tape UV (giá trị mẫu, không phải giá trị bảo đảm) |
-| Tape B | 4.900 mN/25 mm | 80 mN/25 mm | Một nghiên cứu về tape cắt (liều UV 190 mJ/cm², 230 mW/cm², bước sóng 365 nm) |
+| Tape B | 4.900 mN/25 mm | 80 mN/25 mm | Bảng tổng hợp các tape được thử trong một nghiên cứu về tape cắt (màng PO, keo nhạy UV) |
 
 Tape không UV giữ một mức bám cố định. Nó đơn giản hơn (không cần bộ chiếu UV), nhưng phải chọn mức bám vừa đủ giữ package khi cắt mà vẫn gắp được. Với package nhỏ, diện tích dán ít, hai yêu cầu này kéo về hai phía ngược nhau; đó là lý do tape UV phổ biến ở cắt package nhỏ.
 
@@ -60,7 +60,7 @@ Một số line không dùng tape mà giữ strip trên jig hút chân không ri
 
 Tape không có chuỗi lạnh như [underfill](/material/underfill-epoxy/) hay [EMC](/material/emc/), nhưng vẫn có hai đồng hồ:
 
-- **Hạn dùng trong kho.** Một datasheet ghi bảo quản 15–30 °C, độ ẩm 40–75% RH, trong bao bì gốc, tránh ánh nắng trực tiếp, bảo hành tối thiểu 6 tháng kể từ ngày giao. Trang hỏi đáp của một nhà sản xuất tape khác cũng khuyên dùng trong 6 tháng sau khi nhận, cất nơi mát, tối, trong hộp. Với tape UV, ánh sáng là chuyện thật: nghiên cứu về tape nói ở trên cho thấy ánh sáng phát ra từ plasma cũng làm keo UV đóng rắn dù không có đèn UV.
+- **Hạn dùng trong kho.** Một datasheet ghi bảo quản 15–30 °C, độ ẩm 40–75% RH, trong bao bì gốc, tránh ánh nắng trực tiếp, bảo hành tối thiểu 6 tháng kể từ ngày giao. Trang hỏi đáp về bảo quản băng keo của cùng nhà sản xuất (viết cho băng keo hai mặt, không riêng tape cắt) cũng khuyên dùng trong 6 tháng sau khi nhận, cất trong hộp, nơi mát, tối, tránh nóng ẩm. Với tape UV, ánh sáng là chuyện thật: nghiên cứu về tape nói ở trên cho thấy ánh sáng phát ra từ plasma cũng làm keo UV đóng rắn dù không có đèn UV.
 - **Thời gian chờ sau khi dán.** Cũng theo nghiên cứu đó, độ bám của tape tăng dần theo thời gian chờ sau khi dán, và phần lớn nhà sản xuất tape yêu cầu thời gian từ dán tới cắt, từ cắt tới gắp dưới 5 ngày. Khung đã dán nằm chờ lâu là khó gắp hơn, kể cả sau UV.
 
 Gợi ý quản lý: ghi ngày dán lên khung hoặc vào dữ liệu lô, FIFO cho khung chờ cắt, và đặt giới hạn thời gian chờ theo datasheet của mã tape đang dùng.
@@ -73,7 +73,7 @@ Liều UV (mJ/cm²) bằng cường độ (mW/cm²) nhân thời gian chiếu (g
 
 ## 3. Ring frame
 
-Ring frame là khung thép giữ tape căng phẳng từ lúc dán tới lúc gắp. Một nhà cung cấp mô tả khung làm từ **thép không gỉ tôi cứng, có từ tính, đánh bóng điện hóa**. Một nhà cung cấp khác ghi khung thép dày 1,22 mm, khung cho wafer 200 mm có đường kính ngoài 296 mm và trong 250 mm, khung cho wafer 150 mm là 228 mm và 194 mm; hình dạng khung (vạt cạnh, rãnh định vị) theo thiết bị. Với wafer 300 mm, kích thước và cách đo khung được quy định trong tiêu chuẩn SEMI G74 (bản đầy đủ phải mua; bài chỉ nêu phạm vi).
+Ring frame là khung kim loại giữ tape căng phẳng từ lúc dán tới lúc gắp, thường bằng **thép không gỉ**. Một nhà cung cấp ghi khung thép không gỉ (có bản nhôm) dày 1,22 mm, khung cho wafer 200 mm có đường kính ngoài 296 mm và trong 250 mm, khung cho wafer 150 mm là 228 mm và 194 mm; hình dạng khung (vạt cạnh, rãnh định vị) theo thiết bị. Với wafer 300 mm, kích thước và cách đo khung được quy định trong tiêu chuẩn SEMI G74 (bản đầy đủ phải mua; bài chỉ nêu phạm vi).
 
 Điều quan trọng ở hiện trường: **khung phải đúng dạng của máy**. Khung cùng cỡ wafer nhưng khác dạng vạt cạnh có thể vào cassette được nhưng không định vị đúng trên bàn.
 
@@ -108,11 +108,11 @@ Mã lưỡi của mỗi nhà sản xuất gói các thông số này trong một
 
 | Loại | Đặc điểm theo nguồn công khai | Hay gặp ở |
 |---|---|---|
-| Resin | Cắt được hầu hết vật liệu; mòn nhanh hơn; mòn đều theo bán kính nên giữ biên dạng vết cắt; tự lộ hạt mới, không cần dressing dài | Phần lớn lưỡi cắt QFN và package EMC + substrate |
-| Kim loại thiêu kết | Mòn ít hơn resin; mòn cạnh bên nhiều hơn mòn bán kính; bavia lớn hơn; cần dressing lâu hơn resin | Vật liệu cứng, khi cần tuổi thọ dài |
-| Niken mạ điện | Mòn rất ít; hạt chưa lộ khi mới, cần dressing dài | Cắt wafer silicon; một số trường hợp package |
+| Resin | Cắt được hầu hết vật liệu; mòn nhanh hơn niken và kim loại thiêu kết, mất biên dạng cạnh lưỡi sớm hơn; tự lộ hạt mới, không cần dressing dài | Phần lớn lưỡi cắt QFN và package EMC + substrate |
+| Kim loại thiêu kết | Mòn ít hơn resin, giữ biên dạng cạnh lâu hơn nhiều; cần dressing lâu hơn resin; làm được lưỡi rất dày, mài phẳng (lapped) tới bề dày chính xác | Khi cần tuổi thọ dài; cắt package không tape |
+| Niken mạ điện | Mòn rất ít; hạt chưa lộ khi mới, cần dressing dài; khi cắt tách package, mòn bán kính ít nên mòn cạnh bên | Cắt wafer silicon; một số trường hợp package |
 
-Một hãng máy cắt nêu rõ vấn đề của lưỡi mạ điện khi cắt QFN: lưỡi mòn cạnh nhanh hơn mòn bán kính, mỏng dần theo thời gian, làm kích thước package ra ngoài spec. Lưỡi resin mòn đều theo bán kính nên kích thước giữ ổn định, nhưng ngắn dần, nên máy phải đo chiều cao lưỡi và bù độ sâu cắt (xem [Dicing](/back-end/dicing/), mục 5).
+Một hãng máy cắt nêu rõ vấn đề của lưỡi mạ điện khi cắt QFN: lưỡi mòn cạnh nhanh hơn mòn bán kính, mỏng dần theo thời gian, làm kích thước package ra ngoài spec. Hãng đó giới thiệu lưỡi resin loại mới mòn đều theo bán kính nên kích thước package giữ ổn định, nhưng lưỡi ngắn dần, nên máy phải đo chiều cao lưỡi và bù độ sâu cắt (xem [Dicing](/back-end/dicing/), mục 5).
 
 ### 4.3 Con số đã công bố cho lưỡi cắt QFN
 
@@ -146,7 +146,7 @@ Vì vậy **đổi lưỡi là đổi quy trình**: chất lượng cạnh, kíc
 
 - **Đếm theo mét cắt.** Mỗi lưỡi đang lắp có bộ đếm chiều dài đã cắt; giới hạn thay lưỡi đặt theo mét (theo dữ liệu của chính line), không chỉ theo cảm quan.
 - **Dressing khi lắp lưỡi mới.** Lưỡi mới cần lộ hạt kim cương trên tấm dressing trước khi cắt hàng. Một hãng máy có chức năng dressing xen kẽ trong lúc cắt, dùng tấm dressing đặt trên bàn phụ, để bù việc lưỡi đóng cạnh dần.
-- **Đo chiều cao lưỡi sau khi lắp.** Có hai kiểu: tiếp xúc (lưỡi chạm bàn, nhận biết bằng dòng điện, không dùng được cho lưỡi không dẫn điện và có thể làm hỏng lưỡi) và không tiếp xúc (cảm biến quang, đo được trong lúc chạy).
+- **Đo chiều cao lưỡi sau khi lắp.** Có hai kiểu: tiếp xúc (lưỡi chạm bàn, nhận biết bằng dòng điện, không dùng được cho lưỡi không dẫn điện và có thể làm hỏng lưỡi) và không tiếp xúc (cảm biến truyền qua, lưỡi không chạm bàn, đo được trong lúc chạy).
 - **Độ lộ lưỡi đủ nhưng không thừa.** Một phòng sạch đại học hướng dẫn cho cắt wafer: độ lộ phải lớn hơn chiều sâu cắt cộng 25 µm cắt vào tape, cộng thêm ít nhất 100 µm dự phòng. Lộ quá nhiều thì lưỡi rung, lệch và dễ vỡ.
 - **Cắt mẫu kiểm** sau mỗi lần thay lưỡi: đo kerf, mẻ, bavia, kích thước package trước khi chạy hàng.
 - **Ghi lô lưỡi và mét đã cắt** vào dữ liệu lô sản phẩm, để lỗi cạnh có thể truy về lưỡi.
@@ -161,9 +161,9 @@ Vì vậy **đổi lưỡi là đổi quy trình**: chất lượng cạnh, kíc
 
 ### 5.1 Vì sao không dùng thẳng nước DI
 
-Nước DI có điện trở suất khoảng 18 MΩ·cm, gần như cách điện, nên điện tích sinh ra khi nước phun áp lực lên bề mặt cách điện không thoát đi được. Một technical review của một hãng máy cắt chỉ ra ba cơ chế tích điện: ma sát (trên bàn hút, bàn quay rửa, khi rửa bằng nước DI và sấy bằng khí khô), phun nước, và tách phôi khỏi bàn. Phần lớn điện tích sinh ra ở **bàn quay rửa, sấy**. Trong thử nghiệm của họ, phôi tích điện khoảng 18 kV ở cấu hình tiêu chuẩn; có bộ CO2 và ion hóa thì đỉnh còn khoảng 6 kV; trong khi nhiều nhà sản xuất linh kiện muốn dưới vài trăm volt.
+Nước DI có điện trở suất khoảng 18 MΩ·cm, gần như cách điện, nên điện tích sinh ra khi nước phun áp lực lên bề mặt cách điện không thoát đi được. Một technical review của một hãng máy cắt chỉ ra ba cơ chế tích điện: ma sát (khi rửa bằng nước DI và sấy bằng khí khô), phun nước, và tách phôi khỏi bàn. Phần lớn điện tích sinh ra ở **bàn quay rửa, sấy**. Trong thử nghiệm của họ, phôi tích điện khoảng 18 kV ở cấu hình tiêu chuẩn; có bộ CO2 và ion hóa thì đỉnh còn khoảng 6 kV; trong khi có trường hợp nhà sản xuất linh kiện yêu cầu giữ dưới vài trăm volt.
 
-Hòa CO2 vào nước tạo ion, giảm điện trở để điện tích thoát đi. Một trang thông số bộ bơm CO2 ghi dải tiêu chuẩn 0,5–1,0 MΩ·cm, giữ trong ±10% giá trị đặt, và có bản điện trở thấp 0,2–0,6 MΩ·cm.
+Hòa CO2 vào nước tạo ion, giảm điện trở để điện tích thoát đi. Một trang thông số bộ bơm CO2 ghi dải tiêu chuẩn 0,5–1,0 MΩ·cm, giữ trong ±10% giá trị đặt, và có bản điện trở thấp 0,2–0,6 MΩ·cm (giữ trong ±0,06 MΩ·cm).
 
 ### 5.2 Đánh đổi: tĩnh điện và mòn lưỡi
 
@@ -197,7 +197,7 @@ Cách theo dõi bộ CO2 và hệ tái chế nước (cảm biến, lọc, chên
 | Khó gắp ở các khung chờ lâu | Thời gian chờ sau dán vượt giới hạn | Ngày dán trên khung; FIFO |
 | Cặn keo dưới package | Liều UV quá thiếu; tape không hợp bề mặt | Liều UV; mã tape cho bề mặt có pad hoặc bi |
 | Mẻ cạnh, bavia tăng dần rồi hết sau khi thay lưỡi | Lưỡi tới cuối tuổi thọ hoặc đóng cạnh | Mét đã cắt; lịch dressing; giới hạn thay lưỡi |
-| Kích thước package to dần theo mét cắt | Lưỡi mòn cạnh (thường với lưỡi kim loại, niken) | Đo kerf theo mét cắt; so với lưỡi resin |
+| Kích thước package to dần theo mét cắt | Lưỡi mòn cạnh, mỏng dần (thường với lưỡi niken mạ điện) | Đo kerf theo mét cắt; so với lưỡi resin |
 | Mẻ cạnh ngay từ lưỡi mới | Lưỡi chưa dressing đủ; sai mã lưỡi | Mã lưỡi so với spec; quy trình dressing |
 | Mẻ cạnh chỉ một bên kerf | Thường do vòi nước, lắp lưỡi, flange | Lắp lại lưỡi xoay 180°, kiểm vòi nước (bảng sự cố của một hãng lưỡi) |
 | Bụi bám sau rửa, theo thời gian trong ngày | Nước tái chế kém; điện trở trôi lên khi CO2 sắp hết | Log điện trở nước, áp bình CO2, chênh áp lọc |
@@ -250,10 +250,9 @@ Khi lắp máy và buyoff:
 - ADT, [Package Singulation](https://www.adt-co.com/wp-content/uploads/2023/06/Package-Singulation-English-from-ICT-.pdf) (tốc độ tiến phổ biến, mòn lưỡi resin theo mét, dung dịch phụ gia làm lạnh)
 - ADT, [Blade Part 1 (slides)](https://wiki.nanofab.ucsb.edu/w/images/f/f0/ADT-Blade-Part1.pdf) (đặc điểm lưỡi niken, resin, kim loại thiêu kết; dải cỡ hạt; dressing)
 - ADT, [Troubleshooting (slides)](https://wiki.nanofab.ucsb.edu/w/images/6/6b/ADT-Troubleshooting.pdf) (hướng chỉnh lưỡi theo từng lỗi)
-- ADT, [Frames and Cassettes](https://www.adt-co.com/accessories/frames-and-casseettes/) (vật liệu khung)
 - DISCO, [Application processing examples – QFN](https://disco.co.jp/eg/solution/apexp/dicing/qfn.html) (lưỡi mạ điện mòn cạnh, lưỡi resin mòn đều)
-- DISCO, [Application processing examples – Non-contact setup](https://disco.co.jp/eg/solution/apexp/dicing/setup.html)
-- DISCO, [Application processing examples – Interval dressing](https://www.disco.co.jp/eg/solution/apexp/dicing/interval.html)
+- DISCO, [Application processing examples – Non-contact setup](https://disco.co.jp/eg/solution/apexp/dicing/setup.html) (đo chiều cao lưỡi tiếp xúc và không tiếp xúc)
+- DISCO, [Application processing examples – Interval dressing](https://www.disco.co.jp/eg/solution/apexp/dicing/interval.html) (dressing xen kẽ, tấm dressing trên bàn phụ)
 - DISCO, [CO2 Injector](https://disco.co.jp/eg/products/accessory/co2.html) (dải điện trở, lượng CO2 tiêu thụ, nhiệt độ nước cấp)
 - DISCO, [Resistivity Control of Cutting Water with CO2 Injector and Hub Blade Wear (Technical Review)](https://www-hq.disco.co.jp/eg/solution/technical_review/doc/TR21-01_Resistivity%20Control%20of%20Cutting%20Water%20with%20CO2%20Injector%20and%20Hub%20Blade%20Wear_20210906.pdf)
 - DISCO, [Wafer ESD in dicing saws and the effect of the countermeasure (Technical Review)](https://disco.co.jp/eg/solution/technical_review/doc/TR16-02_Wafer%20ESD%20in%20dicing%20saws%20and%20the%20effect%20of%20the%20countermeasure_20160610.pdf)
@@ -263,10 +262,10 @@ Khi lắp máy và buyoff:
 - University of Michigan LNF, [Dicing](https://lnf-wiki.eecs.umich.edu/wiki/Dicing) (bề dày lưỡi, độ lộ lưỡi)
 - Nitto, [SWT 10+R datasheet](https://www.nitto.com/tw/zht/others/products/file/datasheet/NBE_SWT_10+R_EN.pdf) (cấu tạo tape, độ bám, điều kiện bảo quản)
 - Nitto, [ELP WS-02T UV curable dicing tape](https://form.nitto.com/au/en/products/semicon/dicing023/index.jsp) (độ bám trước và sau UV)
-- Nitto, [Handling precautions (FAQ)](https://form.nitto.com/us/en/faq/products/handling001.jsp) (bảo quản tape, dùng trong 6 tháng)
-- Fulton và cộng sự, Swansea University, [A Study of Integrated Circuit Dicing Tape When Used in a Plasma Dicing Environment](https://cronfa.swan.ac.uk/Record/cronfa53280/Download/53280__16918__7d7d6505cca14327ab7dc8ff43ba3092.pdf) (màng nền, keo acrylic, liều UV, độ bám tăng theo thời gian chờ, giới hạn 5 ngày)
+- Nitto, [Handling precautions (FAQ)](https://form.nitto.com/us/en/faq/products/handling001.jsp) (bảo quản băng keo hai mặt, dùng trong 6 tháng)
+- Fulton và cộng sự, Swansea University, [A Study of Integrated Circuit Dicing Tape When Used in a Plasma Dicing Environment](https://cronfa.swan.ac.uk/Record/cronfa53280/Download/53280__16918__7d7d6505cca14327ab7dc8ff43ba3092.pdf) (màng nền, keo acrylic, độ bám trước/sau UV, độ bám tăng theo thời gian chờ, giới hạn 5 ngày, ánh sáng plasma làm keo đóng rắn)
 - Excelitas, [Semiconductor Wafer Adhesion Reduction (application note)](https://www.excelitas.com/sites/default/files/2020-05/OM_AppNote-Semiconductor%20Wafer%20Adhesion%20Reduction.pdf) (UV LED 365 nm, nhiệt và ozone của đèn hồ quang)
-- Microworld, [Wafer film frame used for dicing (FF)](https://www.microworld.eu/wafer-film-frame-used-for-dicing-wafer-substrate-ff/) (bề dày và kích thước khung)
+- Microworld, [Wafer film frame used for dicing (FF)](https://www.microworld.eu/wafer-film-frame-used-for-dicing-wafer-substrate-ff/) (vật liệu, bề dày và kích thước khung)
 - SEMI, [SEMI G74 – Specification for Tape Frame for 300 mm Wafers (trang giới thiệu)](https://store-us.semi.org/products/g07400-semi-g74-specification-for-tape-frame-for-300-mm-wafers)
 - USPTO, [Process for inhibiting corrosion and removing contaminant from a surface during wafer dicing (US 8580656)](https://patents.google.com/patent/US8580656)
 - UK Health and Safety Executive, [General hazards of Carbon Dioxide](https://www.hse.gov.uk/coshh/basics/carbondioxide.htm)
