@@ -11,12 +11,14 @@ from urllib.parse import quote
 import markdown
 import yaml
 from illus import xsec, life_art
+import og
 
 ROOT = Path(__file__).parent
 CONTENT, OUT, ASSETS = ROOT / "content", ROOT / "site", ROOT / "assets"
 CFG = yaml.safe_load((ROOT / "site.yaml").read_text(encoding="utf-8"))
 BASE = "/"
 MD_EXT = ["extra", "toc", "sane_lists", "admonition"]
+OG_DEFAULT = None  # ảnh xem trước mặc định (đặt trong build() khi tạo được)
 
 
 # ---------- đọc nội dung ----------
@@ -122,12 +124,53 @@ def nav(active):
     return "".join(f'<a href="{u}"{" class=on" if k == active else ""}>{e(n)}</a>' for u, n, k in items)
 
 
-def write(path: Path, title, body, active, description=None, head=""):
+def social_meta(path: Path, title, desc, image=None, article=None):
+    """Thẻ canonical, Open Graph và Twitter card cho một trang."""
+    site = CFG.get("url", "").rstrip("/")
+    rel = path.relative_to(OUT).as_posix()
+    if not rel.endswith("index.html"):  # 404.html: không index, không canonical
+        return '<meta name="robots" content="noindex">'
+    url = site + BASE + rel[: -len("index.html")]
+    img = image or OG_DEFAULT
+    if len(desc) > 200:  # Twitter cắt ở 200 ký tự; meta description giữ nguyên
+        d0 = html.unescape(desc)
+        desc = e(d0[:197].rsplit(" ", 1)[0].rstrip(",;:") + "…") if len(d0) > 200 else desc
+    m = [f'<link rel="canonical" href="{e(url)}">',
+         f'<meta property="og:type" content="{"article" if article else "website"}">',
+         f'<meta property="og:site_name" content="{e(CFG["title"])}">', '<meta property="og:locale" content="vi_VN">',
+         f'<meta property="og:title" content="{e(title)}">', f'<meta property="og:description" content="{desc}">',
+         f'<meta property="og:url" content="{e(url)}">']
+    if img:
+        m += [f'<meta property="og:image" content="{e(site + img)}">', f'<meta property="og:image:width" content="{og.W}">',
+              f'<meta property="og:image:height" content="{og.H}">', '<meta property="og:image:type" content="image/jpeg">',
+              f'<meta property="og:image:alt" content="{e(title)}">', '<meta name="twitter:card" content="summary_large_image">',
+              f'<meta name="twitter:image" content="{e(site + img)}">']
+    else:
+        m.append('<meta name="twitter:card" content="summary">')
+    m += [f'<meta name="twitter:title" content="{e(title)}">', f'<meta name="twitter:description" content="{desc}">']
+    if article:
+        d, sec, tags = article
+        if d:
+            m.append(f'<meta property="article:published_time" content="{d.isoformat()}">')
+        m.append(f'<meta property="article:section" content="{e(sec)}">')
+        m += [f'<meta property="article:tag" content="{e(t)}">' for t in tags]
+    return "\n" + "".join(m)
+
+
+def card(path: Path, title, label):
+    """Tạo ảnh xem trước 1200x630 tại path (trong site/), trả về URL; không tạo được thì None."""
+    if not og.available():
+        return None
+    og.make(path, title, label, CFG["title"], CFG.get("url", "").split("//")[-1].rstrip("/"))
+    return BASE + path.relative_to(OUT).as_posix()
+
+
+def write(path: Path, title, body, active, description=None, head="", image=None, article=None):
     full = f"{title} · {CFG['title']}" if title != CFG["title"] else title
     desc = e(description or CFG.get("description", ""))
     doc = f"""<!doctype html><html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(full)}</title><meta name="description" content="{desc}">
+<title>{e(full)}</title><meta name="description" content="{desc}">{social_meta(path, title, desc, image, article)}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="{BASE}assets/style.css">{head}</head><body>
@@ -812,6 +855,9 @@ def build():
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(f, dst)
 
+    global OG_DEFAULT
+    OG_DEFAULT = card(OUT / "og.jpg", CFG.get("description", CFG["title"]), "Back-end bán dẫn · Cơ điện tử · Hành trình")
+
     posts = load_posts()
     by_sec = {s["dir"]: sorted([p for p in posts if p["section"] is s], key=sort_key) for s in CFG["sections"]}
 
@@ -833,14 +879,16 @@ def build():
             meta = f'<a href="{BASE}{sec["dir"]}/">{e(sec["name"])}</a>' + (f' · {fmt(p["date"])}' if p["date"] else "")
             body = (f'<div class="post"><div><article><h1>{e(p["title"])}</h1><div class="meta">{meta}<br>{tag_links(p["tags"])}</div>'
                     f'{top}{p["body"]}</article>{bottom}</div>{toc_html(p["toc"])}</div>')
-            write(p["out"], p["title"], body, sec["dir"], p["summary"] or None)
+            write(p["out"], p["title"], body, sec["dir"], p["summary"] or None,
+                  image=card(p["out"].parent / "og.jpg", p["title"], sec["name"]), article=(p["date"], sec["name"], p["tags"]))
         if sec["dir"] == pmap_sec and pmap_head:
             mid = (f'{pmap_head}<h2 class="hd">Luồng đọc theo line</h2>{tree_html(sec, brs, "Line back-end")}'
                    f'<details class="pdet" id="ban-do"><summary>Bản đồ chi tiết từng trạm trong line</summary>{pmap_mods}</details>')
         else:
             mid = tree_html(sec, brs)
         write(OUT / sec["dir"] / "index.html", sec["name"],
-              f'<div class="ph reveal"><h1>{e(sec["name"])}</h1><p class="lead">{e(sec.get("desc", ""))}</p></div>{mid}', sec["dir"], sec.get("desc"))
+              f'<div class="ph reveal"><h1>{e(sec["name"])}</h1><p class="lead">{e(sec.get("desc", ""))}</p></div>{mid}', sec["dir"], sec.get("desc"),
+              image=card(OUT / sec["dir"] / "og.jpg", sec.get("desc") or sec["name"], sec["name"]))
 
     for f in CONTENT.glob("*.md"):  # trang lẻ, vd gioi-thieu.md
         if f.name.startswith("_"):
@@ -848,7 +896,8 @@ def build():
         meta, body = read_md(f)
         title = meta.get("title") or f.stem
         active = "cv" if f.stem.startswith("cv") else f.stem
-        write(OUT / f.stem / "index.html", title, f"<article class=\"page {e(meta.get('class', ''))}\"><h1>{e(title)}</h1>{fix_relative(body)}</article>", active)
+        write(OUT / f.stem / "index.html", title, f"<article class=\"page {e(meta.get('class', ''))}\"><h1>{e(title)}</h1>{fix_relative(body)}</article>", active,
+              meta.get("summary") or meta.get("description"))
 
     tags = {}
     for p in posts:
@@ -887,22 +936,27 @@ def build():
     write(OUT / "bao-cao-ngay" / "index.html", "Báo cáo ngày", rb, "bao-cao-ngay", "Điền báo cáo công việc hằng ngày và xuất PDF.", rh)
     lp = lifecycle_page()
     if lp:
-        write(OUT / "vong-doi" / "index.html", "Vòng đời một con chip", lp, "vong-doi",
-              "Vòng đời một con chip từ thiết kế, chế tạo, đóng gói tới người dùng và tái chế, và Việt Nam đang ở đâu trong chuỗi.")
+        ld = "Vòng đời một con chip từ thiết kế, chế tạo, đóng gói tới người dùng và tái chế, và Việt Nam đang ở đâu trong chuỗi."
+        write(OUT / "vong-doi" / "index.html", "Vòng đời một con chip", lp, "vong-doi", ld,
+              image=card(OUT / "vong-doi" / "og.jpg", ld, "Vòng đời chip"))
     tp = travel_page()
     if tp:
-        write(OUT / "du-lich" / "index.html", "Hành trình khám phá", tp[0], "du-lich", "Những chuyến đi, nơi đã qua và món đã ăn.", head=tp[1])
+        ti = card(OUT / "du-lich" / "og.jpg", "Những chuyến đi, nơi đã qua và món đã ăn.", "Hành trình khám phá")
+        write(OUT / "du-lich" / "index.html", "Hành trình khám phá", tp[0], "du-lich", "Những chuyến đi, nơi đã qua và món đã ăn.", head=tp[1], image=ti)
         for slug, name, body in tp[2]:
-            write(OUT / "du-lich" / slug / "index.html", name, body, "du-lich", f"Nhật ký hành trình {name}.", head=tp[1] + STORY_HEAD)
+            write(OUT / "du-lich" / slug / "index.html", name, body, "du-lich", f"Nhật ký hành trình {name}.", head=tp[1] + STORY_HEAD,
+                  image=card(OUT / "du-lich" / slug / "og.jpg", name, "Hành trình khám phá"))
     bp = books_page()
     if bp:
-        write(OUT / "tu-sach" / "index.html", "Tủ sách", bp[0], "tu-sach", "Tủ sách của Chris: sách đã đọc, đang đọc và muốn đọc.")
+        bi = card(OUT / "tu-sach" / "og.jpg", "Sách đã đọc, đang đọc và muốn đọc, kèm cảm nhận.", "Tủ sách")
+        write(OUT / "tu-sach" / "index.html", "Tủ sách", bp[0], "tu-sach", "Tủ sách của Chris: sách đã đọc, đang đọc và muốn đọc.", image=bi)
         for slug, name, body, note in bp[1]:
-            write(OUT / "tu-sach" / slug / "index.html", name, body, "tu-sach", note or f"Cảm nhận về cuốn {name}.")
+            write(OUT / "tu-sach" / slug / "index.html", name, body, "tu-sach", note or f"Cảm nhận về cuốn {name}.",
+                  image=card(OUT / "tu-sach" / slug / "og.jpg", name, "Tủ sách"))
     if (ASSETS / "chanh-phap.js").exists():
         write(OUT / "chanh-phap" / "index.html", "Lối Vào Chánh Pháp", CP_BODY, "chanh-phap",
               "Phật pháp căn bản và ứng dụng trong đời sống: 17 bài học, suy ngẫm, tự kiểm tra và thẻ thuật ngữ Việt – Pali.",
-              head=CP_HEAD.format(b=BASE))
+              head=CP_HEAD.format(b=BASE), image=card(OUT / "chanh-phap" / "og.jpg", "Phật pháp căn bản và ứng dụng trong đời sống", "Lối Vào Chánh Pháp"))
     write(OUT / "404.html", "Không tìm thấy", f'<h1>Không tìm thấy trang</h1><p><a href="{BASE}">Về trang chủ</a></p>', "")
 
     index = [{"t": p["title"], "u": p["url"], "s": p["section"]["name"], "g": p["tags"],
