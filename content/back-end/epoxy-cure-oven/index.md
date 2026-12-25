@@ -43,9 +43,9 @@ Cách bơm keo, kiểu van và đường bơm đã có ở bài [Máy bơm under
 
 ### 3.1 Đóng rắn là phản ứng hóa học: cần đủ thời gian ở nhiệt độ
 
-Underfill là epoxy có chất độn. Khi nóng lên, các phân tử phản ứng với nhau thành mạng lưới, keo từ lỏng thành rắn. Phản ứng cần **cả nhiệt độ và thời gian**: nhiệt cao hơn thì nhanh hơn. Ví dụ một datasheet underfill công khai ghi sấy 30 phút ở 150 °C, hoặc 15 phút ở 165 °C. Một datasheet underfill khác cũng ghi 15 phút ở 165 °C. Cách đọc các dòng khác của datasheet (Tg, work life, bảo quản): [Underfill epoxy](/material/underfill-epoxy/).
+Underfill là epoxy có chất độn. Khi nóng lên, các phân tử phản ứng với nhau thành mạng lưới, keo từ lỏng thành rắn. Phản ứng cần **cả nhiệt độ và thời gian**: nhiệt cao hơn thì nhanh hơn. Ví dụ một datasheet underfill flip chip công khai ghi sấy 30 phút ở 150 °C, hoặc 15 phút ở 165 °C. Một datasheet khác ghi 15 phút ở 165 °C, một datasheet nữa cho dải 7–20 phút ở 160–165 °C. Cách đọc các dòng khác của datasheet (Tg, work life, bảo quản): [Underfill epoxy](/material/underfill-epoxy/).
 
-Con số trên datasheet là thời gian **vật liệu đã ở nhiệt độ đó**, không phải thời gian lò đã chạy. Có datasheet ghi rõ phải cộng thêm thời gian cho tốc độ tăng nhiệt của lò và cho chi tiết có khối nhiệt lớn.
+Con số trên datasheet là thời gian **vật liệu đã ở nhiệt độ đó**, không phải thời gian lò đã chạy. Có datasheet ghi rõ thời gian sấy tính từ lúc vật liệu đạt nhiệt độ mục tiêu, và phải tính thêm cho tốc độ tăng nhiệt của lò và cho chi tiết có khối nhiệt lớn.
 
 ### 3.2 Strip nóng chậm hơn không khí trong lò
 
@@ -59,15 +59,15 @@ Không khí trong lò lên nhiệt nhanh, nhưng strip, magazine kim loại và 
 
 ### 3.3 Mức độ đóng rắn và Tg
 
-Đóng rắn chưa đủ thì keo mềm, nhiệt độ chuyển thủy tinh (Tg) thấp, keo không đỡ được bump khi chu kỳ nhiệt và dễ hút ẩm. Trong phòng thí nghiệm, mức độ đóng rắn thường được đo bằng **DSC** (nhiệt lượng quét vi sai): mẫu đã sấy mà còn tỏa nhiệt khi nung lại là còn phần chưa phản ứng. Các nghiên cứu công khai dùng DSC để tìm nhiệt độ và thời gian sấy tối ưu cho Tg của underfill.
+Đóng rắn chưa đủ thì keo mềm, nhiệt độ chuyển thủy tinh (Tg) thấp, keo không đỡ được bump khi chu kỳ nhiệt và dễ hút ẩm. Trong phòng thí nghiệm, mức độ đóng rắn thường được đo bằng **DSC** (nhiệt lượng quét vi sai): mẫu đã sấy mà còn tỏa nhiệt khi nung lại là còn phần chưa phản ứng. Một nghiên cứu công bố năm 2026 về underfill độn cao đã kết hợp DSC với mô hình động học để dự đoán mức chuyển hóa của keo theo profile lò, kể cả giai đoạn keo đã hóa thủy tinh (vitrification) và phản ứng chậm lại.
 
 ### 3.4 Void và thoát khí
 
-Void trong underfill không chỉ sinh ra lúc bơm. Trong lò, ẩm trong substrate, dung môi hay chất bay hơi trong keo, và bọt khí bị kẹt đều có thể nở ra khi nóng. Tăng nhiệt quá nhanh làm keo đặc lại ở bề mặt trước khi khí kịp thoát. Tiêu chuẩn IPC J-STD-030 về underfill có riêng các mục về quy trình sấy, tốc độ tăng nhiệt và hình thành void, thoát khí.
+Void trong underfill không chỉ sinh ra lúc bơm. Trong lò, ẩm trong substrate, dung môi hay chất bay hơi trong keo, và bọt khí bị kẹt đều có thể nở ra khi nóng. Tăng nhiệt quá nhanh làm keo đặc lại ở bề mặt trước khi khí kịp thoát. Tiêu chuẩn IPC J-STD-030A (underfill cấp bo mạch) có riêng các mục về lịch sấy, tốc độ gia nhiệt, hình thành void/thoát khí, xác nhận mức đóng rắn và lỗi đóng rắn chưa đủ (theo mục lục công khai).
 
 ### 3.5 Phản ứng tỏa nhiệt
 
-Đóng rắn epoxy là phản ứng tỏa nhiệt. Với lượng keo lớn, nhiệt tỏa ra có thể làm nhiệt độ cục bộ vượt nhiệt độ lò; đã có nghiên cứu tính và đo hiện tượng này trong lúc sấy underfill. Với underfill của flip chip thường lượng keo nhỏ, nhưng cần nhớ khi đổi sang package lớn hoặc keo khác.
+Đóng rắn epoxy là phản ứng tỏa nhiệt. Với lượng keo lớn, nhiệt tỏa ra có thể làm nhiệt độ cục bộ vượt nhiệt độ lò. Một nghiên cứu năm 2004 đã tính nhiệt tỏa ra từ DSC, so với profile đo ở nhiệt độ sấy, và xét ảnh hưởng của nhiệt độ sấy, lượng keo; nhóm tác giả ghi nhận trường hợp bi hàn eutectic Pb-Sn bị chảy do nhiệt tỏa ra này. Với underfill của flip chip thường lượng keo nhỏ, nhưng cần nhớ khi đổi sang package lớn hoặc keo khác.
 
 ## 4. Recipe
 
@@ -166,8 +166,8 @@ Một lò có thể giữ đúng nhiệt độ ở cảm biến điều khiển 
 
 - Parker LORD, [CoolTherm ME-525 Technical Datasheet (cure schedule)](https://www.parker.com/content/dam/Parker-com/Literature/Assembly---Protection-Solutions-Division/Technical-Datasheets-(TDS)/Datasheet---CoolThermME-525_DS3737.pdf)
 - Parker LORD, [Thermoset ME-588 Technical Datasheet (time-at-temperature)](https://www.parker.com/content/dam/Parker-com/Literature/Assembly---Protection-Solutions-Division/Technical-Datasheets-(TDS)/Datasheet---ThermosetME-588(EnglishUS)_DS4124.pdf)
-- Henkel, [LOCTITE ECCOBOND FP4526](https://www.henkel-adhesives.com/co/en/product/underfills/loctite_eccobondfp45261.html)
+- Henkel, [LOCTITE ECCOBOND FP4526](https://www.henkel-adhesives.com/th/en/product/underfills/loctite_eccobondfp4526.html)
 - IPC, [J-STD-030A Selection and Application of Board Level Underfill Materials (preview)](https://webstore.ansi.org/preview-pages/IPC/preview_IPC+J-STD-030A-2014.pdf)
-- NIST, [Predicting Cure Evolution and Thermal Endurance of a Highly Filled Epoxy Underfill for Advanced Packaging](https://www.nist.gov/publications/predicting-cure-evolution-and-thermal-endurance-highly-filled-epoxy-underfill-advanced)
+- NIST (Journal of Polymer Science, 2026), [Predicting Cure Evolution and Thermal Endurance of a Highly Filled Epoxy Underfill for Advanced Packaging](https://www.nist.gov/publications/predicting-cure-evolution-and-thermal-endurance-highly-filled-epoxy-underfill-advanced)
 - ECTC 1996 (Carbin, Shi), [Advances in flip-chip underfill flow and cure rates](https://katalog.lib.cas.cz/KNAV/EdsRecord/edsair,edsair.doi...........94645d37c1fe6ea33d362347a5bf6c97)
-- KAIST, [nghiên cứu về nhiệt tỏa ra khi sấy underfill](https://dspace.kaist.ac.kr/handle/10203/1240)
+- IEEE Trans. Components and Packaging Technologies 27 (2004), Kwon, Jang, Paik (KAIST), [Exothermic reaction induced eutectic Pb-Sn solder ball melting in the underfill curing process](https://dspace.kaist.ac.kr/handle/10203/1240?mode=full)
