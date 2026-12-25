@@ -5,7 +5,7 @@ tags: [back grinding, wafer thinning, BG tape, TTV, stress relief, DBG, back-end
 summary: Back grinding mài mặt sau wafer từ khoảng 750 µm xuống độ dày package cần, có khi chỉ vài chục µm. Bài này đi qua chu kỳ máy mài, nguyên lý mài in-feed, mài thô và mài tinh, tape bảo vệ mặt trước, đo độ dày và TTV, giảm ứng suất, cách xử lý wafer rất mỏng (giữ vành, DBG), lỗi thường gặp và những gì FSE ở line chip attach cần kiểm khi nhận wafer đã mài.
 draft: false
 ---
-Wafer rời fab dày khoảng 750 µm. Theo Wikipedia, độ dày đó giúp wafer đủ cứng và ít cong vênh trong các bước nhiệt độ cao ở fab. Wafer 300 mm trong một nghiên cứu năm 2022 trên tạp chí Materials được mài từ 775 µm. Package thì cần mỏng hơn nhiều: một trang tổng hợp về back-end cho biết đa số kiểu package cần wafer cuối dày 8–20 mil (khoảng 200–500 µm), còn Wikipedia ghi 50–75 µm là mức phổ biến hiện nay ở các sản phẩm xếp chồng mật độ cao. Một tài liệu kỹ thuật của một nhà sản xuất máy mài nêu chip nhớ đã xuống dưới 100 µm, và có trường hợp cần 30 µm hoặc mỏng hơn.
+Wafer rời fab dày khoảng 750 µm. Theo Wikipedia, độ dày đó giúp wafer đủ cứng và ít cong vênh trong các bước nhiệt độ cao ở fab. Wafer 300 mm trong một nghiên cứu năm 2022 trên tạp chí Materials được mài từ 775 µm. Package thì cần mỏng hơn nhiều: một trang tổng hợp về back-end cho biết đa số kiểu package cần wafer cuối dày 8–20 mil (khoảng 200–500 µm), còn Wikipedia ghi wafer mài xuống 50–75 µm là phổ biến hiện nay. Một tài liệu kỹ thuật năm 2016 của một nhà sản xuất máy mài nêu chip nhớ dùng trong điện thoại, máy tính bảng đã mài xuống dưới 100 µm, và có trường hợp cần 30 µm hoặc mỏng hơn.
 
 Bước làm mỏng đó là **back grinding** (còn gọi backgrind, wafer thinning): mài mặt sau wafer, mặt không có mạch, trong khi mặt trước được một lớp tape bảo vệ.
 
@@ -66,18 +66,19 @@ Hai ví dụ điều kiện mài đã công bố, chỉ để hình dung cỡ s�
 
 ### 3.2 Mài thô và mài tinh
 
-Mỗi hạt kim cương trên đá cào một rãnh nhỏ và để lại dưới bề mặt một **lớp hư hại** (subsurface damage): vết nứt nhỏ, lệch mạng tinh thể. Luận án nói trên dẫn một nghiên cứu của nhóm Pei: độ sâu lớp hư hại xấp xỉ **một nửa cỡ hạt mài**. Cùng luận án ghi nhận ăn xuống chậm hơn, wafer quay chậm hơn và đá quay nhanh hơn thì lớp hư hại nông hơn.
+Mỗi hạt kim cương trên đá cào một rãnh nhỏ và để lại dưới bề mặt một **lớp hư hại** (subsurface damage): vết nứt nhỏ, lệch mạng tinh thể. Luận án nói trên dẫn một nghiên cứu của nhóm Pei: độ sâu lớp hư hại xấp xỉ **một nửa cỡ hạt mài**; số TEM ở bảng dưới cũng cho tỉ lệ gần như vậy với hạt 50 µm và 25 µm. Cùng luận án ghi nhận ăn xuống chậm hơn, wafer quay chậm hơn và đá quay nhanh hơn thì lớp hư hại nông hơn.
 
 Một nghiên cứu soi mặt cắt bằng kính hiển vi điện tử truyền qua (TEM) năm 1996 cho số cụ thể:
 
 | Cỡ hạt mài | Lớp biến dạng mạnh | Ghi chú |
 |---|---|---|
 | 50 µm | 24 µm | Dưới đó còn lệch mạng sâu thêm khoảng 16–20 µm |
-| 25 µm | 12 µm | Cùng kiểu hư hại |
-| 5 µm | 0,5 µm | Tổng hư hại 1–3 µm |
+| 25 µm | Khoảng 12 µm | Cùng kiểu hư hại; nguồn chỉ ghi một độ sâu chung |
+| 5 µm | 0,5 µm | Vùng lệch mạng khoảng 2 µm; tổng hư hại 1–3 µm |
+| 1 µm | 0,25 µm | Vùng thứ hai khoảng 1,25 µm |
 | Đánh bóng khoảng 10 giờ | Không thấy | Không thấy lệch mạng hay vết nứt |
 
-Vì vậy máy mài chia làm hai bước: **mài thô** bằng đá hạt to để bóc nhanh, rồi **mài tinh** bằng đá hạt mịn bóc đủ sâu để xóa lớp hư hại của mài thô. Theo trang ứng dụng của một nhà sản xuất đá mài, trục mài thô thường dùng đá **#320**; đá cho trục tinh có các cỡ #600, #1500, #1700, #2000, cỡ càng mịn thì bề mặt càng nhẵn nhưng đá càng mau mòn. (Số # là cỡ lưới sàng: số càng lớn, hạt càng mịn.)
+Vì vậy máy mài chia làm hai bước: **mài thô** bằng đá hạt to để bóc nhanh, rồi **mài tinh** bằng đá hạt mịn bóc đủ sâu để xóa lớp hư hại của mài thô. Theo trang ứng dụng của một nhà sản xuất đá mài, trục mài thô thường dùng đá **#320**; đá cho trục tinh có các cỡ #600, #1500, #1700, #2000; theo bảng của họ, cỡ càng mịn thì độ nhám Ra càng thấp nhưng tuổi thọ đá ước tính càng ngắn. (Số # là cỡ lưới sàng: số càng lớn, hạt càng mịn.)
 
 ![Lớp hư hại sau từng bước](g2-hu-hai.svg)
 
@@ -87,9 +88,9 @@ Lượng mài tinh không chỉ để xóa lớp hư hại. Một trang ứng d�
 
 **TTV** (total thickness variation) là chênh lệch giữa chỗ dày nhất và chỗ mỏng nhất trên một wafer. Mặt sau sau mài song song với mặt chuck, nên hình dạng chuck và góc giữa trục đá với chuck quyết định TTV:
 
-- Theo luận án ở mục 3.1, mặt chuck gốm xốp được làm **hơi côn**; wafer hút xuống biến dạng đàn hồi theo hình côn đó. Nghiên cứu trên Materials sửa chuck tới chiều cao côn mục tiêu 12 µm.
-- Hai góc nghiêng giữa trục đá và chuck quyết định hình dạng wafer sau mài. Nghiên cứu năm 2022 trên Materials tách TTV thành hai thành phần: chênh lệch tâm – mép chỉ phụ thuộc một góc, còn độ lệch còn lại phụ thuộc cả hai góc. Wafer đầu tiên sau khi sửa chuck có TTV 3,19 µm; sau khi bù góc còn 0,86 µm. Nhóm tác giả cho rằng quy trình 3D IC tiên tiến cần TTV dưới 1 µm.
-- Một tài liệu kỹ thuật năm 2025 của một nhà sản xuất máy mài cho thấy cùng một máy, TTV khoảng 1,3 µm khi để nguyên điều kiện ban đầu và khoảng 0,3 µm sau khi chỉnh công thức mài và góc nghiêng chuck. Kết luận của họ: **điều kiện mài và góc chuck ảnh hưởng chất lượng nhiều hơn cấu hình máy**. Trước đó chuck được tự mài phẳng (self-grinding) để triệt sai lệch cơ khí giữa trục đá và chuck. Các số này đo khi mài không có tape.
+- Theo luận án ở mục 3.1, mặt chuck gốm xốp được làm **hơi côn**; wafer hút xuống biến dạng đàn hồi theo hình côn đó. Nghiên cứu trên Materials ghi thực tế công nghiệp để côn cao 10–15 µm; nhóm tác giả sửa chuck với mục tiêu khoảng 12 µm và đo được 11 µm.
+- Hai góc nghiêng giữa trục đá và chuck quyết định hình dạng wafer sau mài. Nghiên cứu năm 2022 trên Materials tách TTV thành hai thành phần: chênh lệch tâm – mép chỉ phụ thuộc một góc, còn độ lệch còn lại phụ thuộc cả hai góc. Wafer đầu tiên sau khi sửa chuck có TTV 3,19 µm; chỉnh góc qua năm wafer tiếp theo thì TTV xuống dưới 1 µm, kết luận ghi 0,86 µm. Nhóm tác giả coi TTV dưới 1 µm là xu hướng của quy trình 3D IC tiên tiến.
+- Một tài liệu kỹ thuật năm 2025 của một nhà sản xuất máy mài cho thấy cùng một máy, TTV khoảng 1,3 µm (wafer lõm) ngay sau khi tự mài chuck, chưa tối ưu, và khoảng 0,3 µm sau khi chỉnh công thức mài và góc nghiêng chuck. Kết luận của họ: biến dạng trục do tải không phải yếu tố chi phối; **tối ưu điều kiện mài và góc chuck** thì máy mài thông dụng cũng đạt TTV từ 1 µm trở xuống. Trước đó chuck được tự mài phẳng (self-grinding) để triệt sai lệch cơ khí giữa trục đá và chuck. Các số này đo khi mài không có tape.
 
 Một số máy tự chỉnh góc nghiêng chuck theo độ dày đo được bằng đầu đo không tiếp xúc để bù sai lệch hình dạng.
 
@@ -132,7 +133,7 @@ Wafer càng mỏng càng dễ cong, vỡ khi vận chuyển, và mép càng dễ
 
 **Cắt bỏ mép tròn (edge trim) rồi mới mài.** Mép wafer được bo tròn từ fab. Khi mài siêu mỏng, phần mép bo tròn này mỏng dần thành cạnh sắc, dễ mẻ và có thể làm vỡ wafer. Theo một tài liệu kỹ thuật năm 2016 của một nhà sản xuất máy mài, mép được cắt bỏ bằng lưỡi cắt trước khi mài, rộng thường 0,5–3 mm; cắt sâu tới độ dày cuối cộng thêm từ 100 µm trở lên thì không còn mẻ (với giả định lượng mài tinh khoảng 40 µm).
 
-**Giữ vành dày ở mép.** Chỉ mài vùng trong, để lại một vành ở mép gần bằng độ dày ban đầu. Một nhà sản xuất máy mài để vành khoảng 3 mm; một sáng chế mô tả vành rộng ít nhất 2 mm với vùng giữa mỏng dưới 4 mil (khoảng 100 µm). Vành giữ wafer cứng, ít cong, dễ vận chuyển, không cần dán lên tấm mang cứng, và mép không bị mẻ vì không bị mài. Vành phải được bỏ đi trước khi tách die: nhà sản xuất nói trên cắt vành theo đường tròn bằng máy cắt lưỡi khi wafer đã nằm trên frame, thay cho cách mài bỏ vành trước đây.
+**Giữ vành dày ở mép.** Chỉ mài vùng trong, để lại một vành ở mép gần bằng độ dày ban đầu. Một nhà sản xuất máy mài để vành khoảng 3 mm; một sáng chế mô tả vành rộng ít nhất 2 mm với vùng giữa mỏng dưới 4 mil (khoảng 100 µm). Vành giữ wafer cứng, ít cong, dễ vận chuyển, không cần dán lên tấm mang cứng, và mép không bị mẻ vì không bị mài. Vành phải được bỏ đi trước khi tách die: nhà sản xuất nói trên cắt vành theo đường tròn bằng máy cắt lưỡi, wafer được vận chuyển trên frame để giảm nguy cơ vỡ, thay cho cách mài bỏ vành trước đây.
 
 **DBG (dicing before grinding): cắt trước, mài sau.** Theo nhà sản xuất máy, trình tự là: cắt rãnh nửa chiều sâu từ mặt trước, dán tape bảo vệ, mài mặt sau tới qua đáy rãnh để die tự tách ra, rồi đưa thẳng sang máy dán frame và bóc tape. Wafer mỏng không bao giờ phải vận chuyển nguyên tấm, và mẻ mặt sau do cắt wafer mỏng giảm hẳn. Tài liệu năm 2016 nói trên ghi nhận DBG chỉ làm die bền hơn khi mặt sau đã được dry polish; với mặt mài #2000 thì không khác. Biến thể **SDBG** thay rãnh cắt bằng lớp biến tính do laser tạo trong lòng wafer (stealth dicing).
 
@@ -251,6 +252,7 @@ Chu kỳ cụ thể theo khuyến cáo của hãng máy và quy định của kh
 - DISCO Technical Review, [Governing Factors of Processing Quality for the Silicon Wafer Thinning Process](https://www.disco.co.jp/eg/solution/technical_review/doc/TR24-01_Governing%20Factors%20of%20Processing%20Quality%20for%20the%20Silicon%20Wafer%20Thinning%20Process_20250120.pdf)
 - DISCO, [Reducing wafer edge chipping by optimizing the fine grinding amount](https://www.disco.co.jp/eg/solution/library/grinder/ap20130213.html)
 - DISCO, [Thickness control by using NCG](https://disco.co.jp/eg/solution/library/grinder/ncg.html)
+- DISCO, [AutoTTV](https://disco.co.jp/eg/solution/library/grinder/autottv.html)
 - DISCO, [Improving TTV by Planarization of backgrinding (BG) tape](https://www.disco.co.jp/eg/solution/library/grinder/ttv.html)
 - DISCO, [Grinding](https://www.disco.co.jp/eg/solution/library/grinding.html)
 - DISCO, [Dry Polishing (Stress Relief)](https://disco.co.jp/eg/solution/library/polisher/strelief.html)
@@ -261,7 +263,6 @@ Chu kỳ cụ thể theo khuyến cáo của hãng máy và quy định của kh
 - DISCO, [Troubleshooting and FAQs for Precision Processing Equipment](https://www.disco.co.jp/eg/support/machine_trouble/index.html)
 - Micro and Nano Systems Letters, K. Kim và cộng sự, [Plasma dicing before grinding process for highly reliable singulation of low-profile and large die sizes in advanced packages](https://link.springer.com/article/10.1186/s40486-023-00183-w)
 - Mitsui Chemicals, [ICROS™ Tape](https://us.mitsuichemicals.com/service/product/icros_tape/index.htm)
-- Denka, [ELEGRIP TAPE (Back Grinding Tape)](https://www.denka.co.jp/eng/product/detail_00021/)
 - LINTEC, [LINTEC Develops Resin Coating Process for Flatter Semiconductor Wafers during Back Grinding](https://www.lintec-global.com/topics/newsrelease/2026/260218_a.html)
 - Google Patents, US8152597B2, [Wafer grinding method and wafer grinding machine](https://patents.google.com/patent/US8152597)
 - Google Patents, US8151856B2, [Surface protection film peeling method and surface protection film peeling device](https://patents.google.com/patent/US8151856B2/en)
