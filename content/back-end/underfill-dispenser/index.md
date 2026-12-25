@@ -65,11 +65,11 @@ Khe giữa die và substrate rất hẹp, nên keo được kéo vào bởi sứ
 - **tỉ lệ với bình phương quãng đường chảy** (die lớn gấp đôi thì thời gian chảy gấp khoảng bốn lần),
 - **tỉ lệ nghịch với chiều cao khe**, với sức căng bề mặt và với mức độ keo thấm ướt bề mặt.
 
-Thực tế phức tạp hơn mô hình. Một nghiên cứu cho thấy góc tiếp xúc và độ nhớt của keo có hạt độn thay đổi theo thời gian trong lúc chảy. Một nghiên cứu khác cho thấy mật độ bump càng dày thì cản dòng chảy càng lớn và thời gian lấp đầy càng dài. Nhưng mô hình đơn giản giải thích được những điều FSE gặp hằng ngày:
+Thực tế phức tạp hơn mô hình. Một nghiên cứu cho thấy góc tiếp xúc và độ nhớt biểu kiến của keo có hạt độn thay đổi theo thời gian trong lúc chảy, và dùng một mô hình Washburn mở rộng để mô tả. Một nghiên cứu khác cho thấy mật độ bump càng dày thì cản dòng chảy càng lớn và thời gian lấp đầy càng dài. Nhưng mô hình đơn giản giải thích được những điều FSE gặp hằng ngày:
 
 - **Gia nhiệt substrate** làm keo loãng ra nên chảy nhanh hơn. Đây là lý do bàn nóng là bộ phận quan trọng nhất của máy.
 - **Die lớn hơn hoặc khe thấp hơn** thì thời gian chảy tăng rất nhanh; recipe cho sản phẩm mới không thể chép thời gian chờ từ sản phẩm cũ.
-- **Bề mặt bẩn** (cặn flux, ẩm) làm keo thấm ướt kém: keo chảy chậm, chảy lệch, dễ nhốt khí. Máy bơm underfill là nơi hậu quả của khâu rửa flux lộ ra.
+- **Bề mặt bẩn** (cặn flux, ẩm) làm keo thấm ướt kém: keo chảy chậm, chảy lệch, dễ nhốt khí. Máy bơm underfill là nơi hậu quả của khâu [rửa flux](/back-end/deflux/) lộ ra.
 
 ### 3.2 Các kiểu van bơm
 
@@ -96,7 +96,7 @@ Phía cạnh bơm, keo luôn lan ra substrate rộng hơn nhiều so với fille
 
 ### 3.4 Vật liệu: rã đông, thời gian sống và bọt khí
 
-Underfill một thành phần thường được bảo quản đông lạnh. Ví dụ, tài liệu kỹ thuật của một loại underfill flip chip (Henkel) ghi: bảo quản tối ưu ở **-40 °C**, thời hạn **274 ngày** ở nhiệt độ đó, thời gian sử dụng **24 giờ ở 25 °C** sau khi rã đông. Tài liệu cũng yêu cầu để syringe đạt nhiệt độ phòng trước khi dùng, **dựng đứng** syringe khi rã đông, và **không đông lạnh lại** sau khi đã rã đông.
+Underfill một thành phần thường được bảo quản đông lạnh. Ví dụ, tài liệu kỹ thuật của một loại underfill flip chip (Henkel) ghi: bảo quản tối ưu ở **-40 °C**, thời hạn **274 ngày** ở nhiệt độ đó, work life **24 giờ ở 25 °C**. Tài liệu cũng yêu cầu để syringe đạt nhiệt độ phòng trước khi dùng, **dựng đứng** syringe khi rã đông, và **không đông lạnh lại** sau khi đã rã đông.
 
 Những điểm cần nắm ở hiện trường:
 
@@ -124,7 +124,7 @@ Recipe lưu cài đặt cho **một tổ hợp sản phẩm (die, substrate) + l
 
 | Thông số | Điểm khởi đầu tham khảo | Lưu ý thực tế |
 |---|---|---|
-| Nhiệt độ substrate khi bơm | Theo tài liệu của vật liệu; ví dụ đã công bố 60–80 °C | Đo nhiệt độ trên bề mặt strip, không tin số cài của bàn |
+| Nhiệt độ substrate khi bơm | Theo tài liệu của vật liệu và xác nhận với nhà cung cấp keo (xem ghi chú dưới bảng TDS ở cuối mục 4) | Đo nhiệt độ trên bề mặt strip, không tin số cài của bàn |
 | Thời gian preheat | Đủ để strip đạt nhiệt độ đều | Strip dày hoặc có carrier cần lâu hơn |
 | Nhiệt độ ống keo, van | Theo hướng dẫn vật liệu và hãng máy | Van quá nóng làm keo bắt đầu đóng rắn ngay trong van |
 | Hút chân không bàn | Bật | Strip không áp sát bàn thì nóng không đều, keo chảy lệch |
@@ -175,14 +175,14 @@ Bảng dưới lấy từ tài liệu kỹ thuật (TDS) của một loại unde
 | Loại | Epoxy một thành phần, đóng rắn bằng nhiệt, cho flip chip |
 | Độ nhớt ở 25 °C | 3500 mPa·s |
 | Hàm lượng hạt độn | 60% khối lượng |
-| Nhiệt độ substrate khi bơm | 60–80 °C |
+| Nhiệt độ substrate (ghi dưới điều kiện snap cure) | 60–80 °C |
 | Đóng rắn nhanh (tham khảo) | 7 phút ở 160 °C |
 | Tg (TMA) | 127 °C |
 | CTE dưới / trên Tg | 28 / 105 ppm/°C |
 | Bảo quản | -40 °C, 274 ngày |
-| Thời gian sử dụng sau rã đông | 24 giờ ở 25 °C |
+| Work life ở 25 °C | 24 giờ |
 
-Lưu ý: nhà sản xuất ghi rõ điều kiện đóng rắn chỉ là hướng dẫn; điều kiện thật phụ thuộc thiết bị và kinh nghiệm của người dùng.
+Lưu ý: nhà sản xuất ghi rõ điều kiện đóng rắn chỉ là hướng dẫn; điều kiện thật phụ thuộc thiết bị, cách xếp tải trong lò và nhiệt độ thật của lò. Dòng nhiệt độ substrate 60–80 °C nằm ngay dưới điều kiện snap cure trong mục đóng rắn, TDS không ghi rõ đó là nhiệt độ lúc bơm; trước khi dùng làm nhiệt độ bàn bơm, hỏi lại nhà cung cấp keo. TDS cũng không nói 24 giờ work life tính từ lúc rã đông xong hay từ lúc mở hộp.
 
 !!! note "Quản lý recipe (gợi ý)"
     - Đặt tên recipe theo *sản phẩm – loại underfill – kiểu van*.
@@ -198,9 +198,9 @@ Lưu ý: nhà sản xuất ghi rõ điều kiện đóng rắn chỉ là hướn
 | Fillet | Camera trên máy hoặc kính hiển vi: có đủ ở các cạnh, chiều cao, liên tục | Tiêu chuẩn fillet theo spec sản phẩm |
 | Vùng keo lan | Đo chiều rộng phía cạnh bơm | Không chạm linh kiện, pad trong vùng cấm |
 | Keo trên mặt die | Soi bề mặt | Keo leo lên mặt die gây vấn đề cho bước sau (mold, tản nhiệt) |
-| Lấp đầy và rỗ | CSAM sau cure; cắt mặt cắt khi cần | Phương pháp chính để xác nhận recipe |
+| Lấp đầy và rỗ | [CSAM](/back-end/csam/) sau cure; cắt mặt cắt khi cần | Phương pháp chính để xác nhận recipe |
 
-Tiêu chuẩn IPC J-STD-030A (cho underfill cấp bo mạch) có các mục về mẫu bơm, dòng chảy, rỗ, đóng rắn và xử lý sự cố; dùng làm khung tham khảo khi viết quy trình đánh giá vật liệu và quy trình bơm.
+Theo mục lục công khai, tiêu chuẩn IPC J-STD-030A (cho underfill cấp bo mạch) có các mục về đóng gói và bảo quản vật liệu, mẫu bơm, dòng chảy, rỗ, đóng rắn và xử lý sự cố (chảy không đủ, đóng rắn không đủ); dùng làm khung tham khảo khi viết quy trình đánh giá vật liệu và quy trình bơm.
 
 ## 6. Bảo dưỡng những chỗ hay gây lỗi
 
@@ -213,6 +213,9 @@ Tiêu chuẩn IPC J-STD-030A (cho underfill cấp bo mạch) có các mục về
 | Cảm biến chiều cao | Kim chạm substrate hoặc đường keo đứt ở vùng strip cong | Vệ sinh, kiểm tra với mẫu chuẩn |
 | Camera | Căn vị trí chập chờn | Vệ sinh ống kính, kiểm tra đèn, hiệu chuẩn camera–kim |
 | Trạm lau | Đầu kim dính keo khô | Thay giấy lau, kiểm tra hành trình lau |
+
+!!! warning "An toàn khi bảo dưỡng máy bơm underfill"
+    Bàn gia nhiệt, ống keo và van đều nóng: chờ nguội hoặc đeo găng chịu nhiệt trước khi chạm. Trước khi đưa tay vào vùng gantry hay tháo van: dừng máy, khóa năng lượng (LOTO) theo quy trình của khách và hãng, không bypass công tắc cửa. Xả áp khí nén cấp cho syringe trước khi tháo syringe hay kim để keo không phun ra. Epoxy chưa đóng rắn có thể gây kích ứng da: đeo găng và kính theo SDS của vật liệu, lau keo dính bằng dung môi được phép, bỏ giấy lau và syringe cũ theo quy định chất thải của nhà máy.
 
 ## 7. Lỗi thường gặp và nguyên nhân
 
