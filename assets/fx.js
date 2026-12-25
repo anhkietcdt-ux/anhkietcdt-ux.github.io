@@ -74,6 +74,8 @@
     }), { rootMargin: '-110px 0px -70% 0px' });
     document.querySelectorAll('article h2[id], article h3[id]').forEach(h => io2.observe(h));
   }
+  // mục lục thu gọn đầu bài: chọn một mục thì đóng lại
+  document.querySelectorAll('.mtoc a').forEach(a => a.addEventListener('click', () => { const d = a.closest('details'); if (d) d.open = false; }));
   // menu một hàng: mép mờ khi còn mục bị khuất, đưa mục đang mở vào tầm nhìn
   const nv = document.querySelector('header nav');
   if (nv) {

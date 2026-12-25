@@ -473,6 +473,16 @@ def toc_html(tokens):
     return f'<nav class="toc"><b>Nội dung</b><ul>{"".join(items)}</ul></nav>' if items else ""
 
 
+def mtoc_html(tokens):
+    """Mục lục thu gọn đầu bài cho màn hình hẹp (cột mục lục bên phải bị ẩn dưới 1100px)."""
+    h2 = [t for t in tokens if t["level"] == 2]
+    if len(h2) < 3:
+        return ""
+    items = "".join(f'<li><a href="#{t["id"]}">{t["name"]}</a></li>' for t in h2)
+    return (f'<details class="mtoc"><summary><span>Nội dung bài</span><small>{len(h2)} mục</small></summary>'
+            f'<ul>{items}</ul></details>')
+
+
 
 def flow_strip(P):
     steps = P.get("flow") or []
@@ -878,7 +888,7 @@ def build():
                 bottom = f'<div class="pager">{prev_}{next_}</div>'
             meta = f'<a href="{BASE}{sec["dir"]}/">{e(sec["name"])}</a>' + (f' · {fmt(p["date"])}' if p["date"] else "")
             body = (f'<div class="post"><div><article><h1>{e(p["title"])}</h1><div class="meta">{meta}<br>{tag_links(p["tags"])}</div>'
-                    f'{top}{p["body"]}</article>{bottom}</div>{toc_html(p["toc"])}</div>')
+                    f'{top}{mtoc_html(p["toc"])}{p["body"]}</article>{bottom}</div>{toc_html(p["toc"])}</div>')
             write(p["out"], p["title"], body, sec["dir"], p["summary"] or None,
                   image=card(p["out"].parent / "og.jpg", p["title"], sec["name"]), article=(p["date"], sec["name"], p["tags"]))
         if sec["dir"] == pmap_sec and pmap_head:

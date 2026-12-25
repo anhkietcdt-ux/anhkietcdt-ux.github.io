@@ -507,6 +507,23 @@ background:linear-gradient(to left,rgba(31,42,54,.16),rgba(31,42,54,0))}
 @media(prefers-color-scheme:dark){.admonition.warning{background:color-mix(in srgb,var(--org) 12%,var(--card))}}
 .admonition p{margin:.3em 0 .5em}.admonition ul{margin:.2em 0 .5em}
 .toc a.act{color:var(--org);font-weight:700}
+/* mục lục thu gọn đầu bài (màn hình hẹp) */
+.mtoc{display:none;margin:0 0 26px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-size:15px}
+.mtoc summary{list-style:none;display:flex;align-items:center;gap:10px;padding:11px 16px;cursor:pointer;font-weight:700;color:var(--fg)}
+.mtoc summary::-webkit-details-marker{display:none}
+.mtoc summary::before{content:"";width:16px;height:16px;flex:none;background:var(--acc);
+-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 3h12M2 8h12M2 13h8' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 3h12M2 8h12M2 13h8' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.mtoc summary small{margin-left:auto;color:var(--mute);font-weight:600;font-size:13px}
+.mtoc summary::after{content:"";width:8px;height:8px;flex:none;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+.mtoc[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+.mtoc[open] summary{border-bottom:1px solid var(--line)}
+.mtoc ul{list-style:none;margin:0;padding:4px 16px 8px;max-height:min(60vh,420px);overflow:auto}
+.mtoc li{margin:0;border-top:1px dashed var(--line)}.mtoc li:first-child{border-top:0}
+.mtoc a{display:block;padding:9px 0;line-height:1.4;color:var(--fg)}
+.mtoc a:hover,.mtoc a:focus-visible{color:var(--acc)}
+@media(max-width:1100px){.mtoc{display:block}}
+@media(prefers-reduced-motion:reduce){.mtoc summary::after{transition:none}}
 /* hộp luồng đọc đầu bài */
 .path{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:4px 0 28px;padding:12px 16px;border-radius:14px;
 background:color-mix(in srgb,var(--c) 8%,var(--card));border:1px solid color-mix(in srgb,var(--c) 30%,var(--line));font-size:14px}
