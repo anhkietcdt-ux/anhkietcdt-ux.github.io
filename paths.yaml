@@ -48,7 +48,7 @@ sections:
         icon: "💿"
         color: "#8a5cc2"
         desc: "Wafer trước khi tới line: bumping, mài mỏng, cắt die."
-        posts: [bumping]
+        posts: [bumping, back-grinding]
       - key: test
         name: "Test"
         icon: "🧪"

@@ -240,6 +240,7 @@ Khi lắp máy và buyoff:
 !!! note "Đọc thêm"
     - [Dicing – cắt strip thành từng package](/back-end/dicing/)
     - [Package mount – dán strip lên tape và ring frame](/back-end/package-mount/)
+    - [Back Grinding – mài mỏng wafer, dán tape bảo vệ và giảm ứng suất](/back-end/back-grinding/)
     - [Dicing Utilities – bộ bơm CO2 và hệ tái chế nước](/back-end/tien-ich/)
     - [Bản đồ vật tư và facility theo từng công đoạn](/material/ban-do-vat-tu/)
     - [Quản lý thay đổi: FSE được đổi gì trên máy và phải báo ai](/chat-luong/quan-ly-thay-doi/)

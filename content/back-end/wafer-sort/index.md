@@ -190,12 +190,13 @@ Chu kỳ cụ thể theo khuyến cáo của hãng máy, hãng card và quy đ�
 ## 10. Liên hệ với các công đoạn khác
 
 - **Wafer Bumping.** Sort thường làm sau bumping, nên kim chạm thẳng lên bump. Đỉnh bump bị móp có thể cần reflow lại.
-- **Back Grinding và Wafer Dicing.** Sau sort, wafer được mài mỏng và cắt. Map phải đi theo wafer qua các bước này mà không đổi hướng hay gốc tọa độ. Lưu ý: bài [Dicing](/back-end/dicing/) trên site này là cắt strip sau đóng gói, khác với cắt wafer.
+- **Back Grinding và Wafer Dicing.** Sau sort, wafer được [mài mỏng](/back-end/back-grinding/) và cắt. Map phải đi theo wafer qua các bước này mà không đổi hướng hay gốc tọa độ. Lưu ý: bài [Dicing](/back-end/dicing/) trên site này là cắt strip sau đóng gói, khác với cắt wafer.
 - **Flip Chip Mounter.** Đọc map để chỉ lấy die đạt. Sai hướng map là lỗi nghiêm trọng vì gắn die xấu vào substrate tốt.
 - **Test cuối.** Die đạt ở sort vẫn có thể hỏng sau đóng gói. Khi khách cần die trần chắc chắn tốt (**KGD**, known good die), yêu cầu test và sàng lọc ở mức die sẽ cao hơn; JEDEC có tài liệu hướng dẫn mua die trần (JESD49) từ năm 1996.
 
 !!! note "Đọc thêm"
     - [Wafer Bumping – tạo bump cho die flip chip](/back-end/bumping/) – chặng ngay trước wafer sort
+    - [Back Grinding – mài mỏng wafer](/back-end/back-grinding/) – chặng ngay sau wafer sort
     - [Flip Chip Mounter](/back-end/flip-chip-mounter/) – nơi wafer map được dùng
     - [Xử lý lỗi máy gắn flip chip](/ghi-chep/xu-ly-loi-flip-chip-mounter/) – khi không đọc được map hoặc lấy nhầm die
     - [Vòng đời một con chip](/vong-doi/)

@@ -37,7 +37,8 @@
   branch: wafer-prep
   title: "Back Grinding: mài mỏng wafer, dán tape bảo vệ và giảm ứng suất"
   ghi_chu: "Tape bảo vệ mặt trước, mài thô/mài tinh, stress relief, đo độ dày, cong vênh wafer mỏng, DBG (dicing before grinding) ở mức tổng quan."
-  status: cho
+  status: xong
+  ngay: 2026-12-26
 
 - slug: chat-luong/5s-tpm
   branch: lean
