@@ -124,9 +124,12 @@ stages:
       - "Rửa flux, bơm underfill, đúc khuôn EMC, gắn bi hàn, khắc laser, cắt tách thành từng unit."
     inputs: ["Die đã sort", "Substrate", "Kem hàn", "Underfill", "EMC", "Bi hàn"]
     tools: ["Printer + SPI", "Flip chip mounter", "Lò reflow", "Dispenser", "Máy đúc", "Ball mounter", "Dicing saw"]
-    vn_text: "Đây là thế mạnh rõ nhất của Việt Nam: 14 dự án đóng gói và kiểm thử tính đến 12/2026, trong đó có những nhà máy back-end lớn nhất của các tập đoàn nước ngoài. Mục tiêu tới 2030 là 10 nhà máy đóng gói và kiểm thử."
+    vn_text: "Đây là thế mạnh rõ nhất của Việt Nam: 14 dự án đóng gói và kiểm thử tính đến 12/2026, trong đó có những nhà máy back-end lớn nhất của các tập đoàn nước ngoài. Mục tiêu tới 2030 là 10 nhà máy đóng gói và kiểm thử, nay số nhà máy đã vượt mốc này. Theo báo cáo của OECD (11/2026), năm 2024 Việt Nam là nước xuất khẩu chip lớn thứ 8 thế giới (tăng từ hạng 11), chiếm 2,4% xuất khẩu chip toàn cầu; sản xuất vẫn tập trung chủ yếu ở lắp ráp, kiểm thử và đóng gói."
     src:
       - {t: "VietNamNet, 12/2026", u: "https://vietnamnet.vn/en/vietnam-s-semiconductor-revenue-projected-to-exceed-23-billion-usd-in-2026-2582019.html"}
+      - {t: "SGGP, 12/2026", u: "https://www.sggp.org.vn/viet-nam-tung-buoc-nang-vi-the-trong-chuoi-gia-tri-ban-dan-toan-cau-post888545.html"}
+      - {t: "VietnamPlus, 11/2026", u: "https://en.vietnamplus.vn/vietnam-ranks-among-worlds-leading-chip-exporters-post356272.vnp"}
+      - {t: "OECD, 11/2026", u: "https://www.oecd.org/en/publications/promoting-the-development-of-the-semiconductor-ecosystem-in-viet-nam_f2037017-en/full-report/executive-summary_8678d7b3.html"}
       - {t: "SEMI", u: "https://www.semi.org/sea/taxonomy/term/46891?page=1"}
       - {t: "Tiền Phong, 12/2026", u: "https://tienphong.vn/nganh-ban-dan-viet-nam-huong-den-muc-tieu-thu-25-ty-usd-vao-nam-2030-post1899831.tpo"}
   - key: test
