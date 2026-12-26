@@ -33,6 +33,12 @@ sections:
           - {label: "Molding", icon: molding, soon: true}
           - {label: "Ball Mount", icon: ball, soon: true}
           - {post: xu-ly-loi-uva, label: "UVA", icon: cure}
+      - key: nen-tang-ky-thuat
+        name: "Nền tảng kỹ thuật"
+        icon: "📷"
+        color: "#6a4fb3"
+        desc: "Kiến thức dùng chung cho nhiều máy: vision, chuyển động, chân không, khí nén, điện."
+        posts: [vision-chinh-recipe]
       - key: con-nguoi
         name: "Làm việc với con người"
         icon: "🤝"
