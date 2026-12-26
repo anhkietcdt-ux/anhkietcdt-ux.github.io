@@ -63,8 +63,10 @@ stages:
       - "Bản thử (prototype) thường đi theo MPW: nhiều thiết kế của nhiều đơn vị ghép chung một lượt wafer để chia chi phí."
     inputs: ["File GDSII", "Tấm thạch anh làm mask"]
     tools: ["Máy ghi mask", "Máy soi & sửa mask"]
-    vn_text: "Các đơn vị thiết kế trong nước chủ yếu phải đặt sản xuất thử ở fab nước ngoài. Từ 26/6/2026 có Trung tâm quốc gia hỗ trợ sản xuất thử chip, điều phối tape-out theo mô hình MPW; giai đoạn 2026–2027 Nhà nước hỗ trợ 100% chi phí sản xuất thử. Ngay đợt đầu đã có 12 đơn vị đăng ký sản xuất thử khoảng 30.000 chip."
+    vn_text: "Các đơn vị thiết kế trong nước chủ yếu phải đặt sản xuất thử ở fab nước ngoài. Từ 26/6/2026 có Trung tâm quốc gia hỗ trợ sản xuất thử chip, điều phối tape-out theo mô hình MPW; giai đoạn 2026–2027 Nhà nước hỗ trợ 100% chi phí sản xuất thử. Ngay đợt đầu đã có 12 đơn vị đăng ký sản xuất thử khoảng 30.000 chip. Từ 15/12/2026, mẫu thử còn có thể đóng gói trong nước: một phòng thí nghiệm đóng gói tiên tiến theo mô hình Fab-Lab, đối tác của Trung tâm, khánh thành giai đoạn 1 tại Đà Nẵng. Giai đoạn đầu phòng thí nghiệm gắn chip lên đế (Chip-on-Substrate) cho FCBGA, công suất tạo mẫu khoảng 3 triệu sản phẩm mỗi năm; từ 2027 hướng tới Chip-on-Wafer, RDL nhiều lớp và đóng gói 2.5D/3D."
     src:
+      - {t: "VnExpress, 12/2026", u: "https://vnexpress.net/phong-thi-nghiem-dong-goi-vi-mach-tien-tien-bat-dau-van-hanh-5156325.html"}
+      - {t: "SGGP, 12/2026", u: "https://www.sggp.org.vn/thu-tuong-le-minh-hung-du-le-khanh-thanh-phong-thi-nghiem-dong-goi-chip-ban-dan-tai-da-nang-post886845.html"}
       - {t: "Nhân Dân, 06/2026", u: "https://nhandan.vn/post-971627.html"}
       - {t: "VietNamNet, 06/2026", u: "https://vietnamnet.vn/ra-mat-trung-tam-quoc-gia-ho-tro-san-xuat-thu-chip-ban-dan-2529625.html"}
       - {t: "VietnamPlus, 06/2026", u: "https://www.vietnamplus.vn/viet-nam-lan-dau-co-trung-tam-ho-tro-san-xuat-thu-chip-ban-dan-post1120604.vnp"}
