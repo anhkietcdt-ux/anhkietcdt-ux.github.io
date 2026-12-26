@@ -60,7 +60,7 @@ Cách đọc các dạng cơ bản:
 Một vài điểm thực tế khi đo:
 
 - **Đặt giới hạn dòng (compliance) và quét từ thấp lên.** Một bài của một nhà sản xuất thiết bị đo lưu ý rằng vượt điện áp đánh thủng sẽ gây dòng lớn và thoát nhiệt. Với mẫu FA, mục tiêu là thấy hình dạng đường, không phải tìm giới hạn chịu đựng. Nếu cần đo ở dòng cao, đo dạng xung ngắn giúp mẫu ít nóng hơn so với quét liên tục.
-- **Đường I–V bình thường chưa chắc mẫu tốt.** Cùng bài trên Electronic Design có ví dụ kim loại bên trong bị chảy do nhiệt nhưng đo giữa các chân không thấy gì bất thường; phải decap và soi SEM mới thấy. Khi đó cần thêm phép thử chức năng hoặc đo dòng nguồn.
+- **Đường I–V bình thường chưa chắc mẫu tốt.** Cùng bài trên Electronic Design lưu ý: kim loại bên trong bị nhiệt làm chảy có thể không làm đường I–V giữa các chân hiện hở hay ngắn; phải decap và soi SEM mới thấy lớp kim loại bị cháy. Khi đó cần thêm phép thử chức năng hoặc đo dòng nguồn.
 - **Lỗi ngắt quãng.** Nếu lỗi chỉ xuất hiện ở nhiệt độ nào đó, đo ở nhiệt phòng có thể không thấy. Báo cáo nên ghi rõ đo ở điều kiện nào, và hỏi lại điều kiện lúc mẫu hỏng (bài [quy trình FA](/chat-luong/fa-quy-trinh/) mục "không tìm thấy lỗi").
 - **Ghi chân tham chiếu.** "Chân 12 hở" chưa đủ; phải ghi "chân 12 so với GND hở, so với VDD bình thường" thì người đọc mới suy ra được chỗ hở nằm ở dây hay ở diode.
 
@@ -77,9 +77,9 @@ Curve trace cho biết chân 12 hở. TDR (time domain reflectometry, đo phản
 Khoảng cách tới chỗ lỗi tính từ thời gian khứ hồi: d = v·Δt/2, với v là vận tốc tín hiệu trong vật liệu, v = c/√ε_eff. Ví dụ minh họa: nếu hằng số điện môi hiệu dụng là 3,5 thì v khoảng 0,16 mm/ps, tức mỗi milimet đường dẫn tốn khoảng 12,5 ps khứ hồi. Trên thực tế ε_eff thay đổi theo từng đoạn (substrate, dây, die) nên người phân tích không tính khoảng cách tuyệt đối mà so với các mốc tham chiếu:
 
 - **Mẫu tốt cùng loại:** chỗ đường của mẫu hỏng tách ra khỏi đường mẫu tốt là chỗ lỗi.
-- **Substrate trần** (chưa gắn die) hoặc mẫu đã gỡ bớt một phần: cho biết mốc "hết substrate" nằm ở đâu trên trục thời gian. Một bài ISTFA 2023 của một hãng chip mô tả cách chia đôi như vậy: lấy substrate trần làm mốc, lỗi trước mốc là ở package, sau mốc là ở bump hoặc die; vị trí nghi ngờ sau đó được xác nhận bằng X-ray 3D và cắt FIB.
+- **Substrate trần** (chưa gắn die) hoặc mẫu đã gỡ bớt một phần: cho biết mốc "hết substrate" nằm ở đâu trên trục thời gian. Một bài ISTFA 2023 của một hãng chip mô tả cách chia đôi như vậy: lấy substrate trần làm mốc, lỗi trước mốc là ở package, sau mốc là ở bump, lớp phân bố lại (RDL) hoặc die. Trong một ca của bài, vị trí nghi ngờ được xác nhận bằng X-ray 3D rồi cắt FIB; các ca khác xác nhận bằng CSAM, mài song song hoặc gỡ die rồi soi quang học.
 
-Về độ phân giải: một tài liệu của một trung tâm thử nghiệm ghi khoảng 750 µm với hệ đo có rise time 12 ps. Hệ TDR dùng xung quang điện cho đóng gói tiên tiến được một nhà sản xuất công bố độ phân giải dưới 5–10 µm, tùy khoảng thời gian đo. Với package dây bond thông thường, TDR thường đủ để phân biệt lỗi ở khung/substrate, ở dây hay ở phía die. Với flip chip và đóng gói 2.5D thì cần hệ đo phân giải cao hơn.
+Về độ phân giải: một tài liệu của một trung tâm thử nghiệm ghi khoảng 750 µm với hệ đo có rise time 12 ps. Catalog một hệ TDR xung ngắn cho đóng gói tiên tiến (nay đã ngừng bán) ghi độ phân giải dưới 5 µm trong khoảng 0–800 ps và dưới 10 µm trong khoảng 800–1.500 ps của trục thời gian. Bài ISTFA ở trên dùng EOTPR, một dạng TDR dùng xung terahertz tạo bằng kỹ thuật điện–quang. Với package dây bond thông thường, TDR thường đủ để phân biệt lỗi ở khung/substrate, ở dây hay ở phía die. Với flip chip và đóng gói 2.5D thì cần hệ đo phân giải cao hơn.
 
 ## 5. X-ray 2D và CT: thấy kim loại, khó thấy khe hở
 
@@ -96,8 +96,8 @@ Giới hạn cần biết trước khi tin vào một ảnh X-ray "không thấy
 - **Vật liệu cản tia gần nhau thì khó tách.** Dây đồng là vật liệu tương phản thấp trên ảnh X-ray, theo một bài trên SemiEngineering về kiểm tra dây bond, nên khó đo kích thước dây. Dây đồng trên khung đồng còn khó hơn vì dây và khung cùng vật liệu. Dây vàng trên khung đồng thì rõ hơn nhiều.
 - **Tách lớp mỏng thường không thấy.** Khe khí giữa keo đúc và die hầu như không làm thay đổi lượng tia đi qua. Một bài tổng quan về X-ray trong FA package nói X-ray có thể thấy một số chỗ tách nhưng siêu âm thường nhạy hơn.
 - **Lỗi điện không làm đổi hình dạng thì không thấy.** Oxide bị đánh thủng, mối nối bị rò không đổi hình dạng hình học.
-- **Độ phân giải CT phụ thuộc kích thước mẫu.** Với micro-CT thông thường, độ phân giải đến chủ yếu từ phóng đại hình học, nên mẫu phải đặt rất gần nguồn tia. Mẫu lớn (ví dụ cả một bo mạch) không đặt gần được nên phân giải kém đi, theo một ebook về FA không phá hủy của một nhà sản xuất kính hiển vi X-ray. Có khi phải cắt bớt bo cho nhỏ lại, và đó đã là một bước tác động lên mẫu.
-- **CT tốn thời gian và tăng liều.** Ebook trên có ví dụ một lần quét ở 0,7 µm/voxel mất 210 phút. Với linh kiện nhạy bức xạ, CT là lựa chọn sau cùng chứ không phải mặc định.
+- **Độ phân giải CT phụ thuộc kích thước mẫu.** Phần lớn hệ CT và micro-CT thương mại dựa vào phóng đại hình học, nên mẫu phải đặt rất gần nguồn tia. Theo tài liệu giới thiệu kính hiển vi X-ray 3D của một nhà sản xuất, độ phân giải của các hệ này giảm nhanh khi mẫu lớn hơn vài milimet. Mẫu lớn như cả một bo mạch vì vậy khó đạt phân giải cao; nếu phải cắt bớt bo cho nhỏ lại thì đó đã là một bước tác động lên mẫu.
+- **CT tốn thời gian và tăng liều.** Tài liệu trên có ví dụ một mẫu nứt bump C4 mất khoảng 4 giờ quét với cách dựng ảnh thông thường (1 giờ với thuật toán dựng ảnh mới của hãng). Với linh kiện nhạy bức xạ, CT là lựa chọn sau cùng chứ không phải mặc định.
 
 ## 6. CSAM: kỹ thuật chính để thấy tách lớp và nứt
 
@@ -118,11 +118,11 @@ Những điều cần nhớ khi đọc ảnh CSAM trong FA:
 
 | Triệu chứng ban đầu | Làm trước | Thường làm tiếp | Ghi chú |
 |---|---|---|---|
-| Hở một hoặc vài chân | Curve trace, so với mẫu tốt | TDR để biết đoạn nào; X-ray tìm dây đứt, ball bong | Dây đồng trên khung đồng: X-ray có thể không đủ tương phản |
+| Hở một hoặc vài chân | Curve trace, so với mẫu tốt | TDR để biết đoạn nào; X-ray tìm dây đứt, ball bong | Dây đồng (nhất là trên khung đồng): X-ray có thể không đủ tương phản |
 | Ngắn giữa hai chân | Curve trace từng cặp chân | X-ray tìm cầu nối, dây chạm; TDR nếu là substrate nhiều lớp | Nếu chỗ ngắn nằm trên die (ví dụ sau EOS), X-ray thường không thấy |
 | Rò nhẹ, vẫn gần trong giới hạn | Curve trace so với vài mẫu tốt | Đo theo nhiệt độ; chuyển sang khoanh vùng trên die | Không quét mạnh tay, dễ làm rò thành ngắn |
 | Hỏng sau khi hàn lên bo | Ngoại quan, CSAM | X-ray kiểm mối hàn; curve trace | Nghi hút ẩm: xem lịch sử bảo quản, MSL |
-| Hỏng sau phép thử độ tin cậy | Curve trace | CSAM so với ảnh trước phép thử; X-ray | Xem bảng cơ chế theo phép thử trong bài cơ chế hỏng |
+| Hỏng sau phép thử độ tin cậy | Curve trace | CSAM so với ảnh trước phép thử; X-ray | Xem mục "phép thử làm lộ ra" của từng cơ chế trong bài [cơ chế hỏng](/chat-luong/fa-co-che-hong/) |
 | Lỗi chức năng, chân bình thường | Phép thử chức năng, dòng nguồn | X-ray, CSAM để loại trừ package; khoanh vùng trên die | Curve trace bình thường không có nghĩa là mẫu tốt |
 
 ## 8. Phần dành cho FSE ở hiện trường
@@ -171,10 +171,10 @@ Phòng FA thường ở phía khách hoặc hãng chip. Nhưng line đóng gói 
 - Tektronix, [TDR Impedance Measurements: A Foundation for Signal Integrity](https://sites.units.it/carrato/didatt/DSE_web/modulo_carrato/doc/other_stuff/tektronix_TDR.pdf)
 - J. Y. Liao và cộng sự, ISTFA 2023, [Incorporating Time-Domain Reflectometry in Chip-Level Failure Analysis Workflow: Case Studies](https://teraview.com/wp-content/uploads/2024/02/ISTFA2023_Liao_NVIDIA_paper.pdf)
 - C2MI, [Time Domain Reflectometry (TDR)](https://www.c2mi.ca/wp-content/uploads/2017/02/Time-Domain-Reflectometry-TDR_en_0.pdf)
-- Advantest, [TS9001 TDR System (catalog)](https://www3.advantest.com/documents/11348/222433/TS9001_Catalog_EN.pdf)
+- Advantest, [TS9001 TDR System (catalog, sản phẩm đã ngừng bán)](https://www3.advantest.com/documents/11348/222433/TS9001_Catalog_EN.pdf)
 - AnySilicon, [X-Ray Inspection for Semiconductor Package Failure Analysis](https://anysilicon.com/x-ray-inspection-for-semiconductor-package-failure-analysis/)
-- CALCE, University of Maryland, [Non-Destructive Evaluation](https://calce.umd.edu/node/1429)
+- CALCE, University of Maryland, [X-Ray Microscopy](https://calce.umd.edu/node/1429)
 - K. Heyman, SemiEngineering 05/2023, [3D Structures Challenge Wire Bond Inspection](https://semiengineering.com/3d-structures-challenge-wire-bond-inspection)
-- ZEISS, [Electronics ebook: Non-destructive failure analysis](https://www.zeiss.com.sg/content/dam/rms/countries/singapore/apac/electronics-ebook-nondestructivefa.pdf)
+- ZEISS, [Basics of ZEISS 3D X-ray Microscopy for Semiconductor Package Analysis](https://www.zeiss.com.sg/content/dam/rms/countries/singapore/apac/electronics-ebook-xrm.pdf)
 - NASA JPL, NEPP 2005, [Analysis of Plastic Parts Package Delamination (JPL D-31227)](https://nepp.nasa.gov/DocUploads/A5EF85E4-08E0-47D7-92134336169C72F6/CSAM_FINAL_REPORT.pdf)
 - NSWC Crane, SD-18, [Introduction to Sonoscan: Acoustic Microscopy Theory & Operating Procedure (2003)](https://www.navsea.navy.mil/Portals/103/Documents/NSWC_Crane/SD-18/PDFs/Reports%20&%20Papers/LibraryTM2003Sonoscan.pdf)
