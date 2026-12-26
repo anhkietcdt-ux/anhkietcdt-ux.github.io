@@ -197,6 +197,7 @@ Chu kỳ cụ thể theo khuyến cáo của hãng máy, hãng card và quy đ�
 !!! note "Đọc thêm"
     - [Wafer Bumping – tạo bump cho die flip chip](/back-end/bumping/) – chặng ngay trước wafer sort
     - [Back Grinding – mài mỏng wafer](/back-end/back-grinding/) – chặng ngay sau wafer sort
+    - [Wafer map – đọc bản đồ die, từ file đến hình mẫu lỗi](/back-end/wafer-map/) – hệ tọa độ, E142, hình mẫu lỗi
     - [Flip Chip Mounter](/back-end/flip-chip-mounter/) – nơi wafer map được dùng
     - [Xử lý lỗi máy gắn flip chip](/ghi-chep/xu-ly-loi-flip-chip-mounter/) – khi không đọc được map hoặc lấy nhầm die
     - [Vòng đời một con chip](/vong-doi/)

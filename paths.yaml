@@ -54,7 +54,7 @@ sections:
         icon: "🧪"
         color: "#c0392b"
         desc: "Wafer sort, final test, burn-in: kiểm chip tốt xấu trước và sau đóng gói."
-        posts: [wafer-sort]
+        posts: [wafer-sort, wafer-map]
       - key: nen-tang
         name: "Nền tảng front-end"
         icon: "🔬"
