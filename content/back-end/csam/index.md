@@ -82,7 +82,7 @@ Vì vậy cách đặt gate và cách phán định (theo biên độ hay theo p
 
 Một số điểm cần biết:
 
-- Tiêu chuẩn IPC/JEDEC J-STD-035 khuyến nghị dùng A-scan tại từng điểm bất thường để phân biệt lỗi thật với ảnh giả, và có thể cần phân tích phá hủy để xác nhận.
+- Tiêu chuẩn IPC/JEDEC J-STD-035 khuyến nghị xem A-scan tại từng điểm bất thường để phân biệt lỗi thật với ảnh giả, và lưu ý có thể cần phân tích vật lý (ví dụ cắt mặt cắt) để xác nhận.
 - Một báo cáo của Sandia National Laboratories lưu ý: tín hiệu dội từ tách lớp, rỗ hay nứt bị đảo pha, nhưng **lớp phủ trên die và bọt nước** cũng có thể gây đảo pha giả.
 - Đảo pha không phân biệt được rỗ khí và tách lớp, vì cả hai đều là khe khí. Phải dựa vào hình dạng và vị trí.
 
@@ -106,7 +106,7 @@ Tần số càng cao thì bước sóng càng ngắn, điểm hội tụ càng n
 - J-STD-035 nêu đầu dò cho ảnh dưới bề mặt có tần số trung tâm khoảng **10–200 MHz**, và khuyên chọn **tần số cao nhất** mà vẫn cho tiếng dội rõ từ mặt cần soi.
 - Để hình dung: vận tốc âm trong nước khoảng 1.480 m/s, nên bước sóng trong nước khoảng 30 µm ở 50 MHz và khoảng 6 µm ở 230 MHz (tính minh họa).
 - Một nghiên cứu soi bump flip chip (pitch 254 µm) đã thử đầu dò 50, 100 và 230 MHz, và cho ảnh tốt nhất ở 230 MHz; điểm hội tụ của đầu dò 230 MHz là khoảng 32 µm. Nghiên cứu cũng ghi nhận vùng mép die bị tối, khó chẩn đoán bump ở mép.
-- Một bài phân tích lỗi cho thấy: với mẫu flip chip đã đúc mold, X-ray thấy được chập mạch nhưng không thấy rỗ underfill; siêu âm quét qua lớp mold thì thấy. Mài bỏ lớp mold cho phép dùng đầu dò tần số cao hơn và ảnh rõ hơn.
+- Một bài phân tích lỗi cho thấy: với mẫu flip chip đã đúc mold, X-ray thấy được chập mạch nhưng không thấy rỗ underfill; siêu âm quét qua lớp mold thì thấy. Mặt mold nhám và cong nên chưa dùng được đầu dò tần số cao; mài nhẹ bỏ lớp mold (một bước phá hủy) mới cho phép dùng đầu dò tần số cao hơn và ảnh rõ hơn nhiều.
 
 Bài học cho flip chip trước khi đúc mold: quét từ **mặt lưng die** (silicon truyền âm tốt), dùng tần số cao nhất mà tín hiệu mặt die/underfill vẫn rõ. Sau khi đã đúc mold, lớp mold hấp thụ nhiều hơn, thường phải hạ tần số.
 
@@ -185,7 +185,7 @@ Recipe CSAM lưu cài đặt cho **một tổ hợp sản phẩm (die, substrate
 
 ## 5. Đọc ảnh và tránh ảnh giả
 
-Theo J-STD-035, mỗi điểm bất thường trên C-scan nên được kiểm tra bằng A-scan, và khi cần thì xác nhận bằng phân tích phá hủy. Những ảnh giả hay gặp:
+Theo J-STD-035, mỗi điểm bất thường trên C-scan nên được kiểm tra bằng A-scan, và khi cần thì xác nhận bằng phân tích vật lý. Những ảnh giả hay gặp:
 
 | Ảnh giả | Trông như thế nào | Cách nhận ra |
 |---|---|---|
@@ -209,6 +209,11 @@ Theo J-STD-035, mỗi điểm bất thường trên C-scan nên được kiểm 
 | Giá giữ mẫu | Mẫu nổi, rung, nghiêng | Kiểm tra kẹp, hút, mặt đỡ |
 | Bộ thổi khô | Strip ra còn ướt | Kiểm tra khí, vòi thổi, thời gian sấy |
 | Bể và đường ống | Cặn, rêu, hạt bẩn | Vệ sinh theo lịch |
+
+!!! warning "An toàn khi bảo dưỡng"
+    - Dừng máy và LOTO (cắt điện, khóa, treo thẻ; xả khí nén nếu máy có kẹp, hút bằng khí) trước khi thò tay vào vùng gantry, bể nước hay tháo đầu dò. Máy có nước gần thiết bị điện: lau khô nước tràn, kiểm tra nắp che, dây cáp và ổ cắm trước khi cấp điện lại.
+    - Không bypass công tắc cửa hay nắp che để quan sát gantry chạy. Cần chạy thử khi mở cửa thì dùng chế độ bảo dưỡng tốc độ thấp do hãng cung cấp, theo quy định an toàn của nhà máy.
+    - Đầu dò và thấu kính dễ hỏng: tháo lắp theo hướng dẫn của hãng, không chạm tay vào mặt thấu kính, tránh va đầu dò vào mẫu hoặc thành bể khi jog trục Z.
 
 ## 7. Lỗi thường gặp và nguyên nhân
 
