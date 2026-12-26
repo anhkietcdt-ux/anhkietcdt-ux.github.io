@@ -92,6 +92,7 @@ Cách kiểm tra lại một kết luận nguyên nhân gốc hiệu quả nhấ
 ## Đọc thêm
 
 - [Cơ chế hỏng của package: popcorn, IMC, ăn mòn, mỏi mối hàn, EOS](/chat-luong/fa-co-che-hong/)
+- [FA không phá hủy: ngoại quan, curve trace, X-ray/CT, CSAM, TDR](/chat-luong/fa-khong-pha-huy/)
 - [Tư duy 8D](/ghi-chep/tu-duy-8d/)
 - [CSAM – soi rỗ và tách lớp bằng siêu âm](/back-end/csam/) · [X-ray](/back-end/x-ray/)
 

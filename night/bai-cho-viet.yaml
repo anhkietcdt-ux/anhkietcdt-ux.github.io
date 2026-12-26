@@ -44,7 +44,8 @@
   branch: failure-analysis
   title: "FA không phá hủy: ngoại quan, curve trace, X-ray/CT, CSAM, TDR"
   ghi_chu: "Chuyên đề Failure Analysis (Chris yêu cầu 26/12). Mỗi kỹ thuật: nguyên lý ngắn, thấy được gì, giới hạn (dây Cu trên khung Cu với X-ray, mẫu nhạy ẩm với CSAM), cách đọc đường I-V hở/ngắn/rò. Liên kết bài fa-quy-trinh, fa-co-che-hong, back-end/x-ray, back-end/csam. Không lặp lại phần máy trong line."
-  status: cho
+  status: xong
+  ngay: 2026-12-27
 
 - slug: chat-luong/fa-do-tin-cay
   branch: failure-analysis

@@ -168,7 +168,7 @@ sections:
         icon: "🔬"
         color: "#b24b3c"
         desc: "Phân tích hỏng hóc: quy trình, kỹ thuật, cơ chế hỏng của package và cách lần ngược về máy."
-        posts: [fa-quy-trinh, fa-co-che-hong]
+        posts: [fa-quy-trinh, fa-co-che-hong, fa-khong-pha-huy]
 
 # Khối "Bắt đầu từ đâu?" ở trang chủ
 start:
