@@ -677,3 +677,14 @@ article li>p{margin:.2em 0}
 .admonition{--adi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 4.2a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6zM8.6 9h2.8v6.2H8.6z'/%3E%3C/svg%3E")}
 .admonition.tip{--adi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1a6.3 6.3 0 0 0-3.8 11.3c.6.5 1 1.1 1 1.8V15h5.6v-.9c0-.7.4-1.3 1-1.8A6.3 6.3 0 0 0 10 1zM7.3 16.3h5.4v1.1a1.6 1.6 0 0 1-1.6 1.6H8.9a1.6 1.6 0 0 1-1.6-1.6z'/%3E%3C/svg%3E")}
 .admonition:is(.warning,.caution,.danger,.error){--adi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.2c.6 0 1.1.3 1.4.8l7.9 14a1.6 1.6 0 0 1-1.4 2.4H2.1a1.6 1.6 0 0 1-1.4-2.4l7.9-14c.3-.5.8-.8 1.4-.8zM8.7 6.5l.4 6.2h1.8l.4-6.2zM10 13.6a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6z'/%3E%3C/svg%3E")}
+/* nút đổi nền sáng / tối ở header (trạng thái lưu trong localStorage, build.py nhân bản các khối nền tối cho html[data-theme]) */
+.thm{flex:0 0 auto;display:inline-grid;place-items:center;width:36px;height:36px;padding:0;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--mute);cursor:pointer;transition:color .2s,border-color .2s,box-shadow .2s,transform .3s}
+.thm:hover{color:var(--org);border-color:var(--org)}
+.thm:focus-visible{outline:none;border-color:var(--org);box-shadow:0 0 0 4px rgba(232,115,26,.18)}
+.thm:active{transform:rotate(-25deg)}
+.thm svg{grid-area:1/1;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:opacity .25s,transform .35s}
+.thm .thm-moon{fill:currentColor;stroke:none}
+.thm .thm-sun{opacity:0;transform:rotate(-60deg) scale(.6)}
+@media(prefers-color-scheme:dark){.thm .thm-moon{opacity:0;transform:rotate(60deg) scale(.6)}.thm .thm-sun{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.thm,.thm svg{transition:none}}
+@media(max-width:600px){.thm{width:34px;height:34px}}

@@ -51,6 +51,21 @@
     if (/[?&]thoat\b/.test(location.search)) localStorage.removeItem('chris-edit');
     if (localStorage.getItem('chris-edit') === '1') document.documentElement.classList.add('edit-on');
   } catch (e) {}
+  // nút đổi nền sáng / tối (nhớ lựa chọn của người xem; không có localStorage thì chỉ đổi trong trang)
+  const thm = document.querySelector('.thm');
+  if (thm) {
+    const root = document.documentElement, os = matchMedia('(prefers-color-scheme: dark)');
+    const cur = () => root.getAttribute('data-theme') || (os.matches ? 'dark' : 'light');
+    const lbl = () => { const d = cur() === 'dark'; thm.setAttribute('aria-label', d ? 'Chuyển sang nền sáng' : 'Chuyển sang nền tối'); thm.title = thm.getAttribute('aria-label'); };
+    thm.addEventListener('click', () => {
+      const next = cur() === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('chris-theme', next); } catch (e) {}
+      lbl();
+    });
+    if (os.addEventListener) os.addEventListener('change', lbl);
+    lbl();
+  }
   // chọn luồng ở trang chủ
   document.querySelectorAll('.sopt').forEach(btn => btn.addEventListener('click', () => {
     document.querySelectorAll('.sopt').forEach(x => { x.classList.toggle('on', x === btn); x.setAttribute('aria-selected', x === btn); });

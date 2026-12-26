@@ -165,17 +165,83 @@ def card(path: Path, title, label):
     return BASE + path.relative_to(OUT).as_posix()
 
 
+# Nút sáng/tối: không áp cho các trang có giao diện riêng (du lịch, báo cáo ngày, chánh pháp, CV) — các trang đó theo hệ điều hành như cũ
+NO_THEME = ("du-lich", "bao-cao-ngay", "chanh-phap", "cv")
+THEME_HEAD = ("<script>try{var t=localStorage.getItem('chris-theme');"
+              "if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>")
+THEME_BTN = ('<button class="thm" type="button" aria-label="Đổi nền sáng / tối" title="Đổi nền sáng / tối">'
+             '<svg class="thm-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>'
+             '<svg class="thm-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/>'
+             '<path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>')
+
+
+def theme_css(css: str) -> str:
+    """Mỗi khối @media(prefers-color-scheme:dark) → (1) chỉ áp khi người xem chưa chọn nền sáng,
+    (2) thêm bản sao áp khi người xem chọn nền tối (html[data-theme=dark]). Dùng :where() để giữ nguyên độ ưu tiên."""
+    def split_top(s, ch=","):
+        out, depth, cur = [], 0, ""
+        for c in s:
+            depth += c in "([" ; depth -= c in ")]"
+            if c == ch and depth == 0:
+                out.append(cur); cur = ""
+            else:
+                cur += c
+        return out + [cur]
+
+    def pre(sel, cond):
+        sel = sel.strip()
+        if not sel:
+            return sel
+        if sel.startswith(":root"):
+            return f":root:where({cond})" + sel[5:]
+        if re.match(r"html(?![\w-])", sel):
+            return f"html:where({cond})" + sel[4:]
+        return f":where(html{cond}) {sel}"
+
+    def rules(block, cond):
+        out, i = [], 0
+        while i < len(block):
+            j = block.find("{", i)
+            if j < 0:
+                break
+            depth, k = 1, j + 1
+            while depth:
+                depth += (block[k] == "{") - (block[k] == "}"); k += 1
+            sel, body = block[i:j], block[j:k]
+            if sel.strip().startswith("@"):
+                out.append(sel + "{" + rules(body[1:-1], cond) + "}")
+            else:
+                out.append(",".join(pre(s, cond) for s in split_top(sel)) + body)
+            i = k
+        return "".join(out)
+
+    res, pos = [], 0
+    for m in re.finditer(r"@media\s*\(\s*prefers-color-scheme\s*:\s*dark\s*\)\s*\{", css):
+        if m.start() < pos:
+            continue
+        depth, k = 1, m.end()
+        while depth:
+            depth += (css[k] == "{") - (css[k] == "}"); k += 1
+        inner = css[m.end():k - 1]
+        res.append(css[pos:m.start()])
+        res.append(m.group(0) + rules(inner, ":not([data-theme=light])") + "}" + rules(inner, "[data-theme=dark]"))
+        pos = k
+    res.append(css[pos:])
+    return "".join(res) + "\n:root:where([data-theme=dark]){color-scheme:dark}:root:where([data-theme=light]){color-scheme:light}\n"
+
+
 def write(path: Path, title, body, active, description=None, head="", image=None, article=None):
     full = f"{title} · {CFG['title']}" if title != CFG["title"] else title
     desc = e(description or CFG.get("description", ""))
+    themed = active not in NO_THEME
     doc = f"""<!doctype html><html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(full)}</title><meta name="description" content="{desc}">{social_meta(path, title, desc, image, article)}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="{BASE}assets/style.css">{head}</head><body>
+{THEME_HEAD if themed else ""}<link rel="stylesheet" href="{BASE}assets/style.css">{head}</head><body>
 <div class="bg-blobs" aria-hidden="true"><i></i><i></i><i></i></div>
-<header><div class="wrap"><a class="brand" href="{BASE}">{e(CFG['title'])}</a>
+<header><div class="wrap"><a class="brand" href="{BASE}">{e(CFG['title'])}</a>{THEME_BTN if themed else ""}
 <div class="search"><input id="q" type="search" placeholder="Tìm bài…" autocomplete="off" aria-label="Tìm bài"><div id="results"></div></div>
 <nav>{nav(active)}</nav></div></header>
 <main><div class="wrap">{body}</div></main>
@@ -854,6 +920,8 @@ def build():
         shutil.rmtree(OUT)
     OUT.mkdir()
     shutil.copytree(ASSETS, OUT / "assets")
+    css = OUT / "assets" / "style.css"
+    css.write_text(theme_css(css.read_text(encoding="utf-8")), encoding="utf-8")
     ico = OUT / "assets" / "icons.svg"  # <use> từ file ngoài không nhận class CSS → đổi sang thuộc tính
     if ico.exists():
         ico.write_text(ico.read_text(encoding="utf-8")
