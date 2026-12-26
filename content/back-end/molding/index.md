@@ -47,9 +47,9 @@ Strip ra khỏi máy đúc **chưa đóng rắn hoàn toàn**. Phần đóng r�
 
 - **Transfer hay compression:** transfer đẩy keo từ pot qua runner vào cavity. Compression rải sẵn lượng keo (dạng hạt, bột hoặc lỏng) vào cavity, rồi khép khuôn ép keo bao quanh die. Compression gần như không có dòng chảy ngang dài, không có cull và runner, hợp với package mỏng, strip hoặc panel lớn và wafer.
 - **Một pot hay nhiều plunger (multi-plunger):** nhiều pot nhỏ, mỗi pot nuôi vài cavity, cho đường chảy ngắn và đều hơn.
-- **Có màng tách khuôn (film assisted molding) hay không:** một lớp màng được hút áp sát mặt khuôn, keo không chạm thép. Màng giúp tách sản phẩm dễ, giảm làm sạch khuôn, và được dùng khi cần để lộ mặt lưng die (exposed die) mà không bị keo tràn lên.
+- **Có màng tách khuôn (film assisted molding) hay không:** một lớp màng được hút chân không áp sát mặt khuôn, keo không chạm thép. Màng giúp tách sản phẩm dễ, giảm làm sạch khuôn, và được dùng khi cần để lộ một phần die (exposed die, hoặc cửa sổ cho cảm biến) mà không bị keo tràn lên; một sáng chế mô tả màng tạo hình sẵn theo cavity, phủ lên die và giúp kín vùng kẹp để hạn chế keo rỉ ra.
 - **Đúc phủ kín (overmold) hay để lộ die (exposed die):** kiểu lộ die cần mặt khuôn ép sát mặt lưng die, nên chiều dày die, độ phẳng và lực kẹp phải được kiểm soát chặt hơn.
-- **Underfill riêng (CUF) hay underfill bằng chính keo đúc (MUF):** line trong bài này bơm underfill riêng rồi mới đúc. Với MUF, keo đúc phải chui vào khe dưới die, nên cỡ hạt độn phải nhỏ hơn nhiều so với khe và thường cần chân không.
+- **Underfill riêng (CUF) hay underfill bằng chính keo đúc (MUF):** line trong bài này bơm underfill riêng rồi mới đúc. Với MUF, keo đúc phải chui vào khe dưới die, nên cỡ hạt độn phải nhỏ hơn nhiều so với khe và thường cần chân không. Ví dụ đã công bố: một nhà sản xuất ghi cỡ hạt độn tối đa 20 µm hoặc 10 µm cho các mã MUF của mình.
 
 ## 3. Nguyên lý
 
@@ -84,7 +84,7 @@ Strip sau đúc là một tấm nhiều lớp: substrate có nhiều lớp đồ
 - **Co do đóng rắn:** keo co thể tích khi liên kết ngang.
 - **Co do nhiệt:** khi nguội từ nhiệt độ khuôn, mỗi lớp co một khác vì CTE khác nhau. Bài tổng quan đưa giá trị điển hình: silicon khoảng 4 ppm/°C, đồng khoảng 17 ppm/°C, EMC khoảng 7–9 ppm/°C. Trên nhiệt độ chuyển thủy tinh (Tg), CTE của EMC tăng lên nhiều lần.
 
-Strip cong làm kẹt ở loader, hút không phẳng ở máy gắn bi, lệch tiêu cự ở máy khắc laser. Cong vênh của package ở nhiệt độ reflow được đo bằng phương pháp **shadow moiré** theo JEDEC JESD22-B112; JEITA ED-7306 cho phép thêm phương pháp phản xạ laser và có giới hạn cong cho phép với BGA, FBGA.
+Strip cong làm kẹt ở loader, hút không phẳng ở máy gắn bi, lệch tiêu cự ở máy khắc laser. Cong vênh của package ở nhiệt độ reflow được đo theo JEDEC **JESD22-B112** (bản hiện hành B112C, 11/2023). JEITA ED-7306 dựa trên JESD22-B112: bản JEDEC mà ED-7306 đối chiếu chỉ dùng **shadow moiré**, còn ED-7306 cho phép thêm phương pháp phản xạ laser, định nghĩa vùng đo và có bảng giới hạn cong cho phép với BGA, FBGA theo bước bi.
 
 ## 4. Recipe đúc
 
@@ -146,7 +146,7 @@ Recipe đúc lưu cài đặt cho **một tổ hợp sản phẩm (substrate, di
 
 ### Ví dụ thông số đã công bố
 
-**Datasheet một loại EMC thông dụng** (Loctite Hysol GR640HV, theo trang của nhà phân phối). Đây là keo cho package nói chung, không riêng flip chip; EMC dùng cho sản phẩm thật phải lấy theo datasheet của chính mã keo đó.
+**Datasheet một loại EMC thông dụng** (Loctite Hysol GR640HV, theo trang của nhà phân phối). Đây là keo transfer molding cho package rời cỡ nhỏ (SOT, SOD, SMA/SMB), không phải keo cho flip chip; bảng chỉ để thấy datasheet EMC ghi những gì. EMC dùng cho sản phẩm thật phải lấy theo datasheet của chính mã keo đó.
 
 | Hạng mục | Giá trị trong nguồn |
 |---|---|
@@ -185,9 +185,12 @@ Mold Cure Oven là lò đối lưu, chứa nhiều magazine strip cùng lúc, ch
 
 Chất tách khuôn nội (thường là sáp carnauba) có sẵn trong EMC thoát ra bề mặt khi đóng rắn. Theo thời gian, lớp này bị oxy hóa thành vết ố cứng trên mặt khuôn, cùng với cặn keo làm tắc vent. Vì vậy khuôn cần **làm sạch định kỳ**:
 
-- **Làm sạch bằng keo melamine:** đúc vài lần bằng hợp chất melamine thay cho EMC. Một hướng dẫn của nhà cung cấp vật liệu nêu cách làm với khuôn transfer: dùng điều kiện đúc bình thường, nhiệt độ khoảng 170–180 °C, mỗi lần khoảng 5 phút, lấy ra kiểm tra và lặp lại tới khi sạch. Melamine sinh formaldehyde khi đóng rắn, nên cần hút khí tốt.
+- **Làm sạch bằng keo melamine:** đúc vài lần bằng hợp chất melamine thay cho EMC. Một hướng dẫn của nhà cung cấp vật liệu nêu cách làm với khuôn transfer: dùng điều kiện đúc bình thường, nhiệt độ khoảng 170–180 °C, mỗi lần khoảng 5 phút, lấy ra kiểm tra và lặp lại tới khi sạch. Melamine giải phóng formaldehyde khi đóng rắn; hơi này có hại cho sức khỏe, REACH xếp formaldehyde vào nhóm chất rất đáng lo ngại và ngành đang dần chuyển sang vật liệu làm sạch khác. Cần hút khí tốt tại khuôn và đồ bảo hộ theo SDS của vật liệu.
 - **Phục hồi lớp tách khuôn:** sau khi làm sạch, mặt khuôn mất lớp sáp nên strip dễ dính. Nhiều nơi chạy vài lần với vật liệu "điều hòa" khuôn hoặc keo có nhiều chất tách trước khi chạy hàng; quy trình cụ thể theo nhà cung cấp vật liệu và hãng máy.
 - **Không cạo khuôn bằng dụng cụ cứng:** mặt khuôn và mép vent rất dễ trầy; vent mòn là bavia vĩnh viễn.
+
+!!! warning "An toàn khi làm việc trong vùng khuôn"
+    Press có lực kẹp lớn và khuôn luôn nóng (thường quanh 175 °C, khi làm sạch melamine cũng 170–180 °C). Trước khi đưa tay hay dụng cụ vào giữa hai khuôn để làm sạch, kiểm tra vent hay gỡ strip kẹt: dừng máy theo quy trình, khóa năng lượng (LOTO) cho cả truyền động press, transfer và khí nén, xác nhận bàn ép không thể di chuyển; dùng găng và dụng cụ chịu nhiệt. Không bypass cửa an toàn hay công tắc hai tay để thao tác khi press còn cấp năng lượng.
 
 | Bộ phận | Dấu hiệu cần xử lý | Hướng xử lý |
 |---|---|---|
@@ -220,12 +223,17 @@ Chất tách khuôn nội (thường là sáp carnauba) có sẵn trong EMC tho�
     - [EMC: bảo quản lạnh, rã đông, floor life, gel time và spiral flow](/material/emc/) – vật liệu đúc từ kho lạnh tới pot
     - [Bản đồ vật tư và facility theo từng công đoạn](/material/ban-do-vat-tu/)
     - [CSAM](/back-end/csam/)
+    - [Ball Mounter](/back-end/ball-mounter/) – công đoạn ngay sau, nơi cong vênh strip lộ ra rõ nhất
+    - [Cơ chế hỏng của package](/chat-luong/fa-co-che-hong/) – tách lớp, popcorn: khi lỗi đúc thành lỗi ở khách hàng
 
 ## Tài liệu tham khảo
 
 - Othman và cộng sự, The International Journal of Advanced Manufacturing Technology (2026), [Epoxy molding compound encapsulation process in IC packaging: a review at wafer and component levels](https://link.springer.com/10.1007/s00170-025-17196-x) (các bước đúc transfer, nguồn gây cong vênh, CTE điển hình, các lỗi đúc)
 - CAPLINQ, [Hysol GR640HV – Black Epoxy Mold Compound](https://caplinq.com/hysol-gr640hv-black-epoxy-mold-compound-gr640hv.html) (điều kiện đúc, PMC, gel time, spiral flow, hạn dùng)
 - Polymers (2021), [Cure Kinetics Modeling of a High Glass Transition Temperature Epoxy Molding Compound (EMC) Based on Inline Dielectric Analysis](https://pmc.ncbi.nlm.nih.gov/articles/PMC8197812) (Tg theo nhiệt độ khuôn và sau PMC)
-- CAPLINQ, [Melamine Mold Cleaners](https://www.caplinq.com/melamine-cleaning-compounds.html) (cách làm sạch khuôn, nguồn gốc vết ố từ chất tách khuôn nội)
+- CAPLINQ, [Melamine Mold Cleaners](https://storefront.caplinq.com/categories/semiconductor-mold-maintenance/melamine-cleaning-compounds) (cách làm sạch khuôn, nguồn gốc vết ố từ chất tách khuôn nội, cảnh báo formaldehyde)
 - EESemi, [Molding/Plastic Encapsulation](https://www.eesemi.com/molding.htm) (quy trình transfer, kiểu lấp "cây thông" giữa các cavity)
+- Panasonic Industry, [Molded Underfill (MUF) – Semiconductor Encapsulation Materials](https://industrial.panasonic.com/sa/products/pt/adv-sc-pkg-em/ecommuf) (cỡ hạt độn tối đa của keo MUF)
+- USPTO, [US 7595017: Method for using a pre-formed film in a transfer molding process for an integrated circuit](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7595017) (màng tạo hình sẵn để lộ die khi đúc transfer)
+- GlobalSpec, [JEDEC JESD22-B112C](https://standards.globalspec.com/std/14647106/jesd22-b112c) (phạm vi phương pháp đo cong vênh package, bản 11/2023)
 - JEITA, [ED-7306: Measurement methods of package warpage at elevated temperature and the maximum permissible warpage](https://home.jeita.or.jp/tsc/std-pdf/ED-7306_E.pdf) (đo cong vênh, so sánh với JEDEC JESD22-B112)
