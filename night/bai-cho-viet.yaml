@@ -40,6 +40,36 @@
   status: xong
   ngay: 2026-12-26
 
+- slug: chat-luong/fa-khong-pha-huy
+  branch: failure-analysis
+  title: "FA không phá hủy: ngoại quan, curve trace, X-ray/CT, CSAM, TDR"
+  ghi_chu: "Chuyên đề Failure Analysis (Chris yêu cầu 26/12). Mỗi kỹ thuật: nguyên lý ngắn, thấy được gì, giới hạn (dây Cu trên khung Cu với X-ray, mẫu nhạy ẩm với CSAM), cách đọc đường I-V hở/ngắn/rò. Liên kết bài fa-quy-trinh, fa-co-che-hong, back-end/x-ray, back-end/csam. Không lặp lại phần máy trong line."
+  status: cho
+
+- slug: chat-luong/fa-do-tin-cay
+  branch: failure-analysis
+  title: "Phép thử độ tin cậy tạo ra mẫu hỏng: preconditioning, TC, HAST, THB, HTSL"
+  ghi_chu: "Chuyên đề FA. Mỗi phép thử làm lộ cơ chế nào, điều kiện điển hình theo trang công khai của JEDEC (chỉ tóm tắt, không chép chuẩn), mẫu hỏng ở phép thử nào thì nghi gì. Liên kết fa-co-che-hong."
+  status: cho
+
+- slug: chat-luong/fa-pha-huy
+  branch: failure-analysis
+  title: "Mở mẫu và phân tích vật lý: decap, cắt lớp, SEM/EDX, FIB"
+  ghi_chu: "Chuyên đề FA. Decap axit/laser/plasma (dây Cu), cắt lớp và mài bóng, kéo dây và cắt ball sau decap, SEM và EDX đọc phổ cơ bản, FIB. Chuẩn bị mẫu sai gây ảnh giả thế nào."
+  status: cho
+
+- slug: chat-luong/fa-khoanh-vung
+  branch: failure-analysis
+  title: "Khoanh vùng lỗi trên die: ảnh nhiệt lock-in, phát xạ photon, OBIRCH"
+  ghi_chu: "Chuyên đề FA. Mức tổng quan cho kỹ sư không làm FA: mỗi kỹ thuật tìm loại lỗi gì, cần mở mẫu không, đọc ảnh điểm nóng thế nào."
+  status: cho
+
+- slug: chat-luong/fa-bao-cao
+  branch: failure-analysis
+  title: "Đọc và viết báo cáo FA: chuỗi bằng chứng, mẫu đối chứng, nối sang 8D"
+  ghi_chu: "Chuyên đề FA. Khung báo cáo, những kết luận yếu hay gặp, câu hỏi nên đặt khi nhận báo cáo FA từ khách hoặc hãng. Liên kết ghi-chep/tu-duy-8d."
+  status: cho
+
 - slug: chat-luong/5s-tpm
   branch: lean
   title: "5S và TPM cho người làm máy"

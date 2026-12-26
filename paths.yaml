@@ -157,6 +157,12 @@ sections:
         color: "#c2477a"
         desc: "Yield, cycle time, WIP, takt time, MES và truy xuất."
         posts: []
+      - key: failure-analysis
+        name: "Failure Analysis"
+        icon: "🔬"
+        color: "#b24b3c"
+        desc: "Phân tích hỏng hóc: quy trình, kỹ thuật, cơ chế hỏng của package và cách lần ngược về máy."
+        posts: [fa-quy-trinh, fa-co-che-hong]
 
 # Khối "Bắt đầu từ đâu?" ở trang chủ
 start:
