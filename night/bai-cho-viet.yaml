@@ -142,3 +142,22 @@
   title: "Hợp đồng dịch vụ kỹ thuật: bảo hành, bảo trì, SLA và uptime cam kết"
   ghi_chu: "Ngoài trọng tâm hiện tại; chỉ viết khi Chris đổi thành cho."
   status: de-xuat
+
+# Đề xuất từ báo cáo tuần 21–27/12/2026 (Chris đổi thành cho nếu đồng ý)
+- slug: material/msl-dry-pack
+  branch: tong-quan
+  title: "Linh kiện nhạy ẩm: cấp MSL, dry pack, thẻ chỉ thị ẩm, floor life và nướng lại"
+  ghi_chu: "Tóm ý J-STD-020/J-STD-033 (không chép chuẩn), túi chắn ẩm, gói hút ẩm, HIC, tủ khô, khi nào phải bake substrate/linh kiện; nối EMC, fa-co-che-hong (popcorn), csam. Có thể tách nhánh mới khi viết."
+  status: de-xuat
+
+- slug: back-end/tape-and-reel
+  branch: test
+  title: "Tape & Reel và đóng gói xuất hàng sau Final Test: carrier tape, cover tape, tray"
+  ghi_chu: "Nguyên lý máy tape & reel (pocket, seal nhiệt, kiểm vision trong pocket, lực bóc cover tape), tray và tube ở mức tổng quan, tóm ý EIA-481; nối bài final-test và msl-dry-pack."
+  status: de-xuat
+
+- slug: chat-luong/yield-dppm
+  branch: thong-ke
+  title: "Yield, FPY/RTY, DPPM và Pareto lỗi: đọc số chất lượng của line back-end"
+  ghi_chu: "Cách tính và bẫy hay gặp (retest làm đẹp yield, mẫu nhỏ), ví dụ minh họa tự tính bằng Python; nối wafer-map, cpk-buyoff-may, spc-tren-may."
+  status: de-xuat
