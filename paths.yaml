@@ -38,7 +38,7 @@ sections:
         icon: "📷"
         color: "#6a4fb3"
         desc: "Kiến thức dùng chung cho nhiều máy: vision, chuyển động, chân không, khí nén, điện."
-        posts: [vision-chinh-recipe]
+        posts: [vision-chinh-recipe, do-dao-dong-truc]
       - key: con-nguoi
         name: "Làm việc với con người"
         icon: "🤝"

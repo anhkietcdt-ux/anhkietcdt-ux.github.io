@@ -139,6 +139,7 @@ Hai trạm phụ trợ cũng cần được bảo dưỡng cùng máy cắt: b�
 
 !!! note "Đọc thêm"
     - [Vật tư cắt tách: tape, ring frame, lưỡi cắt, nước cắt và CO2](/material/vat-tu-cat-tach/)
+    - [Kiểm tra độ đảo và độ đồng trục: spindle, flange và lưỡi](/ghi-chep/do-dao-dong-truc/)
 
 ## Tài liệu tham khảo
 
