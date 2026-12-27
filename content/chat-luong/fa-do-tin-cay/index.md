@@ -27,7 +27,7 @@ Một kế hoạch điển hình chia mẫu thành nhiều nhóm, mỗi nhóm ch
 | HTSL | 150 °C, 500 h | 77 × 3 lô | 0 / 231 |
 | HTOL | Tj = 125 °C, 1000 h | 77 × 3 lô | 0 / 231 |
 
-Con số "77 unit mỗi lô, 3 lô, không hỏng" xuất hiện ở nhiều tài liệu. Một bài trình bày của NASA tại hội thảo NEPP 2023 tóm yêu cầu HTOL theo JESD47 đúng như vậy, và cũng lưu ý rằng qua được thời lượng đó **không có nghĩa là đã chứng minh tuổi thọ** ở một điều kiện dùng cụ thể. Qualification là phép thử "đạt hay không đạt" trên một mẫu nhỏ. Vì chấp nhận 0 hỏng, chỉ một unit hỏng cũng đủ chặn cả kế hoạch, và unit đó sẽ được phân tích rất kỹ.
+Con số "77 unit mỗi lô, 3 lô, không hỏng" xuất hiện ở nhiều tài liệu. Một bài trình bày của NASA tại hội thảo NEPP 2023 tóm yêu cầu HTOL theo JESD47 (bản I) đúng như vậy: 3 lô × 77 unit, 1000 giờ, không hỏng, và cũng lưu ý rằng qua được thời lượng đó **không có nghĩa là đã chứng minh tuổi thọ** ở một điều kiện dùng cụ thể. Qualification là phép thử "đạt hay không đạt" trên một mẫu nhỏ. Vì chấp nhận 0 hỏng, chỉ một unit hỏng cũng đủ chặn cả kế hoạch, và unit đó sẽ được phân tích rất kỹ.
 
 Ba điểm từ hình trên cần nhớ khi đọc mẫu hỏng:
 
@@ -53,16 +53,17 @@ Trình tự hay gặp trong tài liệu công khai:
 
 Mức soak theo cấp MSL, tóm từ một application note công khai về độ nhạy ẩm:
 
-| Cấp MSL | Floor life (≤ 30 °C / 60 %RH) | Soak trong preconditioning |
+| Cấp MSL | Floor life (≤ 30 °C / 60 %RH; MSL 1: ≤ 30 °C / 85 %RH) | Soak trong preconditioning |
 |---|---|---|
 | 1 | Không giới hạn | 168 h ở 85 °C / 85 %RH |
 | 2 | 1 năm | 168 h ở 85 °C / 60 %RH |
 | 2a | 4 tuần | 696 h ở 30 °C / 60 %RH |
 | 3 | 168 h | 192 h ở 30 °C / 60 %RH |
 | 4 | 72 h | 96 h ở 30 °C / 60 %RH |
-| 5 / 5a | 48 h / 24 h | 72 h ở 30 °C / 60 %RH |
+| 5 | 48 h | 72 h ở 30 °C / 60 %RH |
+| 5a | 24 h | 48 h ở 30 °C / 60 %RH (theo bảng của J-STD-020E; app note nói trên ghi 72 h) |
 
-Thời gian soak của MSL 3 (192 h) dài hơn floor life (168 h). Mục lục của J-STD-020 có một định nghĩa riêng cho thời gian phơi ẩm ở phía nhà sản xuất (Manufacturer's Exposure Time, MET), liên quan tới phần chênh này; cách tính cụ thể xem bản tiêu chuẩn. Cách hiểu đúng các con số này, cách bảo quản và nướng lại linh kiện nhạy ẩm sẽ nằm trong một bài riêng về MSL và dry pack.
+Thời gian soak của MSL 3 (192 h) dài hơn floor life (168 h). Phần chênh 24 h là thời gian phơi ẩm mặc định ở phía nhà sản xuất (Manufacturer's Exposure Time, MET), một thuật ngữ có định nghĩa riêng trong J-STD-020; theo ghi chú bảng MSL của tiêu chuẩn, thời gian soak chuẩn đã gồm 24 h này. Các trường hợp khác (MET dài hơn, soak tăng tốc) xem bản tiêu chuẩn. Cách hiểu đúng các con số này, cách bảo quản và nướng lại linh kiện nhạy ẩm sẽ nằm trong một bài riêng về MSL và dry pack.
 
 **Hỏng ở preconditioning thường là gì:** hơi ẩm trong keo đúc hóa hơi khi reflow, làm bong mặt tiếp xúc yếu nhất, nặng thì nứt ra ngoài (popcorn). CSAM so với ảnh T0 là cách xem nhanh nhất. Hướng điều tra về line là keo đúc, sấy sau đúc, độ sạch và lớp mạ của khung hay substrate, và cách bảo quản EMC (xem [EMC](/material/emc/), [Molding](/back-end/molding/)). Chi tiết cơ chế ở mục 1 bài [Cơ chế hỏng của package](/chat-luong/fa-co-che-hong/).
 
@@ -83,7 +84,7 @@ Theo bảng tóm tắt công khai của EESemi về JESD22-A104, các điều ki
 | C | −65 đến 150 °C |
 | H | −55 đến 150 °C |
 
-Cùng nguồn đó ghi thời gian dwell tổng từ 10 phút trở lên, khuyến nghị 1000 chu kỳ cho qualification, và đọc kết quả giữa chừng ở 200 và 500 chu kỳ. Cần phân biệt với **va đập nhiệt** (thermal shock, JESD22-A106): theo cùng nguồn, mẫu được chuyển giữa hai mức nhiệt trong dưới 10 giây và chỉ cần giữ trên 2 phút, nên nhiệt độ đổi đột ngột hơn nhiều so với chu kỳ nhiệt.
+Cùng nguồn đó ghi thời gian chuyển từ 1 phút trở xuống, thời gian dwell tổng từ 10 phút trở lên, khuyến nghị 1000 chu kỳ cho qualification; cách làm thường gặp là đọc kết quả giữa chừng ở 200 và 500 chu kỳ. Cần phân biệt với **va đập nhiệt** (thermal shock, JESD22-A106): theo trang tổng hợp phép thử của EESemi, mẫu được chuyển giữa hai mức nhiệt trong dưới 10 giây và chỉ cần giữ trên 2 phút, nên nhiệt độ đổi đột ngột hơn nhiều so với chu kỳ nhiệt.
 
 Bản hướng dẫn dùng vi mạch đóng gói nhựa trong ứng dụng khắc nghiệt (EIA SSB-1, lưu trên trang NASA NEPP) liệt kê những gì chu kỳ nhiệt làm lộ ra: nứt die, nứt passivation, ngắn và hở trên die, rỗ trong keo dán die, nứt package, nứt nền dưới pad bond (cratering), IMC quá dày ở mối bond và mối hàn kém.
 
@@ -108,9 +109,9 @@ Keo đúc epoxy không kín tuyệt đối. Thử ẩm đẩy hơi nước thấ
 | THB (85/85) | JESD22-A101 | 85 °C / 85 %RH, 1000 h | Có |
 | Biased HAST | JESD22-A110 | 130 °C / 85 %RH, 96 h; hoặc 110 °C / 85 %RH, 264 h | Có |
 | Unbiased HAST | JESD22-A118 | Ví dụ đã công bố: 130 °C / 85 %RH, 96 h | Không |
-| Autoclave (PCT) | JESD22-A102 | 121 °C / 100 %RH, khoảng 2 atm; thời lượng 96 h hoặc 168 h tùy nguồn | Không |
+| Autoclave (PCT) | JESD22-A102 | 121 °C / 100 %RH, khoảng 2 atm; EESemi ghi 168 h, thời lượng thực tế theo kế hoạch qualification | Không |
 
-HAST là bản "nén thời gian" của THB: trang mô tả JESD22-A110 nói nó thường kích hoạt cùng cơ chế hỏng như thử 85/85, nhờ nhiệt độ và áp suất cao hơn. Một báo cáo dữ liệu độ tin cậy công khai giả định HAST ở 130 °C nhanh khoảng 20 lần so với 85 °C; đó là giả định của báo cáo đó, không phải hằng số.
+HAST là bản "nén thời gian" của THB: trang mô tả JESD22-A110 nói nó thường kích hoạt cùng cơ chế hỏng như thử 85/85, nhờ nhiệt độ và áp suất cao hơn. Hai mức 130 °C / 96 h và 110 °C / 264 h là hai điều kiện trong bảng của JESD22-A110 (bản B), cùng độ ẩm 85 ± 5 %RH. Một báo cáo dữ liệu độ tin cậy công khai giả định HAST ở 130 °C nhanh khoảng 20 lần so với 85 °C; đó là giả định của báo cáo đó, không phải hằng số.
 
 **Có điện áp hay không thì nghi khác nhau:**
 
@@ -122,7 +123,7 @@ HAST là bản "nén thời gian" của THB: trang mô tả JESD22-A110 nói nó
 
 **Không phải package nào cũng hợp autoclave.** Một trang hỏi đáp về qualification của một hãng chip ghi rằng autoclave không được khuyến nghị cho BGA và WCSP, và THB được khuyến nghị cho BGA có substrate. Trang đó không nêu lý do chi tiết. Điều cần nhớ là kiểu package quyết định chọn phép thử ẩm nào, nên khi đọc kế hoạch qualification của BGA mà thấy autoclave thì nên hỏi lại.
 
-**Thời gian từ lúc lấy ra tới lúc đo.** Ẩm thoát ra dần sau khi unit rời buồng thử, và một số lỗi rò liên quan tới ẩm có thể biến mất. Một bản báo cáo qualification dây đồng đã công bố ghi hạn đo điện trong 48 giờ sau bHAST. Unit nằm chờ quá hạn rồi mới đo "đạt" chưa chắc là đạt.
+**Thời gian từ lúc lấy ra tới lúc đo.** Ẩm thoát ra dần sau khi unit rời buồng thử, và một số lỗi rò liên quan tới ẩm có thể biến mất. Bản JESD22-A110B lưu công khai yêu cầu đo điện không muộn hơn 48 giờ sau khi kết thúc hạ nhiệt (cho phép giữ mẫu trong túi chống ẩm không có gói hút ẩm để làm chậm đồng hồ này), và một báo cáo qualification dây đồng đã công bố cũng ghi hạn 48 giờ sau bHAST. Unit nằm chờ quá hạn rồi mới đo "đạt" chưa chắc là đạt.
 
 ## 5. HTSL: nung khô cho các phản ứng chạy nhanh
 
@@ -130,7 +131,7 @@ Lưu trữ nhiệt độ cao (High Temperature Storage Life, JESD22-A103) đơn 
 
 Điều HTSL làm lộ ra là những phản ứng chạy theo nhiệt độ:
 
-- **Liên kim ở mối bond lớn lên.** Với dây vàng trên pad nhôm, IMC Au–Al phát triển và để lại rỗ Kirkendall, điện trở tăng rồi hở. Một white paper về dây đồng so sánh: sau 2016 giờ ở 150 °C, IMC Cu–Al có lớn lên nhưng lớp nhôm chưa bị tiêu thụ hết, còn ở mối bond vàng–nhôm trong cùng điều kiện, IMC đã tiêu thụ hết pad và để lại rỗ lớn.
+- **Liên kim ở mối bond lớn lên.** Với dây vàng trên pad nhôm, IMC Au–Al phát triển và để lại rỗ Kirkendall, điện trở tăng rồi hở. Một white paper về dây đồng so sánh: sau 2016 giờ ở 150 °C, IMC Cu–Al có lớn lên nhưng lớp nhôm chưa bị tiêu thụ hết, mối nối vẫn chắc, ít rỗ; còn ở mối bond vàng–nhôm nung cũng ở 150 °C (chú thích hình ghi 2016 và 554 giờ, không nói rõ mẫu vàng nung bao lâu), IMC đã tiêu thụ hết bề dày pad nhôm và để lại rỗ lớn.
 - **Keo đúc già hóa.** Nhựa và chất chống cháy bị phân hủy dần, có thể giải phóng halogen, rồi gây ăn mòn khi gặp ẩm ở phép thử khác.
 - **Lưu giữ dữ liệu** của bộ nhớ không bay hơi (phần này thuộc die).
 
@@ -201,7 +202,8 @@ FSE không chạy buồng thử, nhưng thường đứng ngay ở hai đầu c�
 ## Tài liệu tham khảo
 
 - Document Center, [JESD-47 Stress-Test-Driven Qualification of Integrated Circuits (trang mô tả)](https://www.document-center.com/standards/show/JESD-47)
-- JEDEC qua GlobalSpec, [JESD22-A110 Highly Accelerated Temperature and Humidity Stress Test (trang mô tả)](https://standards.globalspec.com/std/9937974/jedec-jesd-22-a110)
+- JEDEC qua GlobalSpec, [JESD22-A110E.01 Highly Accelerated Temperature and Humidity Stress Test (HAST) (trang mô tả)](https://standards.globalspec.com/std/14626070/jesd22-a110e-01)
+- NSWC Crane (SD-18), [JESD22-A110B Highly-Accelerated Temperature and Humidity Stress Test (HAST)](https://www.navsea.navy.mil/Portals/103/Documents/NSWC_Crane/SD-18/Test%20Methods/JESD22A110B.pdf) (bản cũ; bảng điều kiện, hạn đo điện 48 giờ)
 - JEDEC qua GlobalSpec, [JESD22-A118 Accelerated Moisture Resistance – Unbiased HAST (trang mô tả)](https://standards.globalspec.com/std/1307774/jedec-jesd-22-a118)
 - Texas Instruments, [Reliability testing](https://www.ti.com/quality-reliability/reliability/testing.html)
 - Texas Instruments, [Qualification summary FAQs](https://www.ti.com/support-quality/faqs/qualification-summary-faqs.html)
@@ -211,7 +213,7 @@ FSE không chạy buồng thử, nhưng thường đứng ngay ở hai đầu c�
 - EESemi, [Industry-Standard Reliability Tests](https://eesemi.com/reltests.htm)
 - EESemi, [Temperature Cycle Test (TCT)](https://eesemi.com/TCT.htm)
 - Microchip (Microsemi), [Moisture Sensitivity, Application Note 51700045](https://www.microchip.com/content/dam/mchp/documents/FPGA/ApplicationNotes/ApplicationNotes/Microsemi_Moisture_Sensitivity_Application_Note_V5.pdf)
-- Analog Devices, [Reliability Data Report R598](https://www.analog.com/media/en/quality-documentation/r598.pdf)
+- Analog Devices, [Reliability Data Report R598](https://wcm-cce.cldnet.analog.com/media/en/technical-documentation/reliability-data/r598.pdf)
 - Winbond, [Quality and Reliability Report – Package Related Reliability Test Data](https://www.winbond.com/export/sites/winbond/about-winbond/quality-policy/file/Package-Related-Reliability-Test-Data.pdf)
 - S. Lee, T. Uehling, L. Higgins, Freescale 2011, [Copper Wire – Analysis, Results and Implementation](https://nxp.com/docs/en/white-paper/MCCUWIREWP.pdf)
 - ESPEC, [HAST Compliance Standards: What Engineers Need to Know Before They Test](https://espec.com/na/about/detail/hast-compliance-standards)
