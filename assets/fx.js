@@ -105,6 +105,34 @@
     nv.addEventListener('scroll', edge, { passive: true });
     addEventListener('resize', edge, { passive: true });
   }
+  // trang bài viết: thanh tiến độ đọc (theo phần thân bài) + nút về đầu trang
+  const art = document.querySelector('.post article');
+  if (art) {
+    const bar = document.createElement('div'); bar.className = 'rdp'; bar.setAttribute('aria-hidden', 'true');
+    bar.innerHTML = '<i></i>'; document.body.appendChild(bar);
+    const up = document.createElement('button'); up.type = 'button'; up.className = 'utop';
+    up.setAttribute('aria-label', 'Về đầu trang'); up.title = 'Về đầu trang';
+    up.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>';
+    document.body.appendChild(up);
+    const fill = bar.firstChild;
+    const rm = matchMedia('(prefers-reduced-motion: reduce)');
+    up.addEventListener('click', () => {
+      scrollTo({ top: 0, behavior: rm.matches ? 'auto' : 'smooth' });
+      const t = document.querySelector('main h1, article h1'); if (t) { t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); }
+    });
+    let tk = false;
+    const prog = () => {
+      tk = false;
+      const r = art.getBoundingClientRect(), span = r.height - innerHeight * 0.6;
+      const f = span > 0 ? Math.min(1, Math.max(0, (innerHeight * 0.25 - r.top) / span)) : 1;
+      fill.style.transform = 'scaleX(' + f.toFixed(4) + ')';
+      bar.classList.toggle('on', r.top < innerHeight * 0.25);
+      up.classList.toggle('on', scrollY > innerHeight * 1.2);
+    };
+    const req = () => { if (!tk) { tk = true; requestAnimationFrame(prog); } };
+    addEventListener('scroll', req, { passive: true }); addEventListener('resize', req, { passive: true });
+    addEventListener('load', req); prog();
+  }
   // header co lại khi cuộn
   const h = document.querySelector('header');
   addEventListener('scroll', () => h && h.classList.toggle('small', scrollY > 30), { passive: true });
