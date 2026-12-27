@@ -51,7 +51,8 @@
   branch: failure-analysis
   title: "Phép thử độ tin cậy tạo ra mẫu hỏng: preconditioning, TC, HAST, THB, HTSL"
   ghi_chu: "Chuyên đề FA. Mỗi phép thử làm lộ cơ chế nào, điều kiện điển hình theo trang công khai của JEDEC (chỉ tóm tắt, không chép chuẩn), mẫu hỏng ở phép thử nào thì nghi gì. Liên kết fa-co-che-hong."
-  status: cho
+  status: xong
+  ngay: 2026-12-28
 
 - slug: chat-luong/fa-pha-huy
   branch: failure-analysis

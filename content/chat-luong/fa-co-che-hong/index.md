@@ -99,6 +99,7 @@ Một cơ chế thường có nhiều công đoạn góp phần. Tách lớp có
 
 - [Failure analysis: đi từ con chip hỏng tới nguyên nhân gốc](/chat-luong/fa-quy-trinh/)
 - [FA không phá hủy: ngoại quan, curve trace, X-ray/CT, CSAM, TDR](/chat-luong/fa-khong-pha-huy/)
+- [Phép thử độ tin cậy tạo ra mẫu hỏng: preconditioning, TC, HAST, THB, HTSL](/chat-luong/fa-do-tin-cay/)
 - [CSAM](/back-end/csam/) · [X-ray](/back-end/x-ray/) · [Molding](/back-end/molding/) · [Die Bonder](/back-end/die-bonder/)
 - [Tư duy 8D](/ghi-chep/tu-duy-8d/)
 
