@@ -5,7 +5,7 @@ tags: [back-end, laser mark, EMC, galvo, f-theta, 2DID, truy vết]
 summary: Máy khắc laser trên line back-end làm gì, cấu tạo nguồn laser, gương galvo và thấu kính f-theta, cơ chế khắc trên EMC, chọn bước sóng theo độ dày mold, recipe, kiểm mã 2D, an toàn laser, bảo dưỡng và lỗi thường gặp.
 draft: false
 ---
-Sau khi đúc khuôn và gắn bi, mỗi unit trên strip cần một dấu nhận dạng: logo, mã sản phẩm, mã lot, và ngày càng thường là một **mã 2D** để truy vết từng con chip. Dấu này được khắc bằng laser trực tiếp lên mặt EMC (epoxy mold compound), khi các unit còn nằm chung trên strip, trước khi strip được dán lên khung và cắt tách.
+Sau khi [đúc khuôn](/back-end/molding/) và [gắn bi](/back-end/ball-mounter/), mỗi unit trên strip cần một dấu nhận dạng: logo, mã sản phẩm, mã lot, và ngày càng thường là một **mã 2D** để truy vết từng con chip. Dấu này được khắc bằng laser trực tiếp lên mặt [EMC](/material/emc/) (epoxy mold compound), khi các unit còn nằm chung trên strip, trước khi strip được dán lên khung và [cắt tách](/back-end/dicing/).
 
 ![Vị trí laser mark trong line](h0-vi-tri-line.svg)
 
@@ -30,17 +30,17 @@ Bài được viết từ các nguồn công khai ở cuối bài. Các con số
 
 | Cụm | Vai trò | FSE cần để ý |
 |---|---|---|
-| Nguồn laser | Phát chùm xung. Loại thường gặp: fiber hoặc DPSS hồng ngoại gần, green (bước sóng gấp đôi tần số) | Công suất tụt dần theo giờ chạy; nguồn fiber thường thay nguyên khối chứ ít khi sửa |
+| Nguồn laser | Phát chùm xung. Loại thường gặp: fiber hoặc DPSS hồng ngoại gần, green (nhân đôi tần số, bước sóng còn một nửa) | Công suất tụt dần theo giờ chạy; nguồn fiber thường thay nguyên khối chứ ít khi sửa |
 | Bộ mở rộng chùm | Làm to chùm trước khi vào galvo, giúp điểm hội tụ nhỏ hơn | Lệch trục làm điểm sáng méo |
 | Đầu quét galvo | Hai gương quay quanh trục X và Y, lái chùm đi khắp vùng khắc | Gương bẩn; driver galvo trôi nhiệt khi chạy lâu |
-| Thấu kính f-theta | Hội tụ chùm xuống một **mặt phẳng**, vị trí điểm sáng tỷ lệ thuận với góc quay gương | Kính bảo vệ phía dưới bám khói và bụi EMC |
+| Thấu kính f-theta | Hội tụ chùm lên **mặt phẳng** làm việc; vị trí điểm sáng gần bằng f·θ, tuyến tính theo góc quay gương | Kính bảo vệ phía dưới bám khói và bụi EMC |
 | Trục Z | Đưa đầu quét lên xuống để đặt tiêu cự đúng mặt EMC | Đổi độ dày package mà không chỉnh Z thì khắc mờ |
 | Camera căn vị trí và camera kiểm tra | Đọc fiducial trước khi khắc; đọc mã và ký tự sau khi khắc | Đèn, độ sáng, calib tọa độ camera với tọa độ laser |
 | Hút khói và lọc | Hút khói, bụi sinh ra khi EMC bị bóc | Lọc tắc thì khói bám lên kính, dấu mờ dần |
 | Băng tải, bàn giữ | Giữ strip phẳng, đúng chỗ | Strip cong làm tiêu cự lệch theo vùng |
 | Vỏ che, khóa liên động | Giữ tia laser bên trong máy | Không bao giờ bypass để quan sát |
 
-**Đầu quét và thấu kính f-theta** là trái tim của máy. Gương galvo quay một góc thì điểm sáng di chuyển trên mặt phẳng làm việc. Thấu kính thường sẽ hội tụ chùm lên một mặt cong, nên càng ra mép trường quét điểm sáng càng to. Thấu kính f-theta được thiết kế để điểm sáng nằm trên mặt phẳng, giữ kích thước gần như không đổi, và vị trí điểm sáng tỷ lệ tuyến tính với góc quay.
+**Đầu quét và thấu kính f-theta** là trái tim của máy. Gương galvo quay một góc thì điểm sáng di chuyển trên mặt phẳng làm việc. Thấu kính thường sẽ hội tụ chùm lên một mặt gần cầu, nên trên mặt phẳng làm việc càng ra mép trường quét điểm sáng càng to. Thấu kính quét của máy khắc giải quyết hai việc khác nhau: **trường phẳng** (flat-field) đưa điểm hội tụ về mặt phẳng để kích thước điểm sáng ổn định hơn trên cả trường quét, và **đặc tính f-theta** làm vị trí điểm sáng gần bằng tiêu cự nhân góc quay (f·θ), tức tuyến tính theo góc gương. Thấu kính f-theta dùng cho khắc thường được thiết kế đạt cả hai, nhưng ở mép trường quét điểm sáng vẫn có thể to hơn và méo hơn ở giữa một chút, nên vẫn cần hiệu chỉnh trường quét (mục 4.3).
 
 Một số máy dùng một nguồn laser công suất lớn chia cho hai đầu quét để khắc hai vùng cùng lúc, tăng năng suất.
 
@@ -48,16 +48,16 @@ Một số máy dùng một nguồn laser công suất lớn chia cho hai đầu
 
 ![Khắc trên mold dày và mold mỏng](h3-nguyen-ly.svg)
 
-EMC màu đen chủ yếu nhờ muội carbon trong nền epoxy có nhiều chất độn silica. Chùm laser hồng ngoại gần bị EMC hấp thụ tốt. Nhựa ở bề mặt bị bóc đi, để lại lớp bột màu xám trắng. Dấu nhìn thấy được là nhờ **tương phản** giữa rãnh sáng và nền đen.
+EMC màu đen nhờ một lượng nhỏ muội carbon (carbon black) làm chất tạo màu, trong nền epoxy chứa nhiều chất độn silica (một sáng chế về EMC ghi chất độn từ 60 % khối lượng trở lên). Chùm laser hồng ngoại gần bị EMC hấp thụ tốt. Nhựa ở bề mặt bị bóc đi, biến lớp mold đen thành bột màu xám trắng. Dấu nhìn thấy được là nhờ **tương phản** giữa rãnh sáng và nền đen.
 
 Độ sâu khắc thì phụ thuộc vào độ dày lớp mold phía trên die:
 
-| Trường hợp | Độ sâu điển hình (nguồn công khai) | Laser hay dùng |
+| Trường hợp | Độ sâu điển hình (theo tài liệu của một hãng laser và một sáng chế) | Laser hay dùng |
 |---|---|---|
-| Mold dày | khoảng 30–50 µm | Hồng ngoại gần (fiber, Nd:YAG) |
-| Mold mỏng (bộ nhớ xếp chồng nhiều die, package mỏng) | khoảng 10 µm hoặc ít hơn | Green, do nền epoxy hấp thụ bước sóng này mạnh hơn nên khắc được nông mà vẫn rõ |
+| Mold dày | khoảng 30–50 µm | Hồng ngoại gần (fiber hoặc DPSS, ví dụ Nd:YAG) |
+| Mold mỏng (bộ nhớ xếp chồng nhiều die, package mỏng; lớp mold có thể dưới 100 µm) | khoảng 10 µm hoặc ít hơn | Green, do nền epoxy hấp thụ bước sóng này mạnh hơn nên khắc được nông mà vẫn rõ |
 
-**Dạng chùm tia** cũng ảnh hưởng tới dấu. Chùm Gaussian sáng mạnh ở giữa và yếu dần ra mép, nên mép nét chuyển dần và tâm nét khắc sâu hơn mép. Chùm flat-top có cường độ gần như đều trên cả tiết diện, cho mép nét sắc và độ sâu đều. Với mold mỏng, độ sâu đều có nghĩa là ít rủi ro chạm die hơn.
+**Dạng chùm tia** cũng ảnh hưởng tới dấu. Chùm Gaussian (laser fiber thường cho dạng này) sáng mạnh ở giữa và yếu dần ra mép, nên mép nét chuyển dần và tâm nét khắc sâu hơn mép. Chùm flat-top có cường độ gần như đều trên cả tiết diện, cho mép nét sắc hơn; hãng laser giới thiệu dạng chùm này cho khắc nông vì không có tâm cường độ cao gây tổn thương nhiệt. Với mold mỏng, độ sâu đều hơn nghĩa là ít điểm khắc sâu bất thường, tức ít rủi ro chạm die hơn.
 
 Laser còn được dùng ở nhiều chỗ khác trong back-end: khắc mặt sau wafer, khắc substrate, nắp kim loại, nắp ceramic. Mỗi vật liệu có bước sóng và cửa sổ thông số riêng. Bài này chỉ nói về khắc trên EMC của strip.
 
@@ -69,7 +69,7 @@ Laser còn được dùng ở nhiều chỗ khác trong back-end: khắc mặt s
 |---|---|---|
 | Nội dung | Logo, mã sản phẩm, mã lot, ngày tuần, mã 2D | Phần thay đổi theo lot phải lấy tự động từ hệ thống, không gõ tay |
 | Font, chiều cao ký tự | Theo bản vẽ marking của khách | Ký tự quá nhỏ so với điểm sáng sẽ bị dính nét |
-| Kích thước ô mã 2D | Theo spec của khách; ô càng nhỏ thì điểm sáng càng phải nhỏ | Ô mã trên substrate có thể nhỏ cỡ 125 µm, khi đó điểm sáng phải nhỏ hơn 100 µm |
+| Kích thước ô mã 2D | Theo spec của khách; ô càng nhỏ thì điểm sáng càng phải nhỏ | Theo một bài của hãng laser, ô mã trên substrate có thể nhỏ tới 125 µm, khi đó điểm sáng phải nhỏ hơn hẳn 100 µm |
 | Vị trí trên unit | Theo bản vẽ, cách mép và cách vùng cắt | Dấu không được nằm trên đường cắt |
 | Bản đồ unit | Theo layout strip | Unit đã bị đánh NG ở công đoạn trước có thể khắc ký hiệu riêng hoặc bỏ qua, tùy khách |
 
@@ -124,18 +124,18 @@ Mã 2D khắc trực tiếp lên bề mặt sản phẩm gọi là DPM (direct p
 
 ### 5.3 Độ sâu
 
-Độ sâu không nhìn được bằng mắt. Đo bằng kính hiển vi đo sâu hoặc máy đo biên dạng trên mẫu, mỗi khi đổi recipe, đổi lot EMC, hoặc sau khi thay nguồn laser. Với package mold mỏng, khách thường kiểm thêm bằng cắt mặt cắt (cross-section) để chắc chắn còn đủ lớp mold phía trên die.
+Độ sâu không nhìn được bằng mắt. Đo bằng kính hiển vi đo sâu hoặc máy đo biên dạng trên mẫu, mỗi khi đổi recipe, đổi lot EMC, hoặc sau khi thay nguồn laser. Với package mold mỏng, có thể cần kiểm thêm bằng cắt mặt cắt (cross-section) để chắc chắn còn đủ lớp mold phía trên die; tần suất theo yêu cầu của khách.
 
 ## 6. An toàn laser
 
-Nguồn laser dùng để khắc thường thuộc **Class 4** theo IEC 60825-1, mức nguy hiểm cao nhất: tia trực tiếp hay phản xạ đều có thể gây hại mắt, bỏng da và cháy. Máy hoàn chỉnh được xếp **Class 1** vì nguồn Class 4 được đặt trong vỏ che kín có khóa liên động, với điều kiện vỏ che giữ được tia bên trong ở mọi trạng thái sử dụng bình thường.
+Nguồn laser dùng để khắc thường thuộc **Class 4** theo IEC 60825-1, mức nguy hiểm cao nhất: tia trực tiếp hay phản xạ đều có thể gây hại mắt, bỏng da và cháy. Máy hoàn chỉnh có thể được xếp **Class 1** vì nguồn Class 4 được đặt trong vỏ che kín có khóa liên động, với điều kiện vỏ che giữ được tia bên trong ở mọi trạng thái sử dụng bình thường. Hướng dẫn của cơ quan y tế Thụy Sĩ (FOPH) cũng nhấn mạnh chỉ máy khắc được che kín hoàn toàn mới xếp Class 1.
 
 Điều đó có nghĩa là an toàn của người đứng cạnh máy phụ thuộc hoàn toàn vào vỏ che và khóa liên động:
 
 - Không bypass khóa cửa để "xem tia khắc" hay để căn chỉnh.
 - Khi bảo dưỡng cần mở vỏ có nguồn laser hoạt động: chỉ người được đào tạo, đúng kính bảo hộ cho đúng bước sóng, theo quy trình của hãng và nhà máy.
-- Kính bảo hộ cho bước sóng hồng ngoại không bảo vệ được với bước sóng green và ngược lại.
-- Khói khắc EMC có bụi mịn và sản phẩm phân hủy nhựa. Hệ hút khói phải chạy khi khắc; thay lọc theo quy định, mang găng và khẩu trang khi thay.
+- Kính bảo hộ laser được định mức theo bước sóng (mật độ quang OD ghi trên kính): kính cho hồng ngoại thường không đủ bảo vệ với bước sóng green và ngược lại. Kiểm nhãn kính trước khi dùng.
+- Khói khắc EMC có bụi mịn và sản phẩm phân hủy nhựa; khói khắc có thể chứa chất độc nên hút khói hiệu quả là bắt buộc (FOPH). Hệ hút khói phải chạy khi khắc; thay lọc theo quy định, mang găng và khẩu trang khi thay.
 
 !!! warning "Tắt laser không có nghĩa là hết nguy hiểm"
     Làm LOTO cho cả nguồn laser và nguồn điện của máy theo quy trình. Phần chung về LOTO và cô lập năng lượng xem bài [Quy trình xử lý sự cố cho FSE](/ghi-chep/quy-trinh-xu-ly-su-co/).
@@ -178,6 +178,7 @@ Nguồn laser dùng để khắc thường thuộc **Class 4** theo IEC 60825-1,
 - Coherent, [SmartProtect – Shallow Laser Marking for Memory Chips and Other Thin Substrates](https://www.coherent.com/resources/solution-brief/marking/machines-and-systems/laser-cutting/8/smartprotect-shallow-laser-marking-for-memory-chips-sb.pdf)
 - Coherent, [Laser processing in semiconductor advanced packaging (back-end)](https://www.coherent.com/blog/semiconductors-beol.html)
 - USPTO, [Semiconductor package and method for marking a semiconductor package (patent)](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12685179)
+- USPTO, [Epoxy resin composition for semiconductor encapsulation, cured product thereof, and semiconductor device (US 8963344)](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/8963344) (chất độn silica, carbon black làm chất tạo màu)
 - RP Photonics, [Scanning Lenses](https://rp-photonics.com/scanning_lenses.html)
 - ISO, [ISO/IEC 29158:2025 – Bar code symbol quality test specification – Direct part mark (DPM)](https://www.iso.org/standard/87123.html)
 - IEC, [IEC 60825-1 Safety of laser products (preview)](https://www.vde-verlag.de/iec-normen/preview-pdf/info_iec60825-1%7Bed3.0%7Db.pdf)
