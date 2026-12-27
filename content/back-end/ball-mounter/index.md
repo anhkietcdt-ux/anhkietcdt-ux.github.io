@@ -62,7 +62,7 @@ Pad BGA trên substrate được mở qua lớp solder mask theo hai kiểu:
 Kiểu pad, cỡ bi và pitch do thiết kế package quyết định, máy gắn bi chỉ cần biết để chỉnh lượng flux và ngưỡng kiểm tra. Một vài con số đã công bố để hình dung:
 
 - Mục lục và trang xem trước của IPC-7095D (hướng dẫn thiết kế, lắp ráp BGA) có các cỡ bi từ 0,30 tới 0,75 mm và pitch từ 0,5 tới 1,27 mm.
-- Một tài liệu ứng dụng về PBGA của Texas Instruments nêu pitch 0,8 mm và 1,0 mm, hợp kim bi SAC305 cho không chì và 63Sn/37Pb cho có chì.
+- Một tài liệu ứng dụng về PBGA của Texas Instruments nêu pitch 0,8 mm và 1,0 mm; board thử lắp ráp không chì dùng bi SAC305 (63Sn/37Pb trong tài liệu này là kem hàn cho lắp ráp có chì, không phải hợp kim bi).
 
 ### 3.2 Flux: giữ bi và làm sạch bề mặt
 
@@ -88,8 +88,8 @@ Trong lò, bi chảy lỏng, ướt pad và **lún xuống**: chiều cao bi sau
 Một số điểm riêng của reflow bi:
 
 - **Strip đã có keo đúc:** khối keo và substrate cong theo nhiệt độ, làm mảng bi không đồng phẳng. Bi ở góc strip hay gặp lỗi nhất.
-- **Bề mặt bi quyết định chất lượng mối hàn về sau:** một bài trình bày về lỗi head-in-pillow (do một nhà sản xuất vật liệu hàn công bố qua IPC) xếp **bề mặt bi bị oxy hóa hoặc nhiễm bẩn** và **cong vênh package** vào các nguyên nhân gốc. Bài này cũng nêu flux tan trong nước dùng khi gắn bi và việc rửa bằng nước khử ion có thể làm tăng rủi ro head-in-pillow khi khách hàng hàn package xuống bo, và lò có nitơ giúp giảm lỗi so với lò không khí.
-- **Package phải chịu được nhiều lần reflow về sau:** tài liệu PBGA của TI nêu package được đánh giá cho ba lần reflow với đỉnh 245 °C theo J-STD-020. Bước reflow bi là một trong những lần nung mà package phải chịu.
+- **Bề mặt bi quyết định chất lượng mối hàn về sau:** một bài trình bày về lỗi head-in-pillow (do một nhà sản xuất vật liệu hàn công bố qua IPC) xếp **bề mặt bi bị oxy hóa hoặc nhiễm bẩn** và **cong vênh package** vào các nguyên nhân gốc. Theo nhóm tác giả, flux gắn bi tan trong nước có rủi ro head-in-pillow cao hơn flux no-clean (họ cho là do bề mặt bi dễ oxy hóa hơn), rửa bằng nước khử ion có thể làm rủi ro tăng so với để nguyên cặn, nhưng để nguyên cặn flux tan trong nước thì không được khuyến nghị vì rủi ro độ tin cậy. Reflow trong nitơ giúp ngăn head-in-pillow tốt hơn reflow trong không khí.
+- **Package phải chịu được nhiều lần reflow về sau:** tài liệu PBGA của TI nêu package được đánh giá cho tới ba lần reflow với đỉnh 245 °C theo J-STD-020. Bước reflow bi là một trong những lần nung mà package phải chịu.
 
 ## 4. Recipe gắn bi
 
@@ -156,9 +156,9 @@ Recipe gắn bi lưu cài đặt cho **một tổ hợp sản phẩm (layout pad
 |---|---|
 | Cỡ bi trong các bảng của IPC-7095D (trang xem trước) | 0,30; 0,40; 0,50; 0,60; 0,75 mm |
 | Pitch trong IPC-7095D (trang xem trước) | 0,5; 0,65; 0,8; 1,0; 1,27 mm |
-| PBGA của TI | Pitch 0,8 và 1,0 mm; bi SAC305 hoặc 63Sn/37Pb; đánh giá ba lần reflow, đỉnh 245 °C |
+| PBGA của TI | Pitch 0,8 và 1,0 mm; bi SAC305 trên board thử không chì; đánh giá tới ba lần reflow, đỉnh 245 °C (J-STD-020) |
 | Bản vẽ một package CSP_BGA 196 bi (pitch 1,0 mm, theo JEDEC MO-192) | Độ đồng phẳng mảng bi tối đa 0,15 mm |
-| Ball shear trên bi SAC305 (nghiên cứu 2022) | Bi đường kính trung bình khoảng 836 µm; lực cắt đỉnh tăng từ khoảng 12 N lên 16 N khi tốc độ cắt tăng từ 10 lên 100 µm/s, rồi giữ gần 16 N |
+| Ball shear trên bi SAC305 (nghiên cứu 2022) | Bi sau reflow đường kính trung bình 836 µm, cao 672 µm; lực cắt đỉnh tăng từ khoảng 12 N lên 16 N khi tốc độ cắt tăng từ 10 lên 100 µm/s, rồi giữ gần 16 N |
 
 !!! note "Quản lý recipe (gợi ý)"
     - Đặt tên recipe theo *sản phẩm – cỡ bi, hợp kim – loại flux*.
@@ -180,6 +180,11 @@ Recipe gắn bi lưu cài đặt cho **một tổ hợp sản phẩm (layout pad
 **Đọc dạng gãy ball shear.** Gãy trong thân bi (bề mặt có dấu biến dạng dẻo) thường là dấu hiệu mối hàn tốt. Gãy ở mặt phân cách bi – pad (bề mặt phẳng, giòn) cần xem kỹ lớp IMC, bề mặt pad và profile lò. Nghiên cứu năm 2022 ở bảng trên ghi nhận gãy ở mặt phân cách hay gặp hơn khi cắt ở tốc độ thấp, và lực đỉnh của kiểu gãy này thấp hơn kiểu gãy trong thân bi khoảng 2–2,5 N. Vì vậy chỉ so lực shear giữa các lô khi tốc độ cắt, chiều cao dao và cỡ bi giống nhau.
 
 ## 6. Bảo dưỡng những chỗ hay gây lỗi
+
+!!! warning "An toàn khi bảo dưỡng"
+    - Dừng máy, khóa và treo thẻ (LOTO) nguồn điện, **xả khí nén và chân không** trước khi tháo đầu hút, pin tool hay với tay vào vùng trục chạy. Không bypass công tắc cửa để chạy thử; dùng chế độ bảo dưỡng của hãng.
+    - Đầu hút và đầu pin di chuyển nhanh theo trục Z: chỉ jog tay với tốc độ thấp khi kiểm tra.
+    - Flux và bụi bi hàn: đeo găng, kính theo SDS của flux; bi có chì xử lý và thải bỏ theo quy định chất thải của nhà máy. Lò reflow bi: chờ nguội trước khi mở, xem thêm phần an toàn ở bài [lò reflow](/back-end/reflow-oven/).
 
 | Bộ phận | Dấu hiệu cần xử lý | Hướng xử lý |
 |---|---|---|
