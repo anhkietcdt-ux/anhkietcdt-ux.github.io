@@ -212,4 +212,4 @@ Chu kỳ dưới đây là tham khảo; lịch chính thức theo tài liệu c�
 - US Patent 7935940, [Measuring in-situ UV intensity in UV cure tool](https://patents.google.com/patent/US7935940)
 - ISO, [ISO/IEC 29158: Direct Part Mark (DPM) Quality Guideline](https://committee.iso.org/standard/69411.html)
 - Lawrence Berkeley National Laboratory EHS, [Ultraviolet Radiation](https://ehs.lbl.gov/resource/documents/radiation-protection/non-ionizing-radiation/ultraviolet-radiation/)
-- UK HSE, [UV curing: hướng dẫn kiểm soát rủi ro](https://www.hse.gov.uk/PUBNS/guidance/p40.pdf) (che kín đầu sấy, nắp có khóa liên động)
+- UK HSE, [COSHH Essentials in the Printing industry, P40: Wide-format printing with UV-curable inks](https://www.hse.gov.uk/PUBNS/guidance/p40.pdf) (hướng dẫn cho máy in mực UV, nguyên tắc áp dụng chung cho đầu sấy UV: che kín đầu sấy, nắp cố định hoặc có khóa liên động)

@@ -16,3 +16,23 @@
 2026-12-21 OK https://jlcpcb.com/blog/aoi-detection-working-principle pre-aoi
 2026-12-21 OK https://averroes.ai/hub/aoi pre-aoi
 2026-12-21 OK https://sst.semiconductor-digest.com/?p=35636 pre-aoi
+2026-12-28 OK https://www.leica-microsystems.com/science-lab/applied/key-factors-to-consider-when-selecting-a-stereo-microscope/ microscope
+2026-12-28 OK https://www.adt-co.com/wp-content/uploads/2023/06/QFN-Singulation-CSR.pdf package-mount
+2026-12-28 OK https://www.nature.com/nature-index/topics/l4/jet-dispensing-technologies-in-microelectronic-packaging advance-dispenser
+2026-12-28 OK https://disco.co.jp/eg/products/accessory/co2.html tien-ich
+2026-12-28 OK https://www.adhesivesmag.com/articles/98890-understanding-and-measuring-uv-leds uva
+2026-12-28 OK https://sst.semiconductor-digest.com/?p=35342 x-ray, post-aoi
+2026-12-28 OK https://sums.gatech.edu/articles/ProPhoto quang-khac
+2026-12-28 OK https://standards.globalspec.com/std/1277962/jedec-jesd-22-b108 ttt-inspection (ban 09/2010)
+2026-12-28 OK https://www.ansys.com/resource-center/white-paper/the-benefits-and-risks-of-copper-pillar-bumped-flip-chips bumping (302 chuyen sang ansys.synopsys.com, chua mo duoc trang dich)
+2026-12-28 OK https://www.semi.org/en/standards-watch-2020Sept/revision-to-semi-e142 wafer-map
+2026-12-28 OK https://sst.semiconductor-digest.com/?p=73555 laser-mark
+2026-12-28 OK https://kohyoungamerica.com/dpi-dispense-process-inspection-for-electronics/ pre-bond-inspection
+2026-12-28 OK https://www.polytec.com/us/surface-metrology/areas-of-application/electronics-semiconductors-and-solar/die-bonding post-cure-inspection
+2026-12-28 OK https://wiki.nanofab.ucsb.edu/w/images/a/a2/ADT-QNF-Singulation.pdf dicing
+2026-12-28 OK https://www.gdandtbasics.com/runout/ do-dao-dong-truc
+2026-12-28 OK https://prime.mindtools.com/pages/article/8d-problem-solving.htm tu-duy-8d (phan dau doc duoc, du cho TOPS 1987 va D0; phan con lai can tai khoan)
+2026-12-28 OK https://www.hse.gov.uk/PUBNS/guidance/p40.pdf xu-ly-loi-uva (sua tieu de cho dung: P40 in muc UV kho rong)
+2026-12-28 OK https://library.automationdirect.com/plc-scan-fundamentals/ troubleshooting-co-ban
+2026-12-28 OK https://www.ipc.org/TOC/IPC-J-STD-005B-TOC.pdf kem-han-flux (302 chuyen sang electronics.org)
+2026-12-28 OK https://store-us.semi.org/products/e01000-semi-e10-specification-for-definition-and-measurement-of-equipment-reliability-availability-and-maintainability-ram-and-utilization semi-e10
