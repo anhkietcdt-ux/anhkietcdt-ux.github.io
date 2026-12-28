@@ -27,7 +27,7 @@ Với package flip chip, mặt die úp xuống substrate. Decap từ phía trên
 
 ### Axit: cách truyền thống, hợp với dây vàng
 
-Cách quen thuộc là nhỏ hoặc phun axit nitric bốc khói (fuming nitric) hoặc axit sulfuric nóng lên mặt package để hòa tan keo đúc. Trang giới thiệu FA của CALCE (Đại học Maryland) mô tả một máy decap tự động dùng đúng hai loại axit này để lộ die. Sau đó có thể đo lực dây bond và soi die dưới kính hiển vi. Với dây vàng, cách này cho mặt die sạch và dây còn nguyên.
+Cách quen thuộc là nhỏ hoặc phun axit nitric bốc khói (fuming nitric) hoặc axit sulfuric nóng lên mặt package để hòa tan keo đúc. Trang giới thiệu FA của CALCE (Đại học Maryland) mô tả một máy decap tự động dùng axit nitric bốc khói hoặc axit sulfuric để lộ die. Theo trang này, decap đủ chính xác để sau đó đo được lực dây bond và quan sát die bằng quang học. Với dây vàng, cách này cho mặt die sạch và dây còn nguyên.
 
 ### Dây đồng: axit nóng ăn luôn dây
 
@@ -44,7 +44,7 @@ Một bài trình bày tại hội thảo NASA NEPP 2016 liệt kê những khó
 Cách các phòng FA hay dùng cho dây đồng là kết hợp. Bài NASA NEPP mô tả ba bước:
 
 1. Dùng ảnh X-ray để biết vị trí die và dây. Laser bóc keo theo từng lớp tới cách mặt die khoảng 3–8 mil, dừng ngay trên đỉnh ball bond, để lộ phần vòng dây.
-2. Nhỏ một hỗn hợp axit nitric bốc khói và sulfuric tỷ lệ 1:1 lên die đặt trên bếp nhiệt 130 °C, để khoảng 30 giây rồi rửa trung hòa. Bước này lộ mặt die và ball bond.
+2. Làm nóng mẫu trên bếp nhiệt 130 °C khoảng 1 phút, nhỏ hỗn hợp axit nitric bốc khói và sulfuric tỷ lệ 1:1 lên vùng die, để axit ăn khoảng 30 giây rồi mới rửa. Bước này lộ mặt die và ball bond.
 3. Laser tiếp phần keo ở vùng khung chân mà axit chưa tới, để lộ stitch bond.
 
 ![Decap package dây đồng theo ba bước laser, axit, laser](p1-decap-cu.svg)
@@ -76,7 +76,7 @@ Decap lộ đủ dây thì có thể kéo dây (wire pull) và cắt ball (ball 
 Cắt lớp (cross-section) là cách chính để nhìn bên trong mối hàn, bump, lớp keo dán die và underfill. Các bước cơ bản:
 
 1. **Cắt thô** mẫu ra khỏi bo hoặc strip, cách xa mặt cần xem một khoảng để vết cắt không chạm tới.
-2. **Đúc mẫu vào nhựa.** Application note về vi điện tử của một nhà sản xuất máy mài mẫu khuyên dùng nhựa đúc nguội. Không nên dùng nhựa co ngót mạnh hoặc tỏa nhiệt nhiều vì có thể làm nứt silicon. Hút chân không giúp nhựa lấp đầy khe và rỗ, nên mép khe được giữ nguyên khi mài. Nhựa có chất nhuộm huỳnh quang giúp thấy rõ vết nứt và rỗ dưới kính hiển vi.
+2. **Đúc mẫu vào nhựa.** Application note về vi điện tử của một nhà sản xuất máy mài mẫu khuyên luôn đúc nguội (đúc nóng có ép không phù hợp). Không nên dùng nhựa đóng rắn ở nhiệt độ cao vì nhiệt ảnh hưởng tới thiếc hàn và polymer, còn nhựa co ngót có thể làm nứt silicon. Khi cần lấp đầy khe và rỗ thì hút chân không cho nhựa thấm vào. Nhựa có chất nhuộm huỳnh quang giúp thấy rõ vết nứt và rỗ dưới kính hiển vi.
 3. **Mài thô** bằng giấy SiC tới gần mặt cần xem, rồi **mài tinh** bằng kim cương (application note trên dùng các bước 9, 3, 1 µm).
 4. **Đánh bóng cuối** bằng silica dạng keo (hạt 0,02–0,04 µm), làm ngắn để không tạo mặt lồi lõm giữa vật liệu cứng và mềm.
 5. **Tùy chọn: mài bằng chùm ion argon rộng** (ion milling). Theo trang giới thiệu của C2MI, chùm ion rộng 1–2 mm gỡ được lớp kim loại mềm bị kéo lê do mài cơ học, xóa vết xước và làm hiện rõ hạt tinh thể.
@@ -96,7 +96,7 @@ Package là tổ hợp vật liệu rất khác nhau: silicon giòn, thiếc m�
 | Đốm lạ trong thiếc, EDX ra Si hoặc C | Hạt mài SiC hoặc kim cương kẹt trong kim loại mềm | Kéo dài bước đánh bóng kim cương cho tới khi hết hạt kẹt (application note trên) |
 | Lớp IMC trông dày hoặc mỏng khác thường, mép tròn | Mặt lồi lõm do vật liệu cứng mềm mòn khác nhau, mép bị bo tròn | Đánh bóng silica ngắn; đo ở nhiều vị trí; dùng ion milling |
 | Khe hở giữa die và keo, giữa bump và underfill | Nhựa đúc không lấp đầy, mép bị mài vỡ, hoặc tách lớp thật | Đối chiếu với ảnh CSAM trước khi cắt; mẫu có hút chân không không |
-| Bề mặt kim loại sậm màu, ranh giới quá đậm | Ăn mòn hóa học quá tay (application note trên nhắc kiểm tra sau 30 giây) | Đánh bóng lại và ăn mòn ngắn hơn |
+| Bề mặt kim loại sậm màu, ranh giới quá đậm | Ăn mòn quá tay khi đánh bóng có thêm chất oxy hóa (application note trên nhắc kiểm tra sau 30 giây rồi mới kéo dài dần) | Đánh bóng lại và ăn mòn ngắn hơn |
 
 ## 5. SEM: tín hiệu nào cho thấy cái gì
 
@@ -118,7 +118,7 @@ Năm điều cần nhớ khi đọc kết quả EDX, theo tài liệu đào tạ
 1. **Vùng phát tia X lớn hơn điểm chùm rất nhiều.** Với mẫu khối trong SEM, độ phân giải không gian của EDX cỡ vài micromet. Muốn phân tích điểm, hạt nên lớn hơn khoảng 2 µm. Một hạt dị vật 0,5 µm trên nền đồng sẽ cho phổ lẫn rất nhiều đồng. Không được đọc phổ đó là "hạt chứa đồng".
 2. **Điện áp phải đủ cao cho nguyên tố cần tìm.** MyScope khuyên tỷ số giữa điện áp chùm và năng lượng kích thích của vạch phổ ít nhất là 2, tối ưu khoảng 2,7. Trang hướng dẫn kia gợi ý 10–20 kV là mức cân bằng. Điện áp cao thì vùng phát tia lớn, lẫn tín hiệu giữa các lớp mỏng.
 3. **Có những đỉnh trùng nhau.** MyScope nêu ví dụ đỉnh K của lưu huỳnh, đỉnh L của molypden và đỉnh M của chì đều nằm ở khoảng 2,3 keV. Trên mối hàn có chì, "thấy lưu huỳnh" có thể chỉ là chì. Phần mềm tự gán tên đỉnh cũng có thể gán sai, nên kiểm tra các vạch khác của cùng nguyên tố.
-4. **Giới hạn phát hiện cỡ 0,1% khối lượng.** MyScope ghi giới hạn phát hiện điển hình khoảng 0,1% khối lượng (0,1–0,5% trong SEM). Clo ở mức vết, đủ gây ăn mòn dây đồng, có thể không hiện lên phổ. Không thấy clo không có nghĩa là không có clo. Nguyên tố nhẹ (dưới natri) không được phân tích thường quy.
+4. **Giới hạn phát hiện cỡ 0,1% khối lượng.** MyScope ghi giới hạn phát hiện điển hình khoảng 0,1% khối lượng (0,1–0,5% trong SEM). Clo ở mức vết, đủ gây ăn mòn dây đồng, có thể không hiện lên phổ. Không thấy clo không có nghĩa là không có clo. Nguyên tố nhẹ (nguyên tử số dưới 11, tức nhẹ hơn natri) không được phân tích thường quy.
 5. **Có những nguyên tố do chính quá trình chuẩn bị mẫu đưa vào.** Carbon từ nhựa đúc mẫu và lớp phủ carbon (mẫu phủ carbon thì không phân tích được carbon). Si, C từ hạt mài SiC hoặc kim cương kẹt lại. Gali từ FIB (mục 7). Lưu huỳnh có thể còn sót từ axit sulfuric dùng khi decap nếu rửa không sạch. Đây là suy luận từ hóa chất được dùng, nên cần so với mẫu tốt chuẩn bị cùng cách.
 
 Kết quả định lượng (phần trăm nguyên tố) chỉ đáng tin trên mặt phẳng, đã đánh bóng, đồng nhất. MyScope ghi rằng trên mặt nhám, tia X có thể bị hấp thụ hoặc không thoát ra được. Trên bề mặt gồ ghề sau decap, EDX chỉ nên dùng để biết có hay không có một nguyên tố.
@@ -214,7 +214,7 @@ Khi kết luận chỉ về một máy, câu hỏi tiếp theo là: lỗi này c
 - University of Gothenburg, Centre for Cellular Imaging, [SEM Imaging Techniques](https://www.gu.se/en/core-facilities/core-facilities-research-infrastructures/centre-for-cellular-imaging/our-services/electron-microscopy/sem-imaging-techniques)
 - Thermo Fisher Scientific, [SEM electron beams](https://www.thermofisher.com/kr/ko/home/materials-science/learning-center/applications/sem-technology-electron-beam-voltage.html)
 - Microscopy Australia, MyScope, [MyScope EDS](https://myscope.training/pdf/MyScope_EDS.pdf)
-- University of Plymouth, Electron Microscopy Centre, [Focused Ion Beam](https://plymouth.ac.uk/your-university/about-us/university-structure/faculties/science-engineering/electron-microscopy-centre/focused-ion-beam)
+- University of Plymouth, Plymouth Electron Microscopy Centre, [Focused Ion Beam](https://plymouth.ac.uk/facilities/plymouth-electron-microscopy-centre/techniques/focused-ion-beam)
 - Fraunhofer IISB, [Focused Ion Beam](https://www.iisb.fraunhofer.de/en/research_areas/semiconductor_devices/fib.html)
 - Oxford Instruments, [The effects of Ga FIB milling on analysis](https://oxinst.com/blogs/the-effects-of-ga-fib-milling-on-analysis)
 - S. Madala, EDFA Vol. 18 No. 1 (02/2016), [Plasma FIB Provides Vital Delayering and Site-Specific Failure Analysis Capabilities for Larger-Scale Structures](https://static.asminternational.org/EDFA/201602/files/assets/basic-html/page-30.html)
