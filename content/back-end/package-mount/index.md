@@ -5,7 +5,7 @@ tags: [back-end, package mount, tape, ring frame, UV tape, dicing]
 summary: Máy dán strip đã khắc lên tape căng trên ring frame để giữ từng package khi cắt và sau khi cắt. Bài nói về chu kỳ, cấu tạo, tape UV, recipe, các lỗi dán và bảo dưỡng.
 draft: false
 ---
-Sau khi khắc laser, strip còn một bước chuẩn bị trước khi được cắt thành từng package: **dán lên tape căng trên ring frame** (khung tròn bằng thép). Khi cắt, lưỡi cắt đi xuyên qua strip nhưng chỉ cắt vào tape một ít. Các package rời nhau nhưng vẫn nằm yên trên tape, cùng khung đi tiếp sang rửa, sấy, kiểm tra và gắp ra.
+Sau khi khắc laser, strip còn một bước chuẩn bị trước khi được cắt thành từng package: **dán lên tape căng trên ring frame** (khung vòng, thường bằng thép không gỉ). Khi cắt, lưỡi cắt đi xuyên qua strip nhưng chỉ cắt vào tape một ít. Các package rời nhau nhưng vẫn nằm yên trên tape, cùng khung đi tiếp sang rửa, sấy, kiểm tra và gắp ra.
 
 ![Vị trí package mount trong line](h0-vi-tri-line.svg)
 
@@ -22,7 +22,7 @@ Sau khi khắc laser, strip còn một bước chuẩn bị trước khi đượ
 5. **Cắt tape:** dao chạy vòng theo mép ngoài khung, cắt bỏ phần tape thừa.
 6. **Kiểm tra và xuất:** kiểm bọt, nhăn, lệch, rồi đưa khung vào cassette cho máy dicing.
 
-Một số dây chuyền không dùng tape mà giữ strip trên **bàn hút có jig riêng** cho từng kích thước package. Cách này không tốn tape nhưng cần jig riêng cho mỗi sản phẩm và dễ bị ảnh hưởng khi chân không yếu. Package nhỏ và nhẹ dễ xê dịch khi cắt thì thường phải dùng tape.
+Một số dây chuyền không dùng tape mà giữ strip trên **bàn hút có jig riêng** cho từng kích thước package. Theo một bài trên Chip Scale Review về cắt QFN, cách không tape đã phổ biến trong sản xuất hàng loạt, và giới hạn chính của nó là khả năng giữ chặt package chỉ bằng chân không. Cách này không tốn tape nhưng cần jig riêng cho mỗi sản phẩm. Package nhỏ dễ xê dịch khi cắt thì tape vẫn là lựa chọn thực tế.
 
 ## 2. Cấu tạo máy
 
@@ -42,7 +42,7 @@ Một số dây chuyền không dùng tape mà giữ strip trên **bàn hút có
 
 ![Tape trước và sau khi chiếu UV](h3-tape.svg)
 
-Tape dùng cho cắt tách thường gồm một **màng nền** (polyolefin, PVC…) và một **lớp keo** nhạy UV. Trước khi chiếu UV, keo bám chắc để giữ package khi lưỡi cắt quay nhanh và nước phun áp lực. Sau khi cắt, tape được chiếu UV từ mặt dưới: keo bị đóng rắn, mất độ dính, và package được gắp ra dễ dàng mà không bị kéo cong hoặc dính keo.
+Tape dùng cho cắt tách thường gồm một **màng nền** (polyolefin, PVC, PET…) và một **lớp keo** acrylic nhạy UV. Trước khi chiếu UV, keo bám chắc để giữ package khi lưỡi cắt quay nhanh và nước phun áp lực. Sau khi cắt, tape được chiếu UV từ mặt dưới: keo bị khâu mạch (đóng rắn), giảm độ dính, và package được gắp ra dễ dàng mà không bị kéo cong hoặc dính keo.
 
 Hai điều rút ra cho việc chọn và dùng tape:
 
@@ -59,7 +59,7 @@ Với package có bi hàn, mặt tiếp xúc với tape không phẳng. Chọn l
 |---|---|---|
 | Loại tape | Theo spec sản phẩm (UV hoặc không UV, độ bám) | Đổi nhà cung cấp tape là phải đánh giá lại cả dicing và gắp |
 | Lực căng tape | Theo khuyến nghị máy và tape | Căng ít thì tape chùng, cắt xong package xô lệch; căng nhiều thì tape co kéo khung |
-| Hạn dùng, bảo quản | Theo datasheet tape | Tape UV để lâu ngoài ánh sáng hoặc quá hạn có thể giảm độ bám |
+| Hạn dùng, bảo quản | Theo datasheet tape | Tape UV cần tránh ánh sáng có thành phần UV khi bảo quản; để lâu hoặc quá hạn thì đánh giá lại độ bám trước khi dùng |
 
 ### 4.2 Dán
 
@@ -75,8 +75,8 @@ Với package có bi hàn, mặt tiếp xúc với tape không phẳng. Chọn l
 | Thông số | Điểm khởi đầu tham khảo | Lưu ý thực tế |
 |---|---|---|
 | Đường cắt tape | Theo mép ngoài khung | Tape thừa lòi ra ngoài khung dễ kẹt cassette |
-| Liều UV (nếu tích hợp) | Theo datasheet tape | Liều thiếu: package dính; liều dư: không có hại nhiều nhưng tốn đèn |
-| Thời gian chờ trước dicing | Theo quy định nhà máy | Một số tape cần thời gian để keo ổn định |
+| Liều UV (nếu tích hợp) | Theo datasheet tape | Liều thiếu: package dính, khó gắp; liều vượt mức datasheet không làm tape dễ gắp hơn, chỉ tốn tuổi đèn và thời gian |
+| Thời gian chờ sau khi dán | Theo datasheet tape và quy định nhà máy | Theo một nghiên cứu về tape cắt tách, độ bám trước UV tăng dần theo thời gian chờ, và phần lớn nhà sản xuất tape quy định thời gian chờ dưới 5 ngày. Khung để quá lâu trước khi cắt và gắp có thể khó gắp |
 
 !!! note "Quản lý recipe (gợi ý)"
     Gắn recipe dán với mã tape cụ thể chứ không chỉ với sản phẩm. Ghi lô tape vào dữ liệu khung để khi có lỗi bay package ở dicing có thể truy ngược về lô tape.
@@ -103,7 +103,10 @@ Với package có bi hàn, mặt tiếp xúc với tape không phẳng. Chọn l
 
 ![Bảo dưỡng](h5-bao-duong.svg)
 
-Ngoài các mục trong hình, ring frame tái sử dụng cần được làm sạch keo tape cũ và kiểm cong vênh trước khi dùng lại. Khung cong là nguyên nhân phổ biến của tape chùng và kẹt cassette.
+Ngoài các mục trong hình, ring frame tái sử dụng cần được làm sạch keo tape cũ và kiểm cong vênh trước khi dùng lại. Khung cong là nguyên nhân phổ biến của tape chùng và kẹt cassette. Nếu máy có bộ chiếu UV, đo cường độ đèn định kỳ bằng máy đo UV thay vì chỉ dựa vào số giờ đèn.
+
+!!! warning "An toàn khi bảo dưỡng"
+    Thay lưỡi dao cắt tape và vệ sinh con lăn chỉ làm khi máy đã dừng và cô lập năng lượng (LOTO, xả khí nén). Không bypass interlock cửa của bộ chiếu UV và không nhìn trực tiếp vào đèn; tia UV gây hại cho mắt và da.
 
 !!! note "Đọc thêm"
     - [Vật tư cắt tách: tape, ring frame, lưỡi cắt, nước cắt và CO2](/material/vat-tu-cat-tach/)
