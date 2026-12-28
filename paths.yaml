@@ -129,6 +129,12 @@ sections:
         color: "#8a5cc2"
         desc: "Vòng đời công nghệ, chuyển giao công nghệ, ra quyết định đầu tư, ghi chép sách."
         posts: []
+      - key: kinh-te-viet-nam
+        name: "Kinh tế Việt Nam"
+        icon: "🏙️"
+        color: "#b07a1a"
+        desc: "Thị trường và chính sách chạm tới đời sống người đi làm: nhà ở, lãi suất, thuế."
+        posts: [bat-dong-san-viet-nam-2026]
 
   chat-luong:
     root: "Chất lượng & Sản xuất"
