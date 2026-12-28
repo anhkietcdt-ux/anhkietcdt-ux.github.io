@@ -158,6 +158,7 @@ Phòng FA thường ở phía khách hoặc hãng chip. Nhưng line đóng gói 
     - [Failure analysis: đi từ con chip hỏng tới nguyên nhân gốc](/chat-luong/fa-quy-trinh/)
     - [Cơ chế hỏng của package: popcorn, IMC, ăn mòn, mỏi mối hàn, EOS](/chat-luong/fa-co-che-hong/)
     - [Phép thử độ tin cậy tạo ra mẫu hỏng: preconditioning, TC, HAST, THB, HTSL](/chat-luong/fa-do-tin-cay/)
+    - [Mở mẫu và phân tích vật lý: decap, cắt lớp, SEM/EDX, FIB](/chat-luong/fa-pha-huy/)
     - [CSAM – soi rỗ và tách lớp bằng siêu âm](/back-end/csam/) · [X-ray](/back-end/x-ray/)
     - [EMC: bảo quản lạnh, rã đông, floor life](/material/emc/)
 

@@ -58,7 +58,8 @@
   branch: failure-analysis
   title: "Mở mẫu và phân tích vật lý: decap, cắt lớp, SEM/EDX, FIB"
   ghi_chu: "Chuyên đề FA. Decap axit/laser/plasma (dây Cu), cắt lớp và mài bóng, kéo dây và cắt ball sau decap, SEM và EDX đọc phổ cơ bản, FIB. Chuẩn bị mẫu sai gây ảnh giả thế nào."
-  status: cho
+  status: xong
+  ngay: 2026-12-29
 
 - slug: chat-luong/fa-khoanh-vung
   branch: failure-analysis
