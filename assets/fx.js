@@ -133,6 +133,27 @@
     addEventListener('scroll', req, { passive: true }); addEventListener('resize', req, { passive: true });
     addEventListener('load', req); prog();
   }
+  // trang bài viết: nút chép link tới từng mục (h2, h3 có id)
+  if (art) {
+    const base = location.href.split('#')[0];
+    art.querySelectorAll('h2[id], h3[id]').forEach(hd => {
+      const name = hd.textContent.trim();
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'hcopy';
+      b.title = 'Chép link tới mục này'; b.setAttribute('aria-label', 'Chép link tới mục: ' + name);
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a4 4 0 0 0 5.66 0l3.17-3.17a4 4 0 0 0-5.66-5.66l-1.2 1.2"/><path d="M14 10.5a4 4 0 0 0-5.66 0l-3.17 3.17a4 4 0 0 0 5.66 5.66l1.2-1.2"/></svg>';
+      const show = msg => {
+        b.dataset.m = msg; b.classList.add('ok'); b.setAttribute('aria-label', msg);
+        clearTimeout(b._t);
+        b._t = setTimeout(() => { b.classList.remove('ok'); b.setAttribute('aria-label', 'Chép link tới mục: ' + name); }, 1800);
+      };
+      b.addEventListener('click', () => {
+        try { history.replaceState(null, '', '#' + hd.id); } catch (e) {}
+        const url = base + '#' + hd.id, fail = () => show('Link đã ở thanh địa chỉ');
+        try { navigator.clipboard.writeText(url).then(() => show('Đã chép link'), fail); } catch (e) { fail(); }
+      });
+      hd.appendChild(b);
+    });
+  }
   // header co lại khi cuộn
   const h = document.querySelector('header');
   addEventListener('scroll', () => h && h.classList.toggle('small', scrollY > 30), { passive: true });

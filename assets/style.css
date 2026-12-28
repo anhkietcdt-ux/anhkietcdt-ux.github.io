@@ -704,3 +704,16 @@ opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,t
 @media(max-width:600px){.utop{width:42px;height:42px}}
 @media print{.rdp,.utop{display:none!important}}
 article h1[tabindex="-1"]:focus{outline:none}
+/* nút chép link cho heading trong bài */
+.hcopy{position:relative;top:-.1em;display:inline-grid;place-items:center;width:28px;height:28px;margin-left:.3em;padding:0;vertical-align:middle;
+border:1px solid transparent;border-radius:8px;background:none;color:var(--mute);cursor:pointer;opacity:0;transition:opacity .2s,color .2s,background .2s}
+article h2:hover .hcopy,article h3:hover .hcopy,.hcopy:focus-visible,.hcopy.ok{opacity:1}
+.hcopy:hover{color:var(--org);background:rgba(232,115,26,.1)}
+.hcopy:focus-visible{outline:none;border-color:var(--org);box-shadow:0 0 0 3px rgba(232,115,26,.22)}
+.hcopy svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hcopy.ok{color:#2f7d4f}
+.hcopy.ok::after{content:attr(data-m);position:absolute;right:0;bottom:calc(100% + 6px);white-space:nowrap;font-size:12px;line-height:1.4;font-weight:600;
+padding:4px 9px;border-radius:7px;background:var(--fg);color:var(--bg);box-shadow:var(--sh);pointer-events:none}
+@media(hover:none){.hcopy{opacity:.5}}
+@media(prefers-reduced-motion:reduce){.hcopy{transition:none}}
+@media print{.hcopy{display:none!important}}
