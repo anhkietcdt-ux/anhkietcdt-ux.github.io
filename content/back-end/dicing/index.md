@@ -29,12 +29,12 @@ Cạnh package sau khi cắt là cạnh khách hàng nhìn thấy và đo. Mẻ 
 
 | Cụm | Vai trò | FSE cần để ý |
 |---|---|---|
-| Spindle | Quay lưỡi cắt ở tốc độ cao (hàng chục nghìn vòng/phút) | Rung, nhiệt, tiếng lạ; bụi nước vào ổ |
+| Spindle | Quay lưỡi cắt ở tốc độ cao (hàng chục nghìn vòng/phút) | Rung, nhiệt, tiếng lạ; bụi nước vào ổ; độ đảo của flange (xem [bài đo độ đảo](/ghi-chep/do-dao-dong-truc/)) |
 | Lưỡi cắt (blade) | Lưỡi mỏng có hạt kim cương trong chất kết dính (resin, kim loại thiêu kết, niken) | Mòn, mẻ, lắp lệch; mỗi loại vật liệu cần một loại lưỡi |
 | Vòi phun nước | Làm mát lưỡi, cuốn bụi cắt đi | Vòi tắc, lệch hướng làm lưỡi nóng và cạnh xấu |
 | Bàn hút (chuck table) | Giữ khung phẳng, xoay 90° | Chân không yếu; bề mặt bàn có cặn |
 | Camera căn chỉnh | Tìm đường cắt, kiểm vết cắt sau khi cắt | Đèn, tiêu cự, dấu căn mờ |
-| Đo chiều cao lưỡi | Xác định vị trí mép lưỡi để đặt độ sâu cắt chính xác | Đo sai là cắt đứt tape hoặc không cắt hết |
+| Đo chiều cao lưỡi | Xác định vị trí mép lưỡi để đặt độ sâu cắt chính xác (có máy đo không tiếp xúc bằng cảm biến quang) | Đo sai là cắt đứt tape hoặc không cắt hết |
 | Bộ CO2 | Hòa CO2 vào nước DI để giảm điện trở nước | Điện trở trôi ra ngoài dải cài đặt |
 | Bàn quay rửa, sấy | Rửa sạch bụi cắt, sấy khô | Bụi còn bám trên package |
 | Hệ thu hồi nước | Lọc nước đã dùng để tái sử dụng | Lọc tắc, chất lượng nước giảm |
@@ -61,13 +61,15 @@ Một strip flip chip có nhiều lớp với độ cứng khác hẳn nhau: EMC
 | Kim loại thiêu kết | Cứng, mòn bán kính chậm hơn nhưng mòn cạnh bên, làm kích thước package thay đổi; ba via lớn hơn | Vật liệu cứng, cần tuổi thọ dài |
 | Niken (electroformed) | Mỏng, sắc | Thường dùng cắt wafer silicon |
 
-Theo một bài công khai về cắt QFN, lưỡi resin cho package thường dày khoảng 0,2–0,5 mm với hạt kim cương vài chục micromet. Tuổi thọ lưỡi đã tăng từ vài trăm mét lên khoảng 2.000 m chiều dài cắt ở tốc độ tiến 100 mm/s.
+Theo một bài công khai về cắt QFN (Chip Scale Review), lưỡi resin cho QFN chuẩn dày khoảng 0,2–0,5 mm với hạt kim cương khoảng 45–88 µm; lưỡi thiêu kết dùng hạt mịn hơn (khoảng 35–53 µm). Cũng theo bài này, lưỡi QFN thời đầu chỉ chạy được khoảng 200–300 m ở tốc độ tiến khoảng 5 mm/s; nay đã có nơi cắt QFN hàng loạt ở tốc độ tiến tới 100 mm/s với tuổi thọ lưỡi khoảng 2.000 m. Nhiều khách yêu cầu ba via không quá khoảng 0,020–0,030 mm theo cả X, Y và Z. Đây là số của QFN khung đồng; strip substrate hữu cơ có thể khác, phải lấy theo khuyến nghị nhà cung cấp lưỡi.
 
 ### 3.3 Nước cắt và tĩnh điện
 
 ![Nước DI có CO2](h5-co2.svg)
 
-Nước DI dùng để cắt có điện trở rất cao (khoảng 18 MΩ·cm), gần như cách điện. Khi phun áp lực lên bề mặt cách điện, nó làm tích điện tĩnh, có thể gây phóng tĩnh điện (ESD) làm hỏng linh kiện và hút bụi bám lại. Cách phổ biến là **hòa CO2 vào nước** để giảm điện trở. Tài liệu kỹ thuật công khai của một hãng máy cắt lớn cho biết càng nhiều CO2 thì điện tích trên phôi càng giảm nhưng lưỡi mòn nhanh hơn. Ở dải tiêu chuẩn của hãng (khoảng 0,5–1,0 MΩ·cm) thì độ mòn lưỡi tương đương nước DI.
+Nước DI dùng để cắt có điện trở rất cao (khoảng 18 MΩ·cm), gần như cách điện. Phôi bị tích điện theo ba đường: ma sát khi gia công và rửa, nước DI phun lên bề mặt, và khi nhấc phôi khỏi bàn (điện tích tách). Theo technical review của một hãng máy cắt lớn, phần lớn điện tích sinh ra ở bàn quay rửa, sấy. Điện tích có thể gây phóng tĩnh điện (ESD) làm hỏng linh kiện và hút bụi bám lại. Cách phổ biến là **hòa CO2 vào nước** để giảm điện trở, kèm ion hóa khí (ionizer) và nhấc phôi chậm lại.
+
+Cũng theo tài liệu của hãng đó, điện trở nước càng thấp thì điện tích trên phôi càng giảm nhưng lưỡi mòn nhanh hơn: ở 0,5 MΩ·cm độ mòn không khác nhiều so với nước DI, còn ở 0,1 MΩ·cm lưỡi mòn khoảng 1,5 lần so với ở 0,5 MΩ·cm. Vì vậy dải cài đặt tiêu chuẩn của bộ CO2 là 0,5–1,0 MΩ·cm. Lưu ý thử nghiệm này làm trên lưỡi hub kết dính niken khi cắt wafer silicon; lưỡi resin cắt package có thể phản ứng khác, nên khi hạ điện trở nước nên theo dõi thêm độ mòn lưỡi thực tế.
 
 Đây là lý do trên bản đồ quy trình có hai trạm phụ trợ đi kèm máy cắt: bộ bơm CO2 và hệ tái chế nước (xem bài [Hệ thống phụ trợ cho dicing](/back-end/tien-ich/)).
 
@@ -87,7 +89,7 @@ Nước DI dùng để cắt có điện trở rất cao (khoảng 18 MΩ·cm), 
 | Thông số | Điểm khởi đầu tham khảo | Lưu ý thực tế |
 |---|---|---|
 | Tốc độ tiến (feed) | Tham khảo tới khoảng 100 mm/s cho package; thấp hơn khi có nhiều kim loại | Tăng tốc là tăng tải lưỡi, mẻ và ba via tăng |
-| Độ sâu cắt vào tape | Một phần độ dày tape (tape thường 0,1–0,2 mm) | Phải tính theo chiều cao lưỡi đo được, không theo số danh nghĩa |
+| Độ sâu cắt vào tape | Một phần độ dày tape (tape thường 0,1–0,2 mm); một tài liệu troubleshooting của hãng lưỡi khuyên cắt vào tape tối thiểu khoảng 0,001" (~25 µm) để giảm mẻ mặt dưới | Phải tính theo chiều cao lưỡi đo được, không theo số danh nghĩa |
 | Thứ tự cắt | Kênh có nhiều kim loại cắt trước hoặc sau tùy kinh nghiệm quy trình | Đổi thứ tự có thể đổi chất lượng góc package |
 | Bù mòn lưỡi | Đo lại chiều cao lưỡi sau một số đường cắt | Không bù thì càng về sau càng cắt nông |
 
@@ -97,7 +99,7 @@ Nước DI dùng để cắt có điện trở rất cao (khoảng 18 MΩ·cm), 
 |---|---|---|
 | Lưu lượng nước vòi | Theo khuyến nghị máy | Thiếu nước: lưỡi nóng, cạnh cháy, kim loại chảy |
 | Điện trở nước (CO2) | Theo spec nhà máy, ví dụ dải 0,5–1,0 MΩ·cm | Ghi log liên tục; trôi ra ngoài dải là dừng |
-| Nhiệt độ nước | Nước làm lạnh (ví dụ quanh 12°C) giúp giảm tải khi có lớp mạ thiếc | Lớp thiếc nóng chảy ở 232°C, dễ chảy khi cắt nóng |
+| Nhiệt độ nước | Với lớp mạ thiếc, một nguồn gợi ý lưỡi mềm hơn, tốc độ spindle thấp trong dải, và có trường hợp làm lạnh nước xuống khoảng 12 °C | Thiếc mạ mờ nóng chảy ở khoảng 232 °C, dễ chảy khi cắt nóng |
 | Rửa, sấy | Đủ sạch bụi cắt, khô hoàn toàn | Bụi silica còn bám là lỗi ngoại quan |
 
 !!! note "Quản lý recipe (gợi ý)"
@@ -118,18 +120,22 @@ Lưỡi mới hoặc lưỡi bị đóng cạnh cần được **mài sửa (dre
 | Lỗi | Nguyên nhân hay gặp | Hướng xử lý |
 |---|---|---|
 | Mẻ cạnh (chipping) | Lưỡi cùn hoặc đóng cạnh; hạt kim cương quá thô; tốc độ tiến cao; rung spindle | Dressing hoặc thay lưỡi; giảm tốc độ tiến; kiểm rung |
-| Ba via kim loại | Lưỡi quá cứng; tốc độ tiến cao; nhiều kim loại ở đường cắt | Đổi lưỡi resin; giảm tốc; xem lại thứ tự cắt |
+| Ba via kim loại | Lưỡi quá cứng; tốc độ tiến cao; nhiều kim loại ở đường cắt; tape mềm | Đổi lưỡi resin; giảm tốc độ tiến; tối ưu nước cắt; xem lại thứ tự cắt và loại tape |
 | Kim loại quệt sang bên (smearing) | Lưỡi nóng; thiếu nước | Kiểm vòi và lưu lượng nước; kiểm nhiệt nước |
-| Lệch đường cắt | Căn chỉnh sai; strip co giãn; dấu căn mờ | Kiểm camera và đèn; dùng căn chỉnh nhiều điểm |
+| Lệch đường cắt, vết cắt không thẳng | Căn chỉnh sai; strip co giãn; dấu căn mờ; spindle không vuông góc với trục X; flange đảo hoặc hỏng | Kiểm camera và đèn; dùng căn chỉnh nhiều điểm; kiểm độ đảo flange; giảm tốc độ tiến, giảm độ lộ lưỡi |
 | Kích thước package thay đổi | Lưỡi mòn cạnh bên; lắp lưỡi đảo | Đo kerf định kỳ; kiểm lắp lưỡi |
 | Cắt không hết, package dính | Chiều cao lưỡi đo sai; lưỡi mòn chưa bù | Đo lại chiều cao lưỡi; kiểm chức năng bù |
 | Cắt đứt tape, package rơi | Độ sâu đặt quá lớn; tape mỏng hơn dự kiến | Kiểm recipe và mã tape |
-| Package bay khi cắt | Bọt khí dưới tape; tape bám yếu; chân không yếu | Kiểm dán ở máy mount; kiểm chân không bàn |
+| Package bay khi cắt | Bọt khí dưới tape; tape bám yếu; chân không yếu; áp lực nước quá cao đẩy unit | Kiểm dán ở máy mount; kiểm chân không bàn; chỉnh áp lực, hướng vòi; giảm tốc spindle và tốc độ tiến |
 | Tách lớp ở cạnh | Lực cắt và nhiệt lớn; vật liệu yếu | Giảm tốc; kiểm nước; báo quality để đánh giá vật liệu |
-| Lưỡi vỡ | Lộ lưỡi quá nhiều; va chạm; lắp sai | Kiểm lắp; kiểm chương trình chuyển động |
+| Lưỡi vỡ | Lộ lưỡi quá nhiều; va chạm; lắp sai; flange mòn, có cặn | Kiểm lắp và tình trạng flange; kiểm chương trình chuyển động; giữ độ sâu cắt vào tape tối thiểu |
 
 !!! warning "Lưỡi cắt quay nhanh là nguy hiểm thật"
-    Không mở nắp che khi spindle còn quay. Thay lưỡi chỉ khi spindle đã dừng hẳn, theo quy trình của hãng, và đúng cách lắp để lưỡi không đảo. Mảnh lưỡi vỡ có thể văng ra với tốc độ cao.
+    Không mở nắp che khi spindle còn quay. Thay lưỡi chỉ khi spindle đã dừng hẳn, theo quy trình của hãng, và đúng cách lắp để lưỡi không đảo; không bẻ cong lưỡi, không ép flange khi lắp. Mảnh lưỡi vỡ có thể văng ra với tốc độ cao.
+
+    - Vệ sinh vòi phun, bàn hút, spinner: LOTO nguồn điện, xả khí nén và chân không theo quy trình của nhà máy trước khi đưa tay vào vùng làm việc.
+    - Không bypass công tắc cửa, nắp che hay cảm biến vỡ lưỡi để chạy thử; cần chạy khi mở nắp thì chỉ dùng chế độ bảo trì của máy, có người giám sát.
+    - Bình CO2 phải được cố định chống đổ; thay bình theo hướng dẫn an toàn khí nén của nhà máy.
 
 ## 7. Bảo dưỡng
 
@@ -147,5 +153,7 @@ Hai trạm phụ trợ cũng cần được bảo dưỡng cùng máy cắt: b�
 - ADT, [QFN Singulation (slides)](https://wiki.nanofab.ucsb.edu/w/images/a/a2/ADT-QNF-Singulation.pdf)
 - DISCO, [Resistivity Control of Cutting Water with CO2 Injector and Hub Blade Wear (Technical Review)](https://www-hq.disco.co.jp/eg/solution/technical_review/doc/TR21-01_Resistivity%20Control%20of%20Cutting%20Water%20with%20CO2%20Injector%20and%20Hub%20Blade%20Wear_20210906.pdf)
 - DISCO, [CO2 Injector](https://disco.co.jp/eg/products/accessory/co2.html)
+- DISCO, [Wafer ESD in dicing saws and the effect of the countermeasure (Technical Review TR16-02)](https://disco.co.jp/eg/solution/technical_review/doc/TR16-02_Wafer%20ESD%20in%20dicing%20saws%20and%20the%20effect%20of%20the%20countermeasure_20160610.pdf)
+- ADT, [Troubleshooting (slides)](https://wiki.nanofab.ucsb.edu/w/images/6/6b/ADT-Troubleshooting.pdf)
 - USPTO, [Method and apparatus for high speed singulation (patent)](https://patents.google.com/patent/US7572168)
 - USPTO, [Apparatus and method to reduce and control resistivity of deionized water (patent)](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10294132)
