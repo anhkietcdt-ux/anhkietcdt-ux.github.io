@@ -154,6 +154,49 @@
       hd.appendChild(b);
     });
   }
+  // trang bài viết: bấm vào hình để phóng to (dialog .imz), bấm hình trong khung để xem cỡ gốc
+  if (art && typeof HTMLDialogElement === 'function') {
+    const imgs = [...art.querySelectorAll('img')].filter(im => !im.closest('a, button'));
+    if (imgs.length) {
+      const dl = document.createElement('dialog'); dl.className = 'imz'; dl.setAttribute('aria-label', 'Hình phóng to');
+      dl.innerHTML = '<div class="imz-bar"><span class="imz-cap"></span><button type="button" class="imz-tg" aria-pressed="false">Phóng lớn</button>' +
+        '<button type="button" class="imz-x" aria-label="Đóng">✕</button></div><div class="imz-box"><img alt=""></div>';
+      document.body.appendChild(dl);
+      const big = dl.querySelector('img'), cap = dl.querySelector('.imz-cap'), tg = dl.querySelector('.imz-tg'), box = dl.querySelector('.imz-box');
+      let from = null;
+      const fit = () => {
+        const nw = big.naturalWidth || 760, nh = big.naturalHeight || 500, cs = getComputedStyle(box);
+        const bw = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+        const bh = box.clientHeight - parseFloat(cs.paddingBottom);
+        // SVG: kích thước tự nhiên không có nghĩa, chỉ lấy tỷ lệ; ảnh raster không phóng quá 2 lần
+        const fw = nw * Math.min(bw / nw, bh / nh, /\.svg($|\?)/i.test(big.src) ? Infinity : 2);
+        big.style.width = Math.round(dl.classList.contains('full') ? Math.max(1100, fw * 1.5) : fw) + 'px';
+      };
+      const setFull = on => { dl.classList.toggle('full', on); tg.setAttribute('aria-pressed', on ? 'true' : 'false'); tg.textContent = on ? 'Vừa màn hình' : 'Phóng lớn'; if (dl.open) fit(); };
+      big.addEventListener('load', () => { if (dl.open) fit(); });
+      addEventListener('resize', () => { if (dl.open) fit(); }, { passive: true });
+      const open = im => {
+        from = im; big.src = im.currentSrc || im.src; big.alt = im.alt || ''; cap.textContent = im.alt || '';
+        setFull(false);
+        try { dl.showModal(); } catch (e) { return; }
+        // màn hình hẹp: hình vừa màn hình không lớn hơn trong bài, nên mở thẳng chế độ phóng lớn (vuốt ngang để xem)
+        if (box.clientWidth < 600) setFull(true);
+        document.documentElement.classList.add('imz-on'); fit(); box.scrollTo(0, 0); tg.focus();
+      };
+      const shut = () => { if (dl.open) dl.close(); };
+      dl.addEventListener('close', () => { document.documentElement.classList.remove('imz-on'); if (from) from.focus({ preventScroll: true }); });
+      dl.querySelector('.imz-x').addEventListener('click', shut);
+      tg.addEventListener('click', () => setFull(!dl.classList.contains('full')));
+      big.addEventListener('click', () => setFull(!dl.classList.contains('full')));
+      dl.addEventListener('click', e => { if (e.target === dl || e.target === box) shut(); });
+      imgs.forEach(im => {
+        im.classList.add('imz-in'); im.tabIndex = 0; im.setAttribute('role', 'button');
+        im.setAttribute('aria-label', 'Phóng to hình' + (im.alt ? ': ' + im.alt : ''));
+        im.addEventListener('click', () => open(im));
+        im.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(im); } });
+      });
+    }
+  }
   // header co lại khi cuộn
   const h = document.querySelector('header');
   addEventListener('scroll', () => h && h.classList.toggle('small', scrollY > 30), { passive: true });
