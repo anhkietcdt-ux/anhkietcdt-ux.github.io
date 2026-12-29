@@ -423,10 +423,73 @@ const LESSONS = [
    {q:"Kinh Điềm Lành mở đầu bằng điềm lành nào?",o:["Chứng Niết-bàn","Không gần kẻ ác, thân cận người trí","Có nhiều tài sản","Thờ cúng thần linh"],a:1,w:"Môi trường và người mình gần gũi là nền tảng đầu tiên."},
    {q:"Nghề nghiệp giỏi và công việc không rối ren được kinh xem là:",o:["Trở ngại cho việc tu","Một điềm lành","Việc không liên quan đến đạo","Chỉ dành cho người xuất gia"],a:1,w:"Đời sống tại gia làm tốt cũng là một phần của con đường."},
    {q:"Điềm lành cao nhất liên quan đến tám ngọn gió đời là:",o:["Chỉ gặp gió thuận","Tránh xa xã hội","Tâm không dao động khi tiếp xúc với các pháp thế gian","Được mọi người khen"],a:2,w:"Hạnh phúc không ở chỗ gió ngừng thổi, mà ở tâm vững vàng."}
+  ]},
+{ id:"dianguc18", part:2, title:"18 tầng địa ngục: đọc cho đúng", sub:"Mười tám tội lỗi trong tín ngưỡng dân gian, chúng đến từ đâu, và Phật pháp nhìn chúng thế nào.",
+  body:`
+<p>Gần như ai lớn lên ở Việt Nam cũng từng nghe về "mười tám tầng địa ngục": nói dối thì bị rút lưỡi, gian tham thì bị cưa, bất hiếu thì xuống ao máu. Những hình ảnh này có trong tranh chùa, sách khuyến thiện, phim Tây Du Ký. Bài này kể lại danh sách phổ biến nhất, tìm hiểu nó đến từ đâu, và đặt nó cạnh lời Phật dạy để thấy phần nào là giáo lý, phần nào là văn hóa dân gian.</p>
+<h3>Chúng đến từ đâu</h3>
+<ul>
+<li><b>Kinh điển sớm.</b> Kinh <i>Thập Bát Nê Lê</i> (泥犁 là phiên âm chữ <span class="pali">niraya</span>), do ngài An Thế Cao dịch sang chữ Hán thời Đông Hán, đã nói đến mười tám địa ngục. Nhưng "mười tám" ở đây là mười tám cảnh khổ khác nhau về <b>thời gian chịu quả</b> và <b>mức độ khổ</b>, không phải mười tám tầng chồng lên nhau như một tòa nhà.</li>
+<li><b>Hệ thống khác trong kinh.</b> Kinh Thế Ký (Trường A-hàm) nói đến tám đại địa ngục, mỗi cái có mười sáu tiểu địa ngục. Luận Câu-xá thêm tám địa ngục lạnh. Nghĩa là ngay trong kinh luận, con số và cách chia cũng không thống nhất.</li>
+<li><b>Văn học dân gian.</b> Danh sách mười tám tầng có tên gọi (rút lưỡi, cắt kéo, cây sắt…) chủ yếu hình thành sau này, khi niềm tin Phật giáo hòa với quan niệm âm phủ của Trung Hoa và luân lý Nho giáo. Thời Minh – Thanh, tiểu thuyết và các sách khuyến thiện như <i>Ngọc Lịch Bảo Sao</i> phổ biến hình ảnh mười điện Diêm Vương và các tầng hình phạt. Danh sách này có nhiều dị bản: tên, thứ tự và tội của từng tầng mỗi nơi kể một khác.</li>
+</ul>
+<h3>Mười tám tầng theo một dị bản phổ biến</h3>
+<p>Dưới đây chỉ ghi tên tầng và tội. Cột cuối là cách đọc lại theo đời sống hôm nay, do người viết bài gợi ý.</p>
+<div class="tbl-wrap"><table>
+<tr><th>#</th><th>Tầng</th><th>Tội theo truyện dân gian</th><th>Ngày nay có thể là</th></tr>
+<tr><td>1</td><td><b>Rút lưỡi</b> (Bạt thiệt)</td><td>Ly gián, vu khống, nói dối, lẻo mép lừa người</td><td>Tung tin giả, bịa chuyện về đồng nghiệp</td></tr>
+<tr><td>2</td><td><b>Cắt kéo</b> (Tiễn đao)</td><td>Xúi giục, mai mối để phá hôn nhân của người khác</td><td>Chen vào và đẩy một gia đình đến đổ vỡ</td></tr>
+<tr><td>3</td><td><b>Cây sắt</b> (Thiết thụ)</td><td>Chia rẽ cha con, anh em, vợ chồng</td><td>Gieo nghi kỵ trong nhà, kéo bè phái trong nhóm</td></tr>
+<tr><td>4</td><td><b>Gương nghiệp</b> (Nghiệt kính)</td><td>Phạm tội rồi che giấu, chạy chọt để thoát tội</td><td>Sửa số liệu, giấu lỗi, đổ lỗi cho người khác</td></tr>
+<tr><td>5</td><td><b>Lồng hấp</b> (Chưng lung)</td><td>Ngồi lê đôi mách, đặt điều hại người, chửi mắng</td><td>Bình luận ác ý, "bóc phốt" khi chưa rõ thật giả</td></tr>
+<tr><td>6</td><td><b>Cột đồng</b> (Đồng trụ)</td><td>Cố ý phóng hỏa, đốt để phi tang hay trả thù</td><td>Cố ý gây hư hại tài sản, phá hoại để trả đũa</td></tr>
+<tr><td>7</td><td><b>Núi đao</b> (Đao sơn)</td><td>Giết hại trâu, ngựa, chó, mèo và các sinh vật</td><td>Giết hại vô cớ, tàn nhẫn với sự sống</td></tr>
+<tr><td>8</td><td><b>Núi băng</b> (Băng sơn)</td><td>Mưu hại chồng, ngoại tình; cờ bạc, bất hiếu, bất nhân</td><td>Phản bội người đầu gối tay ấp, bỏ mặc cha mẹ</td></tr>
+<tr><td>9</td><td><b>Vạc dầu</b> (Du oa)</td><td>Trộm cướp, ức hiếp kẻ yếu, lừa bán người, vu cáo, chiếm đoạt</td><td>Lừa đảo qua mạng, bắt nạt, chiếm đoạt tài sản</td></tr>
+<tr><td>10</td><td><b>Hố trâu</b> (Ngưu khanh)</td><td>Ngược đãi súc vật</td><td>Hành hạ vật nuôi, bỏ đói, bỏ rơi</td></tr>
+<tr><td>11</td><td><b>Đá đè</b> (Thạch áp)</td><td>Bỏ rơi hoặc hại trẻ sơ sinh, kể cả vì trọng nam khinh nữ</td><td>Bỏ rơi, bạo hành con trẻ</td></tr>
+<tr><td>12</td><td><b>Cối giã</b> (Thung cữu)</td><td>Phung phí lương thực; vừa ăn vừa chửi bới</td><td>Đổ bỏ thức ăn, lãng phí tài nguyên</td></tr>
+<tr><td>13</td><td><b>Ao máu</b> (Huyết trì)</td><td>Bất kính với người, bất hiếu, sống không ngay thẳng</td><td>Coi thường người khác, sống luồn lách</td></tr>
+<tr><td>14</td><td><b>Uổng tử</b></td><td>Người tự kết liễu đời mình</td><td>Xem phần lưu ý bên dưới</td></tr>
+<tr><td>15</td><td><b>Phanh thây</b> (Trách hình)</td><td>Đào mồ, trộm mộ</td><td>Xúc phạm người đã khuất, phá di tích</td></tr>
+<tr><td>16</td><td><b>Núi lửa</b> (Hỏa sơn)</td><td>Tham ô, hối lộ, trộm cắp, cướp bóc; tu sĩ phạm giới</td><td>Nhận "phong bì", lấy của công làm của riêng</td></tr>
+<tr><td>17</td><td><b>Cối xay</b> (Thạch ma)</td><td>Quan tham ức hiếp dân, phung phí lương thực, trộm cắp</td><td>Dùng chức quyền chèn ép người dưới</td></tr>
+<tr><td>18</td><td><b>Cưa</b> (Đao cứ)</td><td>Ăn bớt vật liệu, lừa trên dối dưới, buôn người, buôn bán gian lận</td><td>Rút ruột công trình, hàng giả, cân điêu</td></tr>
+</table></div>
+<div class="note"><b>Đọc với con mắt hôm nay.</b> Một số "tội" phản ánh lễ giáo của thời đó hơn là đạo đức phổ quát. Ví dụ ở tầng 2, nhiều bản xem việc khuyên người góa phụ tái giá là tội. Ngày nay, pháp luật và đạo đức đều tôn trọng quyền của mỗi người tự quyết định hôn nhân của mình. Vì vậy, nên giữ lấy tinh thần (đừng phá hoại hạnh phúc của người khác) chứ không giữ nguyên câu chữ.</div>
+<div class="note"><b>Về tầng "Uổng tử".</b> Truyện dân gian đặt người tự tử vào địa ngục để răn người sống đừng hủy hoại thân mạng. Phật pháp cũng dạy rằng thân người khó được và cái chết không làm nghiệp hay nỗi khổ biến mất. Nhưng người đang đau khổ cần được lắng nghe và giúp đỡ, chứ không cần thêm sợ hãi. Nếu bạn hoặc người thân đang có ý nghĩ tự hại, hãy nói ngay với một người bạn tin cậy. Khi nguy cấp, gọi <b>115</b>. Có thể tìm đường dây hỗ trợ tâm lý tại Việt Nam ở <a href="https://findahelpline.com/countries/vn" target="_blank" rel="noopener">findahelpline.com</a>.</div>
+<h3>Gom lại: mười tám tội chỉ là vài gốc</h3>
+<div class="tbl-wrap"><table>
+<tr><th>Gốc</th><th>Các tầng</th><th>Ứng với lời Phật dạy</th></tr>
+<tr><td><b>Lời nói</b></td><td>1, 3, 5</td><td>Bốn khẩu nghiệp: nói dối, nói đâm thọc, nói ác, nói vô ích</td></tr>
+<tr><td><b>Gia đình, ân nghĩa</b></td><td>2, 8, 13</td><td>Kinh Thiện Sinh: bổn phận hai chiều giữa cha mẹ – con cái, vợ – chồng</td></tr>
+<tr><td><b>Giết hại, tàn nhẫn</b></td><td>6, 7, 10, 11</td><td>Giới thứ nhất: không sát sinh, nuôi lòng từ bi</td></tr>
+<tr><td><b>Lấy của không cho</b></td><td>9, 16, 17, 18</td><td>Giới thứ hai và Chánh mạng: không trộm cắp, không buôn gian bán lận</td></tr>
+<tr><td><b>Gian dối, che giấu</b></td><td>4</td><td>Tàm và quý: biết hổ thẹn và biết sợ điều ác</td></tr>
+<tr><td><b>Phung phí, bất kính</b></td><td>12, 15</td><td>Biết đủ, biết ơn những gì mình đang có</td></tr>
+</table></div>
+<p>Nếu bỏ hết hình ảnh vạc dầu, núi đao, phần còn lại chính là Ngũ giới và Thập thiện. Dân gian chỉ "vẽ" chúng ra cho người không đọc kinh cũng hiểu và nhớ được.</p>
+<h3>Phật pháp nhìn địa ngục thế nào</h3>
+<ul>
+<li><b>Không có ai đứng ra trừng phạt.</b> Trong Phật giáo, địa ngục (<span class="pali">niraya</span>) là một cảnh giới khổ do ác nghiệp của chính mình chín muồi. Không có vị thần nào nổi giận rồi ra án. Vai trò Diêm Vương, phán quan là lớp văn hóa thêm vào sau này.</li>
+<li><b>Không vĩnh viễn.</b> Khi quả của nghiệp đã trả hết thì chúng sinh rời cảnh giới đó, như mọi pháp hữu vi khác. Kinh Thập Bát Nê Lê đo các địa ngục bằng thời gian chính là vì vậy.</li>
+<li><b>Lời cảnh báo nằm ngay trong đời.</b> Trong Kinh Thiên Sứ (<span class="pali">Devadūta Sutta</span>, Trung Bộ 130), Diêm Vương hỏi người tội rằng khi còn sống họ có thấy năm "sứ giả" không: một em bé sơ sinh, một người già, một người bệnh, một người phạm tội bị xử phạt, và một người chết. Người ấy đều đã thấy, nhưng không nghĩ rằng việc đó cũng sẽ đến với mình, nên không lo làm điều lành. Nghĩa là những lời nhắc nhở không đến từ cõi âm mà đến từ chính những cảnh mình gặp hằng ngày.</li>
+<li><b>Tâm đi trước.</b> Câu đầu Kinh Pháp Cú dạy rằng ý dẫn đầu mọi việc: làm hay nói với tâm ô nhiễm thì khổ theo sau như bánh xe lăn theo chân con vật kéo. Nhìn theo cách này, nhiều "tầng địa ngục" đã có mặt ngay đời này. Người hay nói dối sống trong nỗi lo bị lộ. Người chia rẽ gia đình cuối cùng ngồi một mình giữa nhà. Người gian lận thì luôn phải nhìn trước ngó sau.</li>
+</ul>
+<div class="quote">Vì sợ bị phạt mà tránh điều ác là bước đầu. Hiểu rõ vì sao điều ác gây khổ cho mình và người, rồi tự mình không muốn làm, mới là chỗ Phật pháp muốn dẫn tới.<small>Tinh thần của bài Kinh Kalama và hai pháp tàm – quý</small></div>
+<div class="note"><b>Áp dụng:</b> Chọn một dòng trong bảng mà bạn thấy mình hay vướng nhất, có thể chỉ là chuyện nhỏ như nói thêm nói bớt hay đổ bỏ đồ ăn. Trong một tuần, mỗi tối nhìn lại xem hôm đó mình đã tránh được bao nhiêu lần. Gương nghiệp không cần đợi đến lúc chết mới soi, mỗi tối tự soi là đủ.</div>
+<p class="hint">Nguồn tham khảo: <a href="https://ntireader.org/words/7002990.html" target="_blank" rel="noopener">Kinh Thập Bát Nê Lê (T 731)</a> · <a href="https://suttacentral.net/mn130" target="_blank" rel="noopener">Kinh Thiên Sứ, MN 130</a> · <a href="https://suttacentral.net/dhp1-20" target="_blank" rel="noopener">Pháp Cú 1</a> · <a href="https://en.wikipedia.org/wiki/Diyu" target="_blank" rel="noopener">Diyu (Wikipedia)</a> · <a href="https://www.sohu.com/a/327382266_100132429" target="_blank" rel="noopener">một dị bản 18 tầng (Sohu)</a> · <a href="https://uptogo.com.tw/?p=1599837" target="_blank" rel="noopener">lịch sử hình thành (UpToGo)</a></p>
+`,
+  reflect:"Trong mười tám dòng ở bảng trên, dòng nào bạn thấy gần với đời sống của mình nhất, và một việc nhỏ nào bạn có thể làm từ tuần này để tránh nó?",
+  quiz:[
+   {q:"Trong Kinh Thập Bát Nê Lê, con số 'mười tám' chỉ điều gì?",o:["Mười tám tầng chồng lên nhau dưới lòng đất","Mười tám cảnh khổ khác nhau về thời gian và mức độ khổ","Mười tám vị phán quan","Mười tám kiếp tái sinh"],a:1,w:"'Tầng' không phải là tầng lầu. Kinh phân biệt các địa ngục theo thời gian chịu quả và mức độ khổ."},
+   {q:"Trong Kinh Thiên Sứ (MN 130), năm 'sứ giả' là gì?",o:["Năm vị thiên thần báo mộng","Năm vị quan âm phủ","Những cảnh trong đời như trẻ sơ sinh, người già, người bệnh, người bị xử phạt, người chết","Năm điều răn khắc trên bia đá"],a:2,w:"Lời nhắc nhở có sẵn trong đời thường. Người tội đã thấy cả năm mà không tự nhắc mình làm điều lành."},
+   {q:"Theo Phật pháp, lý do sâu nhất để tránh điều ác là:",o:["Sợ Diêm Vương xử phạt","Để chắc chắn được lên cõi trời","Thấy rõ điều ác gây khổ cho mình và người, nên tự mình không muốn làm","Vì pháp luật cấm"],a:2,w:"Sợ hãi chỉ là bước đầu. Tàm – quý và hiểu biết mới giữ cho mình vững lâu dài."}
   ]}
+
 ];
 
-const PARTS = ["Phần I · Căn bản", "Phần II · Phật pháp trong đời sống"];
+const PARTS = ["Phần I · Căn bản", "Phần II · Phật pháp trong đời sống", "Phần III · Hiểu đúng tín ngưỡng"];
 const partOf = l => l.part || 0;
 
 const CARDS = [
@@ -441,6 +504,7 @@ const CARDS = [
  ["Biết đủ","Santuṭṭhi","Bằng lòng với những gì chân chính mình có"],["Biết ơn","Kataññutā","Nhận ra và ghi nhớ điều tốt người khác đã làm cho mình"],
  ["Nhẫn nại","Khanti","Kiên nhẫn chịu đựng mà không sinh tâm sân"],["Không buông lung","Appamāda","Tỉnh giác, cẩn trọng, không lơ là"],
  ["Thiện tri thức","Kalyāṇamitta","Bạn lành, người dẫn dắt mình theo điều tốt"],["Tứ nhiếp pháp","Saṅgahavatthu","Bố thí, ái ngữ, lợi hành, đồng sự"],
+ ["Địa ngục","Niraya","Cảnh giới khổ do ác nghiệp chín muồi, không vĩnh viễn"],["Tàm","Hiri","Biết hổ thẹn với điều ác"],["Quý","Ottappa","Biết sợ hậu quả của điều ác"],
  ["Từ","Mettā","Mong người khác được an vui"],["Bi","Karuṇā","Mong người khác bớt khổ"],["Hỷ","Muditā","Vui với niềm vui của người khác"],["Xả","Upekkhā","Tâm bình thản, không thiên vị"]
 ];
 

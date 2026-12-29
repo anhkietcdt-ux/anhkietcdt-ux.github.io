@@ -908,7 +908,7 @@ document.querySelectorAll('.shelf').forEach(function(s){s.hidden=!s.querySelecto
 CP_BODY = """<section class="cp"><div class="cp-wrap">
 <aside class="cp-side"><div class="brand-cp"><h1>Lối Vào Chánh Pháp</h1><p>Từ giáo lý căn bản tới ứng dụng trong đời sống hằng ngày — học, suy ngẫm, tự kiểm tra.</p></div>
 <svg class="wheel" viewBox="0 0 200 200" role="img" aria-label="Bánh xe Pháp — tiến độ học"><g id="spokes"></g><circle class="rim" cx="100" cy="100" r="78"/><g id="knobs"></g><circle class="hub" cx="100" cy="100" r="18"/></svg>
-<p class="wheel-cap">Mỗi bài hoàn thành thắp một nan hoa · <b id="doneCount">0</b>/<span id="totalCount">17</span></p>
+<p class="wheel-cap">Mỗi bài hoàn thành thắp một nan hoa · <b id="doneCount">0</b>/<span id="totalCount">18</span></p>
 <div class="lessons" id="cpNav" role="navigation" aria-label="Danh sách bài học"></div></aside>
 <div class="cp-main" id="cpMain"></div></div></section>"""
 CP_HEAD = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,500&display=swap">'
@@ -1006,7 +1006,7 @@ def build():
     book_card = (f'<a class="sec reveal book-card" href="{BASE}tu-sach/"><span class="si">📚</span><b>Tủ sách</b>'
                  f'<span>Sách đã đọc, đang đọc và muốn đọc, kèm cảm nhận.</span><small>mở tủ sách →</small></a>') if (ROOT / "books.yaml").exists() else ""
     cp_card = (f'<a class="sec reveal" href="{BASE}chanh-phap/"><span class="si">☸️</span><b>Lối Vào Chánh Pháp</b>'
-               f'<span>Phật pháp căn bản và ứng dụng trong đời sống: 17 bài học, suy ngẫm, tự kiểm tra.</span><small>bắt đầu học →</small></a>') if (ASSETS / "chanh-phap.js").exists() else ""
+               f'<span>Phật pháp căn bản và ứng dụng trong đời sống: 18 bài học, suy ngẫm, tự kiểm tra.</span><small>bắt đầu học →</small></a>') if (ASSETS / "chanh-phap.js").exists() else ""
     home = (f'{hero}{start_block(posts, branches_by_sec)}<h2 class="hd reveal">Khám phá</h2><div class="secs">{life_card}{blocks}{travel_card}{book_card}{cp_card}</div>'
             f'<h2 class="hd reveal">Bài mới nhất ✨</h2>{post_cards(latest)}')
     write(OUT / "index.html", CFG["title"], home, "home")
@@ -1033,7 +1033,7 @@ def build():
                   image=card(OUT / "tu-sach" / slug / "og.jpg", name, "Tủ sách"))
     if (ASSETS / "chanh-phap.js").exists():
         write(OUT / "chanh-phap" / "index.html", "Lối Vào Chánh Pháp", CP_BODY, "chanh-phap",
-              "Phật pháp căn bản và ứng dụng trong đời sống: 17 bài học, suy ngẫm, tự kiểm tra và thẻ thuật ngữ Việt – Pali.",
+              "Phật pháp căn bản và ứng dụng trong đời sống: 18 bài học, suy ngẫm, tự kiểm tra và thẻ thuật ngữ Việt – Pali.",
               head=CP_HEAD.format(b=BASE), image=card(OUT / "chanh-phap" / "og.jpg", "Phật pháp căn bản và ứng dụng trong đời sống", "Lối Vào Chánh Pháp"))
     write(OUT / "404.html", "Không tìm thấy", f'<h1>Không tìm thấy trang</h1><p><a href="{BASE}">Về trang chủ</a></p>', "")
 
