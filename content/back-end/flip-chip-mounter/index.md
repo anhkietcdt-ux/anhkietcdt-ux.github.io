@@ -17,7 +17,7 @@ Bài này lấy một dòng **máy gắn flip chip tốc độ cao dùng cho mas
 
 ![Chu kỳ gắn một die](h1-chu-ky.svg)
 
-1. **Chọn die:** wafer đã cắt nằm trên băng dính căng trong vòng wafer. Máy đọc wafer map (bản đồ die tốt / xấu từ khâu test) để chỉ lấy die tốt.
+1. **Chọn die:** wafer đã cắt nằm trên băng dính căng trong vòng wafer. Máy đọc [wafer map](/back-end/wafer-map/) (bản đồ die tốt / xấu từ khâu test) để chỉ lấy die tốt.
 2. **Tách và nhấc die:** cụm ejector bên dưới đẩy kim lên để bóc băng khỏi mặt sau die, đầu pick hút die từ phía trên.
 3. **Lật:** die được lật 180° để mặt có bump quay xuống, rồi chuyển sang bond head.
 4. **Nhìn từ dưới lên:** camera nhìn lên chụp mặt bump, tính tâm và góc xoay của die, và có thể kiểm tra bump thiếu hoặc hỏng.
@@ -141,7 +141,7 @@ Recipe của máy gắn flip chip lưu toàn bộ cài đặt cho **một tổ h
 | Lực đặt | Đủ để bump chạm flux trên pad, không ép bẹp bump | Ví dụ đã công bố thử 100–500 g cho die 88 I/O: lực ít ảnh hưởng tới yield, khoảng 500 g là tốt nhất; die nhiều I/O có thể cần lực lớn hơn |
 | Tốc độ hạ cuối | Chậm khi gần chạm | Hạ nhanh dễ làm die trượt hoặc nảy |
 | Thời gian giữ sau khi chạm | Ngắn | Đủ để flux giữ die trước khi nhả chân không |
-| Bù vị trí X/Y/θ | Theo kết quả kiểm tra Pre-AOI | Chỉ bù khi xu hướng lệch đã ổn định, không bù theo từng điểm lẻ |
+| Bù vị trí X/Y/θ | Theo kết quả kiểm tra [Pre-AOI](/back-end/pre-aoi/) | Chỉ bù khi xu hướng lệch đã ổn định, không bù theo từng điểm lẻ |
 | Độ phẳng nozzle so với bàn | Kiểm tra định kỳ | Lệch phẳng là nguyên nhân chính gây nghiêng die |
 
 ### 4.7 Kiểm tra và ngoại lệ

@@ -1,7 +1,7 @@
 ---
 title: "Dicing – cắt strip thành từng package: lưỡi cắt, nước và từng micromet"
 date: 2026-12-17
-tags: [back-end, dicing, singulation, blade, CO2, DI water]
+tags: [back-end, dicing, singulation, lưỡi cắt, CO2, DI water]
 summary: Máy cắt tách (dicing saw) trên line back-end - chu kỳ, cấu tạo spindle và lưỡi cắt, cắt qua EMC và substrate, nước DI có CO2 chống tĩnh điện, recipe, mòn lưỡi, lỗi cạnh và bảo dưỡng.
 draft: false
 ---

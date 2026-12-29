@@ -13,11 +13,11 @@ Khác với [Flip Chip Mounter](/back-end/flip-chip-mounter/) (lật die, nhúng
 
 ![Chu kỳ gắn một die](d0-chu-ky.svg)
 
-Một sáng chế về dụng cụ gắp die mô tả bối cảnh: die được cấp trên **băng mang**, thường chính là dicing tape đã giữ wafer khi cắt. Máy gắn die lấy từng die khỏi băng rồi gắn lên substrate hoặc lên một die khác. Trong máy, **bộ đẩy die (ejector)** đẩy die từ dưới băng lên về phía đầu gắp, rồi đầu gắp lấy die đi.
+Một sáng chế về dụng cụ gắp die mô tả bối cảnh: die được cấp trên **băng mang**, thường chính là [dicing tape](/material/vat-tu-cat-tach/) đã giữ wafer khi cắt. Máy gắn die lấy từng die khỏi băng rồi gắn lên substrate hoặc lên một die khác. Trong máy, **bộ đẩy die (ejector)** đẩy die từ dưới băng lên về phía đầu gắp, rồi đầu gắp lấy die đi.
 
 Chu kỳ đầy đủ:
 
-1. **Chọn die** theo **wafer map**: chỉ lấy die đạt ở bước test wafer.
+1. **Chọn die** theo **[wafer map](/back-end/wafer-map/)**: chỉ lấy die đạt ở bước test wafer.
 2. **Tách die:** ejector đẩy die lên trong khi băng bên dưới bị hút chân không giữ lại, để băng bóc dần khỏi mặt sau die.
 3. **Gắp:** collet (đầu gắp) hút die.
 4. **Căn chỉnh:** camera đo vị trí và góc của die, camera khác đo vị trí gắn trên strip; máy bù lệch.
@@ -43,7 +43,7 @@ Chu kỳ đầy đủ:
 - Cách truyền thống dùng **kim đẩy** (needle ejector): kim đẩy die lên, phần băng xung quanh bị hút chân không kéo xuống. Băng bị kéo căng tạo hiệu ứng bóc ở mặt tiếp xúc giữa băng và die.
 - **Khi die mỏng đi, năng lượng bóc giảm**, và các kim tạo ứng suất, hiệu ứng bóc không đều trên die mỏng. Vì vậy dùng kim đẩy với die ngày càng mỏng làm khó tách die hơn và tăng rủi ro hỏng.
 
-Một sáng chế khác về máy gắn die nói rõ: **khi die được mài mỏng, độ cứng của die giảm mạnh so với lực bám của dicing tape**. Nếu giữa die và băng có lớp keo dán die (die attach film), lực bám giữa băng và lớp keo đó có thể còn lớn hơn, vì lớp keo cũng bị cắt khi dicing và bám chặt vào băng.
+Một sáng chế khác về máy gắn die nói rõ: **khi die được [mài mỏng](/back-end/back-grinding/), độ cứng của die giảm mạnh so với lực bám của dicing tape**. Nếu giữa die và băng có lớp keo dán die (die attach film), lực bám giữa băng và lớp keo đó có thể còn lớn hơn, vì lớp keo cũng bị cắt khi dicing và bám chặt vào băng.
 
 Vì thế có nhiều kiểu ejector:
 

@@ -1,7 +1,7 @@
 ---
 title: "Mở mẫu và phân tích vật lý: decap, cắt lớp, SEM/EDX, FIB"
 date: 2026-12-29
-tags: [failure analysis, FA, phá hủy, decap, cắt lớp, cross-section, SEM, EDX, FIB, dây đồng, kéo dây, ball shear, FSE]
+tags: [failure analysis, phá hủy, decap, cross-section, SEM, EDX, FIB, dây đồng, kéo dây, ball shear, FSE]
 summary: Sau các bước không phá hủy là lúc mở mẫu ra để chụp bức ảnh bằng chứng. Bài này đi qua decap bằng axit, laser và plasma (và vì sao dây đồng khó hơn dây vàng), kéo dây và cắt ball sau decap, cắt lớp và mài bóng, SEM và đọc phổ EDX cơ bản, cắt FIB tại chỗ. Mỗi kỹ thuật đều kèm các ảnh giả mà chính bước chuẩn bị mẫu tạo ra, và những câu FSE nên hỏi khi nhận báo cáo.
 draft: false
 ---

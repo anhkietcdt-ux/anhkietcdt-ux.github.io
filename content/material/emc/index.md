@@ -126,7 +126,7 @@ Ghi số lô EMC vào dữ liệu đúc của từng magazine hoặc từng lô 
 Nhiệt độ quyết định keo già nhanh hay chậm; hơi ẩm quyết định keo có mang nước vào khuôn hay không.
 
 - **Ngưng tụ khi mở túi lạnh** là nguồn ẩm lớn và nhanh nhất (mục 4.3).
-- **Hút ẩm từ không khí** khi túi đã mở: hai datasheet trong bài ghi độ hút ẩm 0,2% và 0,52%; một trang tổng hợp về keo đúc liệt kê ba mã có độ hút nước 0,18–0,30% và coi đây là tiêu chí chọn keo cho package dán bề mặt, để tránh nứt "popcorn".
+- **Hút ẩm từ không khí** khi túi đã mở: hai datasheet trong bài ghi độ hút ẩm 0,2% và 0,52%; một trang tổng hợp về keo đúc liệt kê ba mã có độ hút nước 0,18–0,30% và coi đây là tiêu chí chọn keo cho package dán bề mặt, để tránh nứt "[popcorn](/chat-luong/fa-co-che-hong/)".
 - **Hậu quả trong package:** một bài tổng quan về đúc EMC nêu hơi ẩm làm tăng void, gây phồng, tách lớp và nứt popcorn khi hàn reflow. Một nghiên cứu tại hội nghị IMAPS 2008 trên một loại EMC đo được năng lượng tách lớp giữa đồng và EMC giảm từ 58,7 J/m² khi khô xuống 26,3 J/m² khi đã ngậm ẩm tới bão hòa tạm thời. Các số đo này là trên EMC đã đóng rắn, nhưng cho thấy rõ nước làm yếu liên kết tới mức nào.
 
 Vì vậy, quản lý EMC đi cùng quản lý ẩm của substrate (xem [bản đồ vật tư](/material/ban-do-vat-tu/), mục Bare Substrate) và thời gian chờ trước lò PMC (xem [Molding](/back-end/molding/), mục 5).

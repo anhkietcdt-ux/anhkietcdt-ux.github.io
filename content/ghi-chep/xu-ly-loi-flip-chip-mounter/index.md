@@ -1,7 +1,7 @@
 ---
 title: "Xử lý lỗi máy gắn flip chip: lệch, nứt die, flux và non-wet"
 date: 2026-12-18
-tags: [flip chip, mounter, flux, non-wet, die crack, troubleshooting]
+tags: [flip chip, mounter, flux, non-wet, nứt die, troubleshooting]
 summary: Sổ tay xử lý lỗi cho máy gắn flip chip - cách đọc kiểu lệch vị trí, khi nào nứt die là do ejector, kiểm lớp flux, tách non-wet do máy hay do substrate cong, các nhóm alarm, PM liên quan và checklist sau khi xử lý.
 draft: false
 ---
@@ -17,7 +17,7 @@ Chưa có manual cho dòng máy này, nên bài dựa trên nguồn công khai (
 
 **Thu thập:**
 
-- Lỗi phát hiện ở đâu: Pre-AOI ngay sau máy gắn, hay sau reflow (Post-AOI, X-ray, test điện)? Lỗi chỉ thấy sau reflow có thể do máy gắn, cũng có thể do lò hoặc substrate.
+- Lỗi phát hiện ở đâu: [Pre-AOI](/back-end/pre-aoi/) ngay sau máy gắn, hay sau reflow (Post-AOI, [X-ray](/back-end/x-ray/), test điện)? Lỗi chỉ thấy sau reflow có thể do máy gắn, cũng có thể do lò hoặc substrate.
 - Lỗi ở **die nào trên substrate**, **vị trí nào trên wafer**: đánh dấu lên bản đồ. Đây là manh mối mạnh nhất.
 - Wafer lot, substrate lot, lô flux, ngày mở flux.
 - Gần đây có thay nozzle, kim đẩy, dao gạt, hiệu chuẩn camera, đổi recipe không?
@@ -46,7 +46,7 @@ Chưa có manual cho dòng máy này, nên bài dựa trên nguồn công khai (
 | Die rơi khi mang | Nozzle bẩn, mòn; lọc chân không tắc | Đo chân không ở nozzle | Vệ sinh, thay nozzle và lọc | Vệ sinh nozzle hằng ca |
 | Die dính lại trên nozzle sau khi đặt | Thổi nhả yếu; flux dính lên nozzle | Xem mặt nozzle | Kiểm thổi nhả; vệ sinh | Không để nozzle chạm flux |
 | Camera không nhận die hoặc bump | Ánh sáng sai; ống kính bẩn; die khác loại | Xem ảnh lỗi trên màn hình | Lau ống kính; chỉnh đèn | Lưu ảnh mẫu đạt |
-| Không đọc được wafer map | Sai định dạng, sai hướng wafer | So hướng notch và map | Nạp lại đúng hướng | Checklist khi nạp wafer |
+| Không đọc được [wafer map](/back-end/wafer-map/) | Sai định dạng, sai hướng wafer | So hướng notch và map | Nạp lại đúng hướng | Checklist khi nạp wafer |
 
 ## 3. Phân tích chi tiết
 

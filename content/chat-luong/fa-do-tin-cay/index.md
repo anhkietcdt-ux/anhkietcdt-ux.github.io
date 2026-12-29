@@ -1,7 +1,7 @@
 ---
 title: "Phép thử độ tin cậy tạo ra mẫu hỏng: preconditioning, TC, HAST, THB, HTSL"
 date: 2026-12-28
-tags: [failure analysis, FA, độ tin cậy, reliability, qualification, preconditioning, MSL, temperature cycling, HAST, THB, HTSL, JEDEC, FSE]
+tags: [failure analysis, độ tin cậy, qualification, preconditioning, MSL, temperature cycling, HAST, THB, HTSL, JEDEC, FSE]
 summary: Phần lớn mẫu hỏng gửi tới phòng FA đến từ các phép thử độ tin cậy, không phải từ hiện trường. Mỗi phép thử ép một kiểu lão hóa riêng, nên biết unit hỏng ở phép thử nào, ở lần đọc nào là đã khoanh được một nửa nguyên nhân. Bài này đi qua preconditioning, chu kỳ nhiệt, nhóm thử ẩm (THB, HAST, autoclave) và lưu trữ nhiệt độ cao, cách đọc mẫu hỏng của từng phép thử, những lỗi do chính phép thử gây ra, và việc FSE cần làm khi line của khách đang chạy lô qualification.
 draft: false
 ---
@@ -39,7 +39,7 @@ HTOL (chạy có điện ở nhiệt độ cao) và ELFR là phép thử nhắm 
 
 ## 2. Preconditioning: tái hiện cú sốc khi hàn lên bo
 
-Preconditioning (JESD22-A113) mô phỏng những gì package gặp từ lúc rời nhà máy tới lúc nằm trên bo: vận chuyển, để ngoài túi chống ẩm một thời gian, rồi qua lò reflow. Nó không phải phép thử để "đạt" riêng. Nó là bước chuẩn bị để các phép thử sau được làm trên một package đã chịu đúng những gì khách hàng sẽ làm với nó.
+Preconditioning (JESD22-A113) mô phỏng những gì package gặp từ lúc rời nhà máy tới lúc nằm trên bo: vận chuyển, để ngoài túi chống ẩm một thời gian, rồi qua [lò reflow](/back-end/reflow-oven/). Nó không phải phép thử để "đạt" riêng. Nó là bước chuẩn bị để các phép thử sau được làm trên một package đã chịu đúng những gì khách hàng sẽ làm với nó.
 
 ![Các bước preconditioning và lượng ẩm trong package (định tính)](d1-preconditioning.svg)
 

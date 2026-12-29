@@ -1,7 +1,7 @@
 ---
 title: "FA không phá hủy: ngoại quan, curve trace, X-ray/CT, CSAM, TDR"
 date: 2026-12-27
-tags: [failure analysis, FA, không phá hủy, curve trace, I-V, X-ray, CT, CSAM, TDR, ngoại quan, FSE]
+tags: [failure analysis, kiểm tra không phá hủy, curve trace, I-V, X-ray, CT, CSAM, TDR, kiểm tra ngoại quan, FSE]
 summary: Trước khi ai đó mở con chip ra, năm kỹ thuật không phá hủy đã trả lời được phần lớn câu hỏi hỏng ở đâu. Bài này đi qua từng kỹ thuật theo đúng thứ tự hay dùng trong phòng FA, nói rõ mỗi kỹ thuật thấy được gì, giới hạn ở đâu, cách đọc đường I–V hở, ngắn, rò, và những việc kỹ sư hiện trường làm được với máy X-ray, CSAM ngay trong line.
 draft: false
 ---

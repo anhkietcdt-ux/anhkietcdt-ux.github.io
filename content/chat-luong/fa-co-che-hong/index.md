@@ -1,7 +1,7 @@
 ---
 title: "Cơ chế hỏng của package: popcorn, IMC, ăn mòn, mỏi mối hàn, EOS"
 date: 2026-12-26
-tags: [failure analysis, FA, cơ chế hỏng, popcorn, MSL, IMC, Kirkendall, ăn mòn, dây đồng, mỏi mối hàn, nứt die, EOS, ESD]
+tags: [failure analysis, cơ chế hỏng, popcorn, MSL, IMC, Kirkendall, ăn mòn, dây đồng, mỏi mối hàn, nứt die, EOS, ESD]
 summary: Mỗi cơ chế hỏng có dấu hiệu riêng, có phép thử độ tin cậy làm nó lộ ra, và có công đoạn trong line là nơi nó bắt đầu. Bài này đi qua bảy cơ chế hay gặp ở package bán dẫn, cách nhận ra từng cơ chế trong báo cáo FA, và từ đó lần ngược về máy nào, thông số nào cần xem lại.
 draft: false
 ---
@@ -22,7 +22,7 @@ Nghiên cứu về cơ chế này chỉ ra rằng không chỉ áp suất hơi, 
 Tách lớp nhẹ có thể chưa làm hỏng điện ngay. Nhưng khe tách là đường cho ẩm và ion đi vào, và mỗi chu kỳ nhiệt sau đó làm keo cọ vào die, kéo dây bond. Lỗi điện có thể xuất hiện rất lâu sau đó.
 
 - **Phép thử làm lộ ra**: phân loại độ nhạy ẩm (MSL) theo IPC/JEDEC J-STD-020, và bước tiền xử lý (preconditioning) gồm hút ẩm rồi cho qua reflow trước các phép thử độ tin cậy khác.
-- **FA thấy gì**: CSAM cho thấy vùng tách lớp sáng lên ở mặt die pad hoặc mặt die; cắt lớp thấy khe hở và vết nứt.
+- **FA thấy gì**: CSAM cho thấy vùng tách lớp sáng lên ở mặt die pad hoặc mặt die; [cắt lớp](/chat-luong/fa-pha-huy/) thấy khe hở và vết nứt.
 - **Liên quan tới line**: điều kiện đúc và sấy sau đúc ([Molding](/back-end/molding/)), bảo quản EMC ([EMC](/material/emc/)), đóng gói khô và thời gian để ngoài túi theo J-STD-033, độ sạch bề mặt khung trước khi đúc.
 
 ## 2. Liên kim Au–Al và rỗ Kirkendall ở ball bond
@@ -80,7 +80,7 @@ Khi bơm keo đúc vào khuôn, dòng keo chảy qua kéo dây bond lệch khỏ
 Dấu hiệu thường khác nhau. EOS thường để lại **vùng hư hại rộng**: kim loại chảy trên diện rộng, dây bond chảy, keo đúc cháy thành than, đôi khi phồng hay thủng package nhìn thấy từ ngoài. ESD thường gây **hư hại rất nhỏ, cục bộ**, ví dụ một lỗ thủng li ti ở lớp oxit, phải dùng kính hiển vi phát xạ hoặc ảnh nhiệt mới định vị được. Tuy vậy không có cách tuyệt đối để phân biệt hai loại chỉ bằng hình dạng vết cháy; một số kiểu ESD mạnh trông giống hệt EOS. Trong ngành có ước tính khoảng 25–35% số lỗi được quy về EOS/ESD, và đây cũng là nhóm lỗi hay bị "đổ lỗi qua lại" nhất.
 
 - **Phép thử làm lộ ra**: test điện (rò ở chân I/O, ngắn nguồn), sự cố ở ứng dụng.
-- **FA thấy gì**: curve trace thấy rò hoặc ngắn ở một chân; ảnh nhiệt hoặc phát xạ thấy điểm nóng; sau decap thấy kim loại chảy.
+- **FA thấy gì**: curve trace thấy rò hoặc ngắn ở một chân; [ảnh nhiệt hoặc phát xạ](/chat-luong/fa-khoanh-vung/) thấy điểm nóng; sau decap thấy kim loại chảy.
 - **Liên quan tới line**: nối đất của máy và bàn làm việc, ion hóa khí ở các trạm tách tape hay bóc màng, socket và quy trình bật tắt nguồn ở máy test. Kỹ sư máy kiểm tra được những điểm này bằng đồng hồ đo điện trở nối đất và máy đo tĩnh điện.
 
 ## 8. Bảng lần ngược: từ cơ chế về công đoạn

@@ -1,11 +1,11 @@
 ---
 title: "Kiểm tra độ đảo và độ đồng trục: từ đồng hồ so đến spindle máy dicing"
 date: 2026-12-27
-tags: [runout, độ đảo, đồng trục, TIR, đồng hồ so, sai số cosin, spindle, flange, dicing, back grinding, FSE]
+tags: [độ đảo, đồng trục, TIR, đồng hồ so, sai số cosin, spindle, flange, dicing, back grinding, FSE]
 summary: "Độ đảo là thứ FSE đo nhiều nhưng hay đo sai: nhầm đảo hướng kính với đảo mặt, gá đồng hồ nghiêng, đo khi spindle còn nguội. Bài này giải thích bốn khái niệm lệch tâm, méo tròn, đảo mặt, đảo toàn phần; cách chọn và gá đồng hồ so, sai số cosin; khác biệt giữa độ đảo của bề mặt và sai số chuyển động của trục; rồi áp dụng vào cụm spindle, flange và lưỡi của máy dicing: vết cắt rộng, mẻ một bên, lưỡi rung, phép thử xoay lưỡi 180° và trình tự khoanh vùng bảy bước."
 draft: false
 ---
-Trên máy dicing, lưỡi cắt dày vài chục micromet quay hàng chục nghìn vòng mỗi phút. Chỉ cần mặt flange lệch vài micromet là mép lưỡi đã lắc sang hai bên, vết cắt rộng hơn lưỡi, die bị mẻ một phía. Khi gặp những lỗi này, việc đầu tiên nhiều người làm là thay lưỡi mới. Nếu nguyên nhân nằm ở flange hay côn trục thì lưỡi mới cũng hỏng như lưỡi cũ.
+Trên máy dicing, [lưỡi cắt](/material/vat-tu-cat-tach/) dày vài chục micromet quay hàng chục nghìn vòng mỗi phút. Chỉ cần mặt flange lệch vài micromet là mép lưỡi đã lắc sang hai bên, vết cắt rộng hơn lưỡi, die bị mẻ một phía. Khi gặp những lỗi này, việc đầu tiên nhiều người làm là thay lưỡi mới. Nếu nguyên nhân nằm ở flange hay côn trục thì lưỡi mới cũng hỏng như lưỡi cũ.
 
 Bài này gom phần kiến thức dùng chung: độ đảo và độ đồng trục là gì, đo bằng gì, đo thế nào cho khỏi tự lừa mình, rồi mới áp vào máy dicing. Phần quy trình cắt, lưỡi, mòn lưỡi và dressing đã có ở bài [Dicing](/back-end/dicing/), ở đây không nhắc lại.
 

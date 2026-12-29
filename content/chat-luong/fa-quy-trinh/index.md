@@ -1,7 +1,7 @@
 ---
 title: "Failure analysis: đi từ con chip hỏng tới nguyên nhân gốc"
 date: 2026-12-26
-tags: [failure analysis, FA, root cause, X-ray, CSAM, decap, cross-section, SEM, 8D, FSE]
+tags: [failure analysis, root cause, X-ray, CSAM, decap, cross-section, SEM, 8D, FSE]
 summary: Phân tích hỏng hóc (FA) trả lời câu hỏi con chip hỏng ở đâu và hỏng vật lý thế nào, trước khi ai đó đi tìm vì sao. Bài này đi qua bảy bước của một ca FA, nguyên tắc làm từ ít phá hủy tới phá hủy, mỗi kỹ thuật cho biết gì, phần việc của kỹ sư hiện trường khi có hàng hỏng, cách đọc kết luận FA và nối nó sang 8D.
 draft: false
 ---

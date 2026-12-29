@@ -1,7 +1,7 @@
 ---
 title: "Vật tư cắt tách: tape, ring frame, lưỡi cắt, nước cắt và CO2"
 date: 2026-12-25
-tags: [material, dicing, singulation, tape UV, ring frame, lưỡi cắt, CO2, nước DI, back-end]
+tags: [material, dicing, singulation, UV tape, ring frame, lưỡi cắt, CO2, DI water, back-end]
 summary: Năm thứ vật tư quyết định chất lượng cạnh package ở công đoạn cắt tách. Bài giải thích cách đọc và chọn tape cắt tách (UV và không UV), quản lý ring frame tái sử dụng, chọn lưỡi theo chất kết dính, cỡ hạt và nồng độ kim cương, quản lý lưỡi theo mét cắt, giữ điện trở nước cắt bằng CO2, phụ gia nước cắt, và cách tách lỗi cắt do vật tư với lỗi do máy.
 draft: false
 order: 5

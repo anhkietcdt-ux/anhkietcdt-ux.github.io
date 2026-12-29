@@ -1,7 +1,7 @@
 ---
 title: "Kiến thức vision để chỉnh recipe: ánh sáng, ống kính, calib, model và ngưỡng"
 date: 2026-12-27
-tags: [vision, recipe, chiếu sáng, dark field, coaxial, telecentric, calib, pattern matching, ngưỡng, repeatability, FSE]
+tags: [vision, recipe, chiếu sáng, dark field, coaxial, telecentric, hiệu chuẩn, pattern matching, ngưỡng, repeatability, FSE]
 summary: "Hầu hết máy back-end đều có camera: máy gắn die, gắn flip chip, AOI, SPI, máy bond dây. Chỉnh recipe vision cho đúng nghĩa là hiểu cả chuỗi tạo ảnh chứ không chỉ kéo thanh ngưỡng. Bài này đi qua năm kiểu chiếu sáng và khi nào dùng, chọn màu và hồng ngoại, độ phân giải và ống kính, exposure và nhòe chuyển động, calib pixel và camera với trục máy, cách teach model, đặt ngưỡng theo phân bố điểm khớp, kiểm độ lặp lại và một quy trình chỉnh recipe bảy bước kèm bảng xử lý lỗi."
 draft: false
 ---

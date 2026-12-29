@@ -22,7 +22,7 @@ Thư mục tài liệu của mình chưa có manual cho lò reflow. Bài dựa t
 
 ### 1.2 Thu thập thông tin
 
-- Lỗi phát hiện ở đâu: Post-AOI, X-ray, CSAM, test điện? Tỉ lệ bao nhiêu, bắt đầu từ strip nào, lô nào?
+- Lỗi phát hiện ở đâu: Post-AOI, [X-ray](/back-end/x-ray/), [CSAM](/back-end/csam/), test điện? Tỉ lệ bao nhiêu, bắt đầu từ strip nào, lô nào?
 - Vị trí lỗi: die nào trên strip, bump nào trên die (góc, mép, giữa), lane nào. Đánh dấu lên sơ đồ strip.
 - Recipe lò và tốc độ băng tải lúc chạy lô lỗi. So với recipe đã duyệt.
 - **Log nhiệt độ vùng và O₂** trong khoảng thời gian chạy lô lỗi. Log nói được lò có ổn định lúc đó không.
@@ -35,7 +35,7 @@ Thư mục tài liệu của mình chưa có manual cho lò reflow. Bài dựa t
 
 Lò reflow là nơi lỗi **lộ ra**, nhưng chưa chắc là nơi lỗi **sinh ra**. Một die lệch hay thiếu flux từ máy gắn đi qua lò vẫn ra mối hàn hở. Vì vậy hãy đi theo thứ tự trong hình:
 
-1. Xem dữ liệu Pre-AOI của chính lô đó. Nếu trước lò đã lệch, nghiêng hay thiếu flux thì sang bài [xử lý lỗi máy gắn flip chip](/ghi-chep/xu-ly-loi-flip-chip-mounter/).
+1. Xem dữ liệu [Pre-AOI](/back-end/pre-aoi/) của chính lô đó. Nếu trước lò đã lệch, nghiêng hay thiếu flux thì sang bài [xử lý lỗi máy gắn flip chip](/ghi-chep/xu-ly-loi-flip-chip-mounter/).
 2. Đo lại profile bằng strip mẫu (golden board) và so với profile mốc.
 3. Xem log O₂ của lô đó.
 4. Nhìn **vị trí** lỗi. Lỗi theo vị trí (góc die, mép strip, một lane) thường chỉ ra phân bố nhiệt hoặc cong vênh. Lỗi rải đều, ngẫu nhiên hay chỉ ra vật liệu.

@@ -1,7 +1,7 @@
 ---
 title: "Microscope – kiểm tra ngoại quan bằng kính hiển vi: chọn đúng phóng đại, đúng ánh sáng"
 date: 2026-12-20
-tags: [back-end, microscope, kính hiển vi, kiểm tra ngoại quan, stereo, JESD22-B101, ESD]
+tags: [back-end, microscope, kiểm tra ngoại quan, stereo, JESD22-B101, ESD]
 summary: Trạm kính hiển vi trong line back-end - các loại kính (stereo, kính kim tương, kính số), cấu tạo, độ phóng đại và đánh đổi với độ sâu trường và khoảng làm việc, các kiểu chiếu sáng và lỗi mỗi kiểu làm lộ ra, thông số kiểm tra như một recipe, các lỗi ngoại quan hay gặp và công đoạn gây ra, giới hạn của soi kính, bảo dưỡng, hiệu chuẩn thước đo và sự cố hay gặp.
 draft: false
 ---

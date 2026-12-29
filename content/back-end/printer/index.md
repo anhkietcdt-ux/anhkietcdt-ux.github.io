@@ -22,7 +22,7 @@ Bài này lấy một dòng **printer tự động của một hãng Đức** l�
 3. **Gạt in:** board được nâng lên áp sát mặt dưới stencil (in tiếp xúc, snap-off = 0). Lưỡi gạt ép xuống và quét kem qua các lỗ.
 4. **Tách stencil:** board hạ xuống thật chậm để kem ở lại trên pad.
 5. **Lau stencil:** theo chu kỳ cài đặt, bộ lau chạy dưới stencil với giấy lau, dung môi và hút chân không.
-6. **Xuất board:** board đi sang máy SPI để đo thể tích, chiều cao và diện tích từng khối kem.
+6. **Xuất board:** board đi sang [máy SPI](/back-end/spi/) để đo thể tích, chiều cao và diện tích từng khối kem.
 
 Bước quan trọng nhất mà người mới hay bỏ qua là **độ kín giữa board và stencil** (gasketing). Board phải áp sát mặt dưới stencil trên toàn bộ diện tích. Chỗ nào hở, dù khe rất nhỏ, kem sẽ bị ép lem ra ngoài pad ở chỗ đó. Rất nhiều lỗi bắc cầu bắt đầu từ đây.
 

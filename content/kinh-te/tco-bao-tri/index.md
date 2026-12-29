@@ -1,7 +1,7 @@
 ---
 title: "Chi phí trọn đời của máy: sửa khi hỏng, PM định kỳ hay bảo trì theo tình trạng"
 date: 2026-12-21
-tags: [kinh tế máy móc, TCO, cost of ownership, bảo trì, PM, RCM, phụ tùng dự phòng, FSE]
+tags: [kinh tế máy móc, TCO, bảo trì, PM, RCM, phụ tùng dự phòng, FSE]
 summary: Giá mua chỉ là phần nổi của chi phí một cái máy. Bài này đi qua cách tính chi phí trên mỗi sản phẩm tốt theo tinh thần SEMI E35, vì sao máy đắt hơn có thể rẻ hơn, ba chiến lược bảo trì và cách chọn cho từng bộ phận, cùng cách tính có nên giữ phụ tùng dự phòng hay không.
 draft: false
 ---

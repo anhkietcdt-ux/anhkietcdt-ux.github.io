@@ -227,7 +227,7 @@ Chu kỳ cụ thể theo khuyến cáo của hãng máy và quy định của kh
 
 ## 11. Liên hệ với các công đoạn khác
 
-- **Wafer Bumping và Wafer Sort.** Mài thường làm sau hai bước này, khi wafer còn dày và dễ probe. Bump càng cao thì tape bảo vệ càng phải dày và mềm. Wafer map phải đi theo wafer qua bước mài mà không đổi hướng hay gốc tọa độ.
+- **Wafer Bumping và Wafer Sort.** Mài thường làm sau hai bước này, khi wafer còn dày và dễ probe. Bump càng cao thì tape bảo vệ càng phải dày và mềm. [Wafer map](/back-end/wafer-map/) phải đi theo wafer qua bước mài mà không đổi hướng hay gốc tọa độ.
 - **Wafer Dicing.** Mài và cắt quyết định chung độ bền die: cắt sau mài, DBG hay SDBG. Lưu ý: bài [Dicing](/back-end/dicing/) trên site này là cắt strip sau đóng gói, khác với cắt wafer.
 - **Flip Chip Mounter.** Độ dày, độ cong và mặt sau die quyết định thông số ejector, chiều cao nhặt, chiều cao đặt.
 - **Molding và package.** Die mỏng cho phép package mỏng, nhưng die mỏng và cong cũng nhạy với ứng suất trong các bước nhiệt phía sau.

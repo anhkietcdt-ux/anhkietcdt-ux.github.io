@@ -1,11 +1,11 @@
 ---
 title: "Khoanh vùng lỗi trên die: ảnh nhiệt lock-in, phát xạ photon, OBIRCH"
 date: 2026-12-30
-tags: [failure analysis, FA, khoanh vùng lỗi, fault isolation, lock-in thermography, LIT, photon emission, EMMI, OBIRCH, TIVA, mặt lưng, FSE]
+tags: [failure analysis, khoanh vùng lỗi, LIT, EMMI, OBIRCH, TIVA, mặt lưng, FSE]
 summary: Curve trace cho biết chân nào rò, chân nào ngắn, nhưng không cho biết chỗ hỏng nằm ở đâu trên một die rộng vài milimet. Bài này giải thích ở mức tổng quan ba họ kỹ thuật khoanh vùng mà phòng FA hay dùng (ảnh nhiệt lock-in, kính hiển vi phát xạ photon, kích thích nhiệt bằng laser như OBIRCH), mỗi kỹ thuật tìm loại lỗi gì, có cần mở mẫu không, vì sao hay phải nhìn qua mặt lưng silicon, và cách đọc một ảnh điểm nóng mà không kết luận vội.
 draft: false
 ---
-Sau các bước [không phá hủy](/chat-luong/fa-khong-pha-huy/), phòng FA thường đã biết mẫu hỏng kiểu gì: chân nguồn rò so với đất, hai chân ngắn nhau, hoặc một chân hở. Nhưng nếu chỗ hỏng nằm trên die thì X-ray và CSAM thường không thấy được. Một die vài milimet vuông có hàng triệu transistor và nhiều lớp dây kim loại, còn chỗ hỏng có khi chỉ cỡ micromet. Nếu cắt [FIB](/chat-luong/fa-pha-huy/) lệch vài micromet là mất luôn bằng chứng.
+Sau các bước [không phá hủy](/chat-luong/fa-khong-pha-huy/), phòng FA thường đã biết mẫu hỏng kiểu gì: chân nguồn rò so với đất, hai chân ngắn nhau, hoặc một chân hở. Nhưng nếu chỗ hỏng nằm trên die thì [X-ray](/back-end/x-ray/) và [CSAM](/back-end/csam/) thường không thấy được. Một die vài milimet vuông có hàng triệu transistor và nhiều lớp dây kim loại, còn chỗ hỏng có khi chỉ cỡ micromet. Nếu cắt [FIB](/chat-luong/fa-pha-huy/) lệch vài micromet là mất luôn bằng chứng.
 
 Khoanh vùng lỗi (fault isolation) là bước 4 trong [bảy bước của một ca FA](/chat-luong/fa-quy-trinh/): tìm tọa độ chỗ hỏng trước khi phá mẫu. Bài này viết cho kỹ sư không làm FA. Mục tiêu là hiểu mỗi kỹ thuật dựa vào hiện tượng vật lý gì, tìm được loại lỗi nào, và đọc ảnh điểm nóng trong báo cáo thế nào. Phần vận hành máy, chọn thông số đo là việc của phòng FA.
 
@@ -173,7 +173,7 @@ FSE không vận hành máy khoanh vùng. Những máy này thường ở phòng
 | Giữa hai đường dẫn, có cặn | Nhiễm bẩn ion, dendrite | [Deflux](/back-end/deflux/), [Kem hàn và flux](/material/kem-han-flux/) |
 | Giữa die, không gần pad hay mép | Thường là lỗi trong chế tạo wafer, không phải lỗi đóng gói | Chuyển cho hãng chip; dữ liệu [Wafer Sort](/back-end/wafer-sort/) của die đó nếu truy được |
 
-Hàng cuối đáng chú ý: một điểm nóng ở giữa die, xa pad, xa mép, không có dấu hiệu cơ học hay nhiễm bẩn thường không phải lỗi do line đóng gói gây ra. Đây là lúc FSE hỏi lại wafer map và kết quả wafer sort của die đó, thay vì đi tìm lỗi ở máy trong line.
+Hàng cuối đáng chú ý: một điểm nóng ở giữa die, xa pad, xa mép, không có dấu hiệu cơ học hay nhiễm bẩn thường không phải lỗi do line đóng gói gây ra. Đây là lúc FSE hỏi lại [wafer map](/back-end/wafer-map/) và kết quả wafer sort của die đó, thay vì đi tìm lỗi ở máy trong line.
 
 !!! note "Đọc thêm"
     - [Failure analysis: đi từ con chip hỏng tới nguyên nhân gốc](/chat-luong/fa-quy-trinh/)

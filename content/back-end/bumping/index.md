@@ -58,7 +58,7 @@ Một wafer có hàng chục nghìn tới hàng triệu bump, nên kiểm tra ch
 
 | Hạng mục | Kiểm tra cái gì | Vì sao quan trọng |
 |---|---|---|
-| Chiều cao bump | Từng bump và độ chênh trong một die (coplanarity) | Bump thấp hơn các bump xung quanh có thể không chạm kem hàn |
+| Chiều cao bump | Từng bump và độ chênh trong một die (coplanarity) | Bump thấp hơn các bump xung quanh có thể không chạm [kem hàn](/material/kem-han-flux/) |
 | Đường kính, vị trí | Lệch tâm so với pad, kích thước mũ hàn | Lệch nhiều thì dễ chạm bump bên cạnh khi chảy |
 | Thiếu, dính, dị vật | Soi 2D toàn wafer | Hở mạch hoặc ngắn mạch chắc chắn |
 | Độ bám | Shear test trên mẫu | Phát hiện UBM bám kém, khắc lẹm |
@@ -72,7 +72,7 @@ Phần lớn kết quả này đi theo wafer dưới dạng dữ liệu. FSE ở
 
 | Lỗi bump | Lộ ra ở đâu | Dấu hiệu khi xử lý |
 |---|---|---|
-| Chiều cao không đều | Post-AOI, X-ray, test điện | Non-wet lặp lại ở cùng vị trí bump trên nhiều die cùng wafer |
+| Chiều cao không đều | [Post-AOI](/back-end/post-aoi/), [X-ray](/back-end/x-ray/), test điện | Non-wet lặp lại ở cùng vị trí bump trên nhiều die cùng wafer |
 | Thiếu bump | Test điện cuối line | Hở mạch đúng một chân, không phụ thuộc máy hay strip |
 | Bump dính nhau | Post-AOI, X-ray | Bridging ở cùng cặp bump, có thể đã thấy trên ảnh die trước khi gắn |
 | Mũ hàn oxy hóa | Post-AOI | Non-wet rải rác, tăng dần theo thời gian wafer nằm chờ |

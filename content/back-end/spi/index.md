@@ -5,7 +5,7 @@ tags: [SMT, SPI, kem hàn, recipe, 3D, closed loop, GR&R]
 summary: SPI làm gì, cấu tạo, nguyên lý đo 3D bằng chiếu vân dịch pha, recipe chi tiết từng nhóm thông số, đọc H/A/V/offset, lỗi in và cách xử lý false call.
 draft: false
 ---
-Bài trước về printer đã nói phần lớn lỗi hàn bắt nguồn từ bước in kem. SPI (Solder Paste Inspection) là máy đứng ngay sau printer để **đo từng khối kem** trước khi linh kiện được gắn lên. Board in hỏng mà bị chặn ở đây thì chỉ cần rửa sạch rồi in lại. Để lọt qua lò reflow thì phải sửa mối hàn, hoặc bỏ cả board.
+Bài trước về [printer](/back-end/printer/) đã nói phần lớn lỗi hàn bắt nguồn từ bước in kem. SPI (Solder Paste Inspection) là máy đứng ngay sau printer để **đo từng khối kem** trước khi linh kiện được gắn lên. Board in hỏng mà bị chặn ở đây thì chỉ cần rửa sạch rồi in lại. Để lọt qua lò reflow thì phải sửa mối hàn, hoặc bỏ cả board.
 
 ![Vị trí SPI trong line](h0-vi-tri-line.svg)
 

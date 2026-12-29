@@ -92,7 +92,7 @@ Nếu bất kỳ mắt xích nào hỏng, PLC chỉ thấy một điều: input 
 |---|---|
 | 24 VDC | Đo tại nguồn và tại thiết bị ở cuối dây. Sụt áp ở đầu xa là dấu hiệu dây dài, đầu nối lỏng hoặc quá tải |
 | Cầu chì, CB | Cầu chì đứt lặp lại là có chạm chập, không phải cầu chì yếu |
-| Nối đất (PE) | Kiểm trước lần bật nguồn đầu tiên; đất kém gây nhiễu, lỗi giao tiếp chập chờn |
+| Nối đất (PE) | Kiểm trước lần bật nguồn đầu tiên; đất kém gây nhiễu, lỗi giao tiếp [chập chờn](/ghi-chep/loi-chap-chon/) |
 | Khí nén | Áp tại đầu vào máy và tại cụm; lọc khí có nước đọng; tiết lưu |
 | Chân không | Mức chân không khi có và không có tải; lọc, ống, núm hút |
 

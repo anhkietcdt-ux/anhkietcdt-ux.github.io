@@ -5,7 +5,7 @@ tags: [reflow, profile nhiệt, TAL, N2, flip chip, recipe, cong vênh]
 summary: Lò reflow làm gì, cấu tạo lò đối lưu nhiều vùng, bốn vùng của profile, cách đo profile, recipe chi tiết, cong vênh substrate và các lỗi hàn hay gặp.
 draft: false
 ---
-Sau Pre-AOI, die vẫn chỉ được flux giữ tạm trên substrate. **Lò reflow** nung nóng cả strip theo một đường nhiệt độ – thời gian đã tính trước (*profile*). Bump chảy lỏng, ướt pad, kéo die về giữa rồi đông lại thành mối hàn. Mọi die trên strip được hàn cùng một lúc, nên cách làm này gọi là *mass reflow*.
+Sau [Pre-AOI](/back-end/pre-aoi/), die vẫn chỉ được flux giữ tạm trên substrate. **Lò reflow** nung nóng cả strip theo một đường nhiệt độ – thời gian đã tính trước (*profile*). Bump chảy lỏng, ướt pad, kéo die về giữa rồi đông lại thành mối hàn. Mọi die trên strip được hàn cùng một lúc, nên cách làm này gọi là *mass reflow*.
 
 ![Vị trí lò reflow trong line](h0-vi-tri-line.svg)
 
@@ -27,7 +27,7 @@ Strip đi qua lò trên băng tải, lần lượt qua các vùng có nhiệt đ
 Hàn không chì SAC305 nóng chảy trong khoảng 217–220 °C; các bảng profile theo J-STD-020 lấy mốc liquidus 217 °C. Một nguồn tham khảo SMT đưa ra đỉnh khoảng 235–250 °C và TAL khoảng 45–90 giây cho SAC305 (cùng nguồn gọi 60–90 giây là khoảng đẹp). Profile thật cho flip chip phải lấy theo khuyến cáo của nhà sản xuất [vật liệu hàn, flux](/material/kem-han-flux/) và giới hạn chịu nhiệt của die, substrate.
 
 !!! note "Thông số profile ảnh hưởng thẳng tới mối hàn flip chip"
-    Một nghiên cứu về die bump trụ đồng phủ SAC305 trên FCCSP đã thay đổi tốc độ tăng nhiệt, thời gian soak và TAL, rồi xem ảnh hưởng tới rỗ khí bằng mặt cắt và X-ray. Mục tiêu là tìm khoảng khuyến nghị cho từng thông số với đúng loại bump đó. Bài học cho hiện trường: profile cho flip chip cần được xác nhận riêng, không chép nguyên từ line SMT.
+    Một nghiên cứu về die bump trụ đồng phủ SAC305 trên FCCSP đã thay đổi tốc độ tăng nhiệt, thời gian soak và TAL, rồi xem ảnh hưởng tới rỗ khí bằng mặt cắt và [X-ray](/back-end/x-ray/). Mục tiêu là tìm khoảng khuyến nghị cho từng thông số với đúng loại bump đó. Bài học cho hiện trường: profile cho flip chip cần được xác nhận riêng, không chép nguyên từ line SMT.
 
 ## 2. Cấu tạo lò
 
@@ -182,7 +182,7 @@ Bảng dưới là profile **phân loại** không chì theo IPC/JEDEC J-STD-020
 | Head-in-pillow | Bump và hàn trên pad chạm nhưng không hòa | Cong vênh, flux cạn do soak dài, oxy hóa | Giảm soak, giữ strip phẳng, giảm O₂ |
 | Bắc cầu | Hai bump dính nhau | Lệch vị trí lớn, die bị ép xuống, hàn quá nhiều | Kiểm tra Pre-AOI, lực đặt, lượng hàn |
 | Rỗ khí (void) | Lỗ trong mối hàn trên X-ray | Flux bay hơi không thoát hết, profile tăng nhiệt quá nhanh | Chỉnh soak, cân nhắc lò chân không |
-| Die nghiêng, lệch sau lò | Post-AOI báo nghiêng hoặc lệch | Cong vênh, đối lưu quá mạnh, lệch lớn từ trước lò | So dữ liệu Pre-AOI và Post-AOI |
+| Die nghiêng, lệch sau lò | [Post-AOI](/back-end/post-aoi/) báo nghiêng hoặc lệch | Cong vênh, đối lưu quá mạnh, lệch lớn từ trước lò | So dữ liệu Pre-AOI và Post-AOI |
 | Cặn flux | Cặn quanh die, ảnh hưởng underfill | Lượng flux lớn, profile không đủ để flux bay hơi; theo một sáng chế, hơi ẩm trong khí lò làm polymer của flux no-clean liên kết ngang, khó phân hủy khi nung nên để lại cặn | Kiểm tra lượng flux, profile, khâu deflux |
 
 !!! warning "Trước khi sửa profile"

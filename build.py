@@ -245,7 +245,7 @@ def write(path: Path, title, body, active, description=None, head="", image=None
 <div class="search"><input id="q" type="search" placeholder="Tìm bài…" autocomplete="off" aria-label="Tìm bài"><div id="results"></div></div>
 <nav>{nav(active)}</nav></div></header>
 <main><div class="wrap">{body}</div></main>
-<footer><div class="wrap">© {dt.date.today().year} {e(CFG.get('author', ''))} · <a href="{BASE}tags/">Chủ đề</a> · <a href="{BASE}bao-cao-ngay/">Báo cáo ngày</a></div></footer>
+<footer><div class="wrap">© {dt.date.today().year} {e(CFG.get('author', ''))} · <a href="{BASE}tags/">Chủ đề</a> · <a href="{BASE}thuat-ngu/">Thuật ngữ</a> · <a href="{BASE}bao-cao-ngay/">Báo cáo ngày</a></div></footer>
 <script src="{BASE}assets/search.js" defer></script><script src="{BASE}assets/fx.js" defer></script></body></html>"""
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(doc, encoding="utf-8")
@@ -1043,7 +1043,7 @@ def build():
 
     site_url = CFG.get("url", "").rstrip("/")
     urls = [BASE] + [f"{BASE}{s['dir']}/" for s in CFG["sections"]] + [p["url"] for p in posts]
-    urls += [f"{BASE}{x}/" for x in ("vong-doi", "du-lich", "tu-sach", "chanh-phap", "cv", "cv-en") if (OUT / x / "index.html").exists()]
+    urls += [f"{BASE}{x}/" for x in ("vong-doi", "du-lich", "tu-sach", "chanh-phap", "thuat-ngu", "cv", "cv-en") if (OUT / x / "index.html").exists()]
     urls += [f"{BASE}tu-sach/{d.name}/" for d in sorted((OUT / "tu-sach").glob("*")) if (d / "index.html").exists()] if (OUT / "tu-sach").exists() else []
     urls += [f"{BASE}du-lich/{d.name}/" for d in sorted((OUT / "du-lich").glob("*")) if (d / "index.html").exists()] if (OUT / "du-lich").exists() else []
     (OUT / "sitemap.xml").write_text(
