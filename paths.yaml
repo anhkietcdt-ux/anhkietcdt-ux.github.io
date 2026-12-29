@@ -135,6 +135,12 @@ sections:
         color: "#b07a1a"
         desc: "Thị trường và chính sách chạm tới đời sống người đi làm: nhà ở, lãi suất, thuế."
         posts: [bat-dong-san-viet-nam-2026]
+      - key: tai-chinh-ca-nhan
+        name: "Tài chính cá nhân"
+        icon: "💰"
+        color: "#2f7d4f"
+        desc: "Những phép tính tiền bạc người đi làm gặp hằng ngày: lãi vay, lãi kép, tiết kiệm."
+        posts: [lai-vay-lai-kep]
 
   chat-luong:
     root: "Chất lượng & Sản xuất"
