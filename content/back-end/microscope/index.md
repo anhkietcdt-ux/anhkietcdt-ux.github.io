@@ -69,7 +69,7 @@ Khẩu độ số (NA) càng lớn thì độ phân giải càng cao, nhưng đ�
 | Đồng trục (qua vật kính) | Mặt phẳng bóng phản xạ thẳng về mắt; chỗ gồ ghề hiện tối | Mặt die, vết nứt trên die, mặt pad |
 | Trường tối | Mặt phẳng tối, hạt và cạnh sáng lên | Bụi, hạt, cặn nhỏ |
 
-Cùng một vết nứt có thể không thấy dưới đèn vòng nhưng hiện rõ khi chuyển sang đèn xiên hoặc đồng trục. Đây là nguyên nhân hay gặp khi hai người soi cùng một unit cho hai kết luận khác nhau.
+Cùng một vết nứt có thể không thấy dưới đèn vòng nhưng hiện rõ khi chuyển sang đèn xiên hoặc đồng trục. Đây là nguyên nhân hay gặp khi hai người soi cùng một unit cho hai kết luận khác nhau. Camera của máy AOI cũng chọn đèn theo cùng nguyên lý, xem [Kiến thức vision để chỉnh recipe](/ghi-chep/vision-chinh-recipe/).
 
 ## 4. Thông số kiểm tra (recipe của trạm kính)
 
@@ -81,8 +81,9 @@ Kính hiển vi không có chương trình như máy tự động, nhưng một 
 |---|---|---|
 | Dải phóng đại cho kiểm tra ngoại quan | Ví dụ một tiêu chuẩn kiểm tra ngoại quan của ngành vũ trụ châu Âu yêu cầu kính stereo có dải tối thiểu 8×–40× | Theo tiêu chuẩn và yêu cầu khách áp dụng |
 | Trình tự soi | Mặt trên → bốn cạnh → mặt dưới (bi hàn) | Cố định trình tự để không sót mặt |
-| Phóng đại cao trước hay thấp trước | Một số tiêu chuẩn quy định soi phóng đại cao (vuông góc mặt die) trước, rồi mới soi phóng đại thấp | Tránh làm hỏng mẫu bởi vật kính rồi lại tính đó là lỗi |
-| Góc nhìn | Phóng đại thấp được phép nghiêng mẫu; phóng đại cao nhìn vuông góc | Nghiêng giúp thấy cạnh và bi hàn |
+| Thứ tự tiêu chí | Tiêu chuẩn soi trong die MIL-STD-883 (TM 2010) ghi rõ thứ tự trình bày tiêu chí không phải thứ tự soi bắt buộc; nhà máy tự quy định | Ghi cố định trong hướng dẫn; giữ mẫu bằng đồ gá, thao tác nhẹ để việc soi không tạo thêm lỗi |
+| Góc nhìn | Cũng theo TM 2010: soi phóng đại cao phải vuông góc mặt die; phóng đại thấp được nghiêng mẫu | Nghiêng giúp thấy cạnh và bi hàn |
+| Ngoại quan package so với soi trong die | Soi ngoại quan package thường ở phóng đại thấp (một tài liệu đào tạo FA ghi 1×–30×); soi trong die theo TM 2010 dùng 30×–60× cho phóng đại thấp và 75×–200× cho phóng đại cao tùy cấp | Đừng chép dải phóng đại của tiêu chuẩn soi die sang hướng dẫn soi package thành phẩm |
 
 ### 4.2 Chiếu sáng
 
@@ -104,7 +105,7 @@ Kính hiển vi không có chương trình như máy tự động, nhưng một 
 
 | Thông số | Điểm khởi đầu tham khảo | Lưu ý thực tế |
 |---|---|---|
-| Tiêu chuẩn ngoại quan cho package thành phẩm | JEDEC JESD22-B101 (External Visual) hoặc tiêu chuẩn khách chỉ định | Mẫu lấy phải đại diện cho hàng giao |
+| Tiêu chuẩn ngoại quan cho package thành phẩm | JEDEC JESD22-B101 (External Visual, bản hiện hành B101D) hoặc tiêu chuẩn khách chỉ định | Mẫu lấy phải đại diện cho hàng giao |
 | Kế hoạch lấy mẫu | Theo quy định nhà máy, khách | Tăng mẫu khi đổi dao, đổi lô vật liệu |
 | Mẫu giới hạn | Ảnh hoặc unit ở mức "vừa đạt" và "vừa không đạt" | Hiệu quả hơn mô tả bằng chữ |
 
@@ -130,7 +131,7 @@ Kính hiển vi không có chương trình như máy tự động, nhưng một 
 
 ## 6. Khi nào soi kính không đủ
 
-Kính hiển vi chỉ thấy bề mặt. Tách lớp bên trong nhựa, void trong bump, nứt bên trong die đều không thấy được. Ngay trong quy trình tiền xử lý độ tin cậy, các bài tổng quan cũng ghi nhận soi quang học được ghép với soi siêu âm vì soi ngoại quan một mình bỏ sót tách lớp bên trong.
+Kính hiển vi chỉ thấy bề mặt. Tách lớp bên trong nhựa, void trong bump, nứt bên trong die đều không thấy được. Vì vậy sau preconditioning trong [phép thử độ tin cậy](/chat-luong/fa-do-tin-cay/), mẫu được kiểm cả ngoại quan lẫn CSAM: soi ngoại quan một mình bỏ sót tách lớp bên trong.
 
 - Nghi tách lớp, void trong underfill hay nhựa: dùng [CSAM](/back-end/csam/).
 - Nghi mối hàn bump, bi hàn bên dưới: dùng [X-ray](/back-end/x-ray/).
@@ -166,7 +167,10 @@ Kính hiển vi chỉ thấy bề mặt. Tách lớp bên trong nhựa, void tro
 - AZoM, [Choosing the Right Stereo Microscope for Your Application](https://www.azom.com/article.aspx?ArticleID=24922)
 - Microscope World, [How Numerical Aperture, Depth of Field, and Working Distance Interact in Advanced Stereo Microscopy](https://www.microscopeworld.com/blog/how-numerical-aperture-depth-of-field-and-working-distance-interact-in-advanced-stereo-microscopy/)
 - Wikipedia, [Stereo microscope](https://en.wikipedia.org/wiki/Stereomicroscope)
-- GlobalSpec, [JEDEC JESD22-B101 External Visual](https://standards.globalspec.com/std/1188582/jedec-jesd-22-b101)
+- GlobalSpec, [JEDEC JESD22-B101D External Visual](https://standards.globalspec.com/std/14507208/jesd22-b101d)
+- MIL-STD-883, [Test Method 2010 Internal Visual (Monolithic)](https://q-tech.com/wp-content/uploads/STD-883-2010.pdf)
+- Semitracks, [External Visual](https://www.semitracks.com/reference-material/failure-and-yield-analysis/failure-analysis-package-level/external-visual.php)
+- Olympus/FSU Microscopy Primer, [Cleaning Microscope Optics](https://micro.magnet.fsu.edu/primer/anatomy/cleaning.html)
 - ESCC (ESA), [External Visual Inspection of Discrete Semiconductor Devices – Basic Specification 2055000](https://escies.org/download/specdraftapppub?id=2754)
 - ESCC (ESA), [Internal visual inspection specification (high and low magnification)](https://escies.org/download/specdraftapppub?id=2905)
 - Averroes, [IC Package Inspection: Defects, Methods and the Standards Behind Them](https://averroes.ai/blog/ic-package-inspection)
