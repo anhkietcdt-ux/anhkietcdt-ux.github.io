@@ -19,9 +19,9 @@ Cả ba họ đều cần **cấp điện cho mẫu** để chỗ hỏng "hoạt
 |---|---|---|---|---|
 | **Ảnh nhiệt lock-in** (LIT) | Nhiệt tỏa ra ở chỗ hỏng, đo bằng camera hồng ngoại, đồng bộ với xung điện cấp vào | Ngắn mạch, rò, hư oxide, ESD, latch-up, cầu nối giữa bump | Được, nhưng ảnh nhòe; vị trí chính xác cần decap | Dùng được ở cả mức package và mức die |
 | **Phát xạ photon** (PEM, EMMI) | Ánh sáng rất yếu phát ra khi hạt tải tái hợp hoặc bị điện trường tăng tốc trong bán dẫn | Tiếp giáp rò, thủng oxide cổng, transistor kẹt dẫn, latch-up | Không; phải lộ mặt die hoặc mặt lưng silicon | Cần cấp điện ổn định để lỗi phát sáng liên tục |
-| **Kích thích nhiệt bằng laser** (OBIRCH, TIVA, SEI) | Laser đốt nóng từng điểm; đo dòng hoặc áp nguồn thay đổi theo vị trí laser | Ngắn kim loại, via rỗ, đường dây có rỗ, dây dẫn bị hở | Không; laser phải tới được die | Laser hồng ngoại đi xuyên được silicon nên hay làm từ mặt lưng |
+| **Kích thích nhiệt bằng laser** (OBIRCH, TIVA, SEI) | Laser đốt nóng từng điểm; đo dòng hoặc áp nguồn thay đổi theo vị trí laser | Ngắn kim loại, via điện trở cao, đường dây có rỗ hoặc hở, dây dẫn lơ lửng | Không; laser phải tới được die | Laser hồng ngoại đi xuyên được silicon nên hay làm từ mặt lưng |
 
-Các trang giới thiệu về khoanh vùng lỗi quang học của một nhà sản xuất thiết bị FA chia các kỹ thuật thành hai nhóm. Nhóm **tĩnh** (cấp điện một chiều) gồm OBIRCH, OBIC, LIVA, TIVA và phát xạ photon tĩnh. Nhóm **động** (chạy chức năng, có xung nhịp) gồm đo áp bằng laser, LADA, SDL và phát xạ photon động. Bài này chỉ nói nhóm tĩnh, vì đó là nhóm gặp nhiều nhất với lỗi package và lỗi do EOS, ESD.
+Các trang giới thiệu về khoanh vùng lỗi quang học của một nhà sản xuất thiết bị FA chia các kỹ thuật thành hai nhóm. Nhóm **tĩnh** (cấp điện một chiều) gồm OBIRCH, OBIC, LIVA, TIVA và phát xạ photon tĩnh. Nhóm **động** (chạy chức năng, có xung nhịp) gồm các kỹ thuật đo áp bằng laser (LVP, LVI, LVT), LADA, SDL và phát xạ photon động. Bài này chỉ nói nhóm tĩnh, vì đó là nhóm gặp nhiều nhất với lỗi package và lỗi do EOS, ESD.
 
 ## 2. Điều kiện trước tiên: lỗi phải tái hiện được bằng điện
 
@@ -57,9 +57,9 @@ Có thể hình dung cỡ chiều dài khuếch tán nhiệt μ bằng công th�
 
 ### Mức package và mức die
 
-LIT là kỹ thuật hiếm hoi dùng được khi package **còn nguyên keo đúc**. Vì vậy nó hay được làm sớm, ngay sau curve trace, để biết chỗ hỏng nằm ở die, ở dây bond hay ở substrate. Trang giới thiệu của một nhà sản xuất thiết bị FA liệt kê các lỗi LIT khoanh vùng được: thủng điện môi, cầu nối giữa các đường dẫn, dendrite, lỗi mối hàn và micro bump, lỗi do nhiễm bẩn, cùng khả năng định vị ba chiều cho chồng die. Fraunhofer IISB liệt kê thêm ngắn mạch, hư do ESD, hư oxide, đánh thủng thác lũ (avalanche), whisker và nhiễm bẩn dẫn điện.
+LIT là kỹ thuật hiếm hoi dùng được khi package **còn nguyên keo đúc**. Vì vậy nó hay được làm sớm, ngay sau curve trace, để biết chỗ hỏng nằm ở die, ở dây bond hay ở substrate. Brochure của một nhà sản xuất thiết bị FA liệt kê các lỗi LIT khoanh vùng được: thủng điện môi, cầu nối giữa các đường dẫn, dendrite, lỗi mối hàn và micro bump, lỗi do nhiễm bẩn. Trang giới thiệu của cùng hãng ghi thêm ngắn đường dây, ESD, hư oxide, transistor và diode hỏng, latch-up, và khả năng định vị nguồn nhiệt theo ba chiều, hợp với chồng die. Fraunhofer IISB liệt kê thêm ngắn mạch, hư do ESD, hư oxide, đánh thủng thác lũ (avalanche), whisker và nhiễm bẩn dẫn điện.
 
-Điểm yếu là độ nhòe: nhiệt lan ra trong keo đúc nên điểm nóng nhìn qua keo rộng hơn chỗ hỏng thật nhiều lần. Quy trình hay gặp là LIT qua keo để biết vùng, decap rồi LIT lại (hoặc chuyển sang OBIRCH, phát xạ photon) để có tọa độ chính xác trên die. Fraunhofer IISB mô tả đúng trình tự này với module công suất: bóc keo đúc hoặc gel silicone, có khi gỡ cả lớp kim loại và dây bond rồi phân tích lần hai.
+Điểm yếu là độ nhòe: nhiệt lan ra trong keo đúc nên điểm nóng nhìn qua keo rộng hơn chỗ hỏng thật nhiều lần. Quy trình hay gặp là LIT qua keo để biết vùng, decap rồi LIT lại (hoặc chuyển sang OBIRCH, phát xạ photon) để có tọa độ chính xác trên die. Fraunhofer IISB mô tả trình tự tương tự: keo đúc và gel silicone có thể bóc đi, lớp kim loại mặt trên và dây bond có thể gỡ bằng hóa chất. Với module công suất, ví dụ của họ là gỡ dây bond của linh kiện bị nghi rồi chạy LIT lần hai để tìm vị trí lỗi cỡ micromet, sau đó mới tới FIB và SEM.
 
 ## 4. Kính hiển vi phát xạ photon (PEM, EMMI)
 
@@ -71,19 +71,19 @@ Silicon phát ra ánh sáng rất yếu ở một số trạng thái điện. B�
 - **Tiếp giáp phân cực ngược, nhất là khi đánh thủng thác lũ:** hạt tải bị điện trường tăng tốc rồi phát sáng. Đỉnh vẫn ở hồng ngoại gần nhưng có đuôi sang vùng nhìn thấy; khi thác lũ, phần nhìn thấy tăng mạnh.
 - **MOSFET bão hòa:** transistor kênh n phát mạnh nhất ở hồng ngoại gần, kênh p yếu hơn nhiều.
 - **Latch-up:** phổ có dạng giống tiếp giáp phân cực thuận.
-- **Ngắn oxide cổng:** có thành phần nhìn thấy, nhưng tín hiệu hồng ngoại gần vẫn mạnh. Báo cáo ghi cơ chế chưa được hiểu rõ.
+- **Ngắn oxide cổng:** phổ đo được có thành phần nhìn thấy mạnh, giảm dần về phía hồng ngoại gần. Báo cáo ghi cơ chế phát sáng của lỗi oxide cổng chưa được hiểu rõ.
 
 Các nguồn sáng trên đều gắn với hạt tải trong bán dẫn hoặc dòng qua oxide. Một cầu kim loại nối hai đường dây thì dẫn điện như điện trở, không thuộc các cơ chế này. Vì vậy, theo suy luận từ danh sách trên, ngắn mạch kim loại thuần thường không cho điểm sáng rõ, và phòng FA sẽ chuyển sang LIT hoặc OBIRCH. Một bài tổng quan của Sandia về vật lý FA dùng laser cũng ghi rằng nhiệt truyền được qua lớp kim loại để lộ ra chỗ ngắn mà photon không tới được.
 
 ### Camera và mặt lưng
 
-Theo báo cáo Sandia ở trên, camera CCD silicon làm lạnh nhạy từ 400 đến 1100 nm nhưng hiệu suất giảm nhanh sau 1 µm, đúng ở vùng mà silicon phát sáng mạnh. Camera hồng ngoại gần cho ảnh với thời gian tích lũy ngắn hơn tới 1000 lần. Brochure của một nhà sản xuất kính hiển vi phát xạ ghi rằng phát xạ yếu ở bước sóng từ 900 nm trở lên cần camera InGaAs. Loại camera này dùng cho IC điện áp thấp và phân tích từ mặt lưng.
+Theo báo cáo Sandia ở trên, camera CCD silicon làm lạnh nhạy từ 400 đến 1100 nm, nhưng hiệu suất lượng tử chỉ còn 17% ở 1 µm và vài phần trăm ở bước sóng dài hơn, đúng vùng mà silicon phát sáng mạnh. Theo ước tính của báo cáo, camera hồng ngoại gần (dải 1100–1400 nm) cần thời gian tích lũy ngắn hơn tới 1000 lần. Brochure của một nhà sản xuất kính hiển vi phát xạ ghi rằng muốn bắt phát xạ yếu cần đầu dò nhạy với hồng ngoại gần từ 900 nm trở lên, và camera InGaAs hiệu quả cho IC điện áp thấp và phân tích từ mặt lưng.
 
 ![Mặt trước bị lớp kim loại che, mặt lưng silicon cho hồng ngoại đi qua](k2-mat-lung.svg)
 
-Với IC hiện đại, nhiều lớp dây kim loại phía trên che gần hết transistor. Vì vậy phát xạ photon và kích thích laser hay làm **từ mặt lưng**: silicon cho ánh sáng có bước sóng dài hơn khoảng 1,1 µm đi qua. Báo cáo Sandia lưu ý silicon pha tạp nặng hấp thụ hồng ngoại gần. Một bài khác của Sandia ghi mặt lưng phải được đánh bóng tới độ nhám rms dưới 5 nm, khoảng 30% ánh sáng bị phản xạ ở mặt silicon, và ví dụ mài mỏng tới 220 µm. Package flip chip có lợi thế vì mặt lưng die vốn đã quay lên trên.
+Với IC hiện đại, nhiều lớp dây kim loại phía trên che gần hết transistor. Vì vậy phát xạ photon và kích thích laser hay làm **từ mặt lưng**: silicon cho ánh sáng có bước sóng dài hơn khoảng 1,1 µm đi qua. Báo cáo Sandia lưu ý silicon pha tạp nặng hấp thụ hồng ngoại gần. Một bài khác của Sandia ghi mặt lưng phải được đánh bóng tới độ nhám rms dưới 5 nm (nhám hơn thì ánh sáng tán xạ, ảnh mất độ phân giải), khoảng 30% ánh sáng bị phản xạ ở mặt silicon, và có một ví dụ chụp qua die dày 220 µm. Package flip chip có lợi thế vì mặt lưng die vốn đã quay lên trên.
 
-Độ phân giải bị giới hạn bởi bước sóng. Công thức gần đúng là 0,61·λ/NA (NA là khẩu độ số của vật kính). Bước sóng hồng ngoại dài nên cần **thấu kính nhúng rắn** (SIL) đặt sát mặt silicon để tăng NA. Một bài trên tạp chí EDFA (2014) của nhóm Đại học Boston nêu ví dụ NA 2,6 và 3,4 với SIL. **Ví dụ tính minh họa:** với λ = 1,3 µm, vật kính khô NA 0,85 cho khoảng 0,93 µm, SIL NA 3,4 cho khoảng 0,23 µm. Bài của Sandia cũng ghi một ví dụ SIL đạt 0,25 µm so với 0,7 µm khi không có SIL. Đổi lại, SIL rất nhạy với sai số độ dày silicon: bài EDFA ghi dung sai đánh bóng thường khoảng ±5 µm, và chỉ vài micromet sai lệch đã gây quang sai.
+Độ phân giải bị giới hạn bởi bước sóng. Công thức gần đúng là 0,61·λ/NA (NA là khẩu độ số của vật kính). Bước sóng hồng ngoại dài nên cần **thấu kính nhúng rắn** (SIL) đặt sát mặt silicon để tăng NA. Một bài trên tạp chí EDFA (2014) của nhóm Đại học Boston nêu ví dụ NA 2,6 và 3,4 với SIL. **Ví dụ tính minh họa:** với λ = 1,3 µm, vật kính khô NA 0,85 cho khoảng 0,93 µm, SIL NA 3,4 cho khoảng 0,23 µm. Bài của Sandia cũng ghi một ví dụ SIL đạt 0,25 µm so với 0,7 µm khi không có SIL. Đổi lại, SIL nhạy với sai số độ dày silicon: bài EDFA ghi dung sai đánh bóng của die và SIL thường khoảng ±5 µm, và với loại SIL cho NA cao nhất (aplanatic), sai lệch vài micromet đã gây quang sai cầu đáng kể; loại SIL trung tâm (NA thấp hơn) chịu sai số tốt hơn.
 
 ### Bẫy khi đọc ảnh phát xạ
 
@@ -104,7 +104,7 @@ Mẫu được cấp điện một chiều. Một chùm laser hồng ngoại qu�
 - **Cách cấp điện:** OBIRCH dùng nguồn áp cố định và đo dòng; TIVA và CC-OBIRCH dùng nguồn dòng cố định và đo áp. Nguồn áp hợp với mẫu hỏng có điện trở cao; nguồn dòng hợp với đường rò điện trở thấp.
 - **SEI** (ảnh hiệu ứng Seebeck) dùng để tìm dây dẫn bị hở và lơ lửng. Tín hiệu rất nhỏ, độ tăng nhiệt điển hình 10 °C trở xuống, nên cần nguồn dòng cố định.
 
-Trang Wikipedia về kích thích nhiệt bằng laser thêm một chi tiết hữu ích: chỗ đường dây có rỗ cản đường thoát nhiệt, nên khi laser đốt vào, điện trở ở đó đổi mạnh hơn và hiện thành điểm sáng. Vì vậy OBIRCH hay dùng để tìm đường dây hở hoặc rỗ do điện di (electromigration), via rỗ, ngoài các chỗ ngắn kim loại.
+Trang Wikipedia về kích thích nhiệt bằng laser thêm một chi tiết hữu ích: chỗ đường dây có rỗ cản đường thoát nhiệt, nên khi laser đốt vào, điện trở ở đó đổi mạnh hơn và hiện thành điểm sáng. Vì vậy OBIRCH dùng được để tìm đường dây hở do điện di (electromigration), ngoài các chỗ ngắn kim loại. Bài gốc về hệ OBIRCH độ nhạy cao (Nikawa và Inoue, IEICE 1998) còn nêu ví dụ phát hiện via có điện trở cao do lớp mỏng vô định hình ở đáy via.
 
 ### Khác gì LIT
 
@@ -120,7 +120,7 @@ Trang Wikipedia về kích thích nhiệt bằng laser thêm một chi tiết h�
 Không phải lỗi nào cũng nằm trên die. Dây bond chạm nhau, cầu nối thiếc giữa hai bump, đường dẫn trong substrate ngắn sang lớp bên cạnh: những lỗi này nằm trong package. Ngoài X-ray và [TDR](/chat-luong/fa-khong-pha-huy/), có hai cách hay dùng:
 
 - **LIT qua keo đúc** (mục 3): cầu nối có điện trở sẽ tỏa nhiệt. Một nhà sản xuất thiết bị FA liệt kê lỗi mối hàn, micro bump và cầu nối giữa các đường dẫn trong số lỗi LIT khoanh vùng được.
-- **Ảnh dòng điện bằng từ trường** (magnetic current imaging): đo từ trường quanh đường dòng chạy bằng cảm biến SQUID, rồi dựng lại đường đi của dòng. Một bài trên arXiv (2023) mô tả cách dùng kỹ thuật này để tìm chỗ ngắn và chỗ hở trong package flip chip, ở cả mức die và mức package, không phá hủy.
+- **Ảnh dòng điện bằng từ trường** (magnetic current imaging, MCI): đo từ trường quanh đường dòng chạy bằng cảm biến SQUID, rồi dựng lại đường đi của dòng để tìm chỗ ngắn. Chỗ hở thì không có dòng một chiều chạy qua, nên dùng kỹ thuật đi kèm là phản xạ miền không gian (space-domain reflectometry, SDR). Một bài trên arXiv (2023) mô tả cách ghép hai kỹ thuật này để tìm chỗ ngắn và chỗ hở trong linh kiện flip chip, ở cả mức die và mức package, không phá hủy.
 
 ## 7. Chọn kỹ thuật theo triệu chứng
 
@@ -185,7 +185,7 @@ Hàng cuối đáng chú ý: một điểm nóng ở giữa die, xa pad, xa mép
 
 ## Tài liệu tham khảo
 
-- Fraunhofer IISB, [Lock-in Thermography](https://iisb.fraunhofer.de/en/research_areas/packaging_reliability/lock-in_thermography.html)
+- Fraunhofer IISB, [Lock-in Thermography](https://www.iisb.fraunhofer.de/en/research_areas/packaging_reliability/lock-in_thermography.html)
 - Fraunhofer IISB, [Lock-In Thermography (fact sheet)](https://www.iisb.fraunhofer.de/content/dam/iisb2014/en/Documents/Research-Areas/Packaging_and_Reliability/Lock-In-Thermography_FraunhoferIISB_1V4_WWW.pdf)
 - Google Patents, US9322715B2, [Three-dimensional hot spot localization](https://patents.google.com/patent/US9322715)
 - Thermo Fisher Scientific, [Thermal fault isolation](https://www.thermofisher.com/mx/en/home/semiconductors/thermal-fault-isolation.html)
@@ -195,6 +195,7 @@ Hàng cuối đáng chú ý: một điểm nóng ở giữa die, xa pad, xa mép
 - E. I. Cole Jr., Sandia National Laboratories (2008), [Defect Localization Developments: Science and Impact](https://www.osti.gov/servlets/purl/1146225)
 - F. Beaudoin, E. I. Cole Jr., Sandia National Laboratories, [Physics of Laser-Based Failure Analysis](https://www.osti.gov/servlets/purl/1670864)
 - Wikipedia, [Thermal laser stimulation](https://en.wikipedia.org/wiki/Thermal_laser_stimulation)
+- K. Nikawa, S. Inoue, IEICE Transactions on Information and Systems E81-D(7) (1998), [Highly Sensitive OBIRCH System for Fault Localization and Defect Detection](https://global.ieice.org/en_transactions/information/10.1587/e81-d_7_743/_p)
 - Hamamatsu Photonics, [PHEMOS-X (brochure)](https://www.hamamatsu.com/resources/pdf/sys/SSMS0062E_PHEMOS-X.pdf)
 - K. Vigil và cộng sự, EDFA Vol. 16 No. 2 (2014), [Integrated Circuit Super-Resolution Failure Analysis with Solid Immersion Lenses](https://sites.bu.edu/bifano/files/2018/03/vigil_2014.pdf)
 - D. Noel, arXiv (2023), [Defect Localization in Flip-Chip Devices Using Space-Domain Reflectometry and Magnetic Current Imaging](https://arxiv.org/abs/2306.11209)
