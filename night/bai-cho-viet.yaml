@@ -65,7 +65,8 @@
   branch: failure-analysis
   title: "Khoanh vùng lỗi trên die: ảnh nhiệt lock-in, phát xạ photon, OBIRCH"
   ghi_chu: "Chuyên đề FA. Mức tổng quan cho kỹ sư không làm FA: mỗi kỹ thuật tìm loại lỗi gì, cần mở mẫu không, đọc ảnh điểm nóng thế nào."
-  status: cho
+  status: xong
+  ngay: 2026-12-30
 
 - slug: chat-luong/fa-bao-cao
   branch: failure-analysis

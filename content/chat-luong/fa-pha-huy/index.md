@@ -199,6 +199,7 @@ Khi kết luận chỉ về một máy, câu hỏi tiếp theo là: lỗi này c
     - [FA không phá hủy: ngoại quan, curve trace, X-ray/CT, CSAM, TDR](/chat-luong/fa-khong-pha-huy/)
     - [Cơ chế hỏng của package: popcorn, IMC, ăn mòn, mỏi mối hàn, EOS](/chat-luong/fa-co-che-hong/)
     - [Phép thử độ tin cậy tạo ra mẫu hỏng: preconditioning, TC, HAST, THB, HTSL](/chat-luong/fa-do-tin-cay/)
+    - [Khoanh vùng lỗi trên die: ảnh nhiệt lock-in, phát xạ photon, OBIRCH](/chat-luong/fa-khoanh-vung/)
     - [Tư duy 8D](/ghi-chep/tu-duy-8d/) · [CSAM](/back-end/csam/) · [X-ray](/back-end/x-ray/)
 
 ## Tài liệu tham khảo
