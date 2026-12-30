@@ -77,7 +77,7 @@ Sau auto pitch, tùy loại package máy nhắc lắp hoặc tháo **tấm khu�
 
 ### 3.2 Khay JEDEC
 
-Mọi khay JEDEC có cùng kích thước ngoài 322,6 × 135,9 mm, nên một handler dùng được cho mọi khay đúng chuẩn; chỉ ma trận ô là khác nhau theo loại package. Khay có loại mỏng và loại dày. Dòng máy tham chiếu nạp được 20 khay dày (12,7 mm) hoặc 40 khay mỏng (6,35 mm) mỗi chồng. Bộ tách khay phải được **dạy lại vị trí** cho mỗi loại khay mới.
+Mọi khay JEDEC có cùng kích thước ngoài 12,7 × 5,35 inch (322,6 × 135,9 mm); chỉ ma trận ô là khác nhau theo loại package. Nhờ vậy băng kéo, kẹp và bộ tách khay của handler chỉ cần làm theo một khung chuẩn. Theo các trang tổng hợp công khai, khay có hai chiều cao phổ biến: loại thấp khoảng 0,25 inch (6,35 mm) cho QFP, QFN, CSP, BGA và loại cao khoảng 0,40 inch cho PGA, PLCC. Dòng máy tham chiếu nạp được 20 khay dày 12,7 mm hoặc 40 khay mỏng 6,35 mm mỗi chồng, tức giới hạn theo chiều cao chồng chứ không theo số khay. Bộ tách khay phải được **dạy lại vị trí** cho mỗi loại khay mới.
 
 ## 4. Nguyên lý đo 3D
 
@@ -119,13 +119,13 @@ Ngoài BGA, máy còn có module đo cho QFN (không chân) và QFP (có chân),
 
 ![Ba cách lập mặt phẳng tham chiếu](h6-coplanarity.svg)
 
-Theo chuẩn JEDEC JESD22-B108, coplanarity là độ lệch của các đầu tiếp xúc (chân hoặc bi) so với một mặt phẳng, đo ở nhiệt độ phòng. **Mặt phẳng tựa** (seating plane) là mặt tạo bởi ba đầu tiếp xúc nhô xa nhất khỏi thân, đúng như cách package nằm khi đặt lên một mặt phẳng; chuẩn cũng cho phép dùng **mặt phẳng hồi quy**. Máy tham chiếu cho chọn ba cách:
+Chuẩn JEDEC JESD22-B108 (bản hiện hành B, 2010) đo độ lệch coplanarity của các đầu tiếp xúc (chân hoặc bi) ở nhiệt độ phòng; muốn đo cong vênh ở nhiệt độ reflow thì dùng JESD22-B112. Độ lệch là khoảng cách từ điểm tiếp xúc dự kiến của mỗi đầu tới một mặt phẳng tham chiếu. **Mặt phẳng tựa** (seating plane) là mặt qua ba đầu tiếp xúc nhô xa thân nhất, với điều kiện tam giác của ba điểm đó bao lấy hình chiếu trọng tâm package, tức đúng cách package nằm khi đặt lên một mặt phẳng. **Mặt phẳng hồi quy** của chuẩn (theo bản A, 2003) *không* phải mặt bình phương tối thiểu thuần: nó song song với mặt bình phương tối thiểu nhưng được dời tới đầu tiếp xúc nhô xa nhất. Máy tham chiếu cho chọn ba cách:
 
 | Cách | Mặt phẳng | Đặc điểm |
 |---|---|---|
-| Hồi quy (LMS) | Mặt "trung bình" đi qua các đỉnh bi | Sai lệch có cả dấu cộng và trừ |
+| Hồi quy (LMS) | Mặt "trung bình" đi qua các đỉnh bi | Sai lệch có cả dấu cộng và trừ; không trùng định nghĩa mặt hồi quy của JEDEC |
 | Mặt tựa | Ba bi lớn nhất, tâm mặt tựa gần tâm unit | Gần với cách package nằm trên PCB |
-| Global | Mặt LMS dời tới bi nhô xa nhất | Sai lệch luôn dương, ít nhất một bi bằng 0 |
+| Global | Mặt LMS dời tới bi nhô xa nhất | Sai lệch luôn dương, ít nhất một bi bằng 0; khớp với mặt phẳng hồi quy của JEDEC |
 
 !!! warning "Cùng một unit, ba cách cho ba con số"
     Khi khách so dữ liệu coplanarity giữa hai máy, hoặc giữa máy và phòng đo, câu hỏi đầu tiên là **hai bên dùng mặt phẳng tham chiếu nào**. Khác cách tính là khác số, dù máy đo đúng.
@@ -273,7 +273,7 @@ Dòng máy tham chiếu nặng gần hai tấn, nên khâu đặt máy quan tr�
 
 ## Tài liệu tham khảo
 
-- JEDEC, [JESD22-B108 Coplanarity Test for Surface-Mount Semiconductor Devices](https://standards.globalspec.com/std/1277962/jedec-jesd-22-b108)
+- JEDEC, [JESD22-B108 Coplanarity Test for Surface-Mount Semiconductor Devices](https://standards.globalspec.com/std/1277962/jedec-jesd-22-b108) (trang giới thiệu: phạm vi, bản B 09/2010)
 - WikiChip, [JEDEC tray](https://en.wikichip.org/wiki/jedec_tray)
 - Averroes, [JEDEC Trays: IC Tray Standards, Dimensions, Materials and Handling](https://averroes.ai/blog/jedec-tray)
 - Google Patents, [Method for screening semiconductor devices for contact coplanarity (US6713311)](https://patents.google.com/patent/US6713311)
