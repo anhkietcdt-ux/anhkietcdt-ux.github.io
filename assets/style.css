@@ -738,3 +738,21 @@ html.imz-on{overflow:hidden}
 .imz.full .imz-box img{cursor:zoom-out}
 @media(prefers-reduced-motion:reduce){.imz[open]{animation:none}article img.imz-in{transition:none}}
 @media print{.imz{display:none!important}article img.imz-in{cursor:auto}}
+/* bài xử lý lỗi: hàng chip nhảy nhanh tới từng mục lỗi ở đầu bài (build.py err_jump) */
+.ejump{display:grid;gap:10px;margin:0 0 28px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--sh)}
+.ejr{display:grid;grid-template-columns:132px 1fr;gap:10px;align-items:start}
+.ejl{padding-top:5px;font-size:11.5px;font-weight:700;line-height:1.35;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.ejs{display:flex;flex-wrap:wrap;gap:6px}
+.ej-q{--ejk:#0b6e99;--ejb:#e6f2f7}.ej-d{--ejk:#c45f10;--ejb:#fdeee2}.ej-o{--ejk:#66727f;--ejb:var(--code)}
+.ejc{display:inline-flex;align-items:baseline;gap:6px;padding:4px 11px;border:1px solid var(--line);border-radius:99px;background:var(--bg);
+color:var(--fg);font-size:13.5px;font-weight:500;line-height:1.4;transition:background .2s,border-color .2s,color .2s}
+.ejc b{font-size:11.5px;font-weight:800;color:var(--ejk)}
+.ejc:hover{text-decoration:none;border-color:var(--ejk);background:var(--ejb);color:var(--ejk)}
+.ejc:focus-visible{outline:none;border-color:var(--ejk);box-shadow:0 0 0 3px color-mix(in srgb,var(--ejk) 28%,transparent)}
+.ej-d{border-color:color-mix(in srgb,#e8731a 35%,var(--line))}
+@media(prefers-color-scheme:dark){.ej-q{--ejk:#5cc0ea;--ejb:#16303d}.ej-d{--ejk:#f39a4f;--ejb:#3a2616}.ej-o{--ejk:#9aa6b2;--ejb:#232b34}}
+@media(max-width:600px){.ejump{padding:12px 0 12px 14px;gap:12px}.ejr{grid-template-columns:1fr;gap:6px}.ejl{padding-top:0}
+.ejs{flex-wrap:nowrap;overflow-x:auto;padding:0 14px 2px 0;scroll-snap-type:x proximity;scrollbar-width:none;
+-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}
+.ejs::-webkit-scrollbar{display:none}.ejc{flex:none;white-space:nowrap;scroll-snap-align:start;padding:6px 12px}}
+@media(prefers-reduced-motion:reduce){.ejc{transition:none}}

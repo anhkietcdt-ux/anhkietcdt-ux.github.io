@@ -550,6 +550,36 @@ def mtoc_html(tokens):
 
 
 
+def err_jump(p, tokens):
+    """Bài xu-ly-loi-*: hàng chip nhảy nhanh tới từng mục lỗi (nhóm tra nhanh 2.x, lỗi phân tích kỹ 3.x, phần còn lại)."""
+    if not p["out"].parent.name.startswith("xu-ly-loi-"):
+        return ""
+    h2 = [t for t in tokens if t["level"] == 2]
+    num = lambda t: re.match(r"\s*(\d+)\.", t["name"])
+    grp = {n: t for t in h2 if (m := num(t)) and (n := m.group(1))}
+
+    def chips(items, kind):
+        out = []
+        for c in items:
+            m = re.match(r"\s*([\d.]+)\s+(.*)", c["name"])
+            no, name = (m.group(1).rstrip("."), m.group(2)) if m else ("", c["name"])
+            out.append(f'<a class="ejc {kind}" href="#{c["id"]}">' + (f"<b>{no}</b>" if no else "") + f"<span>{name}</span></a>")
+        return "".join(out)
+
+    rows = []
+    for n, kind, label in (("2", "ej-q", "Tra nhanh"), ("3", "ej-d", "Lỗi phân tích kỹ")):
+        t = grp.get(n)
+        kids = [c for c in (t or {}).get("children", []) if c["level"] == 3]
+        if kids:
+            rows.append(f'<div class="ejr"><span class="ejl">{label}</span><div class="ejs">{chips(kids, kind)}</div></div>')
+    rest = [grp[n] for n in ("4", "5", "6") if n in grp]
+    if rest:
+        rows.append(f'<div class="ejr"><span class="ejl">Tham chiếu</span><div class="ejs">{chips(rest, "ej-o")}</div></div>')
+    if not rows:
+        return ""
+    return f'<nav class="ejump" aria-label="Nhảy nhanh tới mục lỗi">{"".join(rows)}</nav>'
+
+
 def flow_strip(P):
     steps = P.get("flow") or []
     if not steps:
@@ -956,7 +986,7 @@ def build():
                 bottom = f'<div class="pager">{prev_}{next_}</div>'
             meta = f'<a href="{BASE}{sec["dir"]}/">{e(sec["name"])}</a>' + (f' · {fmt(p["date"])}' if p["date"] else "")
             body = (f'<div class="post"><div><article><h1>{e(p["title"])}</h1><div class="meta">{meta}<br>{tag_links(p["tags"])}</div>'
-                    f'{top}{mtoc_html(p["toc"])}{p["body"]}</article>{bottom}</div>{toc_html(p["toc"])}</div>')
+                    f'{top}{mtoc_html(p["toc"])}{err_jump(p, p["toc"])}{p["body"]}</article>{bottom}</div>{toc_html(p["toc"])}</div>')
             write(p["out"], p["title"], body, sec["dir"], p["summary"] or None,
                   image=card(p["out"].parent / "og.jpg", p["title"], sec["name"]), article=(p["date"], sec["name"], p["tags"]))
         if sec["dir"] == pmap_sec and pmap_head:
