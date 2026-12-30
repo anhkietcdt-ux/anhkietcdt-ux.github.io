@@ -24,7 +24,7 @@ Tài liệu nhập môn FA của NASA Goddard (2024) tách ba khái niệm hay b
 |---|---|---|---|
 | **Kiểu lỗi** (failure mode) | Linh kiện hoạt động bất thường thế nào | Hở mạch | Đo điện: curve trace, máy test |
 | **Cơ chế hỏng** (failure mechanism) | Biểu hiện vật lý của chỗ hỏng | Dây nối nhấc khỏi die | Phòng FA |
-| **Nguyên nhân gốc** (root cause) | Quy trình và sự kiện nào dẫn tới chỗ hỏng | Tài liệu không nêu; xem ví dụ minh họa trên hình | Nhóm 8D, dùng dữ liệu của line |
+| **Nguyên nhân gốc** (root cause) | Quy trình và sự kiện nào dẫn tới chỗ hỏng | Dây không được giảm ứng suất đủ nên bị nhấc (tài liệu nêu như nguyên nhân sâu hơn của cùng ví dụ) | Nhóm 8D, dùng dữ liệu của line |
 
 Phần lớn báo cáo FA dừng ở tầng giữa, và đó là đúng vai. Trang FAQ về FA của một hãng bán dẫn lớn viết rằng báo cáo của họ giải thích chỗ bất thường vật lý liên quan thế nào với kiểu lỗi, đủ chi tiết để người khác làm tiếp phân tích nguyên nhân gốc. Phòng FA thường không có log máy, lịch PM, lịch đổi lô vật liệu. Vì vậy khi một báo cáo FA nhảy thẳng tới câu "nguyên nhân gốc: máy X", người đọc nên tìm xem dữ liệu của line nằm ở đâu trong báo cáo. Nếu không có, câu đó mới là giả thuyết.
 
@@ -43,7 +43,7 @@ Một bài hướng dẫn của Keith Sellers (Trace Laboratories) trên tạp c
 
 Với báo cáo FA linh kiện bán dẫn, nên có thêm hai phần mà khung chung chưa nêu rõ:
 
-- **Xác nhận lỗi** đứng riêng, trước các phép thử. Đường I–V của mẫu hỏng đặt cạnh mẫu tốt, cùng chân, cùng điều kiện. Nếu lỗi không tái hiện được, mọi phần phía sau phải đọc với dấu hỏi lớn (mục 5).
+- **Xác nhận lỗi** đứng riêng, trước các phép thử. Đường I–V của mẫu hỏng đặt cạnh mẫu tốt, cùng chân, cùng điều kiện. Quy trình phân tích sản phẩm mà một hãng chip công bố cũng đặt bước tái hiện lỗi của khách lên đầu. Nếu lỗi không tái hiện được, mọi phần phía sau phải đọc với dấu hỏi lớn (mục 5).
 - **Truy vết mẫu:** mẫu nhận ngày nào, trạng thái khi nhận, đã qua những bước nào theo thứ tự. Mục 3 giải thích vì sao phần này quan trọng.
 
 Cách tách **kết quả** khỏi **kết luận** là chỗ dễ nhận ra một báo cáo tốt. Câu "ảnh SEM cho thấy ball bond chân 12 tách khỏi pad, mặt pad còn nhôm" là kết quả. Câu "ball bond không hình thành liên kết do pad nhiễm bẩn" là kết luận, và phải chỉ được về các kết quả cụ thể đã nêu ở trên.
@@ -82,7 +82,7 @@ Hướng dẫn thu mẫu của một phòng thí nghiệm kiểm định (Intert
 
 ![Mẫu đối chứng cho biết dấu hiệu có phân biệt được unit hỏng và unit tốt](b3-doi-chung.svg)
 
-Sellers coi việc so vùng hỏng với vùng không hỏng, và với mẫu cùng loại còn tốt, là phần trung tâm của phương pháp. Lý do nhìn rõ nhất trên hình: một dấu hiệu chỉ có giá trị khi nó **khác nhau** giữa nhóm hỏng và nhóm tốt. Ở trường hợp B (số liệu giả định), 4 trên 5 unit tốt cũng tách lớp. Tách lớp có thể vẫn là vấn đề cần sửa, nhưng nó không giải thích được vì sao chỉ những unit kia hỏng.
+Sellers nhiều lần khuyên so vùng hỏng với vùng không hỏng, và đưa mẫu không hỏng cùng date code, cùng lô vào danh sách những thứ cần thu từ đầu, dù chúng cũng khó có như mẫu hỏng. Lý do nhìn rõ nhất trên hình: một dấu hiệu chỉ có giá trị khi nó **khác nhau** giữa nhóm hỏng và nhóm tốt. Ở trường hợp B (số liệu giả định), 4 trên 5 unit tốt cũng tách lớp. Tách lớp có thể vẫn là vấn đề cần sửa, nhưng nó không giải thích được vì sao chỉ những unit kia hỏng.
 
 Các loại đối chứng hay dùng và câu hỏi mỗi loại trả lời:
 
@@ -96,7 +96,7 @@ Các loại đối chứng hay dùng và câu hỏi mỗi loại trả lời:
 
 Hàng cuối chính là **tái tạo lỗi**. Tài liệu NASA gợi ý khi có thể, cho một mẫu đại diện chịu ứng suất tương tự để tạo lại lỗi. Trong 8D, đây là bậc cao nhất của [thang bằng chứng](/ghi-chep/tu-duy-8d/): có nguyên nhân thì có lỗi, bỏ nguyên nhân thì hết lỗi.
 
-Dịch vụ FA cho hàng hỏng ngoài hiện trường của Phòng thí nghiệm Vật lý Quốc gia Anh (NPL) cũng đề nghị khách gửi cả mẫu sản xuất lẫn mẫu hỏng, kèm điều kiện môi trường và kết quả kiểm tra ban đầu.
+Dịch vụ FA cho hàng hỏng ngoài hiện trường của Phòng thí nghiệm Vật lý Quốc gia Anh (NPL) cũng đề nghị khách gửi bo mạch lắp ráp, cả mẫu sản xuất lẫn mẫu hỏng, kèm bối cảnh môi trường và các phát hiện ban đầu.
 
 Khi đọc báo cáo, đếm số mẫu là việc đầu tiên. Một unit hỏng và không có unit tốt nào để so là tình huống rất hay gặp, vì mẫu hỏng thường hiếm. Kết luận vẫn có thể đúng, nhưng phải được ghi đúng mức bằng chứng.
 
@@ -139,7 +139,7 @@ Trang giới thiệu 8D của một tập đoàn công nghiệp mô tả bước
 
 Hàng "nhánh lọt" thường bị bỏ qua. Nếu báo cáo FA cho thấy chỗ hỏng hiện rõ trên ảnh X-ray, câu hỏi tiếp theo là vì sao X-ray trên line không bắt được: không chụp unit đó, góc chụp không thấy, hay ngưỡng đánh giá quá rộng. Nếu chỗ hỏng chỉ thấy sau decap, thì trạm phát hiện thực tế chỉ có thể là test điện hoặc phép thử độ tin cậy. Thông tin này đến từ báo cáo FA nhưng thường không được ai hỏi.
 
-Về thời hạn, mỗi bên có quy định riêng. Ví dụ đã công bố: hướng dẫn 8D của hãng thiết bị đo ở trên yêu cầu nhà cung cấp trả lời yêu cầu khắc phục trong 14 ngày kể từ khi nhận mẫu lỗi, và theo dõi hiệu quả ít nhất ba tháng, ít nhất ba lô. Hướng dẫn trả hàng của một nhà cung cấp linh kiện RF ghi thường có xác nhận ban đầu sau 2–5 ngày làm việc và báo cáo FA cuối sau 10–15 ngày làm việc kể từ khi nhận mẫu. Cách khoanh hàng ở D3 không chờ được báo cáo cuối, nên khoanh rộng trước theo mốc xác nhận tốt cuối, rồi thu hẹp khi có kết quả FA.
+Về thời hạn, mỗi bên có quy định riêng. Ví dụ đã công bố: hướng dẫn 8D của hãng thiết bị đo ở trên yêu cầu nhà cung cấp trả lời yêu cầu khắc phục trong 14 ngày kể từ khi nhà cung cấp nhận phần lỗi (gia hạn được nếu có lý do), và theo dõi hiệu quả ít nhất ba tháng, ít nhất ba lô. Hướng dẫn trả hàng của một nhà cung cấp linh kiện RF ghi thường có xác nhận ban đầu sau 2–5 ngày làm việc và báo cáo FA cuối sau 10–15 ngày làm việc kể từ khi nhận mẫu. Cách khoanh hàng ở D3 không chờ được báo cáo cuối, nên khoanh rộng trước theo mốc xác nhận tốt cuối, rồi thu hẹp khi có kết quả FA.
 
 ## 7. Phần dành cho FSE ở hiện trường
 
@@ -155,7 +155,7 @@ Các hãng chip công bố khá giống nhau về những gì họ cần. Tổng
 | Tỉ lệ và lịch sử | Bao nhiêu unit trên bao nhiêu, lần gần nhất, xu hướng | "Lỗi nhiều" → "Số lỗi / số đã chạy, theo ngày, từ khi nào" |
 | Thay đổi gần đây | Đổi lô vật liệu, PM, đổi recipe, đổi phụ tùng | "Không có gì đặc biệt" → "Lô lỗi chạy sau PM đầu gắn và sau khi đổi lô keo" |
 | Lịch sử mẫu | Trang FAQ của hãng chip đề nghị nêu cách mẫu được thao tác trước khi gửi: đã qua bước nào, tháo khỏi bo bằng cách nào | "Đã kiểm tra" → "Đã X-ray, chưa CSAM, chưa decap, tháo bằng khí nóng" |
-| Nhận dạng | Mã sản phẩm, date code, lô, nguồn mua | AN-1280 liệt kê cả nguồn mua và mã đặt hàng của khách |
+| Nhận dạng | Mã sản phẩm, date code, lô, nguồn mua | AN-1280 liệt kê cả nguồn mua cụ thể (ví dụ tên nhà phân phối) và số đơn đặt hàng |
 | Mẫu đối chứng | Có gửi unit tốt cùng lô không | Gửi kèm, ghi rõ unit nào tốt, unit nào hỏng |
 
 AN-1280 ghi thẳng rằng mô tả chung chung kiểu "linh kiện hỏng" không giúp ích nhiều. Tài liệu này còn gợi ý thử hoán đổi A-B-A trước khi gửi: thay linh kiện nghi ngờ bằng một linh kiện tốt, nếu hệ thống vẫn lỗi thì vấn đề nằm chỗ khác. Bước này tránh được việc gửi nhầm một linh kiện tốt đi phân tích, cũng là một trong các nguồn NFF mà Davidson nêu.
