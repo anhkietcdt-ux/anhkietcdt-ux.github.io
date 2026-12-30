@@ -66,7 +66,7 @@ Nhưng tiêu điểm không phải điểm thật, nó có kích thước. Độ
 
 ![Nhìn thẳng và nhìn nghiêng](h4-nhin-nghieng.svg)
 
-Ảnh nhìn thẳng là tổng bóng của mọi lớp chồng lên nhau. Một khe tách vài micromet giữa bi và pad (head-in-pillow) hay một vết nứt nằm ngang bị bóng của chính bi che mất.
+Ảnh nhìn thẳng là tổng bóng của mọi lớp chồng lên nhau. Một khe tách hẹp giữa bi và pad (head-in-pillow) hay một vết nứt nằm ngang bị bóng của chính bi che mất. Một bài trên I-Connect007 nêu khi nhìn lệch trục, máy 2D hiện đại phát hiện được khe tách dưới 1 mil (khoảng 25 µm), sau đó xác nhận bằng SEM.
 
 - **Nhìn nghiêng:** các bài kỹ thuật của hãng thiết bị khuyên nghiêng khoảng 55–70° và xoay detector 0–360° quanh mối hàn để thấy khe tách, nứt và void sát mặt pad.
 - **CT và laminography:** chụp nhiều góc rồi dựng thành khối 3D, cắt lớp ảo ở đúng mặt tiếp xúc. Chậm hơn và mẫu nhận liều nhiều hơn, thường dùng cho phân tích lỗi.
@@ -104,7 +104,7 @@ Nhưng tiêu điểm không phải điểm thật, nó có kích thước. Độ
 
 | Thông số | Điểm khởi đầu tham khảo | Lưu ý thực tế |
 |---|---|---|
-| % void mỗi bi | Mốc hay được trích dẫn là khoảng 25% diện tích bi trên ảnh 2D; bản IPC-A-610 cũ hơn hay được dẫn là 30% | Tiêu chí cuối cùng theo khách hàng và loại sản phẩm; IPC-7095 có tiêu chí riêng theo cấp sản phẩm |
+| % void mỗi bi | Mốc hay được trích dẫn là khoảng 25% diện tích bi trên ảnh 2D; một số bản IPC-A-610 cũ hơn (vd. Rev G) được dẫn là khoảng 30% | Đối chiếu đúng phiên bản chuẩn đang áp dụng; tiêu chí cuối cùng theo khách hàng và loại sản phẩm. IPC-7095 hướng dẫn kỹ hơn về loại void, vị trí void và cách đo |
 | Đường kính, độ tròn bi | Theo kích thước danh định ± dung sai của sản phẩm | Bi méo có thể là dấu hiệu nhiệt hoặc lệch |
 | Khoảng cách giữa hai bi | Phát hiện cầu nối | Hai lớp chồng nhau có thể tạo cầu giả trên ảnh thẳng |
 | Thiếu bump, thiếu bi | Đếm theo bản đồ | Cần bản đồ đúng phiên bản |
@@ -132,15 +132,15 @@ Nhưng tiêu điểm không phải điểm thật, nó có kích thước. Độ
 Khi X-ray báo lỗi, luôn lần ngược về công đoạn tạo ra lỗi: [máy in kem](/back-end/printer/), [máy gắn flip chip](/back-end/flip-chip-mounter/), [lò reflow](/back-end/reflow-oven/), [máy gắn bi](/back-end/ball-mounter/). Với lỗi tách lớp trong nhựa hay underfill, [CSAM](/back-end/csam/) thường thấy rõ hơn X-ray.
 
 !!! warning "Một con số void, nhiều cách đo"
-    Cùng một bi, % void có thể khác nhau giữa hai máy, hai người hay hai cài đặt tương phản. Các bài kỹ thuật cũng ghi nhận độ lặp của phép đo % void trên máy AXI còn là điểm cần cải thiện. Trước khi so số giữa hai máy, chạy cùng một bộ mẫu chuẩn trên cả hai.
+    Cùng một bi, % void có thể khác nhau giữa hai máy, hai người hay hai cài đặt tương phản. Một bài kỹ thuật trên I-Connect007 cũng ghi nhận độ lặp của phép đo % void trên máy AXI còn là điểm cần cải thiện. Trước khi so số giữa hai máy, chạy cùng một bộ mẫu chuẩn trên cả hai.
 
 ## 6. Liều lên linh kiện nhạy
 
-Mẫu nằm trong chùm tia nên nhận một liều bức xạ. Phần lớn linh kiện không bị ảnh hưởng ở mức liều soi thông thường, nhưng một số loại nhạy hơn, đặc biệt **bộ nhớ flash đã lập trình sẵn**. Một nghiên cứu công khai về NOR và NAND flash không thấy hỏng dữ liệu sau khi soi 2D và CT thông thường. Nghiên cứu đó khuyên dùng điện áp ống thấp, dòng thấp, tiêu điểm nhỏ, thời gian chụp ngắn và bộ lọc năng lượng thấp để giảm rủi ro.
+Mẫu nằm trong chùm tia nên nhận một liều bức xạ. Phần lớn linh kiện không bị ảnh hưởng ở mức liều soi thông thường, nhưng một số loại nhạy hơn, đặc biệt **bộ nhớ flash đã lập trình sẵn**. Một nghiên cứu công khai (IMAPS) về NOR và NAND flash không thấy hỏng dữ liệu sau khi soi 2D và CT thông thường. Trong thử nghiệm phơi tia kéo dài, NAND bắt đầu lỗi ở liều thấp hơn NOR, và lỗi tăng rất nhanh theo thời gian phơi; điện áp ống ảnh hưởng mạnh hơn dòng ống. Nghiên cứu đó khuyên dùng điện áp ống thấp, dòng thấp, tiêu điểm nhỏ, thời gian chụp ngắn, bộ lọc năng lượng thấp (lá Cu, Al) và đặt mặt die quay ra xa nguồn tia nếu được.
 
 Thực tế cho FSE:
 
-- Hỏi khách sản phẩm có chứa bộ nhớ đã lập trình, hay có giới hạn liều không.
+- Hỏi khách sản phẩm có chứa bộ nhớ đã lập trình (nhất là NAND), hay có giới hạn liều không.
 - Soi đúng vùng cần soi, không để tia chiếu lâu một chỗ khi đang chỉnh máy.
 - CT cho liều cao hơn chụp 2D; chỉ dùng khi cần.
 
@@ -150,8 +150,8 @@ Thực tế cho FSE:
 
 Máy X-ray dạng tủ được thiết kế để người đứng ngoài gần như không nhận thêm liều, với điều kiện mọi lớp bảo vệ còn nguyên.
 
-- **Giới hạn rò rỉ:** ví dụ theo quy định của Mỹ cho máy X-ray dạng tủ, suất liều ở 5 cm ngoài vỏ máy không vượt quá 0,5 mR/giờ. Mỗi cửa phải có tối thiểu hai interlock, và hỏng một linh kiện không được làm hỏng quá một interlock.
-- **Tại Việt Nam:** sử dụng thiết bị phát tia X để soi bo mạch thuộc diện phải có giấy phép tiến hành công việc bức xạ theo quy định của Bộ Khoa học và Công nghệ. Nhà máy là bên giữ giấy phép và hồ sơ; FSE cần biết máy đang thuộc giấy phép nào và người phụ trách an toàn bức xạ của khách là ai.
+- **Giới hạn rò rỉ:** ví dụ theo quy định của Mỹ cho máy X-ray dạng tủ, bức xạ phát ra tại mọi điểm cách vỏ máy 5 cm không vượt quá 0,5 mR trong một giờ (đo khi cửa và nắp đã đóng). Mỗi cửa phải có tối thiểu hai interlock, trong đó một cái ngắt hẳn nguồn cấp cho bộ cao áp khi mở cửa; mỗi nắp thăm phải có ít nhất một interlock; hỏng một linh kiện không được làm hỏng quá một interlock.
+- **Tại Việt Nam:** sử dụng thiết bị phát tia X để soi bo mạch thuộc diện phải có giấy phép tiến hành công việc bức xạ; theo danh mục thủ tục của Bộ Khoa học và Công nghệ (Quyết định 2179/QĐ-BKHCN năm 2025), thủ tục cho loại thiết bị này do UBND cấp tỉnh giải quyết. Nhà máy là bên giữ giấy phép và hồ sơ; FSE cần biết máy đang thuộc giấy phép nào và người phụ trách an toàn bức xạ của khách là ai.
 - **Khi lắp đặt, di chuyển hay sửa vỏ máy:** đo rò rỉ bức xạ quanh vỏ trước khi bàn giao, theo quy trình của hãng và của nhà máy.
 
 !!! warning "Không bao giờ"
