@@ -181,6 +181,7 @@ Hàng cuối đáng chú ý: một điểm nóng ở giữa die, xa pad, xa mép
     - [Mở mẫu và phân tích vật lý: decap, cắt lớp, SEM/EDX, FIB](/chat-luong/fa-pha-huy/)
     - [Cơ chế hỏng của package: popcorn, IMC, ăn mòn, mỏi mối hàn, EOS](/chat-luong/fa-co-che-hong/)
     - [Phép thử độ tin cậy tạo ra mẫu hỏng: preconditioning, TC, HAST, THB, HTSL](/chat-luong/fa-do-tin-cay/)
+    - [Đọc và viết báo cáo FA: chuỗi bằng chứng, mẫu đối chứng, nối sang 8D](/chat-luong/fa-bao-cao/)
     - [Wafer Sort](/back-end/wafer-sort/) · [Tư duy 8D](/ghi-chep/tu-duy-8d/)
 
 ## Tài liệu tham khảo

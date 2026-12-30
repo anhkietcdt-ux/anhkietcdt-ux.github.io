@@ -96,6 +96,7 @@ Cách kiểm tra lại một kết luận nguyên nhân gốc hiệu quả nhấ
 - [Phép thử độ tin cậy tạo ra mẫu hỏng: preconditioning, TC, HAST, THB, HTSL](/chat-luong/fa-do-tin-cay/)
 - [Mở mẫu và phân tích vật lý: decap, cắt lớp, SEM/EDX, FIB](/chat-luong/fa-pha-huy/)
 - [Khoanh vùng lỗi trên die: ảnh nhiệt lock-in, phát xạ photon, OBIRCH](/chat-luong/fa-khoanh-vung/)
+- [Đọc và viết báo cáo FA: chuỗi bằng chứng, mẫu đối chứng, nối sang 8D](/chat-luong/fa-bao-cao/)
 - [Tư duy 8D](/ghi-chep/tu-duy-8d/)
 - [CSAM – soi rỗ và tách lớp bằng siêu âm](/back-end/csam/) · [X-ray](/back-end/x-ray/)
 

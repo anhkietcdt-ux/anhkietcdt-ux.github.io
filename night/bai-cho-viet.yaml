@@ -72,7 +72,8 @@
   branch: failure-analysis
   title: "Đọc và viết báo cáo FA: chuỗi bằng chứng, mẫu đối chứng, nối sang 8D"
   ghi_chu: "Chuyên đề FA. Khung báo cáo, những kết luận yếu hay gặp, câu hỏi nên đặt khi nhận báo cáo FA từ khách hoặc hãng. Liên kết ghi-chep/tu-duy-8d."
-  status: cho
+  status: xong
+  ngay: 2026-12-31
 
 - slug: chat-luong/5s-tpm
   branch: lean
