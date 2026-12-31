@@ -1037,8 +1037,9 @@ def build():
                  f'<span>Sách đã đọc, đang đọc và muốn đọc, kèm cảm nhận.</span><small>mở tủ sách →</small></a>') if (ROOT / "books.yaml").exists() else ""
     cp_card = (f'<a class="sec reveal" href="{BASE}chanh-phap/"><span class="si">☸️</span><b>Lối Vào Chánh Pháp</b>'
                f'<span>Phật pháp căn bản và ứng dụng trong đời sống: 18 bài học, suy ngẫm, tự kiểm tra.</span><small>bắt đầu học →</small></a>') if (ASSETS / "chanh-phap.js").exists() else ""
+    newest_html = post_cards(latest).replace('<div class="cards">', '<div class="cards newest">', 1)
     home = (f'{hero}{start_block(posts, branches_by_sec)}<h2 class="hd reveal">Khám phá</h2><div class="secs">{life_card}{blocks}{travel_card}{book_card}{cp_card}</div>'
-            f'<h2 class="hd reveal">Bài mới nhất ✨</h2>{post_cards(latest)}')
+            f'<h2 class="hd reveal">Bài mới nhất ✨</h2>{newest_html}')
     write(OUT / "index.html", CFG["title"], home, "home")
     rb, rh = report_page()
     write(OUT / "bao-cao-ngay" / "index.html", "Báo cáo ngày", rb, "bao-cao-ngay", "Điền báo cáo công việc hằng ngày và xuất PDF.", rh)

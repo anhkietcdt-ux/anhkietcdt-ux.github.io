@@ -759,3 +759,16 @@ color:var(--fg);font-size:13.5px;font-weight:500;line-height:1.4;transition:back
 -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}
 .ejs::-webkit-scrollbar{display:none}.ejc{flex:none;white-space:nowrap;scroll-snap-align:start;padding:6px 12px}}
 @media(prefers-reduced-motion:reduce){.ejc{transition:none}}
+/* trang chủ: phần dưới "Bắt đầu từ đâu?" cân đối hơn, gọn trên mobile */
+@media(min-width:1240px){.secs{grid-template-columns:repeat(5,minmax(0,1fr))}.secs .life-card{grid-column:span 2}}
+@media(min-width:861px) and (max-width:1239px){.secs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:861px){.cards.newest{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){.secs{grid-template-columns:repeat(2,minmax(0,1fr))}.secs .life-card{grid-column:1/-1}}
+@media(max-width:600px){
+.secs{gap:10px}.secs .sec{padding:14px;gap:2px}.secs .sec .si{font-size:26px}.secs .sec b{font-size:15.5px;line-height:1.35;margin-top:6px}
+.secs .sec:not(.life-card)>span:not(.si){display:none}.secs .sec small{font-size:13px;padding-top:6px}
+.cards.newest{gap:10px}.cards.newest .card{flex-direction:row;min-height:104px}
+.cards.newest .thumb{flex:0 0 38%;aspect-ratio:auto;border-bottom:0;border-right:1px solid var(--line)}
+.cards.newest .thumb.none{font-size:30px}.cards.newest .cb{padding:10px 12px;gap:4px}
+.cards.newest .cb b{font-size:15px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cards.newest .cs{display:none}.cards.newest .chip{font-size:11px;padding:0 8px}.cards.newest .cd{font-size:12px}}
