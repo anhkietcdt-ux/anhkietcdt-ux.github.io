@@ -132,6 +132,7 @@ def social_meta(path: Path, title, desc, image=None, article=None):
         return '<meta name="robots" content="noindex">'
     url = site + BASE + rel[: -len("index.html")]
     img = image or OG_DEFAULT
+    full_desc = desc
     if len(desc) > 200:  # Twitter cắt ở 200 ký tự; meta description giữ nguyên
         d0 = html.unescape(desc)
         desc = e(d0[:197].rsplit(" ", 1)[0].rstrip(",;:") + "…") if len(d0) > 200 else desc
@@ -154,7 +155,35 @@ def social_meta(path: Path, title, desc, image=None, article=None):
             m.append(f'<meta property="article:published_time" content="{d.isoformat()}">')
         m.append(f'<meta property="article:section" content="{e(sec)}">')
         m += [f'<meta property="article:tag" content="{e(t)}">' for t in tags]
+    m.append(json_ld(url, site, rel, title, html.unescape(full_desc), img, article))
     return "\n" + "".join(m)
+
+
+def json_ld(url, site, rel, title, desc, img, article):
+    """Dữ liệu có cấu trúc schema.org: WebSite ở trang chủ; BlogPosting + BreadcrumbList ở bài viết."""
+    home = site + BASE
+    author = {"@type": "Person", "name": CFG.get("author", ""), "url": home}
+    if rel == "index.html":
+        data = {"@context": "https://schema.org", "@type": "WebSite", "name": CFG["title"], "url": home,
+                "description": desc, "inLanguage": "vi", "author": author}
+    elif article:
+        d, sec, tags = article
+        post = {"@type": "BlogPosting", "headline": title, "description": desc, "url": url,
+                "mainEntityOfPage": url, "inLanguage": "vi", "author": author, "articleSection": sec}
+        if d:
+            post["datePublished"] = d.isoformat()
+        if img:
+            post["image"] = site + img
+        if tags:
+            post["keywords"] = ", ".join(tags)
+        crumbs = [("Trang chủ", home), (sec, home + rel.split("/")[0] + "/"), (title, url)]
+        bc = {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]}
+        data = {"@context": "https://schema.org", "@graph": [post, bc]}
+    else:
+        return ""
+    js = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return f'<script type="application/ld+json">{js}</script>'
 
 
 def card(path: Path, title, label):
@@ -1014,7 +1043,8 @@ def build():
     tag_items = sorted(tags.items(), key=lambda kv: fold(kv[0]))
     cloud = "".join(f'<a class="tag" href="#{slugify(t)}">#{e(t)} ({len(ps)})</a>' for t, ps in tag_items)
     sections = "".join(f'<h2 id="{slugify(t)}">#{e(t)}</h2>{post_list(ps, True)}' for t, ps in tag_items)
-    write(OUT / "tags" / "index.html", "Chủ đề", f"<h1>Chủ đề</h1><p>{cloud or 'Chưa có tag.'}</p>{sections}", "tags")
+    write(OUT / "tags" / "index.html", "Chủ đề", f"<h1>Chủ đề</h1><p>{cloud or 'Chưa có tag.'}</p>{sections}", "tags",
+          f"Tra cứu {len(posts)} bài theo {len(tag_items)} chủ đề: máy và công đoạn back-end, vật tư, chất lượng, kỹ năng hiện trường.")
 
     intro = read_md(CONTENT / "_index.md")[1] if (CONTENT / "_index.md").exists() else ""
     H = CFG.get("hero", {}) or {}
@@ -1074,7 +1104,7 @@ def build():
 
     site_url = CFG.get("url", "").rstrip("/")
     urls = [BASE] + [f"{BASE}{s['dir']}/" for s in CFG["sections"]] + [p["url"] for p in posts]
-    urls += [f"{BASE}{x}/" for x in ("vong-doi", "du-lich", "tu-sach", "chanh-phap", "thuat-ngu", "cv", "cv-en") if (OUT / x / "index.html").exists()]
+    urls += [f"{BASE}{x}/" for x in ("vong-doi", "du-lich", "tu-sach", "chanh-phap", "thuat-ngu", "tags", "cv", "cv-en") if (OUT / x / "index.html").exists()]
     urls += [f"{BASE}tu-sach/{d.name}/" for d in sorted((OUT / "tu-sach").glob("*")) if (d / "index.html").exists()] if (OUT / "tu-sach").exists() else []
     urls += [f"{BASE}du-lich/{d.name}/" for d in sorted((OUT / "du-lich").glob("*")) if (d / "index.html").exists()] if (OUT / "du-lich").exists() else []
     (OUT / "sitemap.xml").write_text(
