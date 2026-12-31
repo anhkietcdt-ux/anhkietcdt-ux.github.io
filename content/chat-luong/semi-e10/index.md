@@ -164,6 +164,7 @@ E10 trả lời câu hỏi **máy ở trạng thái nào, bao lâu**. [OEE](/kin
     - [Một giờ dừng máy tốn bao nhiêu? OEE và cái giá của downtime](/kinh-te/gio-dung-may/)
     - [Chi phí trọn đời của máy: sửa khi hỏng, PM hay bảo trì theo tình trạng](/kinh-te/tco-bao-tri/)
     - [Cp, Cpk khi buyoff máy](/chat-luong/cpk-buyoff-may/)
+    - [5S và TPM cho người làm máy](/chat-luong/5s-tpm/)
     - [Quy trình xử lý sự cố cho FSE](/ghi-chep/quy-trinh-xu-ly-su-co/)
 
 ## Tài liệu tham khảo

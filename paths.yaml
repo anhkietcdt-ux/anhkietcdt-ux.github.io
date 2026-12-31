@@ -168,7 +168,7 @@ sections:
         icon: "♻️"
         color: "#8a5cc2"
         desc: "5S, TPM, SMED, poka-yoke, Kaizen."
-        posts: []
+        posts: [5s-tpm]
       - key: quan-ly-san-xuat
         name: "Quản lý sản xuất"
         icon: "🏭"

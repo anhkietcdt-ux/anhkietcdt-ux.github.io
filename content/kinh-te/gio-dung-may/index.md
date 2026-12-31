@@ -139,6 +139,7 @@ Một cuộc gọi đầu tốt, hỏi đủ alarm, ảnh màn hình, lần thay
     - [Chi phí trọn đời của máy: sửa khi hỏng, PM hay bảo trì theo tình trạng](/kinh-te/tco-bao-tri/)
     - [Quy trình xử lý sự cố cho FSE](/ghi-chep/quy-trinh-xu-ly-su-co/)
     - [Tư duy 8D cho Service Engineer](/ghi-chep/tu-duy-8d/)
+    - [5S và TPM cho người làm máy](/chat-luong/5s-tpm/)
     - [Bản đồ line back-end](/back-end/)
 
 ## Tài liệu tham khảo

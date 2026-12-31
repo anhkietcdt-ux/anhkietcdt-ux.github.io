@@ -79,7 +79,8 @@
   branch: lean
   title: "5S và TPM cho người làm máy"
   ghi_chu: "Bảo trì tự quản, 6 tổn thất lớn, nối với bài OEE và TCO."
-  status: cho
+  status: xong
+  ngay: 2027-01-01
 
 - slug: material/n2-cda
   branch: facility
