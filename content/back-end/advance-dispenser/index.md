@@ -43,7 +43,7 @@ Kiến thức chung về các kiểu van (thời gian–áp suất, vít tải, 
 
 ![Chu trình tách giọt của van jet](h3-chu-trinh-jet.svg)
 
-Van jet đẩy một lượng keo rất nhỏ qua vòi bằng một cú đóng nhanh của kim hoặc tappet. Giọt keo tự bay xuống bề mặt; vòi không chạm unit. Một số van dùng khí nén, một số dùng piezo. Theo các tài liệu sáng chế công khai, phần tử piezo phản ứng rất nhanh nhưng hành trình rất nhỏ, nên van piezo cần thêm cơ cấu khuếch đại hành trình.
+Van jet đẩy một lượng keo rất nhỏ qua vòi bằng một cú đóng nhanh của kim hoặc tappet. Giọt keo tự bay xuống bề mặt; vòi không chạm unit. Một số van dùng khí nén, một số dùng piezo. Theo các tài liệu sáng chế công khai, phần tử piezo phản ứng rất nhanh nhưng hành trình rất nhỏ: ví dụ trong một sáng chế, khối piezo 7 × 7 × 36 mm chỉ dịch chuyển khoảng 36 µm, chưa đủ để bắn keo. Vì vậy van piezo cần thêm cơ cấu khuếch đại hành trình.
 
 Lợi ích của bơm không tiếp xúc:
 
@@ -57,7 +57,7 @@ Các tài liệu sáng chế về van jet liệt kê nhiều ứng dụng trong 
 
 Keo trong line này được đóng rắn bằng tia UV ở máy [UVA](/back-end/uva/) ngay phía sau. Keo UV có chất khơi mào quang: hấp thụ tia UV ở dải bước sóng nhất định rồi khởi động phản ứng đông cứng. Cường độ, thời gian chiếu và cách đo được giải thích ở bài UVA.
 
-Nhiều loại keo dùng trong điện tử, kể cả keo đóng rắn bằng UV, còn được pha thêm chất huỳnh quang. Theo một chuyên gia về keo, loại phổ biến nhất là chất làm trắng quang học: không màu dưới ánh sáng thường, dưới đèn UV phát ánh sáng xanh dương. Nhờ vậy, khi cần soi keo bằng mắt hay bằng máy kiểm tra, keo hiện rõ trên nền.
+Nhiều loại keo dùng trong điện tử, kể cả keo đóng rắn bằng UV, còn được pha thêm chất huỳnh quang. Theo một chuyên gia về keo, loại phổ biến nhất là chất làm trắng quang học: không màu dưới ánh sáng thường, dưới đèn UV phát ánh sáng xanh dương. Nhờ vậy, khi cần soi keo bằng mắt hay bằng máy kiểm tra, keo hiện rõ trên nền. Cũng theo chuyên gia đó, chất làm trắng quang học hấp thụ cùng dải với các chất khơi mào quang thông dụng, nên trong keo UV chỉ pha được một lượng giới hạn để không cản trở đóng rắn.
 
 Hệ quả cho người làm máy:
 
@@ -67,7 +67,7 @@ Hệ quả cho người làm máy:
 
 ### 3.3 Từ giọt tới khối lượng
 
-Mỗi giọt có một khối lượng gần như cố định nếu nhiệt độ, áp suất cấp keo, hành trình kim và thời gian mở van không đổi. Lượng keo cho một unit được tính bằng **số giọt × khối lượng một giọt**. Khi keo đặc dần theo thời gian (do bắt đầu phản ứng hoặc do nhiệt độ), khối lượng giọt giảm. Nhiều máy có vòng điều khiển kín: định kỳ bắn vào cân, rồi tự chỉnh áp suất, thời gian mở van hoặc hành trình để giữ khối lượng giọt, đúng như mô tả trong các tài liệu sáng chế về điều khiển kích thước giọt.
+Mỗi giọt có một khối lượng gần như cố định nếu nhiệt độ, áp suất cấp keo, hành trình kim và thời gian mở van không đổi. Lượng keo cho một unit được tính bằng **số giọt × khối lượng một giọt**. Khi keo đặc dần theo thời gian (do bắt đầu phản ứng hoặc do nhiệt độ), khối lượng giọt giảm. Nhiều máy có vòng điều khiển kín: định kỳ bắn vào cân, so khối lượng đo được với giá trị đặt, rồi tự chỉnh để giữ khối lượng giọt. Một sáng chế về hệ thống jet không tiếp xúc mô tả việc chỉnh nhiệt độ vòi hoặc hành trình piston; máy khác có thể chỉnh thời gian mở van hay áp suất cấp keo, tùy thiết kế.
 
 ## 4. Recipe
 
@@ -90,7 +90,7 @@ Mỗi giọt có một khối lượng gần như cố định nếu nhiệt đ�
 | Tần số bắn | Thấp lúc bắt đầu, tăng dần | Tần số cao quá thì keo không kịp nạp lại khoang |
 | Khoảng bay (vòi tới bề mặt) | Đủ để giọt tách hẳn trước khi chạm | Xa quá thì giọt lệch, gần quá dễ dính vòi |
 
-Ví dụ một dòng van jet piezo công khai có các cỡ vòi từ 150 µm tới 400 µm và làm việc với keo có độ nhớt rất rộng. Cỡ vòi chọn theo cỡ giọt cần có và độ nhớt keo.
+Ví dụ một dòng van jet piezo được giới thiệu trên tạp chí Adhesives & Sealants Industry có các cỡ vòi 150, 200, 300 và 400 µm, làm việc với keo từ 50 tới 500.000 cP (chia thành các bản cho keo loãng, vừa và đặc). Cỡ vòi chọn theo cỡ giọt cần có và độ nhớt keo.
 
 ### 4.3 Hình keo
 
@@ -140,7 +140,7 @@ UVA đứng ngay sau hai máy dispenser: đọc mã 2D từng unit rồi sấy U
 | Lau vòi, kiểm tra trạm làm sạch | Mỗi ca | Keo khô ở miệng vòi làm giọt lệch hướng |
 | Xả keo khi bắt đầu, sau khi dừng lâu | Mỗi lần | Keo cũ ở vòi đặc hơn keo trong ống |
 | Vệ sinh van khi thay keo hoặc khi giọt không ổn định | Theo nhu cầu | Dùng dung môi nhà cung cấp van khuyến nghị |
-| Kiểm tra đế van, kim, vòi | Theo số chu kỳ bắn | Ví dụ một dòng van piezo công khai khuyên kiểm tra đế van sau mỗi 10 triệu chu kỳ; tuổi thọ phần tử piezo khoảng 100–350 triệu chu kỳ tùy tần số và nhiệt độ |
+| Kiểm tra đế van, kim, vòi | Theo số chu kỳ bắn | Ví dụ đã công bố (cùng dòng van piezo ở mục 4.2): kiểm tra đế van sau mỗi 10 triệu chu kỳ; tuổi thọ phần tử piezo khoảng 100–350 triệu chu kỳ tùy tần số bắn và nhiệt độ |
 | Kiểm tra cân | Hằng ngày | Cân bằng quả chuẩn; tránh rung, gió |
 | Hiệu chuẩn offset camera–vòi | Sau thay van, vòi, hoặc va chạm | Bắn giọt thử rồi chụp lại |
 | Kiểm tra bộ gia nhiệt | Hằng tuần | Nhiệt độ thực khớp nhiệt độ cài |
@@ -162,9 +162,9 @@ UVA đứng ngay sau hai máy dispenser: đọc mã 2D từng unit rồi sấy U
 ## Tài liệu tham khảo
 
 - Nature Index, [Jet Dispensing Technologies in Microelectronic Packaging](https://www.nature.com/nature-index/topics/l4/jet-dispensing-technologies-in-microelectronic-packaging)
-- USPTO, [Automatic piezo stroke adjustment (ứng dụng van jet trong đóng gói bán dẫn)](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10646893)
-- USPTO, [Piezoelectric jetting system and method with amplification mechanism](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/11141755)
-- EPO, [EP1958705 – điều khiển kích thước giọt bằng phản hồi](https://data.epo.org/publication-server/rest/v1.2/patents/EP1958705NWA2/document.pdf)
+- Google Patents, [US10646893B2 – Automatic piezo stroke adjustment (ứng dụng van jet trong đóng gói bán dẫn)](https://patents.google.com/patent/US10646893)
+- Google Patents, [US11141755B2 – Piezoelectric jetting system and method with amplification mechanism](https://patents.google.com/patent/US11141755)
+- EPO, [EP1958705 – Viscous material noncontact jetting system (cân giọt, điều khiển kích thước giọt bằng phản hồi)](https://data.epo.org/publication-server/rest/v1.2/patents/EP1958705NWA2/document.pdf)
 - Adhesives & Sealants Industry, [Dispensing Precision](https://www.adhesivesmag.com/articles/87131-dispensing-precision)
 - Adhesives & Sealants Industry, [What technologies are involved in making adhesives that fluoresce under UV light?](https://www.adhesivesmag.com/articles/95863-what-technologies-are-involved-in-making-adhesives-that-fluoresce-under-ultraviolet-uv-light)
 - Intertronics, [Fluorescence in adhesives and coatings](https://intertronics.co.uk/2023/10/fluorescence-in-adhesives-and-coatings/)
