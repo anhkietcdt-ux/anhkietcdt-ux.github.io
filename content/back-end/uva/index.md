@@ -55,9 +55,9 @@ Thứ tự đọc mã và chiếu UV có thể khác nhau giữa các cấu hìn
 **Các dòng máy khác nhau ở đâu?**
 
 - **Số lane:** một hay hai lane. Hai lane cho năng suất gấp đôi, nhưng mỗi lane có đèn, cảm biến và cơ khí riêng nên phải đánh giá riêng.
-- **Nguồn UV:** đầu LED hay đèn thủy ngân. LED bật tắt tức thì, ít nóng hơn và bước sóng hẹp (thường 365, 385, 395 nm), còn đèn thủy ngân phát phổ rộng.
+- **Nguồn UV:** đầu LED hay đèn thủy ngân. LED bật tắt tức thì, ít nóng hơn và bước sóng hẹp (đỉnh thường gặp 365, 385, 395, 405 nm, dung sai bước sóng tâm hay ghi ±5 nm), còn đèn thủy ngân phát phổ rộng.
 - **Chiếu khi đứng yên hay khi chạy:** carrier dừng dưới đèn thì liều UV do thời gian chiếu quyết định; carrier chạy qua đèn thì liều phụ thuộc tốc độ băng tải.
-- **Làm mát:** quạt gió hay nước. Máy làm mát gió nhạy với bụi và nhiệt độ phòng hơn.
+- **Làm mát:** quạt gió hay nước. Làm mát gió đơn giản, không cần chiller, nhưng quạt thổi khí phòng qua tản nhiệt nên phòng nóng hơn thì công suất phát giảm (có thể làm keo đóng rắn thiếu), và bụi bám lọc làm giảm giải nhiệt.
 - **Đọc mã:** camera ma trận hay đầu đọc mã riêng, số camera, có chụp nhiều màu đèn không.
 
 ## 3. Nguyên lý
@@ -80,8 +80,8 @@ Một giới hạn cần biết: tia UV chỉ đóng rắn chỗ nó chiếu t�
 ### 3.2 Đầu UV LED: nhiệt, tuổi thọ và kính cửa sổ
 
 - **Nhiệt:** LED nóng lên thì công suất phát giảm, và chạy nóng kéo dài làm LED xuống cấp vĩnh viễn. Vì vậy đầu đèn có quạt, khe gió, lọc bụi và cảm biến nhiệt độ; quá nhiệt thì máy báo động hoặc tự cắt đèn.
-- **Tuổi thọ:** LED UV yếu dần theo giờ bật. Tài liệu của một hãng nguồn LED nêu thời gian làm việc điển hình từ khoảng 20.000 đến 60.000 giờ bật UV. Chọn đèn dư công suất một chút để chạy ở mức thấp hơn 100% giúp kéo dài tuổi thọ.
-- **Kính cửa sổ:** hơi từ keo và bụi bám lên kính làm giảm lượng UV đi qua. Các tài liệu sáng chế về buồng sấy UV mô tả việc so cường độ trước và sau kính để biết khi nào cần lau.
+- **Tuổi thọ:** LED UV yếu dần theo giờ bật. Tài liệu của một hãng nguồn LED nêu thời gian làm việc điển hình từ khoảng 20.000 đến 60.000 giờ bật UV, và công suất phát không giữ nguyên suốt thời gian đó. Một bài trên Adhesives Magazine gợi ý chọn đèn dư công suất một chút để chạy ở mức thấp hơn (ví dụ 75% thay vì 100%), giúp kéo dài tuổi thọ dùng được.
+- **Kính cửa sổ:** hơi từ keo và bụi bám lên kính làm giảm lượng UV đi qua. Một sáng chế về buồng chiếu UV cho wafer đặt cảm biến ở hai phía kính, so hai số đo để biết độ truyền qua của kính, từ đó quyết định lau kính, thay kính, thay đèn hay tăng công suất đèn.
 
 Hậu quả ở hiện trường: cường độ tại bề mặt keo giảm dần qua nhiều tuần. Máy có cảm biến cường độ trong buồng thì sẽ báo khi xuống dưới ngưỡng; nếu ngưỡng đặt quá thấp hoặc mặt cảm biến cũng bẩn thì việc giảm này không ai thấy cho tới khi keo bắt đầu đóng rắn kém. Đo radiometer định kỳ (mục 5) là cách chặn chuyện này.
 
@@ -100,7 +100,7 @@ Một cách kiểm tra độ song song đơn giản: đẩy một carrier chuẩ
 
 ### 3.4 Đọc mã 2D trên unit
 
-Mã 2D khắc hoặc in trực tiếp lên unit (direct part mark, DPM) khó đọc hơn mã in trên nhãn: độ tương phản thấp, bề mặt phản xạ, vết khắc nông. Tiêu chuẩn ISO/IEC 29158 là hướng dẫn đánh giá chất lượng mã DPM, có quy định riêng về điều kiện chiếu sáng và cách chấm điểm so với ISO/IEC 15415 cho mã in.
+Mã 2D khắc hoặc in trực tiếp lên unit (direct part mark, DPM) khó đọc hơn mã in trên nhãn: độ tương phản thấp, bề mặt phản xạ, vết khắc nông. Tiêu chuẩn ISO/IEC 29158 (bản 2025 thay bản 2020) là đặc tả thử chất lượng mã DPM: nó lấy phương pháp của ISO/IEC 15415 cho mã in, thêm các điều kiện chiếu sáng thay thế và sửa cách đo, chấm điểm một số thông số cho mã khắc trực tiếp.
 
 Những nguyên nhân no-read hay gặp ở hiện trường:
 
@@ -176,7 +176,7 @@ Recipe UVA lưu cài đặt cho **một tổ hợp sản phẩm + carrier + lo�
 | S6F11 | Máy → host | Báo sự kiện, ví dụ đã xử lý xong một carrier, kèm dữ liệu |
 | S5F1 | Máy → host | Báo động |
 | S2F41 | Host → máy | Lệnh từ xa, ví dụ bắt đầu, dừng |
-| S7F3 | Host → máy | Tải recipe xuống máy |
+| S7F3 | Thường host → máy (bên nào gửi cũng được) | Gửi recipe, ví dụ host tải recipe xuống máy |
 
 Danh sách sự kiện, dữ liệu kèm theo và lệnh cụ thể do tài liệu giao tiếp (GEM manual) của máy và yêu cầu của nhà máy quy định. Khi mất dữ liệu, cần biết lỗi nằm ở máy (không phát sự kiện), ở mạng, hay ở host (không trả lời).
 
@@ -193,11 +193,11 @@ Danh sách sự kiện, dữ liệu kèm theo và lệnh cụ thể do tài li�
 
 Cảm biến trong máy cho biết xu hướng, còn **radiometer** cầm tay đặt tại mặt phẳng của unit cho biết cường độ thật mà keo nhận được. Một số điểm để phép đo lặp lại được:
 
-- **Radiometer phải đúng dải bước sóng.** Đầu đo được chế tạo cho một dải bước sóng nhất định. Tài liệu thử nghiệm của một hãng radiometer cho thấy máy đo dải 395 nm đọc ra rất ít khi đo đèn 365 nm. Radiometer của các hãng khác nhau cũng có thể cho số khác nhau trên cùng một nguồn, nên so xu hướng bằng cùng một máy đo.
-- **Cùng vị trí, cùng khoảng cách.** Cường độ thay đổi mạnh theo khoảng cách tới đèn. Trong cùng tài liệu thử nghiệm nói trên, một nguồn LED UV đo được khoảng 9 W/cm² ở 5 mm nhưng chỉ còn khoảng 5 W/cm² ở 25 mm. Nên dùng đồ gá đặt đầu đo đúng chiều cao bề mặt unit, ở vài điểm cố định trong vùng chiếu.
+- **Radiometer phải đúng dải bước sóng.** Đầu đo được chế tạo cho một dải bước sóng nhất định. Tài liệu thử nghiệm của một hãng radiometer cho thấy máy đo dải 395 nm đọc ra rất ít khi đo đèn 365 nm. Một bài hội nghị RadTech cũng ghi nhận các radiometer khác nhau (khác dải bước sóng, khác độ nhạy theo góc) cho số khác nhau trên cùng một nguồn, nhiều người dùng chỉ so số liệu giữa các máy đo cùng loại. Vì vậy so xu hướng bằng cùng một máy đo.
+- **Cùng vị trí, cùng khoảng cách.** Cường độ thay đổi mạnh theo khoảng cách tới đèn. Trong cùng tài liệu thử nghiệm nói trên, một nguồn LED UV 395 nm đo được khoảng 9 W/cm² ở 5 mm nhưng chỉ còn khoảng 5 W/cm² ở 25 mm. Nên dùng đồ gá đặt đầu đo đúng chiều cao bề mặt unit, ở vài điểm cố định trong vùng chiếu.
 - **Đo cả hai lane, mọi đầu đèn**, và so với mốc lúc xác nhận recipe.
 - **Dùng cùng chế độ đo.** Khi carrier chạy qua đèn nhanh hoặc số đọc không lặp lại, dùng chế độ tích phân thời gian cố định của máy đo nếu có.
-- **Giữ radiometer sạch và còn hạn hiệu chuẩn.** Lau cửa sổ đầu đo bằng cồn IPA, đeo găng, không dùng dung môi mạnh; hiệu chuẩn lại theo chu kỳ của nhà sản xuất máy đo, thường là hằng năm.
+- **Giữ radiometer sạch và còn hạn hiệu chuẩn.** Lau cửa sổ đầu đo bằng cồn IPA, đeo găng, không dùng dung môi mạnh; hiệu chuẩn lại theo chu kỳ của nhà sản xuất máy đo (ví dụ một bảng lịch hiệu chuẩn công khai ghi 6 hoặc 12 tháng tùy model).
 
 | Bộ phận | Dấu hiệu cần xử lý | Hướng xử lý |
 |---|---|---|
@@ -212,7 +212,7 @@ Cảm biến trong máy cho biết xu hướng, còn **radiometer** cầm tay đ
 | Kết nối host | Báo động mất kết nối, dữ liệu dồn | Kiểm tra mạng, cấu hình HSMS (địa chỉ, cổng, chế độ chủ động/bị động) |
 
 !!! warning "An toàn khi làm việc với đèn UV"
-    Tổn thương do UV không thấy ngay; triệu chứng ở mắt và da thường xuất hiện sau vài giờ. Không nhìn vào đầu đèn, không vô hiệu hóa khóa liên động của nắp hay cửa chắn sáng khi đèn có thể bật. Khi phải mở nắp để đo hoặc chỉnh đèn, dùng kính bảo hộ chống UV, che phần da hở theo quy định an toàn của nhà máy, và kiểm tra khóa liên động còn hoạt động sau khi đóng nắp. Ở EU, giới hạn phơi nhiễm bức xạ quang học nhân tạo (gồm UV) được quy định trong Chỉ thị 2006/25/EC.
+    Tổn thương do UV không thấy ngay: theo tài liệu an toàn của LBNL, triệu chứng thường xuất hiện 4–24 giờ sau khi phơi nhiễm, ở mắt khoảng 6–12 giờ. Không nhìn vào đầu đèn, không vô hiệu hóa khóa liên động của nắp hay cửa chắn sáng khi đèn có thể bật. Khi phải mở nắp để đo hoặc chỉnh đèn, dùng kính bảo hộ có lọc UV (kính đạt ANSI Z87.1 có ký hiệu U kèm số), có thể thêm tấm che mặt hấp thụ UV, găng nitrile hoặc latex, áo kín cổ tay và cổ theo quy định an toàn của nhà máy (tài liệu trên lưu ý đồ Tyvek có thể để lọt nhiều UV), và kiểm tra khóa liên động còn hoạt động sau khi đóng nắp. Ở EU, giới hạn phơi nhiễm bức xạ quang học nhân tạo (gồm UV) được quy định trong Chỉ thị 2006/25/EC.
 
 ## 6. Lỗi thường gặp và nguyên nhân
 
@@ -239,14 +239,15 @@ Cảm biến trong máy cho biết xu hướng, còn **radiometer** cầm tay đ
 
 ## Tài liệu tham khảo
 
-- Adhesives Magazine (EIT), [Understanding and Measuring UV LEDs](https://www.adhesivesmag.com/articles/98890-understanding-and-measuring-uv-leds) (cường độ, liều, khoảng cách, độ sạch kính, chạy dưới 100% công suất)
-- RadTech (Stowe), [UV Measurements of MP Lamps and LEDs for Process Design and Control](https://radtech.org/proceedings/2014/papers/Equipment/Stowe%20-%20UV%20Measurements%20of%20MP%20Lamps%20and%20LEDs%20for%20Process%20Design%20and%20Control.pdf) (liều không cho biết cường độ hay thời gian)
-- Excelitas, [Tài liệu kỹ thuật về nguồn UV LED làm mát bằng gió](https://www.excelitas.com/sites/default/files/assets/product/document/297506.pdf) (làm mát, thời gian làm việc của LED)
+- Adhesives Magazine (EIT), [Understanding and Measuring UV LEDs](https://www.adhesivesmag.com/articles/98890-understanding-and-measuring-uv-leds) (cường độ, liều, khoảng cách, độ sạch kính, chạy dưới 100% công suất, bước sóng đỉnh và dung sai)
+- RadTech (Stowe), [UV Measurements of MP Lamps and LEDs for Process Design and Control](https://radtech.org/proceedings/2014/papers/Equipment/Stowe%20-%20UV%20Measurements%20of%20MP%20Lamps%20and%20LEDs%20for%20Process%20Design%20and%20Control.pdf) (liều không cho biết cường độ hay thời gian; radiometer khác loại cho số khác nhau)
+- Excelitas (Phoseon), [tài liệu kỹ thuật TargetCure](https://www.excelitas.com/sites/default/files/assets/product/document/297506.pdf) (làm mát gió và nước, khí phòng nóng làm giảm công suất, thời gian làm việc 20.000–60.000 giờ, công suất trôi theo tuổi)
 - US Patent 8330377, [Monitoring voltage to track temperature in solid state light modules](https://patents.google.com/patent/US8330377) (nhiệt độ mối nối và tuổi thọ LED UV)
 - US Patent 7501292, [Method for managing UV irradiation for curing semiconductor substrate](https://patents.google.com/patent/US7501292) (kính cửa sổ bị bám, đo trước và sau kính)
 - EIT, [LEDCure L395 Performance](https://cdn.shopify.com/s/files/1/1343/9763/files/LEDCure_Feedback.pdf) (đáp ứng phổ của radiometer, cường độ theo khoảng cách)
-- ISO, [ISO/IEC 29158: Direct Part Mark (DPM) Quality Guideline](https://committee.iso.org/standard/69411.html)
+- ISO, [ISO/IEC 29158:2025 Bar code symbol quality test specification — Direct part mark (DPM)](https://www.iso.org/standard/87123.html) (chiếu sáng thay thế, sửa phương pháp của ISO/IEC 15415)
+- Dymax, [Radiometer Calibration Schedule (TB089)](https://de.dymax.com/content/download/7584/87347?version=1) (chu kỳ hiệu chuẩn 6 hoặc 12 tháng tùy model)
 - SEMI, [Intro to SEMI Communication Standards](https://semi.org/en/standards-watch-2022-Sept/intro-to-semi-communication-standards) (SECS-II, GEM, HSMS)
 - PDF Solutions, [High-Level Overview of Equipment Communication during Semiconductor Fabrication](https://www.pdf.com/high-level-overview-of-equipment-communication-during-semiconductor-fabrication/) (S6F11, S5F1, S2F41, S7F3)
-- Lawrence Berkeley National Laboratory EHS, [Ultraviolet Radiation](https://ehs.lbl.gov/resource/documents/radiation-protection/non-ionizing-radiation/ultraviolet-radiation/) (triệu chứng xuất hiện chậm, hệ thống sấy UV)
+- Lawrence Berkeley National Laboratory EHS, [Ultraviolet Radiation](https://ehs.lbl.gov/resource/documents/radiation-protection/non-ionizing-radiation/ultraviolet-radiation/) (triệu chứng 4–24 giờ, mắt 6–12 giờ; hệ thống sấy UV; đồ bảo hộ)
 - EUR-Lex, [Directive 2006/25/EC về bức xạ quang học nhân tạo](https://eur-lex.europa.eu/eli/dir/2006/25/)

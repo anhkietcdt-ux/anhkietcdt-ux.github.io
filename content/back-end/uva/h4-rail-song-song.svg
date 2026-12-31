@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" font-family="Segoe UI,Roboto,Arial,sans-serif">
 <rect width="760" height="340" rx="14" fill="#f2f7fa"/>
-<text x="380" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2530">Rail không song song: carrier xoay, vùng đọc mã và vùng kiểm tra bị lệch</text>
+<text x="380" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2530">Rail không song song: carrier xoay, mã 2D lệch khỏi vùng đọc</text>
 <g font-size="12" text-anchor="middle" fill="#1c2530">
 <g transform="translate(24,46)"><rect width="346" height="230" rx="10" fill="#fff" stroke="#c9d6df"/>
 <text x="173" y="22" font-weight="700" fill="#2f7d4f">Rail song song</text>
