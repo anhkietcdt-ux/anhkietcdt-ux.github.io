@@ -28,7 +28,7 @@ Lean Enterprise Institute mô tả 5S là năm việc liên quan tới nhau và 
 Vài điều đáng biết:
 
 - **Sàng lọc phải làm trước.** EPA (Cơ quan Bảo vệ Môi trường Mỹ) nhấn mạnh thứ tự này: chưa bỏ được thứ thừa thì sắp xếp chỉ là xếp gọn đống đồ thừa. Kỹ thuật phổ biến là **thẻ đỏ**: mọi vật không chắc cần thì gắn thẻ đỏ, đưa về một khu chờ, sau một thời gian ai không đòi thì xử lý.
-- **Bước khó nhất là bước cuối.** EPA gọi Shitsuke là trụ khó nhất; không có nó, kết quả của bốn bước trước không giữ được lâu. Một giáo trình mở về Lean Six Sigma của Đại học Cleveland State nêu ba lý do hay làm 5S chững lại: người làm không muốn thay đổi, mất đà sau đợt phát động, và thiếu thời gian hay nguồn lực.
+- **Bước khó nhất là bước cuối.** EPA gọi Shitsuke là trụ khó nhất; không có nó, kết quả của bốn bước trước không giữ được lâu. Một giáo trình mở về Lean Six Sigma của Đại học Cleveland State nêu ba khó khăn hay làm 5S chững lại: người làm không muốn thay đổi, khó giữ đà sau đợt phát động, và hạn chế nguồn lực (thời gian, ngân sách, người).
 - **Có nơi thêm S thứ sáu là an toàn**, có nơi bớt đi một S. Theo Lean Enterprise Institute, Toyota truyền thống dùng bốn S, vì các buổi audit định kỳ công việc chuẩn đã làm thay phần "duy trì".
 - **5S cũng có mặt trái.** EPA lưu ý: lau rửa và sơn kẻ thường xuyên có thể làm tăng lượng dung môi, hóa chất và chất thải; đợt dọn đầu tiên tạo ra một lượng rác lớn, có thể có rác nguy hại. Ở phòng sạch còn thêm một điều: chính việc lau có thể sinh hạt và để lại cặn, nên chỉ dùng khăn, dung môi và cách lau mà nhà máy đã cho phép cho khu đó.
 
@@ -50,7 +50,7 @@ Một hướng dẫn về bảo trì tự quản đăng trên tạp chí Reliabl
 | Vật không cần | Dụng cụ, ốc vít, linh kiện cũ để quên trong máy | Người vận hành |
 | Chỗ không an toàn | Ống khí rò, nắp che không đóng được, dây điện trầy vỏ | Dừng và báo ngay theo quy trình an toàn |
 
-Mỗi phát hiện được **gắn thẻ tại chỗ và ghi vào sổ**, và thẻ chỉ được gỡ khi người chịu trách nhiệm đã xử lý xong. Các nhà máy gọi loại thẻ này bằng nhiều tên (thẻ bất thường, F-tag, thẻ đỏ/trắng theo người xử lý); ý chính giống nhau.
+Mỗi phát hiện được **gắn thẻ tại chỗ và ghi vào sổ**, và để mở cho tới khi người chịu trách nhiệm đóng nó. Hướng dẫn trên còn khuyên tách rõ thẻ "đã nhận, đang theo dõi" với thẻ "đã sửa và đã xác nhận". Các nhà máy gọi loại thẻ này bằng nhiều tên (thẻ bất thường, F-tag, thẻ đỏ/trắng theo người xử lý); ý chính giống nhau.
 
 Riêng hai loại **nguồn gây bẩn** và **chỗ khó tiếp cận** đáng để FSE để ý nhất. Chúng là lý do khiến việc lau và kiểm tốn thời gian và không giữ được lâu. Cùng hướng dẫn đó gợi ý: khi một vệt bẩn quay lại mỗi ca, hỏi nó bắt đầu từ đâu và nối bản ghi lau chùi với một yêu cầu sửa, thay vì cứ lau mãi.
 
@@ -60,11 +60,11 @@ Theo Lean Enterprise Institute, TPM bắt nguồn từ Denso trong tập đoàn 
 
 1. **Mọi người cùng tham gia**, không chỉ đội bảo trì. Người vận hành làm các việc thường ngày như bôi trơn, lau, siết, kiểm tra.
 2. **Năng suất toàn phần của thiết bị**, nhắm vào sáu loại thất thoát lớn (dừng hỏng, đổi model, dừng ngắn, chạy chậm, phế phẩm, làm lại).
-3. **Cả vòng đời của máy**, từ lúc thiết kế, mua về tới khi thanh lý.
+3. **Cả vòng đời của máy**: cách bảo trì thay đổi theo chặng đời mà máy đang ở (mới lắp, chạy ổn định, đã cũ).
 
 EPA mô tả đích cuối của TPM là **không hỏng máy và không lỗi sản phẩm**, và nêu kỳ vọng hiệu suất thiết bị tăng khoảng 15–25% trong ba năm đầu áp dụng. Đó là mức kỳ vọng EPA dẫn ra, không phải kết quả đảm bảo; số đo được ở từng nhà máy khác nhau nhiều (mục 6).
 
-Danh sách thất thoát cũng khác nhau theo nguồn: EPA gộp phế phẩm và làm lại thành một mục lỗi chất lượng và thêm thất thoát do máy xuống cấp sớm, còn một tài liệu giới thiệu TPM được Trường Sau đại học Hải quân Mỹ (NPS) dùng trong môn học liệt kê tới 16 loại thất thoát, gồm cả thất thoát về quản lý, năng lượng và hiệu suất vật liệu. Với FSE, sáu loại là đủ dùng.
+Danh sách thất thoát cũng khác nhau theo nguồn: EPA gộp phế phẩm và làm lại thành một mục lỗi chất lượng và thêm thất thoát do máy hao mòn nhanh, tuổi thọ ngắn lại nên phải đầu tư thay sớm, còn một tài liệu giới thiệu TPM được Trường Sau đại học Hải quân Mỹ (NPS) dùng trong môn học liệt kê tới 16 loại thất thoát, gồm cả thất thoát về quản lý, năng lượng và yield. Với FSE, sáu loại là đủ dùng.
 
 ### Tám trụ
 
@@ -105,7 +105,7 @@ Một số nguồn tính thêm một bước số 0 là đào tạo trước khi
 
 ### Chuẩn tạm thời trông như thế nào
 
-Hướng dẫn của Reliable liệt kê các mục một chuẩn điểm kiểm nên có. Ví dụ minh họa cho một điểm trên ray vận chuyển:
+Hướng dẫn của Reliable liệt kê các mục một chuẩn điểm kiểm nên có: mã thiết bị, điểm kiểm, trạng thái máy được phép, cách làm đã duyệt, mốc bình thường, việc cần làm khi lệch và người phụ trách. Ví dụ minh họa cho một điểm trên ray vận chuyển (dòng tần suất là thêm vào cho đủ dùng):
 
 | Mục | Ví dụ |
 |---|---|
@@ -127,7 +127,7 @@ Một dạng tài liệu đi kèm là **OPL** (one-point lesson): một trang, m
 
 ![Vòng đời của một thẻ bất thường](t4-vong-the.svg)
 
-TPM không có nghĩa là người vận hành làm thay bảo trì. Cả bài viết của Reliable Plant lẫn AllAboutLean đều tách rõ hai phía: người vận hành làm việc thường ngày và phát hiện sớm; người có chuyên môn giữ phần chẩn đoán, sửa chữa, điều chỉnh, viết chuẩn cho máy quan trọng và kiểm tra lại việc của người vận hành. AllAboutLean nhắc thêm: phải định rõ người vận hành được làm gì; việc liên quan tới an toàn như ống khí, điện cao áp thì để người đã được đào tạo.
+TPM không có nghĩa là người vận hành làm thay bảo trì. Theo bài viết của Reliable Plant, người vận hành lau, bôi trơn, kiểm tra, siết bulông và làm vài chỉnh nhỏ (độ căng, cảm biến); kỹ thuật viên được giải phóng khỏi việc đơn giản để lo việc chuyên sâu, kỹ sư bảo trì viết chuẩn cho máy quan trọng, và kỹ thuật viên kiểm tra lại việc của người vận hành. Mức "chỉnh nhỏ" được phép khác nhau giữa các chương trình, nên chuẩn của từng nhà máy phải ghi rõ. AllAboutLean nói thẳng: phải phân định rõ người vận hành được làm gì và không được làm gì; việc sửa liên quan tới an toàn, như đường ống gas hay điện cao áp, thì để người bảo trì đã được đào tạo.
 
 | Việc | Người vận hành | Bảo trì nhà máy | FSE / hãng |
 |---|---|---|---|
@@ -149,7 +149,7 @@ Việt Nam có quy định riêng, và mỗi nhà máy có quy trình riêng. Nh
 Ba nghiên cứu công khai, mỗi cái một góc nhìn:
 
 - **Thiết bị test ở một nhà máy chip tại Malaysia** (Ng, Chong và Goh, IEEM 2013). Nhà máy áp dụng năm trong tám trụ (5S, bảo trì tự quản, bảo trì kế hoạch, cải tiến thiết bị, đào tạo) cho cụm 28 máy test của một dòng package. Sau ba tháng, theo bài báo: OEE từ 67% lên 74%; thời gian trung bình giữa hai lần phải can thiệp tay từ 25 lên 80 phút; dừng có kế hoạch từ 12% xuống 8,2%. Đây là một nghiên cứu tình huống, thời gian ngắn, không có kiểm định thống kê, và chính bài báo ghi hai con số OEE ban đầu khác nhau (65% và 67%).
-- **Máy die attach ở một nhà máy linh kiện điện tử** (Fam và cộng sự, MATEC Web of Conferences 2018). Dữ liệu khoảng 31 tuần của hai dòng máy từ hai nhà sản xuất: OEE trung bình khoảng 72,5% và 81,9%. Trong mô hình hồi quy của bài, **bảo trì kế hoạch** ảnh hưởng mạnh nhất tới OEE (hệ số 0,501), bảo trì tự quản nhỏ hơn nhưng có ý nghĩa (0,218), cải tiến tập trung không có ý nghĩa thống kê. Số bậc tự do và số quan sát trong bài không hoàn toàn khớp nhau, nên nên đọc như một chỉ dấu, không phải kết luận chắc chắn.
+- **Máy die attach ở một nhà máy linh kiện điện tử** (Fam và cộng sự, MATEC Web of Conferences 2018). Công đoạn die attach là nút cổ chai của line. Dữ liệu 31 tuần (09/2016–03/2017) cho mỗi dòng máy, hai dòng máy từ hai nhà sản xuất: OEE trung bình 72,5% và 81,9%. Trong mô hình hồi quy của bài, **bảo trì kế hoạch** ảnh hưởng mạnh nhất tới OEE (hệ số chưa chuẩn hóa 0,501), bảo trì tự quản nhỏ hơn nhưng có ý nghĩa (0,218), cải tiến tập trung không có ý nghĩa thống kê. Mẫu chỉ có 62 tuần-máy từ hai dòng máy, và bài ghi kiểm định hệ số là t(61) trong khi bậc tự do phần dư là 58, nên nên đọc như một chỉ dấu, không phải kết luận chắc chắn.
 - **Bảo trì tự quản ở một công ty bán dẫn** (Advanced Materials Research, 2012). Nghiên cứu chọn máy có tần suất hỏng và thời gian dừng cao nhất, rồi đề xuất chương trình bảo trì tự quản. Nhận xét đáng chú ý: máy hỏng nhiều đi cùng với việc kỹ thuật viên quá tải, không có thời gian kiểm tra kỹ. Bảo trì tự quản được dùng để giải phóng thời gian cho họ.
 
 Điểm chung cho FSE: bảo trì tự quản không thay thế được bảo trì kế hoạch, mà giải phóng thời gian để bảo trì kế hoạch làm tốt hơn. Người vận hành bắt dấu hiệu sớm; kỹ thuật viên và FSE xử lý phần cần chuyên môn. Một chương trình TPM mà phần PM yếu thì khó có số đẹp.
