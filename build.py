@@ -1096,7 +1096,17 @@ def build():
         write(OUT / "chanh-phap" / "index.html", "Lối Vào Chánh Pháp", CP_BODY, "chanh-phap",
               "Phật pháp căn bản và ứng dụng trong đời sống: 18 bài học, suy ngẫm, tự kiểm tra và thẻ thuật ngữ Việt – Pali.",
               head=CP_HEAD.format(b=BASE), image=card(OUT / "chanh-phap" / "og.jpg", "Phật pháp căn bản và ứng dụng trong đời sống", "Lối Vào Chánh Pháp"))
-    write(OUT / "404.html", "Không tìm thấy", f'<h1>Không tìm thấy trang</h1><p><a href="{BASE}">Về trang chủ</a></p>', "")
+    nf_links = "".join(f'<a href="{u}">{e(n)}</a>' for u, n in
+                       [(f"{BASE}{s['dir']}/", s["name"]) for s in CFG["sections"]]
+                       + [(f"{BASE}vong-doi/", "Vòng đời chip"), (f"{BASE}tu-sach/", "Tủ sách"),
+                          (f"{BASE}tags/", "Chủ đề"), (f"{BASE}thuat-ngu/", "Thuật ngữ")])
+    write(OUT / "404.html", "Không tìm thấy",
+          '<div class="nf"><p class="nf-code" aria-hidden="true">404</p><h1>Không tìm thấy trang</h1>'
+          '<p class="lead">Địa chỉ này không có trên site, hoặc bài đã đổi đường dẫn. '
+          'Thử tìm theo tên máy, công đoạn hay thuật ngữ, hoặc vào thẳng một mục bên dưới.</p>'
+          '<p><button class="nf-q" type="button" onclick="var q=document.getElementById(\'q\');if(q){q.focus();q.scrollIntoView({block:\'center\'})}">Tìm bài</button> '
+          f'<a class="nf-home" href="{BASE}">Về trang chủ</a></p>'
+          f'<div class="nf-l" role="navigation" aria-label="Các mục của site">{nf_links}</div></div>', "")
 
     index = [{"t": p["title"], "u": p["url"], "s": p["section"]["name"], "g": p["tags"],
               "x": fold(" ".join([p["title"], p["summary"], " ".join(p["tags"]), plain(p["body"])]))} for p in posts]
