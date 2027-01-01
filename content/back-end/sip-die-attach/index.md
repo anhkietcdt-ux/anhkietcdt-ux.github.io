@@ -25,13 +25,13 @@ Trên [bản đồ quy trình](/back-end/#m-7-SIP), line này là module **7-SIP
 
 **Keo dẫn điện đẳng hướng** (ICA, isotropic conductive adhesive) là hỗn hợp nhựa epoxy với hạt kim loại, thường là bạc. Nó dẫn điện theo mọi hướng như hàn. Theo một chương sách về ICA, lý do ban đầu người ta quan tâm tới keo dẫn điện là độc tính của hàn chì; các ưu điểm khác là:
 
-- nhiệt độ xử lý thấp hơn;
+- nhiệt độ xử lý thấp hơn (bài giới thiệu của cùng tác giả ghi ICA điển hình sấy ở khoảng 80–150 °C);
 - không có flux, không cần rửa;
 - quy trình đơn giản.
 
 Một bài giới thiệu về ICA mô tả cách dùng phổ biến: keo được in qua stencil hoặc bơm bằng syringe lên pad, linh kiện SMD được đặt lên, rồi cả cụm được sấy. Một tạp chí ngành keo cũng lưu ý ICA dùng được cho linh kiện không chịu được nhiệt độ trên 200 °C.
 
-Đổi lại, các chuyên gia ngành keo cũng nói rõ: nếu hàn đang dùng tốt thì thường không cần thay bằng keo dẫn điện, vì mối hàn là mối nối kim loại và chịu va đập tốt hơn.
+Đổi lại, một bài phỏng vấn chuyên gia ngành keo nói rõ: nếu hàn đang dùng tốt thì thường không cần thay bằng keo dẫn điện. Mối hàn là mối nối kim loại, còn keo dẫn điện chịu va đập kém hơn (có thể cải thiện bằng keo mềm dẻo hơn).
 
 ## 2. Luồng một line SiP lắp bằng keo
 
@@ -170,9 +170,9 @@ Xem thêm [Bản đồ vật tư và facility theo từng công đoạn](/materi
 - USPTO, [Pre-molded active IC of passive components to miniaturize system in package (US 2018/0331004)](https://patents.justia.com/patent/20180331004) (độ phức tạp của SiP, số lượng linh kiện thụ động)
 - USPTO, [Molded silicon on passive package (US 12165956)](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12165956) (gắn linh kiện thụ động rồi gắn die)
 - J. E. Morris, Woodhead Publishing (2011), [Isotropic conductive adhesives in electronics (chương sách)](https://indico.desy.de/event/37277/contributions/134805/attachments/79140/102908/3-s2.0-B9781845695767500040-main.pdf)
-- J. E. Morris, International Journal of Microelectronic Packaging (1998), [giới thiệu về keo dẫn điện đẳng hướng](https://web.cecs.pdx.edu/~jmorris/Research%20%26%20Publications/Electrically%20Conductive%20Adhesives/Int%20J%20Microelectronics%20Packaging%201%20(1998)%20159%20ICA%20Introduction.pdf)
+- J. E. Morris, International Journal of Microelectronic Packaging (1998), [giới thiệu về keo dẫn điện đẳng hướng](https://web.cecs.pdx.edu/~jmorris/Research%20%26%20Publications/Electrically%20Conductive%20Adhesives/Int%20J%20Microelectronics%20Packaging%201%20(1998)%20159%20ICA%20Introduction.pdf) (in hoặc bơm lên pad, đặt linh kiện rồi sấy; sấy khoảng 80–150 °C)
 - Adhesives & Sealants Industry, [Electrically Conductive Adhesives](https://www.adhesivesmag.com/articles/84628-electrically-conductive-adhesives-1)
-- Design World, [bài về keo dẫn điện thay hàn](https://www.designworldonline.com/?p=2267)
+- Design World (07/2008), [Are you sweating over solder](https://www.designworldonline.com/?p=2267) (khi nào không cần thay hàn, keo dẫn điện chịu va đập kém hơn)
 - USPTO, [Semiconductor device having x-shaped die support member (US 5424576)](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5424576) (mẫu bơm keo die, fillet)
 - USPTO, [Semiconductor die collet and method (US 7790507)](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7790507) (bond line quá dày, không đều, void)
 - USPTO, [Die attach method and integrated circuit device (US 5904504)](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5904504) (kiểm soát lượng keo, void làm giảm bám dính và truyền nhiệt)
