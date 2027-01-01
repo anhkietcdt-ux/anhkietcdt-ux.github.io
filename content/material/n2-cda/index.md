@@ -52,9 +52,9 @@ Nén khí lên làm áp suất hơi nước tăng theo, nên điểm sương cũ
 - **Điểm sương áp suất (PDP)**: nhiệt độ mà hơi nước bắt đầu ngưng **ở áp suất trong ống**. Đây là con số quyết định ống có đọng nước hay không, và là con số ISO 8573-1 dùng.
 - **Điểm sương khí quyển (ADP)**: nhiệt độ ngưng sau khi xả khí về áp suất khí quyển. Con số này luôn thấp hơn PDP.
 
-Hai con số không được so trực tiếp với nhau. Tự tính theo công thức Sonntag (cách một nhà sản xuất cảm biến hướng dẫn quy đổi), ở 7 bar(g): PDP +3 °C tương ứng ADP khoảng −21 °C; PDP −40 °C tương ứng ADP khoảng −57 °C. Nghĩa là một đồng hồ đo đọc "−40 °C" có thể đang báo khí chỉ đạt cấp 3 thay vì cấp 2, nếu nó đo sau khi xả về khí quyển mà không quy đổi. Một nhà sản xuất cảm biến cũng lưu ý điều này: có máy đo ở áp suất quá trình, có máy đo sau khi xả, và số của loại thứ hai phải hiệu chỉnh nếu muốn ra PDP.
+Hai con số không được so trực tiếp với nhau. Tự tính theo công thức Sonntag (cách một nhà sản xuất cảm biến hướng dẫn quy đổi), ở 7 bar(g): PDP +3 °C tương ứng ADP khoảng −21 °C; PDP −40 °C tương ứng ADP khoảng −57 °C. Cũng theo cách tính đó, ADP −40 °C ứng với PDP khoảng −20 °C. Nghĩa là một đồng hồ đo đọc "−40 °C" có thể đang báo khí chỉ đạt cấp 3 thay vì cấp 2, nếu nó đo sau khi xả về khí quyển mà không quy đổi. Một nhà sản xuất cảm biến cũng lưu ý điều này: có máy đo ở áp suất quá trình, có máy đo sau khi xả, và số của loại thứ hai phải hiệu chỉnh nếu muốn ra PDP.
 
-Đôi khi spec ghi độ ẩm bằng **ppm** (phần triệu theo thể tích). Một bảng quy đổi của một hãng khí (ở áp suất khí quyển) cho:
+Đôi khi spec ghi độ ẩm bằng **ppm** (phần triệu theo thể tích). Một bảng quy đổi của một hãng khí cho các giá trị dưới đây. Bảng không ghi áp suất; tự tính theo công thức Sonntag ở 1 atm ra gần đúng các số này, nên hiểu là điểm sương ở áp suất khí quyển:
 
 | Điểm sương (1 atm) | Hơi nước, ppm(v) |
 |---|---|
