@@ -3,8 +3,8 @@
 # do (làm gì), inputs (đầu vào), tools (thiết bị/công cụ), vn_text (Việt Nam đang ở đâu), link (tùy chọn), src (nguồn công khai)
 # Quy tắc: không ghi tên công ty/hãng; số liệu phải có nguồn công khai.
 title: "Vòng đời một con chip"
-intro: "Theo chân một con chip xử lý (SoC) flip chip cho điện thoại, loại chip điển hình đi qua line back-end trên trang này, từ lúc còn là ý tưởng tới khi bị tháo ra tái chế. Mỗi chặng có ghi Việt Nam đang ở mức nào, dựa trên số liệu công khai (cập nhật 12/2026)."
-updated: "12/2026"
+intro: "Theo chân một con chip xử lý (SoC) flip chip cho điện thoại, loại chip điển hình đi qua line back-end trên trang này, từ lúc còn là ý tưởng tới khi bị tháo ra tái chế. Mỗi chặng có ghi Việt Nam đang ở mức nào, dựa trên số liệu công khai (cập nhật 01/2027)."
+updated: "01/2027"
 status:
   strong: {label: "Mạnh", color: "#2f7d4f"}
   have: {label: "Đã có", color: "#1f9e9e"}
@@ -16,6 +16,7 @@ summary:
   - {n: "14", t: "dự án đóng gói & kiểm thử"}
   - {n: "82", t: "doanh nghiệp vật liệu & thiết bị"}
   - {n: "0 → 1", t: "fab: nhà máy đầu tiên đang xây"}
+  - {n: "~23 tỷ USD", t: "doanh thu 2026 (ước)"}
 summary_src: {t: "VietNamNet, 12/2026", u: "https://vietnamnet.vn/en/vietnam-s-semiconductor-revenue-projected-to-exceed-23-billion-usd-in-2026-2582019.html"}
 goal: "Mục tiêu tới 2030: doanh thu bán dẫn 25 tỷ USD, 100 doanh nghiệp thiết kế chip, 1 nhà máy chế tạo chip, 10 nhà máy đóng gói và kiểm thử, ít nhất 50.000 kỹ sư bán dẫn."
 goal_src: {t: "Tiền Phong, 12/2026", u: "https://tienphong.vn/nganh-ban-dan-viet-nam-huong-den-muc-tieu-thu-25-ty-usd-vao-nam-2030-post1899831.tpo"}
@@ -31,8 +32,9 @@ stages:
       - "Quyết định khối nào tự làm, khối nào mua IP ngoài."
     inputs: ["Nhu cầu thị trường", "IP mua ngoài"]
     tools: ["Mô hình kiến trúc", "Mô phỏng hiệu năng"]
-    vn_text: "Phần lớn công ty thiết kế chip ở Việt Nam là chi nhánh làm theo dự án của công ty mẹ ở nước ngoài, nên khâu định nghĩa sản phẩm chủ yếu nằm ở trụ sở nước ngoài. Đã có vài chip chuyên dụng do đơn vị trong nước tự định nghĩa, ví dụ một chip bảo mật trên tiến trình 28 nm công bố 11/2026."
+    vn_text: "Phần lớn công ty thiết kế chip ở Việt Nam là chi nhánh làm theo dự án của công ty mẹ ở nước ngoài, nên khâu định nghĩa sản phẩm chủ yếu nằm ở trụ sở nước ngoài. Đã có vài chip chuyên dụng do đơn vị trong nước tự định nghĩa, ví dụ một chip bảo mật trên tiến trình 28 nm công bố 11/2026. Theo Bộ Khoa học và Công nghệ (12/2026), trong năm 2027 Bộ sẽ chọn 1–3 loại chip chuyên dụng ưu tiên để Nhà nước đặt hàng; dòng chip và lĩnh vực cụ thể chưa công bố."
     src:
+      - {t: "Znews, 12/2026", u: "https://znews.vn/viet-nam-se-lua-chon-1-3-loai-chip-chuyen-dung-de-dat-hang-post1706710.html"}
       - {t: "VnBusiness", u: "https://vnbusiness.vn/phat-trien-nhan-luc-ban-dan-can-hanh-dong-mang-tinh-dot-pha-de-dat-muc-tieu.html"}
       - {t: "Vietcetera, 2026", u: "https://vietcetera.com/en/where-does-vietnam-stand-in-the-global-chip-race"}
   - key: design
@@ -96,8 +98,10 @@ stages:
     inputs: ["Wafer trần", "Bộ photomask", "Khí, hóa chất"]
     tools: ["Máy quang khắc", "Etcher", "CVD / PVD", "Implanter", "CMP", "Prober + tester"]
     link: {t: "Đọc bài Quang khắc →", u: "back-end/quang-khac/"}
-    vn_text: "Chế tạo chip là công đoạn duy nhất trong chuỗi mà Việt Nam chưa làm được. Nhà máy chế tạo chip đầu tiên khởi công ngày 16/1/2026 tại Khu Công nghệ cao Hòa Lạc, diện tích 27 ha. Mục tiêu là hết năm 2027 xây xong và nhận chuyển giao công nghệ, cả dự án chạy theo lộ trình 2026–2030."
+    vn_text: "Chế tạo chip là công đoạn duy nhất trong chuỗi mà Việt Nam chưa làm được. Nhà máy chế tạo chip đầu tiên khởi công ngày 16/1/2026 tại Khu Công nghệ cao Hòa Lạc, diện tích 27 ha. Mục tiêu là hết năm 2027 xây xong, nhận chuyển giao công nghệ và sản xuất thử, cả dự án chạy theo lộ trình 2026–2030."
     src:
+      - {t: "Znews, 12/2026", u: "https://znews.vn/viet-nam-se-lua-chon-1-3-loai-chip-chuyen-dung-de-dat-hang-post1706710.html"}
+      - {t: "VietNamNet, 12/2026", u: "https://vietnamnet.vn/en/vietnam-emerges-as-a-key-player-in-the-global-semiconductor-value-chain-2589220.html"}
       - {t: "VTC News, 01/2026", u: "https://vtcnews.vn/khoi-cong-nha-may-che-tao-chip-ban-dan-dau-tien-tai-viet-nam-ar998679.html"}
       - {t: "VnEconomy, 01/2026", u: "https://vneconomy.vn/viet-nam-se-buoc-vao-nhom-so-it-quoc-gia-so-huu-nang-luc-che-tao-chip-ban-dan.htm"}
       - {t: "VCCI, 01/2026", u: "https://vcci.com.vn/tin-tuc/khoi-cong-nha-may-che-tao-chip-ban-dan-dau-tien-tai-viet-nam"}
