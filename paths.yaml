@@ -100,7 +100,7 @@ sections:
         icon: "🏭"
         color: "#c0392b"
         desc: "N2, CDA, nước DI, khí thải, phòng sạch, độ ẩm, ESD, điện."
-        posts: []
+        posts: [n2-cda]
 
   kinh-te:
     root: "Kinh tế & MBA"

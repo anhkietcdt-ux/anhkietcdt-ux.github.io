@@ -86,7 +86,8 @@
   branch: facility
   title: "Facility: nitơ và khí nén sạch khô (CDA) cho line back-end"
   ghi_chu: "Độ tinh khiết N2 và ppm O2, nguồn N2 (bình, bồn lỏng, máy tạo PSA/màng), ISO 8573-1, điểm sương, đo tại đầu vào máy, lỗi do khí."
-  status: cho
+  status: xong
+  ngay: 2027-01-02
 
 - slug: back-end/wafer-dicing
   branch: wafer-prep

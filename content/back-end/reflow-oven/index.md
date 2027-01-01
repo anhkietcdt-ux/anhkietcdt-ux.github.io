@@ -191,6 +191,8 @@ Bảng dưới là profile **phân loại** không chì theo IPC/JEDEC J-STD-020
 !!! note "Xử lý sự cố"
     Khoanh vùng lỗi do lò hay công đoạn trước, kiểm thermocouple trước khi sửa profile, tìm vùng thiếu nitơ, cặn flux ở vùng nguội: [Xử lý lỗi lò reflow](/ghi-chep/xu-ly-loi-reflow-oven/).
 
+    Nguồn nitơ: độ tinh khiết quy ra ppm O₂, khí chai và máy tạo N2, cảm biến O₂ đọc sai: [Facility: nitơ và khí nén sạch khô (CDA) cho line back-end](/material/n2-cda/).
+
 ## Tài liệu tham khảo
 
 - IPC, [IPC-7530B: Guidelines for Temperature Profiling for Mass Soldering Processes (mục lục)](https://www.ipc.org/TOC/IPC-7530B-TOC.pdf)

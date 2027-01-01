@@ -237,6 +237,7 @@ Một tiêu chuẩn IPC về kiểm soát quá trình cho lò reflow đề cập
     - [Xử lý lỗi máy gắn flip chip](/ghi-chep/xu-ly-loi-flip-chip-mounter/)
     - [Xử lý lỗi AOI](/ghi-chep/xu-ly-loi-aoi/)
     - [Quy trình xử lý sự cố cho FSE](/ghi-chep/quy-trinh-xu-ly-su-co/)
+    - [Facility: nitơ và khí nén sạch khô (CDA) cho line back-end](/material/n2-cda/)
 
 ## Tài liệu tham khảo
 
