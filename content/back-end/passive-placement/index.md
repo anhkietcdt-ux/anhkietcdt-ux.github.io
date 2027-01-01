@@ -13,13 +13,13 @@ Bài viết theo nguyên lý chung của máy gắn linh kiện, **không theo m
 
 ![Chu kỳ gắn một linh kiện](p0-chu-ky.svg)
 
-Một sáng chế về máy pick-and-place mô tả rõ chu kỳ cơ bản:
+Một sáng chế về máy pick-and-place mô tả chu kỳ cơ bản:
 
 1. Đầu gắp di chuyển tới điểm gắp. Nozzle hạ xuống sát linh kiện rồi bật chân không, hút linh kiện dính vào đầu nozzle.
 2. Bộ cấp (feeder) phải đưa linh kiện kế tiếp vào đúng điểm gắp ngay sau đó.
-3. Máy đo vị trí linh kiện trên nozzle, bù lệch, rồi đặt linh kiện xuống strip.
+3. Máy đo vị trí linh kiện trên nozzle, bù lệch, rồi đặt linh kiện xuống strip. Phần mô tả chi tiết của cùng sáng chế dùng ảnh chụp sau khi gắp để tìm độ lệch của linh kiện so với tâm nozzle.
 
-Máy không chỉ phải chạy rất nhanh mà còn phải đặt rất chính xác. Theo một bài kỹ thuật về nozzle, mỗi nozzle có thể chuyển hàng chục nghìn linh kiện mỗi giờ.
+Máy không chỉ phải chạy rất nhanh mà còn phải đặt rất chính xác. Theo một bài kỹ thuật về bảo dưỡng nozzle, nozzle của máy pick-and-place có thể chuyển hàng chục nghìn linh kiện mỗi giờ.
 
 ## 2. Cấu tạo
 
@@ -38,9 +38,9 @@ Máy không chỉ phải chạy rất nhanh mà còn phải đặt rất chính 
 
 Linh kiện thụ động được đóng gói trong **băng** (carrier tape) có các ô chứa, phủ **băng nắp** (cover tape), cuộn trên reel. Kích thước băng theo các chuẩn EIA-481 và IEC 60286-3: chuẩn quy định bề rộng băng, lỗ kéo, khoảng cách ô và cỡ reel.
 
-- **Bề rộng và khoảng cách ô:** ký hiệu kiểu W8P2 nghĩa là băng rộng 8 mm, ô cách nhau 2 mm. Theo một tài liệu của hiệp hội ECIA, W8P2 là dạng đang dùng phổ biến cho tụ gốm cỡ nhỏ; dạng W8P1 (ô cách 1 mm) chứa được gấp đôi số linh kiện mỗi cuộn.
-- **Linh kiện rất nhỏ:** một nhà sản xuất tụ gốm ghi cỡ 0201 inch là 0,6 × 0,3 mm. Với cỡ siêu nhỏ có băng nhựa dập 4 mm theo chuẩn EIA-971.
-- **Băng giấy và băng nhựa:** linh kiện mỏng dưới khoảng 1 mm thường dùng băng giấy; linh kiện dày hoặc IC dùng băng nhựa dập nổi.
+- **Bề rộng và khoảng cách ô:** ký hiệu kiểu W8P2 nghĩa là băng rộng 8 mm, ô cách nhau 2 mm. Theo một tài liệu của hiệp hội ECIA, W8P2 là dạng đang dùng phổ biến trên thị trường cho linh kiện chip cỡ nhỏ; dạng W8P1 (ô cách 1 mm) hiện có cho cỡ 0402 và 0201 inch, chứa gấp đôi số linh kiện mỗi cuộn.
+- **Linh kiện rất nhỏ:** một nhà sản xuất tụ gốm ghi cỡ 0201 inch là 0,6 × 0,3 mm. Với linh kiện siêu nhỏ có băng nhựa dập nổi rộng 4 mm theo chuẩn EIA-971.
+- **Băng giấy và băng nhựa:** băng giấy có ô đục lỗ (rộng 8 và 12 mm) dùng cho linh kiện thụ động nhỏ, dẹt; băng nhựa có ô dập nổi giữ được linh kiện cao hơn, dùng cho IC và linh kiện lớn. Linh kiện cần chống tĩnh điện thường đi băng nhựa đen.
 
 Mỗi kiểu băng cần đúng loại feeder và đúng cài đặt bước kéo. Lắp sai feeder hoặc sai bước là lỗi gắp hàng loạt ngay từ đầu cuộn.
 
@@ -60,13 +60,14 @@ Với kem hàn, linh kiện lệch một chút vẫn được hàn chảy kéo v
 | Lỗi | Nguyên nhân thường gặp | Kiểm tra |
 |---|---|---|
 | Không gắp được (no pick) | Feeder kéo sai bước, nắp băng chưa bóc, nozzle tắc, rò chân không | Đèn feeder, vị trí ô so với điểm gắp, đo chân không ở nozzle |
-| Rơi linh kiện trên đường đi | Chân không yếu, nozzle mòn hoặc sai cỡ | Đổi nozzle, kiểm tra lọc và ống chân không |
-| Camera loại nhiều | Linh kiện không nằm cùng một tư thế trong ô, nozzle bẩn, đèn camera yếu | Ảnh camera dưới, độ sạch nozzle |
+| Rơi linh kiện trên đường đi | Chân không yếu, nozzle mòn hoặc sai cỡ, điểm gắp trên linh kiện không đúng | Đổi nozzle, kiểm tra lọc và ống chân không, điểm gắp trong dữ liệu linh kiện |
+| Nozzle kẹt, không về vị trí | Chiều cao linh kiện trong chương trình sai, nozzle mòn quá dung sai, sai dung sai chiều dài | Dữ liệu chiều cao linh kiện, đo chiều dài nozzle |
+| Camera loại nhiều | Linh kiện không tới nozzle ở một tư thế ổn định, mặt nozzle hoặc đĩa phản quang bẩn hay xuống cấp, chiều cao nozzle sai, đèn camera yếu | Ảnh camera dưới, độ sạch nozzle, chiều cao nozzle |
 | Linh kiện xoay, lệch sau đặt | Linh kiện xoay trên nozzle, hiệu chuẩn lệch, strip cong | Hiệu chuẩn đầu gắp, độ phẳng strip |
 | Keo tràn nối hai đầu | Ép quá mạnh, chấm keo to | Lực, chiều cao đặt; lượng keo ở máy bơm |
 | Sai linh kiện, sai cực tính | Lắp nhầm cuộn, lắp feeder sai vị trí | Quét mã cuộn khi lắp, đối chiếu với chương trình |
 
-Theo một bài về bảo dưỡng nozzle, **mất chân không** có thể làm nozzle không gắp được linh kiện từ feeder, hoặc làm linh kiện xê dịch trên nozzle khi di chuyển. Một nguyên nhân chính là chất lượng nozzle không được duy trì. Bài đó cũng liệt kê một nguyên nhân làm tăng tỉ lệ loại ở trạm kiểm tra: **linh kiện không được đưa tới nozzle ở một tư thế ổn định**, tức là vấn đề nằm ở feeder chứ không ở đầu gắp.
+Theo một bài về bảo dưỡng nozzle, **mất chân không** có thể làm nozzle không gắp được linh kiện từ feeder, hoặc làm linh kiện xê dịch trên nozzle khi di chuyển. Một nguyên nhân chính là chất lượng nozzle không được duy trì. Bài đó cũng liệt kê một nguyên nhân làm tăng tỉ lệ loại ở trạm kiểm tra: **linh kiện không được đưa tới nozzle ở một tư thế ổn định**, tức là vấn đề có thể nằm ở feeder chứ không ở đầu gắp.
 
 ## 6. Bảo dưỡng
 
@@ -93,4 +94,4 @@ Theo một bài về bảo dưỡng nozzle, **mất chân không** có thể là
 - ECIA, [danh mục chuẩn xử lý linh kiện tự động (EIA-481, EIA-971)](https://ecia.memberclicks.net/assets/docs/EIAStandards/1.2.1_Automated%20Component%20Handling%20Standards_2020-05-20.pdf)
 - IEC, [IEC 60286-3 (trang xem trước)](https://www.vde-verlag.de/iec-normen/preview-pdf/info_iec60286-3{ed6.0.RLV}en.pdf)
 - Murata, [Pocket taping / narrow-pitch paper tape](https://www.murata.com/en-global/products/capacitor/ceramiccapacitor/library/packaging/pockettaping) (kích thước 0201, 0402)
-- Averroes, [Tape and Reel Packaging: Carrier Tape, Cover Tape, Reels and EIA-481](https://averroes.ai/blog/tape-and-reel-packaging)
+- Averroes, [Tape and Reel Packaging: Carrier Tape, Cover Tape, Reels and EIA-481](https://averroes.ai/blog/tape-and-reel-packaging) (băng giấy và băng nhựa dập nổi)
