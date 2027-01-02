@@ -93,7 +93,8 @@
   branch: wafer-prep
   title: "Wafer Dicing: cắt wafer thành die bằng lưỡi, laser và stealth dicing"
   ghi_chu: "Khác bài Dicing (cắt strip package). Chipping, kerf, low-k, so sánh các phương pháp, tape và frame, nước DI."
-  status: cho
+  status: xong
+  ngay: 2027-01-03
 
 - slug: chat-luong/pfmea-thiet-bi
   branch: he-thong-chat-luong

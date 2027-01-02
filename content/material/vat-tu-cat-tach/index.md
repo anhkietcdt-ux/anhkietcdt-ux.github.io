@@ -239,6 +239,7 @@ Khi lắp máy và buyoff:
 
 !!! note "Đọc thêm"
     - [Dicing – cắt strip thành từng package](/back-end/dicing/)
+    - [Wafer Dicing – cắt wafer thành die bằng lưỡi, laser và stealth dicing](/back-end/wafer-dicing/)
     - [Package mount – dán strip lên tape và ring frame](/back-end/package-mount/)
     - [Back Grinding – mài mỏng wafer, dán tape bảo vệ và giảm ứng suất](/back-end/back-grinding/)
     - [Dicing Utilities – bộ bơm CO2 và hệ tái chế nước](/back-end/tien-ich/)

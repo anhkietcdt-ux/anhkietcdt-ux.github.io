@@ -236,6 +236,7 @@ Chu kỳ cụ thể theo khuyến cáo của hãng máy và quy định của kh
     - [Wafer Bumping – tạo bump cho die flip chip](/back-end/bumping/) – bump trên mặt trước mà tape bảo vệ phải ôm
     - [Wafer Sort – kiểm từng die trên wafer](/back-end/wafer-sort/) – chặng ngay trước back grinding
     - [Vật tư cắt tách: tape, ring frame, lưỡi cắt, nước cắt và CO2](/material/vat-tu-cat-tach/) – tape UV và frame dùng sau khi mài
+    - [Wafer Dicing – cắt wafer thành die bằng lưỡi, laser và stealth dicing](/back-end/wafer-dicing/) – chặng ngay sau khi mài
     - [Xử lý lỗi máy gắn flip chip](/ghi-chep/xu-ly-loi-flip-chip-mounter/) – khi die mỏng nứt lúc tách khỏi băng
     - [Vòng đời một con chip](/vong-doi/)
 
